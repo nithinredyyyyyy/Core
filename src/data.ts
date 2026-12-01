@@ -981,16 +981,27 @@ const zipTournamentNames = new Set(
   zipTournaments.map((t) => t.name.toLowerCase().replace(/[^a-z0-9]/g, "")),
 );
 
+const historicalTournamentNames = new Set(
+  historicalEditions.map((t) =>
+    t.title.toLowerCase().replace(/[^a-z0-9]/g, ""),
+  ),
+);
+
+const publishedTournamentNames = new Set([
+  ...zipTournamentNames,
+  ...historicalTournamentNames,
+]);
+
 export const tournaments: Tournament[] = [
   ...zipTournaments,
   ...currentTournaments.filter(
     (item) =>
-      !zipTournamentNames.has(
+      !publishedTournamentNames.has(
         item.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
       ),
   ),
+  ...historicalTournamentEntries,
 ];
-tournaments.push(...historicalTournamentEntries);
 
 // Edition-specific facts for the archive. These keep the archive cards and event
 // pages useful even when a tournament's full match-by-match table is unavailable.
