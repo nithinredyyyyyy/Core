@@ -1626,7 +1626,7 @@ function TournamentStandings({
 const localTeamLogoFiles: Record<string, string> = (() => {
   const map: Record<string, string> = {};
   for (const team of teams) {
-    if (team.logoUrl && !team.logoUrl.startsWith('http')) {
+    if (team.logoUrl && !team.logoUrl.startsWith("http")) {
       // Extract path after /images/team-logos/
       const match = team.logoUrl.match(/^\/images\/team-logos\/(.+)$/);
       if (match) {
