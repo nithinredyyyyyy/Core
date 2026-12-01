@@ -1,0 +1,161 @@
+.tournament-participant-groups {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.tournament-participant-group {
+  min-width: 0;
+}
+.tournament-participant-group > h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #646a75;
+  font-size: 10px;
+  font-weight: 700;
+}
+.tournament-participant-group > h3 span {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: #f5f2f1;
+  color: #895d62;
+  font-size: 8px;
+}
+.tournament-participant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.tournament-participant-grid > a,
+.tournament-participant-grid > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 39px;
+  padding: 6px 8px;
+  border: 1px solid #eff0f2;
+  border-radius: 8px;
+  background: #fff;
+  color: #454a55;
+  text-decoration: none;
+}
+.tournament-participant-grid > a:hover {
+  border-color: #e6cfd1;
+  background: #fffafa;
+}
+.tournament-participant-grid b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 650;
+}
+.tournament-participant-grid .team-logo {
+  flex: none;
+}
+.tournament-participant-grid .team-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.roster-coverage {
+  margin: 12px 0 0;
+  color: #6a6f7c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.tournament-participant-grid > .participant-roster {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eff0f2;
+  border-radius: 9px;
+  background: #fff;
+  color: #454a55;
+}
+.participant-roster[open] {
+  border-color: #e6cfd1;
+  background: #fffdfd;
+}
+.participant-roster summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 8px;
+  list-style: none;
+  cursor: pointer;
+}
+.participant-roster summary::-webkit-details-marker {
+  display: none;
+}
+.participant-roster summary > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.participant-roster summary > b {
+  flex: 1;
+}
+.participant-roster summary > svg {
+  flex: none;
+  color: #6b6f78;
+  transition: transform 0.18s;
+}
+.participant-roster[open] summary > svg {
+  transform: rotate(180deg);
+}
+.participant-roster summary > .roster-hint {
+  flex: none;
+  max-width: 74px;
+  overflow: hidden;
+  color: #82696b;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.participant-roster-content {
+  padding: 0 10px 10px 44px;
+}
+.participant-roster-content > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #697079;
+  font-size: 9px;
+}
+.participant-roster-content > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.participant-roster-content .roster-player {
+  padding: 4px 7px;
+  border: 1px solid #f0eeee;
+  border-radius: 20px;
+  background: #fff;
+  color: #515762;
+  font-size: 9px;
+}
+.participant-roster-content p {
+  margin: 0;
+  color: #697079;
+  font-size: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .tournament-participant-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

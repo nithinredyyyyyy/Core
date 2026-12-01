@@ -1,0 +1,333 @@
+.tournament-detail-page .detail-grid {
+  align-items: start;
+}
+.tournament-detail-page .event-detail-main {
+  gap: 14px;
+}
+.tournament-detail-page .wiki-section {
+  scroll-margin-top: 90px;
+}
+.tournament-detail-page .wiki-heading {
+  font-size: 18px;
+}
+.tournament-detail-page .body-copy {
+  max-width: unset;
+}
+.match-results-section > .body-copy {
+  margin-bottom: 12px;
+}
+.match-scoring-note,
+.tournament-source-note {
+  color: #6c6f77;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.match-result-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.match-result-card {
+  overflow: hidden;
+  border: 1px solid #eceef1;
+  border-radius: 10px;
+  background: #fff;
+}
+.match-result-card > summary {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+  color: #525762;
+  font-size: 12px;
+}
+.match-result-card > summary::-webkit-details-marker {
+  display: none;
+}
+.match-result-card > summary b {
+  color: #252a32;
+}
+.match-result-card > summary > span:last-of-type {
+  color: #777d87;
+  text-align: right;
+}
+.match-result-card[open] > summary {
+  border-bottom: 1px solid #eceef1;
+  background: #fafafb;
+}
+.match-result-card > summary:focus-visible {
+  outline: 3px solid #cf3140;
+  outline-offset: -3px;
+}
+.match-table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.match-result-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.match-result-table th,
+.match-result-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid #f0f1f3;
+  text-align: left;
+  white-space: nowrap;
+}
+.match-result-table th {
+  color: #777d87;
+  background: #fbfbfc;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.match-player-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 12px 12px;
+}
+.match-player-stats > span {
+  border-radius: 20px;
+  padding: 5px 8px;
+  background: #f4f5f7;
+  color: #575d68;
+  font-size: 10px;
+}
+.tournament-source-list {
+  display: grid;
+  gap: 10px;
+}
+.tournament-source-list > a {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.tournament-source-status {
+  display: inline-flex;
+  width: fit-content;
+  border-radius: 20px;
+  padding: 5px 9px;
+  background: #f3f4f6;
+  color: #5a606b;
+  font-size: 10px;
+  font-weight: 700;
+}
+.tournament-source-status[data-status="verified"] {
+  background: #e8f4ec;
+  color: #23653a;
+}
+.tournament-source-status[data-status="partially_verified"] {
+  background: #fff3dc;
+  color: #8b5b0a;
+}
+.tournament-award-list,
+.tournament-player-stat-list,
+.tournament-news-list {
+  display: grid;
+  gap: 8px;
+}
+.tournament-award-row,
+.tournament-player-stat-row,
+.tournament-news-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #eceef1;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #4d535d;
+  font-size: 12px;
+}
+.tournament-news-row {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
+}
+.tournament-award-row small,
+.tournament-player-stat-row small {
+  color: #777d87;
+}
+.tournament-player-stat-row > span:first-child {
+  display: grid;
+  gap: 4px;
+}
+.format-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #eff0f2;
+  border-radius: 9px;
+  background: #fafafb;
+}
+.format-extra > span {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.format-extra small {
+  font-size: 8px;
+  color: #6d6f76;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+}
+.format-extra b {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #4a4f59;
+  overflow-wrap: anywhere;
+}
+.event-timeline {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+.event-timeline:before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 22px;
+  bottom: 22px;
+  width: 1px;
+  background: #ece1e2;
+}
+.event-timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+}
+.event-timeline-index {
+  z-index: 1;
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #efdfe1;
+  border-radius: 50%;
+  background: #fff8f8;
+  color: var(--red);
+  font-size: 8px;
+  font-weight: 800;
+}
+.event-timeline-content {
+  min-width: 0;
+  padding: 2px 0 7px;
+}
+.event-timeline-content > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 9px;
+}
+.event-timeline-content b {
+  font: 700 11px var(--serif);
+  color: #444954;
+}
+.event-timeline-content small {
+  flex: none;
+  color: #6c6f77;
+  font-size: 8px;
+  text-align: right;
+}
+.event-timeline-content p {
+  font-size: 9px;
+  line-height: 1.55;
+  color: #6c6f77;
+  margin: 6px 0 0;
+}
+.stage-results-link {
+  display: inline-flex;
+  margin-top: 7px;
+  color: var(--red);
+  font-size: 8px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.stage-results-link:hover {
+  text-decoration: underline;
+}
+.stage-results-controls {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 18px;
+  padding: 10px;
+  border: 1px solid #e1e5eb;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.stage-results-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.stage-results-tabs button {
+  flex: 0 0 auto;
+  border: 1px solid #d8dee8;
+  border-radius: 999px;
+  background: #fff;
+  color: #526071;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  padding: 8px 11px;
+  text-transform: uppercase;
+}
+.stage-results-tabs button:hover,
+.stage-results-tabs button.is-active {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+.stage-results-tabs-secondary button.is-active {
+  border-color: #111827;
+  background: #111827;
+}
+.stage-results-section .wiki-subsection {
+  margin-top: 0;
+}
+.tournament-detail-page #format .detail-facts {
+  margin: 0 0 14px;
+  padding-top: 12px;
+}
+.tournament-detail-page #format .detail-facts div {
+  padding-right: 8px;
+}
+@media (max-width: 720px) {
+  .format-extra {
+    grid-template-columns: 1fr 1fr;
+    padding: 9px;
+    gap: 7px;
+  }
+  .event-timeline-content > div {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .event-timeline-content small {
+    text-align: left;
+  }
+  .event-timeline-row {
+    gap: 7px;
+  }
+  .match-result-card > summary {
+    grid-template-columns: auto 1fr auto;
+  }
+  .match-result-card > summary > span:last-of-type {
+    grid-column: 2;
+    text-align: left;
+  }
+  .tournament-detail-page .wiki-heading {
+    font-size: 16px;
+  }
+}

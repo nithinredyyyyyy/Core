@@ -1,3 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">StageCore</string>
+    <string name="app_name">CORE ESPORTS</string>
+    <string name="title_activity_main">CORE ESPORTS</string>
+    <string name="package_name">com.coreesports.app</string>
+    <string name="custom_url_scheme">com.coreesports.app</string>
 </resources>

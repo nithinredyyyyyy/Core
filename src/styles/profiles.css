@@ -1,0 +1,697 @@
+.profile-page {
+  max-width: 1260px;
+}
+.profile-page .page-header {
+  margin-bottom: 18px;
+}
+.team-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.7fr) repeat(2, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.team-profile-card {
+  padding: 19px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.team-profile-card h2 {
+  margin: 0;
+  font: 800 19px/1.2 var(--serif);
+  overflow-wrap: anywhere;
+}
+.team-profile-card p {
+  margin: 5px 0 8px;
+  color: #6c6f76;
+  font-size: 11px;
+}
+.profile-stat {
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.profile-stat small,
+.player-stat-grid small {
+  color: #6c6f76;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  font-weight: 750;
+}
+.profile-stat > b {
+  font: 800 21px var(--serif);
+  color: #383d47;
+}
+.profile-stat > span,
+.player-stat-grid span {
+  font-size: 9px;
+  color: #6c6f77;
+  line-height: 1.45;
+}
+.profile-results,
+.profile-roster {
+  overflow: hidden;
+}
+.profile-result-row {
+  min-height: 57px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f1f3;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  color: #474c56;
+}
+.profile-result-row:last-child {
+  border-bottom: 0;
+}
+.profile-result-row > span:nth-child(2) {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.profile-result-row > span:nth-child(2) > b {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.profile-result-row > span:nth-child(2) > small {
+  font-size: 9px;
+  color: #6c6f76;
+  line-height: 1.4;
+}
+.profile-result-rank {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  background: #f9eeee;
+  color: var(--red);
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.profile-result-row > svg {
+  color: #6c6f76;
+}
+.profile-note {
+  margin: 0;
+  padding: 16px;
+  color: #6c6f77;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.profile-roster {
+  padding: 14px;
+}
+.profile-roster-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.profile-roster-head > span {
+  display: grid;
+  gap: 4px;
+}
+.profile-roster-head small,
+.player-hero > div:nth-child(2) > small {
+  font-size: 8px;
+  color: #6c6f76;
+  font-weight: 750;
+  letter-spacing: 0.75px;
+}
+.profile-roster-head b {
+  font-size: 12px;
+  color: #464b55;
+}
+.profile-roster > h3 {
+  font-size: 10px;
+  color: #6a6f78;
+  margin: 14px 0 8px;
+}
+.profile-player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.profile-player-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid #eff0f2;
+  border-radius: 9px;
+  color: #4c515b;
+}
+.profile-player-card:hover {
+  border-color: #e6cfd1;
+  background: #fffafa;
+}
+.profile-player-card > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.profile-player-card b {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.profile-player-card small {
+  font-size: 8px;
+  color: #6c6f76;
+}
+.profile-player-card > svg {
+  flex: none;
+  color: #6c6f76;
+}
+.profile-player-initials,
+.player-avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #f8eeee;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 800;
+}
+.player-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  margin: 14px 0 20px;
+}
+.player-hero > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.player-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  font-size: 16px;
+}
+.player-hero h2 {
+  margin: 5px 0;
+  font: 800 21px/1.2 var(--serif);
+  color: #383d47;
+}
+.player-hero p {
+  margin: 0;
+  color: #6c6f77;
+  font-size: 10px;
+}
+.player-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.player-stat-grid > .card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px;
+  min-width: 0;
+}
+.player-stat-grid b {
+  font: 800 22px var(--serif);
+  color: #383d47;
+}
+.profile-achievement {
+  grid-template-columns: 36px minmax(0, 1fr) minmax(85px, auto);
+}
+.profile-achievement em {
+  font-size: 8px;
+  font-style: normal;
+  color: #84686b;
+  background: #fbf3f3;
+  border-radius: 20px;
+  padding: 6px 8px;
+  text-align: center;
+}
+.profile-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+.profile-source-links a {
+  min-height: 36px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e9eaed;
+  border-radius: 8px;
+  background: #fff;
+  color: #6a6f78;
+  font-size: 9px;
+  font-weight: 650;
+}
+.profile-source-links a:hover {
+  color: var(--red);
+  border-color: #e7cfd2;
+}
+.profile-note-card {
+  padding: 12px 15px;
+}
+.profile-note-card p {
+  margin: 0;
+  color: #6b6f78;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.player-search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.player-history-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.player-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9px;
+  color: #666c76;
+}
+.player-history-table th {
+  padding: 10px 9px;
+  background: #fafafb;
+  color: #6c6f76;
+  text-align: left;
+  font-size: 7px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.player-history-table td {
+  padding: 10px 9px;
+  border-top: 1px solid #f0f1f3;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.player-history-table td b {
+  color: #4a4f58;
+}
+.player-history-table td:first-child,
+.player-history-table td:last-child {
+  white-space: nowrap;
+}
+.player-history-table td:nth-child(4) {
+  min-width: 180px;
+  color: #4b505a;
+}
+@media (max-width: 900px) {
+  .team-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .team-profile-card {
+    grid-column: 1/-1;
+  }
+  .profile-player-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .player-search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .team-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .team-profile-card {
+    padding: 14px;
+    gap: 10px;
+  }
+  .team-profile-card h2 {
+    font-size: 16px;
+  }
+  .profile-stat {
+    padding: 12px;
+    gap: 5px;
+  }
+  .profile-stat > b {
+    font-size: 18px;
+  }
+  .profile-stat > span {
+    font-size: 8px;
+  }
+  .profile-roster {
+    padding: 10px;
+  }
+  .profile-roster-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .profile-player-grid {
+    grid-template-columns: 1fr;
+  }
+  .player-hero {
+    padding: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .player-hero .button {
+    width: 100%;
+  }
+  .player-avatar {
+    width: 47px;
+    height: 47px;
+  }
+  .player-hero h2 {
+    font-size: 18px;
+  }
+  .player-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .player-stat-grid > .card {
+    padding: 12px;
+  }
+  .player-stat-grid b {
+    font-size: 19px;
+  }
+  .profile-result-row {
+    grid-template-columns: 31px minmax(0, 1fr) auto;
+    padding: 9px 10px;
+    gap: 8px;
+  }
+  .profile-result-row > span:nth-child(2) > b {
+    font-size: 10px;
+  }
+  .profile-achievement {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+  .profile-achievement em {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .profile-source-links a {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (max-width: 560px) {
+  .player-history-table {
+    table-layout: fixed;
+    font-size: 8px;
+  }
+  .player-history-table th,
+  .player-history-table td {
+    padding: 8px 5px;
+    overflow-wrap: anywhere;
+  }
+  .player-history-table th:nth-child(3),
+  .player-history-table td:nth-child(3),
+  .player-history-table th:nth-child(5),
+  .player-history-table td:nth-child(5) {
+    display: none;
+  }
+  .player-history-table th:first-child,
+  .player-history-table td:first-child {
+    width: 64px;
+  }
+  .player-history-table th:nth-child(2),
+  .player-history-table td:nth-child(2) {
+    width: 72px;
+  }
+  .player-history-table th:nth-child(6),
+  .player-history-table td:nth-child(6) {
+    width: 64px;
+  }
+  .player-history-table td:nth-child(4) {
+    min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  .team-profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-profile-card {
+    grid-column: auto;
+  }
+  .player-stat-grid,
+  .player-search-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .profile-player-card {
+    padding: 8px;
+  }
+}
+
+.rankings-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 10px;
+}
+.rankings-board-tabs {
+  max-width: none;
+  overflow: visible;
+}
+.rankings-search {
+  height: 38px;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #e8e9ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #6c6f76;
+}
+.rankings-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #454a54;
+  font-size: 11px;
+}
+.rankings-search input::placeholder {
+  color: #6d6f75;
+}
+.rankings-search button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: #f5f5f6;
+  color: #6a6f78;
+  cursor: pointer;
+}
+.ranking-range-tabs {
+  display: flex;
+  gap: 5px;
+  padding: 0 0 11px;
+}
+.ranking-range-tabs button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #ebecf0;
+  border-radius: 7px;
+  background: #fff;
+  color: #6a6f78;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ranking-range-tabs button.active {
+  border-color: #e9d0d2;
+  background: #fbf1f2;
+  color: var(--red);
+}
+.kie-ranking-table {
+  min-width: 600px;
+}
+.kie-ranking-table .table-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.kie-ranking-table .table-team b {
+  overflow-wrap: anywhere;
+}
+.ranking-player-link {
+  display: inline-grid;
+  gap: 3px;
+  color: #464b55;
+}
+.ranking-player-link:hover {
+  color: var(--red);
+}
+.ranking-mobile-team {
+  display: none;
+  color: #6c6f76;
+  font-size: 8px;
+  font-weight: 500;
+}
+@media (max-width: 620px) {
+  .rankings-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .rankings-board-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .rankings-board-tabs button {
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .rankings-search {
+    min-width: 0;
+    width: 100%;
+  }
+  .ranking-table-card .kie-ranking-table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 8px;
+  }
+  .kie-ranking-table th,
+  .kie-ranking-table td {
+    padding: 8px 5px;
+    overflow-wrap: anywhere;
+  }
+  .kie-team-table th:nth-child(3),
+  .kie-team-table td:nth-child(3),
+  .kie-team-table th:nth-child(4),
+  .kie-team-table td:nth-child(4) {
+    display: none;
+  }
+  .kie-team-table th:first-child,
+  .kie-team-table td:first-child {
+    width: 48px;
+  }
+  .kie-team-table th:last-child,
+  .kie-team-table td:last-child {
+    width: 76px;
+  }
+  .kie-team-table .table-team {
+    gap: 5px;
+  }
+  .kie-player-table th:nth-child(3),
+  .kie-player-table td:nth-child(3),
+  .kie-player-table th:nth-child(5),
+  .kie-player-table td:nth-child(5) {
+    display: none;
+  }
+  .kie-player-table th:first-child,
+  .kie-player-table td:first-child {
+    width: 48px;
+  }
+  .kie-player-table th:nth-child(2),
+  .kie-player-table td:nth-child(2) {
+    width: 36%;
+  }
+  .kie-player-table th:nth-child(4),
+  .kie-player-table td:nth-child(4) {
+    width: 58px;
+  }
+  .kie-player-table th:last-child,
+  .kie-player-table td:last-child {
+    width: 75px;
+  }
+  .ranking-mobile-team {
+    display: block;
+  }
+  .ranking-range-tabs {
+    overflow-x: auto;
+  }
+  .ranking-table-card .table-footer {
+    align-items: flex-start;
+    gap: 6px;
+    flex-direction: column;
+  }
+  .ranking-table-card .table-footer > span {
+    margin-left: 0;
+  }
+}
+
+.player-history-scroll {
+  overflow-x: auto;
+}
+.player-history-table {
+  table-layout: fixed;
+}
+.player-history-table th,
+.player-history-table td {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.player-history-table td:nth-child(4) {
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .ranking-range-tabs {
+    max-width: 100%;
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+  .player-history-scroll {
+    overflow-x: auto;
+  }
+  .player-history-table td:first-child,
+  .player-history-table td:last-child {
+    white-space: normal;
+  }
+}
+.hitboard-splits {
+  margin-top: 10px;
+  padding: 13px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.hitboard-splits > div {
+  display: grid;
+  gap: 5px;
+}
+.hitboard-splits small {
+  color: #6c6f76;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+  font-weight: 750;
+}
+.hitboard-splits b {
+  font: 750 16px var(--serif);
+  color: #383d47;
+}
+.hitboard-splits p {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #6c6f76;
+  font-size: 8px;
+}
+@media (max-width: 620px) {
+  .hitboard-splits {
+    padding: 12px;
+    gap: 8px;
+  }
+  .hitboard-splits small {
+    font-size: 7px;
+  }
+  .hitboard-splits b {
+    font-size: 14px;
+  }
+}

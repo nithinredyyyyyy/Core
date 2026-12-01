@@ -1,0 +1,461 @@
+.pickems-page {
+  padding-bottom: 36px;
+}
+.pickems-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 18px;
+  padding: 11px 13px;
+  border: 1px solid #f0e4e5;
+  border-radius: 10px;
+  background: #fcf7f7;
+  color: #756d71;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.pickems-note svg {
+  flex: none;
+  color: var(--red);
+}
+.pickems-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 245px;
+  gap: 18px;
+  align-items: start;
+}
+.pickems-main {
+  min-width: 0;
+}
+.pickems-event-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+.pickems-event-select label {
+  color: #6a6f78;
+  font-size: 10px;
+  font-weight: 700;
+}
+.pickems-event-select select {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 34px 8px 10px;
+  border: 1px solid #e8e9ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #454a54;
+  font-size: 11px;
+  font-weight: 650;
+}
+.pickems-event-select .status-label {
+  flex: none;
+}
+.pickem-fixtures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pickem-match {
+  min-width: 0;
+  padding: 13px;
+}
+.pickem-match-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+  color: #6c6f76;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+.pickem-matchup {
+  display: grid;
+  gap: 7px;
+  position: relative;
+}
+.pickem-option-wrap {
+  position: relative;
+}
+.pickem-team {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  border: 1px solid #eceef1;
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.pickem-team:hover {
+  border-color: #e7c9cc;
+  background: #fdf9f9;
+}
+.pickem-team.selected {
+  border-color: #d98f96;
+  background: #fdf4f5;
+  box-shadow: 0 0 0 2px #cf4e5b12;
+}
+.pickem-team .team-logo-large {
+  height: 37px;
+  width: 37px;
+  flex: none;
+  border-radius: 10px;
+}
+.pickem-team > span:nth-of-type(2) {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.pickem-team b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #3f444e;
+  font-size: 10px;
+}
+.pickem-team small {
+  color: #6d6f75;
+  font-size: 8px;
+}
+.pickem-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 29px;
+  color: #6c6f76;
+  font-size: 8px;
+  font-weight: 700;
+}
+.pickem-team.selected .pickem-choice {
+  color: var(--red);
+}
+.pickem-vs {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2px 6px;
+  border: 1px solid #eceef1;
+  border-radius: 20px;
+  background: #fff;
+  color: #6d6f75;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.pickems-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.pickems-actions .button {
+  min-height: 37px;
+}
+.pickems-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 10px 12px;
+  border: 1px solid #dfebe4;
+  border-radius: 9px;
+  background: #f7fbf8;
+  color: #487964;
+  font-size: 10px;
+}
+.pickems-feedback svg {
+  flex: none;
+}
+.pickems-feedback.error {
+  border-color: #efd9dc;
+  background: #fdf7f7;
+  color: #a1444d;
+}
+.pickems-aside {
+  display: grid;
+  gap: 12px;
+}
+.pickems-aside > .card {
+  padding: 15px;
+}
+.pickems-score {
+  display: block;
+  margin: 14px 0 4px;
+  color: #383d47;
+  font: 800 32px/1 var(--serif);
+  letter-spacing: -1.5px;
+}
+.pickems-score small {
+  color: #6d6f76;
+  font:
+    600 14px "DM Sans",
+    sans-serif;
+  letter-spacing: 0;
+}
+.pickems-summary > p,
+.pickems-how > p {
+  margin: 7px 0 13px;
+  color: #6c6f76;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.pickems-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f0f1f3;
+}
+.pickems-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--red);
+  transition: width 0.2s;
+}
+.pickems-summary-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: #6d6f76;
+  font-size: 9px;
+}
+.pickems-summary-foot b {
+  color: #555a64;
+}
+.pickems-how ol {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding-left: 17px;
+  color: #626873;
+  font-size: 9px;
+  line-height: 1.45;
+}
+.pickems-how li::marker {
+  color: var(--red);
+  font-weight: 800;
+}
+.pickems-how > p {
+  padding-top: 10px;
+  border-top: 1px solid #f0f1f3;
+  margin-bottom: 0;
+}
+@media (max-width: 940px) {
+  .pickems-layout {
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .pickems-page {
+    padding-bottom: 24px;
+  }
+  .pickems-layout {
+    grid-template-columns: 1fr;
+  }
+  .pickems-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pickems-note {
+    align-items: flex-start;
+    font-size: 9px;
+  }
+  .pickems-event-select {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pickems-event-select label {
+    width: 100%;
+  }
+  .pickems-event-select select {
+    flex: 1;
+  }
+  .pickem-fixtures {
+    grid-template-columns: 1fr;
+  }
+  .pickem-match {
+    padding: 11px;
+  }
+  .pickem-team {
+    padding: 8px;
+  }
+  .pickems-actions {
+    position: sticky;
+    bottom: calc(67px + env(safe-area-inset-bottom));
+    z-index: 5;
+    padding: 8px 0;
+    background: linear-gradient(to bottom, transparent, #f5f6f8 25%);
+  }
+  .pickems-actions .button-primary {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .pickems-aside {
+    grid-template-columns: 1fr;
+  }
+  .pickems-actions .button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Question based Pick'ems quiz */
+.pickems-question-count {
+  flex: none;
+  color: #6a6f79;
+  font-size: 10px;
+  font-weight: 700;
+}
+.pickem-questions {
+  display: grid;
+  gap: 12px;
+}
+.pickem-question {
+  min-width: 0;
+  padding: 16px;
+}
+.pickem-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #6c6f76;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+}
+.pickem-question h3 {
+  margin: 10px 0 14px;
+  color: #3f444e;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pickem-answer-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pickem-answer {
+  min-width: 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid #eceef1;
+  border-radius: 9px;
+  background: #fff;
+  color: #555b66;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.pickem-answer:hover:not(:disabled) {
+  border-color: #d98f96;
+  background: #fdf9f9;
+}
+.pickem-answer.selected {
+  border-color: #d98f96;
+  background: #fdf4f5;
+  color: #803c43;
+}
+.pickem-answer:disabled {
+  cursor: default;
+}
+.pickem-answer-mark {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e9eaed;
+  border-radius: 50%;
+  color: #6b6f77;
+  font-size: 9px;
+  font-weight: 800;
+}
+.pickem-answer.selected .pickem-answer-mark {
+  border-color: #dfb6ba;
+  color: var(--red);
+}
+.pickem-answer.correct {
+  border-color: #b9ddc8;
+  background: #f4faf6;
+  color: #39714f;
+}
+.pickem-answer.correct .pickem-answer-mark {
+  border-color: #acd3ba;
+  color: #39714f;
+}
+.pickem-answer.incorrect {
+  border-color: #e9c3c7;
+  background: #fdf6f6;
+  color: #9c4851;
+}
+.pickem-answer b {
+  flex: none;
+  margin-left: auto;
+  color: #39714f;
+  font-size: 8px;
+  text-transform: uppercase;
+}
+.answer-correct {
+  color: #487964;
+}
+.answer-incorrect {
+  color: #a1444d;
+}
+.pickems-actions .button:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+@media (max-width: 500px) {
+  .pickem-answer-list {
+    grid-template-columns: 1fr;
+  }
+  .pickem-question {
+    padding: 13px;
+  }
+  .pickem-question h3 {
+    font-size: 13px;
+  }
+}
+.pickem-answer .team-logo {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+}
+.pickem-answer > span:not(.team-logo) {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.pickem-answer > svg {
+  flex: none;
+  color: var(--red);
+}
+.pickem-question-head span:last-child {
+  max-width: 55%;
+  text-align: right;
+}

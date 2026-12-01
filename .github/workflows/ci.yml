@@ -1,12 +1,13 @@
 name: CI
+
 on:
   push:
-    branches: [main]
+    branches: [main, audit-fixes]
   pull_request:
     branches: [main]
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +16,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - run: npm run test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run ci
+      - run: npm run test:e2e

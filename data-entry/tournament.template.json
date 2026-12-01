@@ -1,0 +1,112 @@
+{
+  "tournament": {
+    "id": "example-open-2027",
+    "name": "Example Open 2027",
+    "game": "BGMI",
+    "date": "Jan 10–12, 2027",
+    "startDate": "2027-01-10",
+    "endDate": "2027-01-12",
+    "location": "India",
+    "prize": "Not announced",
+    "status": "Upcoming",
+    "color": "rose",
+    "sourceUrl": "https://example.com/replace-with-verified-source",
+    "sourceLabel": "Replace with the source page name",
+    "dataStatus": "pending_verification",
+    "dataNotes": "Replace this sample record with verified facts or delete the field.",
+    "teams": 16,
+    "description": "Replace with a source-backed event summary.",
+    "mark": "EO",
+    "organizer": "Not announced",
+    "format": "Not announced",
+    "formatDetail": "Not announced",
+    "broadcast": "Not announced"
+  },
+  "schedule": [
+    {
+      "stage": "Example stage",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-12",
+      "detail": "Remove or replace with a verified stage description."
+    }
+  ],
+  "standings": [
+    {
+      "rank": 1,
+      "name": "Example team",
+      "points": 100,
+      "wins": 2,
+      "placementPoints": 40,
+      "eliminations": 60,
+      "matchesPlayed": 18
+    }
+  ],
+  "prizes": [
+    { "place": "1st · Example team", "amount": "Replace with verified amount" }
+  ],
+  "participants": [{ "name": "Example team", "group": "Group A", "seed": 1 }],
+  "rosters": {
+    "Example team": {
+      "captain": "Example player",
+      "players": ["Example player", "Player 2", "Player 3", "Player 4"]
+    }
+  },
+  "scoringRules": {
+    "eliminationPointsPerFinish": 1,
+    "placementPointsByRank": { "1": 10, "2": 6, "3": 5 },
+    "tieBreakers": ["wins", "placementPoints", "eliminations"],
+    "notes": "Replace with this tournament's documented scoring rules."
+  },
+  "matchCoverage": "partial",
+  "matchResults": [
+    {
+      "id": "example-open-2027-finals-m1",
+      "matchNumber": 1,
+      "date": "2027-01-10",
+      "map": "Erangel",
+      "stage": "Grand Finals",
+      "teamResults": [
+        {
+          "teamName": "Example team",
+          "placement": 1,
+          "wwcd": true,
+          "eliminations": 5,
+          "placementPoints": 10,
+          "totalPoints": 15,
+          "players": [{ "playerName": "Example player", "finishes": 2 }]
+        },
+        {
+          "teamName": "Example team 2",
+          "placement": 2,
+          "wwcd": false,
+          "eliminations": 2,
+          "placementPoints": 6,
+          "totalPoints": 8
+        }
+      ]
+    }
+  ],
+  "playerStats": [
+    {
+      "playerName": "Example player",
+      "teamName": "Example team",
+      "matches": 18,
+      "finishes": 45
+    }
+  ],
+  "awards": [
+    {
+      "award": "Finals MVP",
+      "player": "Example player",
+      "team": "Example team"
+    }
+  ],
+  "news": [
+    {
+      "title": "Example event update",
+      "url": "https://example.com/replace-with-verified-news",
+      "publishedAt": "2027-01-10T10:00:00Z",
+      "summary": "Replace with a verified update."
+    }
+  ]
+}

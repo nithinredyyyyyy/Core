@@ -1,131 +1,123 @@
-# StageCore
+# LUDEX
 
-StageCore is an esports tournament site with a Vite frontend and an Express + SQLite backend. The admin panel manages tournaments, teams, players, matches, results, and news, and the public pages read from the same live database.
+LUDEX is a React + TypeScript esports tournament catalogue and statistics site. It uses Vite, React Router, Capacitor for Android/iOS shells, and a responsive desktop/mobile interface. Tournament data is curated and bundled with the app; no live-feed or account backend is connected.
 
-## Stack
+## Stack and requirements
 
-- Frontend: React, Vite, Tailwind
-- Backend: Express
-- Database: SQLite via `better-sqlite3`
+- Node.js 22 or newer and npm
+- React 19, TypeScript 5.7, Vite 8, React Router 7
+- Capacitor 8 for native Android and iOS packaging
+- Android: Android Studio, Android SDK and emulator/device
+- iOS: macOS and Xcode
 
-## Run locally
+## Install and run
 
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Start the API server in one terminal:
-
-```bash
-npm run server
-```
-
-3. Start the frontend in another terminal:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-The frontend runs on Vite's default port and proxies `/api` calls to `http://localhost:4000`.
+Build and preview the production bundle locally:
 
-## Build
-
-```bash
+```sh
 npm run build
+npm run preview
 ```
 
-On Windows environments where Node child-process spawning is blocked with `spawn EPERM`, `npm run build` now automatically falls back to a shell-driven build that uses the Tailwind CLI and `esbuild.exe` directly. Normal environments still try `vite build` first.
+## Checks
 
-## Deploy
+```sh
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run test:e2e
+npm run ci
+npm audit
+npm audit --omit=dev
+```
 
-Build the frontend, then run the Express server:
+`npm run ci` includes TypeScript, ESLint, formatting, Vitest, importer tests and the production build. Playwright covers the sitemap route matrix and responsive/accessibility checks; it requires Chromium (`npx playwright install chromium`).
 
-```bash
+## Tournament data
+
+Typed tournament interfaces live in `src/data/tournament-types.ts`. Match aggregation is in `src/data/tournament-statistics.ts`; the legacy catalogue and existing team/player/news data remain under `src/data.ts` and `src/data/`. Validated tournament additions and updates are stored in `src/data/tournament-updates.json` and applied to the catalogue by stable event ID.
+
+The input contract is [data-entry/tournament.schema.json](data-entry/tournament.schema.json), and [data-entry/tournament.template.json](data-entry/tournament.template.json) shows the supported sections: overview, date range, schedule, standings, prizes, participants, rosters, event-specific scoring, match results, player statistics, awards and news links. Replace all sample content and example URLs before import.
+
+### Add a tournament
+
+1. Copy the template to a working JSON file. Set a unique lowercase ID, ISO start/end dates, correct status, source URL/label and verification status. Use `pending_verification` until the entered facts have been checked.
+2. Fill only facts supported by the cited source. Unknown fields should be omitted or marked as not announced where the application requires a value; do not infer placements, rosters or prize money.
+3. Preview validation and the import summary without writing:
+
+   ```sh
+   npm run data:import -- --dry-run path/to/tournament.json
+   ```
+
+4. Add the record:
+
+   ```sh
+   npm run data:import -- path/to/tournament.json
+   ```
+
+The importer rejects IDs already present in either the base catalogue or updates file. It validates the JSON Schema plus dates/status, URL protocols, duplicate ranks/teams, rosters, match placements, tournament-specific point totals and complete-match aggregates.
+
+### Update standings or match data
+
+Use a partial JSON record with the existing tournament ID and explicitly pass `--update`:
+
+```sh
+npm run data:import -- --dry-run --update path/to/tournament-update.json
+npm run data:import -- --update path/to/tournament-update.json
+```
+
+By default, array sections merge by stable key (team name, match ID, stage, etc.), preserving rows not included in the update. To replace a whole section and remove rows omitted from the input, request that explicitly, for example:
+
+```sh
+npm run data:import -- --update --replace-section standings path/to/tournament-update.json
+```
+
+For complete match coverage, set `matchCoverage` to `complete`, provide the event match count, scoring rules and all match rows. The importer recomputes team totals and rejects mismatches against supplied overall standings. `partial` records calculate only the matches entered and are labeled as partial. Events can use different elimination, placement and tie-break rules.
+
+Tournament information is not automatically scraped. Recheck source pages manually, record `lastVerifiedAt` in UTC, choose `verified`, `partially_verified` or `pending_verification`, and note known conflicts in `dataNotes`. This keeps snapshot data and its limits visible without presenting it as live.
+
+## Cloudflare Pages
+
+Cloudflare Pages settings:
+
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node.js: 22
+- SPA fallback: `public/_redirects`
+- Response headers: `public/_headers`
+
+The sitemap is emitted from the app catalogue; `/robots.txt` and `/sitemap.xml` are static build assets. After a branch preview is available, use its confirmed URL (not the production host by default) to verify it with:
+
+```powershell
+$env:PREVIEW_URL = 'https://<confirmed-preview-host>/'
+node scripts/verify-preview.mjs
+```
+
+Cloudflare Pages project/Git integration settings are managed in the Cloudflare dashboard and are not stored in this repository. If Git integration is enabled, pushing to its production branch can deploy automatically; do not push or merge to that branch without deployment authorization. No Cloudflare deployment is performed by `npm run ci`.
+
+## Capacitor
+
+```sh
 npm run build
-npm start
+npx cap sync
+npx cap open android
+npx cap open ios
 ```
 
-The server now serves the built SPA from `dist/` and the API from the same host, so a single Node deployment works well on platforms like Render, Railway, or a VPS.
+Android builds require Android Studio/SDK. iOS builds require macOS/Xcode. Flutter and Dart are not used.
 
-Recommended production settings:
+See [docs/NATIVE_BUILDS.md](docs/NATIVE_BUILDS.md) for the supported JDK, Android SDK, Gradle, Xcode, signing, and reproducible build steps.
 
-- `PORT`: supplied by your host, or default `4000`
-- `CORE_ADMIN_KEY`: required if you want remote admin writes outside localhost
-- `FRONTEND_ORIGIN`: set this when the frontend is hosted on a different domain from the API, for example a Vercel frontend calling a Render backend
-- `VITE_API_BASE_URL`: set this in the frontend host when the API is deployed separately, for example `https://your-backend.onrender.com`
+## Routes
 
-If you deploy on an ephemeral filesystem, persist the SQLite file in `server/data/stagecore.sqlite` on a mounted disk or move to a managed database.
-
-### Free split-host deploy
-
-Recommended zero-cost preview setup:
-
-- Frontend: Vercel
-- Backend: Render
-
-For that setup:
-
-1. Deploy the backend to Render with:
-   - `NODE_ENV=production`
-   - `PORT=4000`
-   - `CORE_ADMIN_KEY=your-secret`
-   - `FRONTEND_ORIGIN=https://your-frontend.vercel.app`
-2. Deploy the frontend to Vercel with:
-   - `VITE_API_BASE_URL=https://your-backend.onrender.com`
-
-Local development still uses the Vite `/api` proxy automatically.
-
-### VPS deploy
-
-This repo is now ready for a simple single-host deploy.
-
-Recommended stack:
-
-- Ubuntu VPS
-- Node 22
-- PM2
-- Nginx
-
-Steps:
-
-```bash
-npm install
-npm run build
-npm install -g pm2
-pm2 start ecosystem.config.cjs
-```
-
-Then use the sample Nginx config in [deploy.nginx.conf](/C:/Users/surak/core/deploy.nginx.conf) to proxy `80 -> 4000`.
-
-### Docker deploy
-
-Build and run:
-
-```bash
-docker build -t core-site .
-docker run -d -p 4000:4000 --name core-site core-site
-```
-
-### Render deploy
-
-A starter Render config is included in [render.yaml](/C:/Users/surak/core/render.yaml).
-
-Important:
-
-- free/ephemeral hosting is okay for preview
-- for real admin/data usage, persist `server/data/stagecore.sqlite`
-- for remote admin writes, set `CORE_ADMIN_KEY`
-
-## Data storage
-
-- SQLite database file: [server/data/stagecore.sqlite](/C:/Users/surak/core/server/data/stagecore.sqlite)
-- API entry: [server/index.js](/C:/Users/surak/core/server/index.js)
-- Frontend data client: [src/api/base44Client.js](/C:/Users/surak/core/src/api/base44Client.js)
-
-## Notes
-
-- Base44 environment variables are no longer required for the app to run.
-- The current admin UI now works against the local API/database rather than Base44.
-- For deployment, host the frontend and backend together or configure your production frontend to reach the backend domain.
+- `/` Home
+- `/tournaments` and `/tournaments/:id`
+- `/teams` and `/teams/:id`
+- `/players/:id`
+- `/rankings`, `/pickems`, `/news`, `/news/:id`, `/calendar`, `/search`, `/favorites`

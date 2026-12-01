@@ -1,0 +1,95 @@
+import { describe, expect, it } from "vitest";
+import {
+  tournamentAwards,
+  tournamentMatchCoverage,
+  tournamentMatches,
+  tournamentMatchStandings,
+  tournamentParticipants,
+  tournamentPlayerStats,
+  tournamentPrizes,
+  tournamentRosters,
+  tournamentSchedules,
+  tournamentStandings,
+  tournamentNews,
+  tournamentScoringRules,
+  tournaments,
+} from "../data.ts";
+import { getSitemapPaths, sitemapRouteExists } from "../sitemap.ts";
+
+const requiredEditionIds = [
+  "bgis-2021",
+  "bgis-2023",
+  "bgis-2024",
+  "bgis-2025",
+  "bgis-2026",
+  "bmps-2022",
+  "bmps-2023",
+  "bmps-2024",
+  "bmps-2025",
+  "bmps-2026",
+  "bgms-s1",
+  "bgms-s2",
+  "bgms-s3",
+  "bgms-s4",
+  "bgms-2026", // BGMS Season 5 uses its established year-based ID.
+  "bmsd-2022",
+  "bmsd-2025",
+  "bmsd-2026",
+  "bmic-2025",
+  "bmic-2026",
+  "inkr-2023",
+  "pmgc-2020",
+  "pmgc-2021",
+  "pmgc-2022",
+  "pmgc-2023",
+  "pmgc-2024",
+  "pmgc-2025",
+  "pmgc-2026",
+  "pmwc-2024",
+  "pmwc-2025",
+  "pmwc-2026",
+];
+
+const tournamentKeyedData = [
+  tournamentAwards,
+  tournamentMatchCoverage,
+  tournamentMatches,
+  tournamentMatchStandings,
+  tournamentParticipants,
+  tournamentPlayerStats,
+  tournamentPrizes,
+  tournamentRosters,
+  tournamentSchedules,
+  tournamentStandings,
+  tournamentNews,
+  tournamentScoringRules,
+];
+
+describe("tournament inventory integrity", () => {
+  it("preserves every requested edition under a unique stable tournament ID", () => {
+    const ids = tournaments.map(({ id }) => id);
+
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(expect.arrayContaining(requiredEditionIds));
+    expect(requiredEditionIds).toHaveLength(31);
+  });
+
+  it("resolves every tournament detail route and sitemap entry", () => {
+    const tournamentPaths = getSitemapPaths().filter((path) =>
+      path.startsWith("/tournaments/"),
+    );
+
+    expect(tournamentPaths).toHaveLength(tournaments.length);
+    for (const { id } of tournaments) {
+      expect(sitemapRouteExists(`/tournaments/${id}`)).toBe(true);
+    }
+  });
+
+  it("keeps every tournament-keyed data section attached to a known record", () => {
+    const ids = new Set(tournaments.map(({ id }) => id));
+
+    for (const section of tournamentKeyedData) {
+      expect(Object.keys(section).filter((id) => !ids.has(id))).toEqual([]);
+    }
+  });
+});

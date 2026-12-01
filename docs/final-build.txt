@@ -1,0 +1,25 @@
+# Production readiness remediation record
+
+Review date: 2026-11-06
+
+## Bundle sizes
+
+Baseline from `docs/baseline-build.txt`: initial JS 525.95 kB raw / 140.67 kB gzip; CSS 96.28 / 18.55 kB gzip.
+
+Before this remediation, the initial JS entry was 430.88 kB raw / 125.88 kB gzip. The final CEGC remediation build is 430.64 kB raw / 125.99 kB gzip, CSS remains 80.16 / 15.90 kB gzip. The BGIS detail, player data, and rankings remain separate chunks. Other page UI remains largely in `src/App.tsx`; no broad splitting was done.
+
+## CEGC snapshot
+
+Both Group A and Group B standings were read from the supplied standings page in a browser at **Nov 6, 2026 4:00:10 PM IST**. The complete 16-row tables are asserted in `src/App.test.tsx`. At capture, Group A showed 16 matches and Group B 12; Team Outrage showed 113 points, 44 placement points, 69 eliminations, and 2 wins. The event summary displayed 27 scheduled matches while these group totals add to 28. The UI keeps the summary count and explicitly calls out this one-match source inconsistency. It labels all results as a frozen snapshot, not live standings.
+
+## Checks
+
+- `npm run ci`: passed after remediation; 14 unit tests passed and the production build completed.
+- `npm audit`: 7 moderate development-only advisories in `typescript-eslint` → `@typescript-eslint/parser` → `@typescript-eslint/typescript-estree` → `minimatch` 9.0.9; npm reports no fix available. The patched `minimatch` 11.x is outside the declared `^10.2.2` range. No downgrade or incompatible override was applied.
+- `npm audit --omit=dev`: 0 production vulnerabilities.
+- `node scripts/verify-preview.mjs`: passed against local production preview. JS, CSS, favicon, OG image, and robots returned HTTP 200; sitemap served `text/xml`, parsed as sitemap XML and contained exactly 112 unique routes; robots points to the same sitemap; all route URLs returned the SPA index. Cloudflare config files were present in `dist`.
+- Focused Playwright accessibility, layout, SEO and key suites: passed 31/31 using installed system Chrome.
+- Playwright route matrix: passed across all 112 sitemap routes and 8 widths (896 checks) in 7.1 minutes using installed system Chrome.
+- Internal-link crawl of 112 routes found 17 roster-only player destinations not represented in the sitemap; direct browser checks confirmed all 17 display valid player/lineup pages, with no broken internal destinations.
+- Cloudflare Pages branch preview `https://audit-fixes.ludex-cmn.pages.dev/` was available after commit `19c1451`. The deployed HTML/assets, nested route fallback, sitemap/robots content types, metadata, and configured security headers were checked at that revision. The subsequent logo fallback fix is commit `0b60b8f`; it was pushed, but its deployment could not be confirmed during this review because the preview hostname failed DNS resolution (`No such host is known`). Local environment has no Wrangler authentication. See `docs/DEPLOY.md` for repeatable verification steps.
+- Screen readers and physical iOS/Android devices still require manual checks.
