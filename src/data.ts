@@ -201,7 +201,7 @@ const zipTournaments: Tournament[] = [
     date: "Nov 15, 2026",
     location: "Venue pending confirmation",
     prize: "$5,267",
-    status: "Upcoming",
+    status: "Completed",
     color: "blue",
     mark: "BO",
     logoUrl: "/assets/tournaments/battlin.png",
@@ -222,7 +222,7 @@ const zipTournaments: Tournament[] = [
     date: "Nov 27–29, 2026",
     location: "Venue pending confirmation",
     prize: "$10,386",
-    status: "Upcoming",
+    status: "Completed",
     color: "sand",
     mark: "GW",
     logoUrl: "/assets/tournaments/jio-blast.png",
@@ -243,7 +243,7 @@ const zipTournaments: Tournament[] = [
     date: "Nov 27–29, 2026",
     location: "Venue pending confirmation",
     prize: "$15,800",
-    status: "Upcoming",
+    status: "Completed",
     color: "lavender",
     mark: "BO",
     logoUrl: "/assets/tournaments/battlin.png",
@@ -977,10 +977,17 @@ const historicalTournamentEntries: Tournament[] = historicalEditions.map(
     referenceUrls: [`${liquipedia}/${edition.sourcePath}`],
   }),
 );
+const zipTournamentNames = new Set(
+  zipTournaments.map((t) => t.name.toLowerCase().replace(/[^a-z0-9]/g, "")),
+);
+
 export const tournaments: Tournament[] = [
   ...zipTournaments,
   ...currentTournaments.filter(
-    (item) => !zipTournaments.some((existing) => existing.id === item.id),
+    (item) =>
+      !zipTournamentNames.has(
+        item.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+      ),
   ),
 ];
 tournaments.push(...historicalTournamentEntries);
