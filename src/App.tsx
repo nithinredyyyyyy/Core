@@ -1862,6 +1862,7 @@ const countryFlags: Record<string, string> = {
   Turkey: "🇹🇷",
   France: "🇫🇷",
   "United States": "🇺🇸",
+  "Saudi Arabia": "🇸🇦",
 };
 
 function localTeamLogo(name: string) {

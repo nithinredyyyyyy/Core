@@ -427,7 +427,7 @@
       "stages": "[{\"name\":\"Regular Season\",\"order\":1,\"status\":\"completed\",\"teamCount\":22,\"summary\":\"7 weeks (May 28 – Jun 21 & Jul 9 – 26, 2026). Breakout (Day 1) + Weekly Finals (Day 2–4) each week. Top 6 teams qualify directly for Grand Finals; bottom 16 proceed to Playoffs.\",\"standings\":[{\"placement\":1,\"team\":\"Weibo Gaming\",\"points\":969,\"week1\":132,\"week2\":138,\"week3\":112,\"week4\":228,\"week5\":94,\"week6\":160,\"week7\":105},{\"placement\":2,\"team\":\"ThunderTalk Gaming\",\"points\":968,\"week1\":79,\"week2\":152,\"week3\":156,\"week4\":190,\"week5\":150,\"week6\":97,\"week7\":144},{\"placement\":3,\"team\":\"Tianba\",\"points\":960,\"week1\":121,\"week2\":150,\"week3\":146,\"week4\":116,\"week5\":158,\"week6\":158,\"week7\":111},{\"placement\":4,\"team\":\"All Gamers\",\"points\":870,\"week1\":164,\"week2\":170,\"week3\":164,\"week4\":148,\"week5\":83,\"week6\":63,\"week7\":78},{\"placement\":5,\"team\":\"Hao Han Gaming\",\"points\":869,\"week1\":115,\"week2\":141,\"week3\":108,\"week4\":92,\"week5\":153,\"week6\":133,\"week7\":127},{\"placement\":6,\"team\":\"LGD Gaming\",\"points\":774,\"week1\":101,\"week2\":154,\"week3\":166,\"week4\":93,\"week5\":151,\"week6\":109,\"week7\":null},{\"placement\":7,\"team\":\"Four Angry Men\",\"points\":758,\"week1\":135,\"week2\":103,\"week3\":null,\"week4\":113,\"week5\":115,\"week6\":137,\"week7\":155},{\"placement\":8,\"team\":\"Regans Gaming\",\"points\":749,\"week1\":128,\"week2\":83,\"week3\":111,\"week4\":135,\"week5\":111,\"week6\":78,\"week7\":103},{\"placement\":9,\"team\":\"The Chosen\",\"points\":735,\"week1\":120,\"week2\":null,\"week3\":149,\"week4\":100,\"week5\":109,\"week6\":112,\"week7\":145},{\"placement\":10,\"team\":\"Crab Esports\",\"points\":619,\"week1\":null,\"week2\":69,\"week3\":93,\"week4\":54,\"week5\":132,\"week6\":128,\"week7\":143},{\"placement\":11,\"team\":\"JD Gaming\",\"points\":567,\"week1\":126,\"week2\":121,\"week3\":130,\"week4\":101,\"week5\":89,\"week6\":null,\"week7\":null},{\"placement\":12,\"team\":\"Six Two Eight\",\"points\":557,\"week1\":null,\"week2\":93,\"week3\":96,\"week4\":null,\"week5\":159,\"week6\":109,\"week7\":100},{\"placement\":13,\"team\":\"Tong Jia Bao Esports\",\"points\":528,\"week1\":null,\"week2\":97,\"week3\":112,\"week4\":66,\"week5\":73,\"week6\":75,\"week7\":105},{\"placement\":14,\"team\":\"Nova Esports\",\"points\":515,\"week1\":117,\"week2\":null,\"week3\":null,\"week4\":74,\"week5\":136,\"week6\":76,\"week7\":112},{\"placement\":15,\"team\":\"LT Gaming\",\"points\":457,\"week1\":86,\"week2\":null,\"week3\":89,\"week4\":76,\"week5\":102,\"week6\":null,\"week7\":104},{\"placement\":16,\"team\":\"KONE ESPORT\",\"points\":432,\"week1\":116,\"week2\":103,\"week3\":78,\"week4\":null,\"week5\":null,\"week6\":70,\"week7\":65},{\"placement\":17,\"team\":\"Titan Esports Club\",\"points\":396,\"week1\":null,\"week2\":93,\"week3\":null,\"week4\":94,\"week5\":null,\"week6\":98,\"week7\":111},{\"placement\":18,\"team\":\"Rogue Warriors\",\"points\":341,\"week1\":60,\"week2\":41,\"week3\":96,\"week4\":null,\"week5\":null,\"week6\":75,\"week7\":69},{\"placement\":19,\"team\":\"KuaiShou Gaming\",\"points\":240,\"week1\":61,\"week2\":null,\"week3\":76,\"week4\":null,\"week5\":103,\"week6\":null,\"week7\":null},{\"placement\":20,\"team\":\"Vision Esports\",\"points\":169,\"week1\":108,\"week2\":61,\"week3\":null,\"week4\":null,\"week5\":null,\"week6\":null,\"week7\":null},{\"placement\":21,\"team\":\"Etk E-sports\",\"points\":55,\"week1\":null,\"week2\":null,\"week3\":null,\"week4\":55,\"week5\":null,\"week6\":null,\"week7\":null},{\"placement\":22,\"team\":\"Action Culture Tech.\",\"points\":0,\"week1\":null,\"week2\":null,\"week3\":null,\"week4\":null,\"week5\":null,\"week6\":null,\"week7\":null}]},{\"name\":\"Playoffs\",\"order\":2,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Jul 30 – Aug 2, 2026 at Quantum Hero E-sports Center, Chengdu. 16 teams (ranks 7–22 from Regular Season) competed with Headstart Points seeding. Top 10 qualified for Grand Finals; bottom 6 eliminated.\",\"headstartPoints\":[{\"team\":\"Four Angry Men\",\"points\":10},{\"team\":\"Regans Gaming\",\"points\":8},{\"team\":\"The Chosen\",\"points\":7},{\"team\":\"Crab Esports\",\"points\":6},{\"team\":\"JD Gaming\",\"points\":5},{\"team\":\"Six Two Eight\",\"points\":4},{\"team\":\"Tong Jia Bao Esports\",\"points\":3},{\"team\":\"Nova Esports\",\"points\":3},{\"team\":\"LT Gaming\",\"points\":2},{\"team\":\"KONE ESPORT\",\"points\":2},{\"team\":\"Titan Esports Club\",\"points\":1},{\"team\":\"Rogue Warriors\",\"points\":1},{\"team\":\"KuaiShou Gaming\",\"points\":0},{\"team\":\"Vision Esports\",\"points\":0},{\"team\":\"Etk E-sports\",\"points\":0},{\"team\":\"Action Culture Tech.\",\"points\":0}],\"standings\":[{\"placement\":1,\"team\":\"Regans Gaming\",\"points\":238,\"matches\":24,\"wwcd\":2,\"headstart\":8,\"pos\":66,\"elimins\":164},{\"placement\":2,\"team\":\"LT Gaming\",\"points\":208,\"matches\":24,\"wwcd\":4,\"headstart\":2,\"pos\":71,\"elimins\":135},{\"placement\":3,\"team\":\"Tong Jia Bao Esports\",\"points\":198,\"matches\":24,\"wwcd\":2,\"headstart\":3,\"pos\":60,\"elimins\":135},{\"placement\":4,\"team\":\"Four Angry Men\",\"points\":183,\"matches\":24,\"wwcd\":1,\"headstart\":10,\"pos\":56,\"elimins\":117},{\"placement\":5,\"team\":\"Nova Esports\",\"points\":168,\"matches\":24,\"wwcd\":4,\"headstart\":3,\"pos\":52,\"elimins\":113},{\"placement\":6,\"team\":\"The Chosen\",\"points\":163,\"matches\":24,\"wwcd\":3,\"headstart\":7,\"pos\":59,\"elimins\":97},{\"placement\":7,\"team\":\"JD Gaming\",\"points\":159,\"matches\":24,\"wwcd\":1,\"headstart\":5,\"pos\":56,\"elimins\":98},{\"placement\":8,\"team\":\"Crab Esports\",\"points\":155,\"matches\":24,\"wwcd\":2,\"headstart\":6,\"pos\":46,\"elimins\":103},{\"placement\":9,\"team\":\"Titan Esports Club\",\"points\":146,\"matches\":24,\"wwcd\":3,\"headstart\":1,\"pos\":51,\"elimins\":94},{\"placement\":10,\"team\":\"Six Two Eight\",\"points\":133,\"matches\":24,\"wwcd\":1,\"headstart\":4,\"pos\":42,\"elimins\":87},{\"placement\":11,\"team\":\"KONE ESPORT\",\"points\":127,\"matches\":24,\"wwcd\":0,\"headstart\":2,\"pos\":43,\"elimins\":82},{\"placement\":12,\"team\":\"Action Culture Tech.\",\"points\":122,\"matches\":24,\"wwcd\":1,\"headstart\":0,\"pos\":52,\"elimins\":70},{\"placement\":13,\"team\":\"Rogue Warriors\",\"points\":120,\"matches\":24,\"wwcd\":0,\"headstart\":1,\"pos\":31,\"elimins\":88},{\"placement\":14,\"team\":\"KuaiShou Gaming\",\"points\":110,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":18,\"elimins\":92},{\"placement\":15,\"team\":\"Vision Esports\",\"points\":110,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":42,\"elimins\":68},{\"placement\":16,\"team\":\"Etk E-sports\",\"points\":81,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":23,\"elimins\":58}]},{\"name\":\"Grand Finals\",\"order\":3,\"status\":\"ongoing\",\"teamCount\":16,\"summary\":\"Aug 28–30, 2026 at Qingdao Citizen Fitness Center Gymnasium. 16 teams compete over 3 matchdays. Smash Rule applied. All 19 games completed.\",\"headstartPoints\":[{\"team\":\"Weibo Gaming\",\"points\":10},{\"team\":\"ThunderTalk Gaming\",\"points\":8},{\"team\":\"Tianba\",\"points\":7},{\"team\":\"All Gamers\",\"points\":6},{\"team\":\"Hao Han Gaming\",\"points\":5},{\"team\":\"LGD Gaming\",\"points\":4},{\"team\":\"Regans Gaming\",\"points\":3},{\"team\":\"LT Gaming\",\"points\":3},{\"team\":\"Tong Jia Bao Esports\",\"points\":2},{\"team\":\"Four Angry Men\",\"points\":2},{\"team\":\"Nova Esports\",\"points\":1},{\"team\":\"The Chosen\",\"points\":1},{\"team\":\"JD Gaming\",\"points\":0},{\"team\":\"Crab Esports\",\"points\":0},{\"team\":\"Titan Esports Club\",\"points\":0},{\"team\":\"Six Two Eight\",\"points\":0}],\"standings\":[{\"placement\":1,\"team\":\"LGD Gaming\",\"points\":172,\"matches\":19,\"wwcd\":5,\"pos\":70,\"elimins\":98},{\"placement\":2,\"team\":\"Weibo Gaming\",\"points\":170,\"matches\":19,\"wwcd\":1,\"pos\":41,\"elimins\":119},{\"placement\":3,\"team\":\"Four Angry Men\",\"points\":148,\"matches\":19,\"wwcd\":3,\"pos\":53,\"elimins\":93},{\"placement\":4,\"team\":\"Tianba\",\"points\":140,\"matches\":19,\"wwcd\":2,\"pos\":49,\"elimins\":84},{\"placement\":5,\"team\":\"JD Gaming\",\"points\":134,\"matches\":19,\"wwcd\":1,\"pos\":54,\"elimins\":80},{\"placement\":6,\"team\":\"All Gamers\",\"points\":128,\"matches\":19,\"wwcd\":0,\"pos\":40,\"elimins\":82},{\"placement\":7,\"team\":\"Regans Gaming\",\"points\":126,\"matches\":19,\"wwcd\":1,\"pos\":37,\"elimins\":86},{\"placement\":8,\"team\":\"Hao Han Gaming\",\"points\":125,\"matches\":19,\"wwcd\":1,\"pos\":38,\"elimins\":82},{\"placement\":9,\"team\":\"The Chosen\",\"points\":124,\"matches\":19,\"wwcd\":3,\"pos\":54,\"elimins\":69},{\"placement\":10,\"team\":\"Nova Esports\",\"points\":114,\"matches\":19,\"wwcd\":1,\"pos\":29,\"elimins\":84},{\"placement\":11,\"team\":\"Tong Jia Bao Esports\",\"points\":110,\"matches\":19,\"wwcd\":0,\"pos\":33,\"elimins\":75},{\"placement\":12,\"team\":\"Crab Esports\",\"points\":107,\"matches\":19,\"wwcd\":1,\"pos\":30,\"elimins\":77},{\"placement\":13,\"team\":\"ThunderTalk Gaming\",\"points\":95,\"matches\":19,\"wwcd\":0,\"pos\":19,\"elimins\":68},{\"placement\":14,\"team\":\"Titan Esports Club\",\"points\":92,\"matches\":19,\"wwcd\":0,\"pos\":24,\"elimins\":68},{\"placement\":15,\"team\":\"Six Two Eight\",\"points\":89,\"matches\":19,\"wwcd\":0,\"pos\":22,\"elimins\":67},{\"placement\":16,\"team\":\"LT Gaming\",\"points\":83,\"matches\":19,\"wwcd\":0,\"pos\":15,\"elimins\":65}]}]",
       "description": "Peacekeeper Elite League (PEL) Summer 2026 is China's highest level professional league for Peacekeeper Elite (the Chinese rebranded version of PUBG Mobile / \"Game for Peace\"). Organized by Tencent Games and Hero Esports, the tournament features 22 top Chinese organizations competing for ¥16,400,000 CNY (≈ $2,438,027 USD). Defending champion: All Gamers (Spring 2026). Regular Season and Playoffs were held at Quantum Hero E-sports Center, Chengdu; the Grand Finals at Qingdao Citizen Fitness Center Gymnasium, Qingdao.",
       "banner_url": null,
-      "rules": null,
+      "rules": "Match scoring points distribution: 1st 12, 2nd 9, 3rd 7, 4th 6, 5th 5, 6th 4, 7th-8th 3, 9th-12th 2, 13th-16th 1. Elimination points: 1 point per elimination. Tiebreaker order: total placement points, total elimination points, best placement in most recent match.",
       "max_teams": 22,
       "created_date": "2026-08-29T11:07:57.678Z",
       "updated_date": "2026-08-29T11:07:57.691Z",
@@ -1235,7 +1235,7 @@
       "id": "351323ef-3612-463d-8b74-ad097cf77142",
       "name": "ZZ",
       "tag": "ZZ",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/zz-esports.png",
       "game": "BGMI",
       "region": "South Korea",
       "total_kills": 46,
@@ -1265,7 +1265,7 @@
       "id": "7059c6e0-95cc-491c-8e83-130e2c2eb7df",
       "name": "ROX",
       "tag": "ROX",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/rox-esports.png",
       "game": "BGMI",
       "region": "South Korea",
       "total_kills": 58,
@@ -1865,7 +1865,6 @@
       "id": "601290db-01dd-48c5-b4be-1dbe2a9828e4",
       "name": "Team Aryan",
       "tag": "AX",
-      "logo_url": null,
       "game": "BGMI",
       "region": "India",
       "total_kills": 230,
@@ -1874,7 +1873,8 @@
       "wins": 7,
       "created_date": "2026-04-29T09:35:13.810Z",
       "updated_date": "2026-08-16T15:35:11.924Z",
-      "created_by": "admin@stagecore.local"
+      "created_by": "admin@stagecore.local",
+      "logo_url": "/images/team-logos/Team AX.webp"
     },
     {
       "id": "b1e6169c-4299-4f9b-ae13-2e616ba81e5c",
@@ -2083,7 +2083,8 @@
       "wins": 3,
       "created_date": "2026-04-29T10:09:38.204Z",
       "updated_date": "2026-08-16T15:35:11.924Z",
-      "created_by": "admin@stagecore.local"
+      "created_by": "admin@stagecore.local",
+      "logo_url": "/images/team-logos/KIWOOM DRX.png"
     },
     {
       "id": "30914e42-e06d-4d1c-9106-60fd6bf9e765",
@@ -2494,7 +2495,6 @@
       "id": "950d83e2-b155-4d6f-9a51-0dbf49faf0f5",
       "name": "Team Flying Esports",
       "tag": "TFE",
-      "logo_url": null,
       "game": "BGMI",
       "region": "India",
       "total_kills": 38,
@@ -2503,7 +2503,8 @@
       "wins": 1,
       "created_date": "2026-05-02T14:57:57.475Z",
       "updated_date": "2026-08-16T15:35:11.924Z",
-      "created_by": "codex"
+      "created_by": "codex",
+      "logo_url": "/images/team-logos/Team Fly.png"
     },
     {
       "id": "c51367e3-fbd0-4ed7-bff9-357636f5f2dc",
@@ -2584,7 +2585,6 @@
       "id": "2d7ab278-7502-460f-bd17-20d4b22bcfa7",
       "name": "Team Vanguard",
       "tag": "TVG",
-      "logo_url": null,
       "game": "BGMI",
       "region": "India",
       "total_kills": 0,
@@ -2593,7 +2593,8 @@
       "wins": 0,
       "created_date": "2026-05-02T15:00:21.773Z",
       "updated_date": "2026-08-16T15:35:11.924Z",
-      "created_by": "codex"
+      "created_by": "codex",
+      "logo_url": "/images/team-logos/vanguard.png"
     },
     {
       "id": "74b93a0e-44f0-4a0a-9c7f-d5412f9f0426",
@@ -2764,7 +2765,6 @@
       "id": "af9b49d9-4458-4622-95a4-c5eff14edf46",
       "name": "RRQ RYU",
       "tag": "RRQ",
-      "logo_url": null,
       "game": "PUBG Mobile",
       "region": "Southeast Asia",
       "total_kills": 90,
@@ -2773,7 +2773,8 @@
       "wins": 1,
       "created_date": "2026-08-06T04:24:23.809Z",
       "updated_date": "2026-08-16T15:35:11.924Z",
-      "created_by": "admin@stagecore.local"
+      "created_by": "admin@stagecore.local",
+      "logo_url": "/images/team-logos/rrq.png"
     },
     {
       "id": "424b60a8-669b-487e-841c-2bd62e87d96d",
@@ -3049,7 +3050,7 @@
       "id": "267b383c-f2a6-4070-be16-0ec89ed1dfb7",
       "name": "TDR",
       "tag": "TDR",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/thundergods-x-tortuga-gaming.webp",
       "game": "BGMI",
       "region": null,
       "total_kills": 0,
@@ -3647,7 +3648,6 @@
       "id": "4e14387b-e307-4777-9374-93e7628251b1",
       "name": "Troy Tamilan Esports",
       "tag": "TTE",
-      "logo_url": null,
       "game": null,
       "region": null,
       "total_kills": 0,
@@ -3656,7 +3656,8 @@
       "wins": 0,
       "created_date": "2026-08-19T16:01:37.289Z",
       "updated_date": "2026-08-19T16:01:37.289Z",
-      "created_by": "system:bmps-fix"
+      "created_by": "system:bmps-fix",
+      "logo_url": "/images/team-logos/troy-tamilian-esports.png"
     },
     {
       "id": "8dbf2f72-6463-4cab-ab4d-2405752718b7",
@@ -3692,7 +3693,7 @@
       "id": "0f22f70d-ec7a-4bfd-bf94-587a004d6d81",
       "name": "LEFP",
       "tag": "L",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/learn-from-past.png",
       "game": null,
       "region": null,
       "total_kills": 0,
@@ -3707,7 +3708,7 @@
       "id": "5113c0a1-07aa-4d15-89ff-0a929f6db70a",
       "name": "RNTX",
       "tag": "R",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/revenant-xspark.webp",
       "game": null,
       "region": null,
       "total_kills": 0,
@@ -3722,7 +3723,6 @@
       "id": "185f25a6-b59d-4b2e-844b-46ba85e91799",
       "name": "Troy Tamilans",
       "tag": "TT",
-      "logo_url": null,
       "game": null,
       "region": null,
       "total_kills": 0,
@@ -3731,7 +3731,8 @@
       "wins": 0,
       "created_date": "2026-08-26T06:33:32.601Z",
       "updated_date": "2026-08-26T06:33:32.601Z",
-      "created_by": null
+      "created_by": null,
+      "logo_url": "/images/team-logos/troy-tamilian-esports.png"
     },
     {
       "id": "b1a149fa-c517-4b06-aa1f-68e62d964a18",
@@ -3767,7 +3768,6 @@
       "id": "c6d1ae13-a852-4b88-8ac2-aca1ef72f51e",
       "name": "Action Culture Tech.",
       "tag": "ACT",
-      "logo_url": null,
       "game": "PUBG Mobile",
       "region": "China",
       "total_kills": 0,
@@ -3776,7 +3776,8 @@
       "wins": 0,
       "created_date": "2026-08-29T11:09:22.533Z",
       "updated_date": "2026-08-29T11:09:22.533Z",
-      "created_by": "admin@stagecore.local"
+      "created_by": "admin@stagecore.local",
+      "logo_url": "/images/team-logos/Action Culture Technology.png"
     },
     {
       "id": "d138afb4-6bd5-46ff-aa45-3b2139e91fdf",
@@ -4007,7 +4008,6 @@
       "id": "5ee9dd87-9fdb-495e-b8f3-5ff971bdc984",
       "name": "Etk E-sports",
       "tag": "ETK",
-      "logo_url": null,
       "game": "PUBG Mobile",
       "region": "China",
       "total_kills": 0,
@@ -4016,7 +4016,8 @@
       "wins": 0,
       "created_date": "2026-08-29T11:09:22.533Z",
       "updated_date": "2026-08-29T11:09:22.533Z",
-      "created_by": "admin@stagecore.local"
+      "created_by": "admin@stagecore.local",
+      "logo_url": "/images/team-logos/Everyone Take Dreams E-sports.png"
     },
     {
       "id": "d685c70b-3b14-468b-a1bf-8b3256fd8926",
@@ -4167,14 +4168,15 @@
       "name": "Gen.G Esports MENA",
       "tag": "GEM",
       "game": "PUBG Mobile",
-      "region": "",
+      "region": "Saudi Arabia",
       "total_kills": 0,
       "total_points": 0,
       "matches_played": 0,
       "wins": 0,
       "created_date": "2026-08-30T15:29:10.885Z",
       "updated_date": "2026-08-30T15:29:10.885Z",
-      "created_by": "system"
+      "created_by": "system",
+      "logo_url": "/images/team-logos/Gen.G Esports.webp"
     },
     {
       "id": "6431f679-4607-4e08-ac65-033ef808ebb7",
@@ -4224,7 +4226,7 @@
       "tag": "TBDIND",
       "logo_url": null,
       "game": "BGMI",
-      "region": null,
+      "region": "India",
       "total_kills": 0,
       "total_points": 0,
       "matches_played": 0,
@@ -4239,7 +4241,7 @@
       "tag": "TBDSOU",
       "logo_url": null,
       "game": "BGMI",
-      "region": null,
+      "region": "South Korea",
       "total_kills": 0,
       "total_points": 0,
       "matches_played": 0,
@@ -4254,7 +4256,7 @@
       "tag": "TBDJAP",
       "logo_url": null,
       "game": "BGMI",
-      "region": null,
+      "region": "Japan",
       "total_kills": 0,
       "total_points": 0,
       "matches_played": 0,
@@ -4282,7 +4284,6 @@
       "id": "f370faa5-1316-4785-ac0c-4e7dfa1aa85b",
       "name": "Team AxTMG",
       "tag": "AxTMG",
-      "logo_url": null,
       "game": null,
       "region": null,
       "total_kills": 0,
@@ -4291,7 +4292,8 @@
       "wins": 0,
       "created_date": "2026-09-05 10:01:59",
       "updated_date": "2026-09-05 10:01:59",
-      "created_by": null
+      "created_by": null,
+      "logo_url": "/images/team-logos/Team AxTMG.png"
     },
     {
       "id": "ed360c09-056f-44eb-b77f-296a3f7e0a02",
@@ -4387,7 +4389,6 @@
       "id": "977a6647-ce33-4014-9b5d-e4a580f6ce55",
       "name": "Zero Ark",
       "tag": "ZRO",
-      "logo_url": null,
       "game": "BGMI",
       "region": "India",
       "total_kills": 0,
@@ -4396,7 +4397,8 @@
       "wins": 0,
       "created_date": "2026-09-05T13:32:40.830Z",
       "updated_date": "2026-09-07T06:44:49.671Z",
-      "created_by": null
+      "created_by": null,
+      "logo_url": "/images/team-logos/Zero Ark Esports.png"
     },
     {
       "id": "e847d8bb-14af-4a5b-b248-b67adfbdb1c8",
