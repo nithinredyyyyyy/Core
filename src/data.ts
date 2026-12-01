@@ -1339,7 +1339,7 @@ const zipTeams: Team[] = [
     trend: "▲1",
     initials: "S",
     accent: "sand",
-    logoUrl: "/images/team-logos/dark-theme/soul-dark.png",
+    logoUrl: "/images/team-logos/Team Soul.png",
     highlights: [
       "BGIS 2026 champion",
       "BMSD 2026 champion · 155 finals points",
@@ -1355,7 +1355,7 @@ const zipTeams: Team[] = [
     trend: "▼1",
     initials: "G",
     accent: "rose",
-    logoUrl: "/images/team-logos/dark-theme/godlike-dark.png",
+    logoUrl: "/images/team-logos/Godlike Esports.png",
     highlights: [
       "CEGC 2026 Group Stage 1 · 4th · 239 points",
       "BMPS 2026 champion · 162 points",
@@ -1400,7 +1400,7 @@ const zipTeams: Team[] = [
     trend: "▼1",
     initials: "O",
     accent: "rose",
-    logoUrl: "/images/team-logos/dark-theme/orangutan-dark.png",
+    logoUrl: "/images/team-logos/Team Orangutan.webp",
     highlights: ["BGMS 2026 third place · 187 finals points"],
   },
   {
@@ -1413,7 +1413,7 @@ const zipTeams: Team[] = [
     trend: "▼1",
     initials: "GE",
     accent: "blue",
-    logoUrl: "/images/team-logos/dark-theme/genesis-dark.png",
+    logoUrl: "/images/team-logos/genesis-dark.png",
     highlights: ["BGIS 2026 runner-up"],
   },
   {
@@ -1426,7 +1426,7 @@ const zipTeams: Team[] = [
     trend: "▲10",
     initials: "8B",
     accent: "lavender",
-    logoUrl: "/images/team-logos/dark-theme/8bit-dark.png",
+    logoUrl: "/images/team-logos/Team 8Bit.png",
     highlights: ["BMSD 2026 third place · 140 finals points"],
   },
   {
@@ -1439,7 +1439,7 @@ const zipTeams: Team[] = [
     trend: "▲1",
     initials: "A",
     accent: "sand",
-    logoUrl: "/images/team-logos/dark-theme/team-apex-gaming-dark.png",
+    logoUrl: "/images/team-logos/Team Apex Gaming.png",
     highlights: ["BMSD 2026 10th · 98 points", "BGMS 2026 5th · 163 points"],
   },
   {
@@ -1452,7 +1452,7 @@ const zipTeams: Team[] = [
     trend: "▼2",
     initials: "RX",
     accent: "rose",
-    logoUrl: "/images/team-logos/dark-theme/revenant-xspark-dark.png",
+    logoUrl: "/images/team-logos/revenant-xspark.webp",
     highlights: [
       "CEGC 2026 Group Stage 2 · 3rd · 107 points",
       "CEGC 2026 LCQ participant",
@@ -1814,32 +1814,21 @@ export const cegcOverallStandings: TournamentStanding[] = currentCegcRows.map(
 export const cegcStandings = cegcOverallStandings;
 
 const cegcTeamLogoUrls: Record<string, string> = {
-  "Team Apex Gaming": "/images/team-logos/dark-theme/team-apex-gaming-dark.png",
-  "iQOO Team Tamilas": "/images/team-logos/dark-theme/team-tamilas-dark.png",
-  "Team Tamilas": "/images/team-logos/dark-theme/team-tamilas-dark.png",
+  "Team Apex Gaming": "/images/team-logos/Team Apex Gaming.png",
+  "iQOO Team Tamilas": "/images/team-logos/Team Tamilas.png",
+  "Team Tamilas": "/images/team-logos/Team Tamilas.png",
   "Gladiators Esports": "/images/team-logos/Gladiators Esports.png",
-  "K9 Esports": "/images/team-logos/dark-theme/k9-dark.png",
-  Madkings: "/images/team-logos/dark-theme/madkings-dark.png",
-  MadKings: "/images/team-logos/dark-theme/madkings-dark.png",
-  "Vasista Esports": "/images/team-logos/dark-theme/vasista-dark.png",
+  "K9 Esports": "/images/team-logos/K9 Esports.png",
+  Madkings: "/images/team-logos/Madkings.png",
+  MadKings: "/images/team-logos/Madkings.png",
   "GoSolo Epigrotive Gaming": "/images/team-logos/Blitz Epigrotive Gaming.png",
   "Epigrotive Gaming": "/images/team-logos/Blitz Epigrotive Gaming.png",
-  "GodLike Esports": "/images/team-logos/dark-theme/godlike-dark.png",
+  "GodLike Esports": "/images/team-logos/Godlike Esports.png",
   "Team Outrage": "/images/team-logos/Team Outrage.png",
-  "Nebula Esports": "/images/team-logos/dark-theme/nebula-dark.png",
-  "Genesis Esports": "/images/team-logos/dark-theme/genesis-dark.png",
-  "iQOO Orangutan": "/images/team-logos/dark-theme/orangutan-dark.png",
-  Orangutan: "/images/team-logos/dark-theme/orangutan-dark.png",
-  "Reckoning Esports": "/images/team-logos/dark-theme/reckoning-dark.png",
-  Reckoning: "/images/team-logos/dark-theme/reckoning-dark.png",
-  "Revenant XSpark": "/images/team-logos/dark-theme/revenant-xspark-dark.png",
-  "Rapid Chaos Esports":
-    "/images/team-logos/dark-theme/rapid-chaos-esports-dark.png",
-  "Rapid Chaos": "/images/team-logos/dark-theme/rapid-chaos-esports-dark.png",
-  "Mysterious 4": "/images/team-logos/dark-theme/mysterious-4-dark.png",
-  "Mysterious4 Esports": "/images/team-logos/dark-theme/mysterious-4-dark.png",
-  "4TR Official": "/images/team-logos/dark-theme/4tr-official-dark.png",
-  "4TR": "/images/team-logos/dark-theme/4tr-official-dark.png",
+  "Genesis Esports": "/images/team-logos/genesis-dark.png",
+  "iQOO Orangutan": "/images/team-logos/Team Orangutan.webp",
+  Orangutan: "/images/team-logos/Team Orangutan.webp",
+  "Revenant XSpark": "/images/team-logos/revenant-xspark.webp",
 };
 
 // Tournament records are cross-checked against both event databases; provider labels stay out of the UI.
@@ -3850,13 +3839,21 @@ tournamentPrizes["bgis-2024"] = [
   { place: "10th · FS Esports", amount: "₹6,00,000" },
 ];
 
+const normalizeTeamName = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "")
+    .replace(/^(team|iqoo)/, "")
+    .replace(/(esports|esport|gaming)$/, "");
+
 export const teams: Team[] = [
   ...zipTeams,
   ...currentTeams.filter(
     (item) =>
       !zipTeams.some((existing) => existing.id === item.id) &&
       !zipTeams.some(
-        (existing) => existing.name.toLowerCase() === item.name.toLowerCase(),
+        (existing) =>
+          normalizeTeamName(existing.name) === normalizeTeamName(item.name),
       ),
   ),
 ];
