@@ -992,10 +992,19 @@ const publishedTournamentNames = new Set([
   ...historicalTournamentNames,
 ]);
 
+// current-seed.json entries that duplicate existing historical/zip tournaments
+// under slightly different name formats. Stable IDs from historicalEditions and
+// zipTournaments are kept; the UUID entries are dropped.
+const duplicateSeedIds = new Set([
+  "64c37952-168e-47e2-a8a1-195ea39fb32f", // India - Korea Invitational (dupes inkr-2023)
+  "18cea6a6-07d8-4896-8196-57264b467aa1", // BGMI Masters Series Season 5 (dupes bgms-2026)
+]);
+
 export const tournaments: Tournament[] = [
   ...zipTournaments,
   ...currentTournaments.filter(
     (item) =>
+      !duplicateSeedIds.has(item.id) &&
       !publishedTournamentNames.has(
         item.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
       ),
