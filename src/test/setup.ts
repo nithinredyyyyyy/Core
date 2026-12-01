@@ -1,5 +1,13 @@
 import "@testing-library/jest-dom/vitest";
-import { beforeEach } from "vitest";
+import { beforeEach, vi } from "vitest";
+import { createElement, type ComponentType } from "react";
+
+const MockBgisDetail: ComponentType<{ item: { name: string } }> = ({ item }) =>
+  createElement("h1", null, item.name);
+
+vi.mock("../components/BGIS2026Detail", () => ({
+  default: MockBgisDetail,
+}));
 
 beforeEach(() => {
   window.localStorage.clear();

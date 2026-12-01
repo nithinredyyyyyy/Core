@@ -1,5 +1,12 @@
 import seed from "./current-seed.json" with { type: "json" };
-import type { Tournament } from "./tournament-types.ts";
+import type {
+  Tournament,
+  TournamentAward,
+  TournamentPlayerStat,
+  TournamentScoringRules,
+  TournamentScheduleStage,
+  TournamentPrize,
+} from "./tournament-types.ts";
 
 type Row = Record<string, unknown>;
 type Seed = {
@@ -14,7 +21,8 @@ const text = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
 const number = (value: unknown, fallback = 0) =>
   typeof value === "number" ? value : fallback;
-const json = (value: unknown) => {
+const json = (value: unknown): Row[] => {
+  if (Array.isArray(value)) return value as Row[];
   if (typeof value !== "string") return [] as Row[];
   try {
     const parsed: unknown = JSON.parse(value);
@@ -247,6 +255,183 @@ export const currentPlayers: CurrentPlayer[] = source.players.map((row) => {
     logoUrl: playerLogoMap[normalizeIgn(ign)] || undefined,
   };
 });
+
+// ---------------------------------------------------------------------------
+// Rich data extraction from current-seed.json JSON string fields
+// ---------------------------------------------------------------------------
+
+const parsePlacementPoints = (rulesText: string): Record<string, number> => {
+  const points: Record<string, number> = {};
+  // Split by comma to handle each placement rule independently.
+  const parts = rulesText.split(/,|\.|\n/);
+  for (const part of parts) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    // Match range first: "7th-8th 1", "9th-16th 0", "7th-8th=1"
+    const rangeMatch = trimmed.match(
+      /(\d+)(?:st|nd|rd|th)?(?:\s*place)?\s*[-–—]\s*(\d+)(?:st|nd|rd|th)?\s*[=:]?\s*(\d+)(?:\s*pts?)?$/i,
+    );
+    if (rangeMatch) {
+      const start = Number(rangeMatch[1]);
+      const end = Number(rangeMatch[2]);
+      const value = Number(rangeMatch[3]);
+      for (let r = start; r <= end; r++) points[String(r)] = value;
+      continue;
+    }
+    // Match single: "1st 10", "1st=10", "1st place 10", "1st 10 pts"
+    const singleMatch = trimmed.match(
+      /(\d+)(?:st|nd|rd|th)?(?:\s*place)?\s*[=:]?\s*(\d+)(?:\s*pts?)?$/i,
+    );
+    if (singleMatch) {
+      const rank = Number(singleMatch[1]);
+      const value = Number(singleMatch[2]);
+      points[String(rank)] = value;
+    }
+  }
+  return points;
+};
+
+const parseScoringRules = (rulesText: string): TournamentScoringRules => {
+  const placementPoints = parsePlacementPoints(rulesText);
+  let eliminationPointsPerFinish = 0;
+  const elimMatch = rulesText.match(
+    /each elimination (?:gives|is|worth|worths?)\s*(\d+)\s*point/i,
+  );
+  if (elimMatch) eliminationPointsPerFinish = Number(elimMatch[1]);
+  else {
+    const elimMatch2 = rulesText.match(/elimination points?\s*:?\s*(\d+)/i);
+    if (elimMatch2) eliminationPointsPerFinish = Number(elimMatch2[1]);
+  }
+  let tieBreakers: ("wins" | "placementPoints" | "eliminations")[] = [
+    "wins",
+    "placementPoints",
+    "eliminations",
+  ];
+  const tbMatch = rulesText.match(/tiebreaker[s?]?:?\s*([^.]+)/i);
+  if (tbMatch) {
+    const tbText = tbMatch[1].toLowerCase();
+    tieBreakers = [];
+    if (tbText.includes("wwcd") || tbText.includes("wins"))
+      tieBreakers.push("wins");
+    if (tbText.includes("placement")) tieBreakers.push("placementPoints");
+    if (tbText.includes("elimination")) tieBreakers.push("eliminations");
+    if (tieBreakers.length === 0)
+      tieBreakers = ["wins", "placementPoints", "eliminations"];
+  }
+  const notesMatch = rulesText.match(/notes?:\s*(.+)/i);
+  return {
+    eliminationPointsPerFinish,
+    placementPoints,
+    tieBreakers,
+    notes: notesMatch ? notesMatch[1].trim() : undefined,
+  };
+};
+
+const parseSurvivalSeconds = (value: string): number | undefined => {
+  const match = value.match(/^(\d+):(\d{2})$/);
+  if (!match) return undefined;
+  return Number(match[1]) * 60 + Number(match[2]);
+};
+
+const currentTournamentAwards: Record<string, TournamentAward[]> = {};
+const currentTournamentPlayerStats: Record<string, TournamentPlayerStat[]> = {};
+const currentTournamentScoringRules: Record<string, TournamentScoringRules> =
+  {};
+const currentTournamentSchedules: Record<string, TournamentScheduleStage[]> =
+  {};
+const currentTournamentPrizes: Record<string, TournamentPrize[]> = {};
+
+for (const row of source.tournaments) {
+  const id = text(row.id);
+  if (!id) continue;
+
+  // Awards
+  const awardRows = json(row.awards);
+  if (awardRows.length > 0) {
+    currentTournamentAwards[id] = awardRows.map((a) => ({
+      award: text(a.title),
+      player: text(a.player) || undefined,
+      team: text(a.team) || undefined,
+      prize: text(a.inr) || text(a.usd) || undefined,
+    }));
+  }
+
+  // Player stats from rankings
+  const rankingRows = json(row.rankings);
+  if (rankingRows.length > 0) {
+    const byPlayer = new Map<string, TournamentPlayerStat>();
+    for (const ranking of rankingRows) {
+      const entries = json(ranking.entries);
+      for (const entry of entries) {
+        const playerName = text(entry.player);
+        const teamName = text(entry.team);
+        if (!playerName) continue;
+        const existing = byPlayer.get(playerName);
+        const survival = parseSurvivalSeconds(text(entry.avgSurvival || ""));
+        if (existing) {
+          existing.finishes += Number(entry.finishes) || 0;
+          existing.knocks =
+            (existing.knocks ?? 0) + (Number(entry.knocks) || 0);
+          if (survival) existing.averageSurvivalSeconds = survival;
+          existing.matches += 1;
+        } else {
+          byPlayer.set(playerName, {
+            playerName,
+            teamName: teamName || undefined,
+            matches: 1,
+            finishes: Number(entry.finishes) || 0,
+            knocks: Number(entry.knocks) || undefined,
+            averageSurvivalSeconds: survival,
+          });
+        }
+      }
+    }
+    currentTournamentPlayerStats[id] = [...byPlayer.values()];
+  }
+
+  // Scoring rules
+  const rulesText = text(row.rules);
+  if (rulesText) {
+    currentTournamentScoringRules[id] = parseScoringRules(rulesText);
+  }
+
+  // Schedules from stages
+  const stageRows = json(row.stages);
+  if (stageRows.length > 0) {
+    currentTournamentSchedules[id] = stageRows.map((s) => ({
+      stage: text(s.name),
+      startDate: undefined,
+      endDate: undefined,
+      dateLabel: undefined,
+      detail: text(s.summary),
+    }));
+  }
+
+  // Prizes from prize_breakdown
+  const prizeRows = json(row.prize_breakdown);
+  if (prizeRows.length > 0) {
+    currentTournamentPrizes[id] = prizeRows.map((p) => ({
+      place: `${text(p.placement)} · ${text(p.team)}`,
+      amount: text(p.inr) || text(p.usd) || "TBA",
+    }));
+  }
+}
+
+export {
+  currentTournamentAwards,
+  currentTournamentPlayerStats,
+  currentTournamentScoringRules,
+  currentTournamentSchedules,
+  currentTournamentPrizes,
+};
+
+// Map current-seed.json UUID → tournament name for cross-referencing with
+// published (stable-ID) tournaments in data.ts.
+export const currentTournamentNames: Record<string, string> = {};
+for (const row of source.tournaments) {
+  const id = text(row.id);
+  if (id) currentTournamentNames[id] = text(row.name);
+}
 
 export const currentArticles = source.news_articles.map((row) => ({
   id: text(row.id),

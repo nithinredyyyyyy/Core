@@ -20,6 +20,12 @@ import {
   currentEvents,
   currentTeams,
   currentTournaments,
+  currentTournamentAwards,
+  currentTournamentPlayerStats,
+  currentTournamentScoringRules,
+  currentTournamentSchedules,
+  currentTournamentPrizes,
+  currentTournamentNames,
 } from "./data/current.ts";
 
 export type {
@@ -3995,6 +4001,40 @@ export const tournamentMatchStandings: Record<string, TournamentStanding[]> =
 export const tournamentPlayerStats: Record<string, TournamentPlayerStat[]> = {};
 export const tournamentAwards: Record<string, TournamentAward[]> = {};
 export const tournamentNews: Record<string, TournamentNewsReference[]> = {};
+
+// Merge rich data extracted from current-seed.json into the catalogue records.
+// current-seed.json UUIDs are matched to published stable IDs by normalized
+// name so archive data attaches to the correct (deduplicated) tournament.
+const publishedByName = new Map(
+  tournaments.map((t) => [
+    t.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+    t.id,
+  ]),
+);
+const seedIdToPublishedId = (seedId: string): string | undefined => {
+  const name = currentTournamentNames[seedId];
+  if (!name) return undefined;
+  return publishedByName.get(name.toLowerCase().replace(/[^a-z0-9]/g, ""));
+};
+
+const mergeBySeedId = <T>(
+  seedData: Record<string, T>,
+  target: Record<string, T>,
+): void => {
+  for (const [seedId, value] of Object.entries(seedData)) {
+    const publishedId = seedIdToPublishedId(seedId);
+    // Skip current-seed.json entries that were deduped out and have no
+    // matching published tournament (e.g. removed duplicates).
+    if (!publishedId) continue;
+    if (!target[publishedId]) target[publishedId] = value;
+  }
+};
+
+mergeBySeedId(currentTournamentSchedules, tournamentSchedules);
+mergeBySeedId(currentTournamentScoringRules, tournamentScoringRules);
+mergeBySeedId(currentTournamentPlayerStats, tournamentPlayerStats);
+mergeBySeedId(currentTournamentAwards, tournamentAwards);
+mergeBySeedId(currentTournamentPrizes, tournamentPrizes);
 
 // Curated tournament updates are imported from JSON so reviewed additions do
 // not need to be appended to the legacy catalogue. Runtime details are keyed
