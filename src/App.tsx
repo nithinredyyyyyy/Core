@@ -51,9 +51,6 @@ import {
 } from "lucide-react";
 import {
   articles,
-  cegcGroupAStandings,
-  cegcGroupBStandings,
-  cegcOverallStandings,
   dataCheckedAt,
   events,
   rankingUpdatedAt,
@@ -2577,40 +2574,7 @@ function TournamentDetail({
     ).values(),
   ];
   const defaultSchedule: [string, string, string][] =
-    item.id === "cegc-2026"
-      ? [
-          [
-            "Group Stage 1",
-            "Nov 3–6 · Nov 10–13",
-            "32 teams begin in two groups of 16. The first four matchdays use separate group tables; the bottom eight from each group then swap groups. Points carry into the shared Phase 2 standings.",
-          ],
-          [
-            "Group Stage 2",
-            "Nov 14–16",
-            "The 24 teams outside the top eight play for advancement. The top eight move to the Upper Bracket; the remaining teams continue in the Lower Bracket.",
-          ],
-          [
-            "Upper Bracket",
-            "Nov 17–20",
-            "Sixteen teams compete. The top eight qualify directly for the Grand Finals.",
-          ],
-          [
-            "Lower Bracket",
-            "Nov 21–22",
-            "Sixteen teams compete for a route to the Last Chance Qualifier.",
-          ],
-          [
-            "Last Chance Qualifier",
-            "Nov 27–29",
-            "The bottom eight from the Upper Bracket and top eight from the Lower Bracket contest the remaining Grand Finals places.",
-          ],
-          [
-            "Grand Finals",
-            "Dec 11–13 · Chennai LAN",
-            "Sixteen teams play the final stage for the ₹75 lakh prize pool.",
-          ],
-        ]
-      : item.id === "cegc-2025"
+    item.id === "cegc-2025"
         ? [
             [
               "Luna Open Qualifier",
@@ -2801,106 +2765,7 @@ function TournamentDetail({
       note: string;
     }>;
   }> =
-    item.id === "cegc-2026"
-      ? [
-          {
-            title: "Group Stage 1",
-            date: "Nov 3–13, 2026",
-            views: [
-              {
-                label: "Overall",
-                rows: [],
-                note: "An overall Group Stage 1 table is not present in the current tournament record.",
-              },
-              {
-                label: "Group A",
-                rows: cegcGroupAStandings,
-                note: "Group A standings from the opening stage.",
-              },
-              {
-                label: "Group B",
-                rows: cegcGroupBStandings,
-                note: "Group B standings from the opening stage.",
-              },
-              {
-                label: "Group C",
-                rows: [],
-                note: "Group C standings are not present in the current tournament record.",
-              },
-            ],
-          },
-          {
-            title: "Group Stage 2",
-            date: "Nov 14–16, 2026",
-            views: [
-              {
-                label: "Overall",
-                rows: [],
-                note: "Stage results are not available in the current tournament record.",
-              },
-            ],
-          },
-          {
-            title: "Upper Bracket",
-            date: "Nov 17–20, 2026",
-            views: [
-              {
-                label: "Overall",
-                rows: [],
-                note: "Stage results are not available in the current tournament record.",
-              },
-            ],
-          },
-          {
-            title: "Lower Bracket",
-            date: "Nov 21–22, 2026",
-            views: [
-              {
-                label: "Overall",
-                rows: [],
-                note: "Stage results are not available in the current tournament record.",
-              },
-            ],
-          },
-          {
-            title: "Last Chance Qualifier",
-            date: "Nov 27–29, 2026",
-            views: [
-              {
-                label: "Overall",
-                rows: cegcOverallStandings,
-                note: "Six-match stage snapshot; the top seven advance to the Grand Finals.",
-              },
-              {
-                label: "Group A",
-                rows: [],
-                note: "This stage is recorded as one overall standings table.",
-              },
-              {
-                label: "Group B",
-                rows: [],
-                note: "This stage is recorded as one overall standings table.",
-              },
-              {
-                label: "Group C",
-                rows: [],
-                note: "This stage is recorded as one overall standings table.",
-              },
-            ],
-          },
-          {
-            title: "Grand Finals",
-            date: "Dec 11–13, 2026",
-            views: [
-              {
-                label: "Overall",
-                rows: [],
-                note: "Scheduled stage; results will appear after matches are played.",
-              },
-            ],
-          },
-        ]
-      : buildStageResultsFromSeed(item.id);
+    buildStageResultsFromSeed(item.id);
   return (
     <div className="page-content tournament-detail-page">
       <Link to="/tournaments" className="back-link">
@@ -3202,7 +3067,7 @@ function TournamentDetail({
 
             </Card>
           )}
-          {(standings.length > 0 || item.id === "cegc-2026") && (
+          {(standings.length > 0) && (
             <Card className="detail-main wiki-section" id="results">
               <h2 className="wiki-heading">Results</h2>
               {item.status === "Live now" && item.asOf && (
@@ -3211,41 +3076,24 @@ function TournamentDetail({
                   available stage snapshot; this page is not a live feed.
                 </p>
               )}
-              {item.id === "cegc-2026" ? (
-                <>
-                  <ResultSubsection
-                    title="Last Chance standings · 16 teams"
-                    id="result-stage1-overall"
-                    rows={cegcOverallStandings}
-                    note="Stage standings are not available yet."
-                  />
-                  <ResultSubsection
-                    title="Grand Finals"
-                    id="result-finals"
-                    rows={[]}
-                    note="Scheduled for Dec 11–13, 2026 in Chennai."
-                  />
-                </>
-              ) : (
-                <ResultSubsection
-                  title={
-                    item.status === "Completed"
-                      ? item.isArchiveEdition
-                        ? "Final podium"
-                        : "Grand Finals standings"
-                      : "Tournament standings"
-                  }
-                  id="result-finals"
-                  rows={item.status === "Completed" ? standings : []}
-                  note={
-                    item.status === "Completed"
-                      ? item.winner
-                        ? `Champion: ${item.winner}${item.runnerUp ? ` · Runner-up: ${item.runnerUp}` : ""}. Complete match standings were not available for this archive page.`
-                        : "Final standings are not available yet."
-                      : `Standings will appear as matches are completed. Tournament dates: ${item.date}.`
-                  }
-                />
-              )}
+              <ResultSubsection
+                title={
+                  item.status === "Completed"
+                    ? item.isArchiveEdition
+                      ? "Final podium"
+                      : "Grand Finals standings"
+                    : "Tournament standings"
+                }
+                id="result-finals"
+                rows={item.status === "Completed" ? standings : []}
+                note={
+                  item.status === "Completed"
+                    ? item.winner
+                      ? `Champion: ${item.winner}${item.runnerUp ? ` · Runner-up: ${item.runnerUp}` : ""}. Complete match standings were not available for this archive page.`
+                      : "Final standings are not available yet."
+                    : `Standings will appear as matches are completed. Tournament dates: ${item.date}.`
+                }
+              />
             </Card>
           )}
           {standings.length > 0 && (
@@ -3342,7 +3190,7 @@ function TournamentDetail({
             {playerStats.length > 0 && (
               <a href="#statistics">Statistics</a>
             )}
-            {(standings.length > 0 || item.id === "cegc-2026") && (
+            {(standings.length > 0) && (
               <a href="#results">Results</a>
             )}
             {matchResults.length > 0 && (
@@ -3352,10 +3200,7 @@ function TournamentDetail({
             {newsReferences.length > 0 && (
               <a href="#tournament-news">Tournament news</a>
             )}
-            {item.id === "cegc-2026" && (
-              <a href="#result-stage1-overall">Last Chance standings</a>
-            )}
-            {(standings.length > 0 || item.id === "cegc-2026") && (
+            {(standings.length > 0) && (
               <a href="#result-finals">Final standings</a>
             )}
           </nav>
