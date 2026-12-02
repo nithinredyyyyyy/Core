@@ -270,7 +270,7 @@ const parsePlacementPoints = (rulesText: string): Record<string, number> => {
     if (!trimmed) continue;
     // Match range first: "7th-8th 1", "9th-16th 0", "7th-8th=1"
     const rangeMatch = trimmed.match(
-      /(\d+)(?:st|nd|rd|th)?(?:\s*place)?\s*[-–—]\s*(\d+)(?:st|nd|rd|th)?\s*[=:]?\s*(\d+)(?:\s*pts?)?$/i,
+      /(\d+)(?!\d)(?:st|nd|rd|th)?(?:\s*place)?\s*[-–—]\s*(\d+)(?!\d)(?:st|nd|rd|th)?\s*[=:]?\s*(\d+)(?!\d)(?:\s*pts?)?$/i,
     );
     if (rangeMatch) {
       const start = Number(rangeMatch[1]);
@@ -281,7 +281,7 @@ const parsePlacementPoints = (rulesText: string): Record<string, number> => {
     }
     // Match single: "1st 10", "1st=10", "1st place 10", "1st 10 pts"
     const singleMatch = trimmed.match(
-      /(\d+)(?:st|nd|rd|th)?(?:\s*place)?\s*[=:]?\s*(\d+)(?:\s*pts?)?$/i,
+      /(\d+)(?!\d)(?:st|nd|rd|th)?(?:\s*place)?\s*[=:]?\s*(\d+)(?!\d)(?:\s*pts?)?$/i,
     );
     if (singleMatch) {
       const rank = Number(singleMatch[1]);
