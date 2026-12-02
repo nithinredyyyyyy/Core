@@ -122,9 +122,12 @@ describe("CORE ESPORTS navigation and workflows", () => {
         screen.getByRole("navigation", { name: "Main navigation" }),
       ).getByRole("link", { name: "Tournaments" }),
     );
-    const cegcLink = screen.getByRole("link", {
+    const cegcLinks = screen.getAllByRole("link", {
       name: /Chennai Esports Global Championship 2026/,
     });
+    const cegcLink = cegcLinks.find(
+      (el) => el.closest(".tournament-card") !== null,
+    );
     const card = cegcLink.closest(".tournament-card");
     expect(card).not.toBeNull();
     await user.click(
