@@ -752,22 +752,22 @@ function HomePage({
             {featuredTeams.map((team) => (
               <Link
                 key={team.id}
-                className="team-card"
+                className="home-team-card"
                 to={`/teams/${team.id}`}
               >
-                <div className="team-card-logo">
+                <div className="home-team-card-logo">
                   <TeamLogo team={team} size="normal" />
                 </div>
-                <div className="team-card-info">
-                  <div className="team-card-name-row">
-                    <b className="team-card-name">{team.name}</b>
-                    <span className="team-card-rank">#{team.rank}</span>
+                <div className="home-team-card-info">
+                  <div className="home-team-card-name-row">
+                    <b className="home-team-card-name">{team.name}</b>
+                    <span className="home-team-card-rank">#{team.rank}</span>
                   </div>
-                  <p className="team-card-region">
+                  <p className="home-team-card-region">
                     {team.region} · {team.game}
                   </p>
                   {team.earnings && team.earnings > 0 && (
-                    <div className="team-card-earnings">
+                    <div className="home-team-card-earnings">
                       <span>₹{(team.earnings / 100000).toFixed(1)}L</span>
                       <small>Career earnings</small>
                     </div>

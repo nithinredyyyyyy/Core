@@ -4202,7 +4202,7 @@ body,
   gap: 14px;
   margin-bottom: 20px;
 }
-.team-card {
+.home-team-card {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -4214,29 +4214,29 @@ body,
   color: inherit;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.team-card:hover {
+.home-team-card:hover {
   border-color: #e7cfd2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
-.team-card-logo {
+.home-team-card-logo {
   flex: none;
 }
-.team-card-info {
+.home-team-card-info {
   min-width: 0;
 }
-.team-card-name-row {
+.home-team-card-name-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 4px;
 }
-.team-card-name {
+.home-team-card-name {
   font: 700 14px var(--serif);
   color: #383d47;
   overflow-wrap: anywhere;
   display: block;
 }
-.team-card-rank {
+.home-team-card-rank {
   font-size: 10px;
   font-weight: 750;
   color: #6c6f76;
@@ -4245,24 +4245,24 @@ body,
   border-radius: 10px;
   white-space: nowrap;
 }
-.team-card-region {
+.home-team-card-region {
   margin: 0;
   color: #6c6f76;
   font-size: 9px;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.team-card-earnings {
+.home-team-card-earnings {
   margin-top: 8px;
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.team-card-earnings span {
+.home-team-card-earnings span {
   font: 750 12px var(--serif);
   color: #e65100;
 }
-.team-card-earnings small {
+.home-team-card-earnings small {
   color: #6c6f76;
   font-size: 8px;
 }
