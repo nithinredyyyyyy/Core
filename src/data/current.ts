@@ -443,7 +443,7 @@ for (const row of source.tournaments) {
         name: text(entry.fullTeam || entry.team),
         points: Number(entry.points) || undefined,
         wins: Number(entry.wwcd) || undefined,
-        placementPoints: undefined,
+        placementPoints: Number(entry.placementPoints) || undefined,
         eliminations: Number(entry.elimins) || undefined,
         matchesPlayed: Number(entry.matches) || undefined,
       };
