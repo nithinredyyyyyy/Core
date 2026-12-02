@@ -245,10 +245,10 @@ describe("CORE ESPORTS navigation and workflows", () => {
 describe("mock data integrity", () => {
   it("keeps the verified CEGC snapshot timestamp and standings data explicit", () => {
     const cegc = tournaments.find((item) => item.id === "cegc-2026");
-    expect(cegc?.asOf).toContain("Nov 11, 2026");
+    expect(cegc?.asOf).toContain("Nov 27, 2026");
     expect(cegc?.matches).toBe(40);
-    expect(cegc?.dataNotes).toContain("Match 40 is reported completed Nov 10");
-    expect(cegc?.dataNotes).toContain("final scheduled total");
+    expect(cegc?.dataNotes).toContain("Group Stage 1, Group Stage 2, Upper Bracket");
+    expect(cegc?.dataNotes).toContain("Grand Finals are scheduled for December");
     expect(cegcOverallStandings).toHaveLength(32);
     expect(cegcOverallStandings.map(({ rank }) => rank)).toEqual(
       Array.from({ length: 32 }, (_, index) => index + 1),

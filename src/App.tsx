@@ -47,6 +47,7 @@ import {
   Youtube,
   Medal,
   Shield,
+  Share2,
 } from "lucide-react";
 import {
   articles,
@@ -1872,7 +1873,7 @@ function TournamentParticipantList({
     <>
       <p className="roster-coverage">
         Lineups available for {rosterCount} of {entries.length} teams. Select a
-        team to view registered starters and substitutes.
+        team to view registered players and substitutes.
       </p>
       <div className="tournament-participant-groups">
         {Object.entries(groups).map(([route, group]) => (
@@ -1930,7 +1931,7 @@ function TournamentParticipantList({
                           {roster.captain && (
                             <span>IGL · {roster.captain}</span>
                           )}
-                          <b>Registered starters</b>
+                          <b>Registered players / Line-up</b>
                           <div>
                             {roster.players.map((player) => (
                               <span className="roster-player" key={player}>
@@ -2213,6 +2214,39 @@ function TournamentMatchResultsSection({
   );
 }
 
+function copyInstagramPost(
+  item: { name: string; prize: string; date: string; winner?: string; runnerUp?: string },
+  standings: { name: string; points?: number; rank: number }[],
+) {
+  const top3 = standings.slice(0, 3);
+  const podium = top3
+    .map((s, i) => {
+      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
+      return `${medal} #${s.rank} ${s.name}${s.points ? ` · ${s.points} pts` : ""}`;
+    })
+    .join("\n");
+
+  const caption = [
+    `🏆 ${item.name}`,
+    `📅 ${item.date}`,
+    `💰 Prize Pool: ${item.prize}`,
+    "",
+    "📊 Final Standings:",
+    podium,
+    "",
+    item.winner ? `🏆 Champion: ${item.winner}` : "",
+    item.runnerUp ? `🥈 Runner-up: ${item.runnerUp}` : "",
+    "",
+    "#Esports #BGMI #PUBGMobile #Gaming #COREEsports #TournamentResults",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  navigator.clipboard.writeText(caption).then(() => {
+    // Button text is handled by the component via state; keep simple here
+  });
+}
+
 function formatTournamentDateRange(start: string, end?: string): string {
   const format = (value: string, includeYear: boolean) => {
     const date = new Date(`${value}T00:00:00Z`);
@@ -2490,6 +2524,7 @@ function TournamentDetail({
   favorites: string[];
   toggleFavorite: (id: string) => void;
 }) {
+  const [copiedInstagram, setCopiedInstagram] = useState(false);
   const { id = "" } = useParams();
   const item = tournaments.find((entry) => entry.id === id);
   if (!item)
@@ -2987,8 +3022,11 @@ function TournamentDetail({
               {item.tier ? `Competition tier: ${item.tier}.` : ""}
             </p>
             {tournamentScoringRules[item.id] && (
-              <div className="format-scoring-card">
-                <h3 className="wiki-subheading">Scoring rules</h3>
+              <details className="format-scoring-card">
+                <summary>
+                  <h3 className="wiki-subheading">Scoring rules</h3>
+                  <ChevronDown size={15} aria-hidden="true" />
+                </summary>
                 <div className="format-scoring-list">
                   {tournamentScoringRules[item.id]?.placementPointsByRank &&
                     Object.entries(
@@ -3021,7 +3059,7 @@ function TournamentDetail({
                     </div>
                   )}
                 </div>
-              </div>
+              </details>
             )}
             <div className="format-extra">
               <span>
@@ -3078,8 +3116,11 @@ function TournamentDetail({
               </span>
             </div>
             {prizeRows.length > 0 && (
-              <>
-                <h3 className="wiki-subheading">Prize distribution</h3>
+              <details className="prize-distribution-card">
+                <summary>
+                  <h3 className="wiki-subheading">Prize distribution</h3>
+                  <ChevronDown size={15} aria-hidden="true" />
+                </summary>
                 <div className="distribution-table">
                   <div className="distribution-row distribution-head">
                     <span>PLACE / AWARD</span>
@@ -3097,7 +3138,7 @@ function TournamentDetail({
                 <p className="fine-print">
                   Amounts are included only for listed placements and awards.
                 </p>
-              </>
+              </details>
             )}
           </Card>
           {(participants.length > 0 || Boolean(item.confirmedTeams)) && (
@@ -3206,6 +3247,28 @@ function TournamentDetail({
                   }
                 />
               )}
+            </Card>
+          )}
+          {standings.length > 0 && (
+            <Card className="detail-main wiki-section" id="results-share">
+              <h2 className="wiki-heading">Share Results</h2>
+              <div className="share-card">
+                <button
+                className="button button-secondary share-instagram"
+                onClick={() => {
+                  copyInstagramPost(item, standings);
+                  setCopiedInstagram(true);
+                  setTimeout(() => setCopiedInstagram(false), 2000);
+                }}
+              >
+                <Share2 size={16} />
+                {copiedInstagram ? "Copied!" : "Share as Instagram post"}
+              </button>
+                <p className="share-hint">
+                  Tap to copy tournament results formatted as an Instagram
+                  post caption.
+                </p>
+              </div>
             </Card>
           )}
           <TournamentMatchResultsSection
