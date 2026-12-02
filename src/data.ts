@@ -25,6 +25,7 @@ import {
   currentTournamentScoringRules,
   currentTournamentSchedules,
   currentTournamentPrizes,
+  currentTournamentStandings,
   currentTournamentNames,
 } from "./data/current.ts";
 
@@ -3843,7 +3844,7 @@ const normalizeTeamName = (value: string) =>
   value
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "")
-    .replace(/^(team|iqoo)/, "")
+    .replace(/^(team|iqoo|kiwoom)/, "")
     .replace(/(esports|esport|gaming)$/, "");
 
 export const teams: Team[] = [
@@ -4032,6 +4033,7 @@ mergeBySeedId(currentTournamentScoringRules, tournamentScoringRules);
 mergeBySeedId(currentTournamentPlayerStats, tournamentPlayerStats);
 mergeBySeedId(currentTournamentAwards, tournamentAwards);
 mergeBySeedId(currentTournamentPrizes, tournamentPrizes);
+mergeBySeedId(currentTournamentStandings, tournamentStandings);
 
 // Curated tournament updates are imported from JSON so reviewed additions do
 // not need to be appended to the legacy catalogue. Runtime details are keyed

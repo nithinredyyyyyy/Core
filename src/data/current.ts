@@ -5,6 +5,7 @@ import type {
   TournamentPlayerStat,
   TournamentScoringRules,
   TournamentScheduleStage,
+  TournamentStanding,
   TournamentPrize,
 } from "./tournament-types.ts";
 
@@ -321,7 +322,7 @@ const parseScoringRules = (rulesText: string): TournamentScoringRules => {
   const notesMatch = rulesText.match(/notes?:\s*(.+)/i);
   return {
     eliminationPointsPerFinish,
-    placementPoints,
+    placementPointsByRank: placementPoints,
     tieBreakers,
     notes: notesMatch ? notesMatch[1].trim() : undefined,
   };
@@ -340,6 +341,7 @@ const currentTournamentScoringRules: Record<string, TournamentScoringRules> =
 const currentTournamentSchedules: Record<string, TournamentScheduleStage[]> =
   {};
 const currentTournamentPrizes: Record<string, TournamentPrize[]> = {};
+const currentTournamentStandings: Record<string, TournamentStanding[]> = {};
 
 for (const row of source.tournaments) {
   const id = text(row.id);
@@ -377,7 +379,7 @@ for (const row of source.tournaments) {
         } else {
           byPlayer.set(playerName, {
             playerName,
-            teamName: teamName || undefined,
+            teamName: teamName,
             matches: 1,
             finishes: Number(entry.finishes) || 0,
             knocks: Number(entry.knocks) || undefined,
@@ -400,7 +402,7 @@ for (const row of source.tournaments) {
   if (stageRows.length > 0) {
     currentTournamentSchedules[id] = stageRows.map((s) => ({
       stage: text(s.name),
-      startDate: undefined,
+      startDate: "",
       endDate: undefined,
       dateLabel: undefined,
       detail: text(s.summary),
@@ -415,6 +417,42 @@ for (const row of source.tournaments) {
       amount: text(p.inr) || text(p.usd) || "TBA",
     }));
   }
+
+  // Standings from stage results
+  const allStandings: TournamentStanding[] = [];
+  for (const stage of stageRows) {
+    const stageStandingsRaw = stage.standings;
+    if (!stageStandingsRaw) continue;
+    const stageStandings =
+      typeof stageStandingsRaw === "string"
+        ? JSON.parse(stageStandingsRaw)
+        : stageStandingsRaw;
+    if (!Array.isArray(stageStandings)) continue;
+    for (const entry of stageStandings) {
+      allStandings.push({
+        rank: Number(entry.placement) || 0,
+        name: text(entry.fullTeam || entry.team),
+        points: Number(entry.points) || undefined,
+        wins: Number(entry.wwcd) || undefined,
+        placementPoints: undefined,
+        eliminations: Number(entry.elimins) || undefined,
+        matchesPlayed: Number(entry.matches) || undefined,
+      });
+    }
+  }
+  if (allStandings.length > 0) {
+    // Deduplicate by team name, keeping the best (lowest) rank
+    const byName = new Map<string, TournamentStanding>();
+    for (const standing of allStandings) {
+      const existing = byName.get(standing.name);
+      if (!existing || standing.rank < existing.rank) {
+        byName.set(standing.name, standing);
+      }
+    }
+    currentTournamentStandings[id] = [...byName.values()].sort(
+      (a, b) => a.rank - b.rank,
+    );
+  }
 }
 
 export {
@@ -423,6 +461,7 @@ export {
   currentTournamentScoringRules,
   currentTournamentSchedules,
   currentTournamentPrizes,
+  currentTournamentStandings,
 };
 
 // Map current-seed.json UUID → tournament name for cross-referencing with
