@@ -2959,7 +2959,7 @@ function TournamentDetail({
         <Card>
           <small>PARTICIPANTS</small>
           <b>{item.teams ? `${item.teams} teams` : "—"}</b>
-          <span>{item.tier ?? "Tournament field"}</span>
+          <span>{item.status === "Completed" ? "Final field" : "Registered teams"}</span>
         </Card>
         <Card>
           <small>STAGES</small>
@@ -3019,7 +3019,6 @@ function TournamentDetail({
             </div>
             <p className="body-copy">
               {item.formatDetail}{" "}
-              {item.tier ? `Competition tier: ${item.tier}.` : ""}
             </p>
             {tournamentScoringRules[item.id] && (
               <details className="format-scoring-card">
@@ -4155,7 +4154,6 @@ function PlayerDetail() {
                 <tr>
                   <th>Date</th>
                   <th>Place</th>
-                  <th>Tier</th>
                   <th>Tournament</th>
                   <th>Team</th>
                   <th>Prize</th>
@@ -4168,9 +4166,8 @@ function PlayerDetail() {
                     <td>
                       <b>{result.place}</b>
                     </td>
-                    <td>{result.tier}</td>
-                    <td>{result.event}</td>
-                    <td>{result.team}</td>
+                      <td>{result.event}</td>
+                      <td>{result.team}</td>
                     <td>{result.prize}</td>
                   </tr>
                 ))}
@@ -4230,7 +4227,6 @@ function PlayerDetail() {
                   <tr>
                     <th>Date</th>
                     <th>Award</th>
-                    <th>Tier</th>
                     <th>Tournament</th>
                     <th>Team</th>
                     <th>Prize</th>
@@ -4243,7 +4239,6 @@ function PlayerDetail() {
                       <td>
                         <b>{award.award}</b>
                       </td>
-                      <td>{award.tier}</td>
                       <td>{award.event}</td>
                       <td>{award.team}</td>
                       <td>{award.prize}</td>
