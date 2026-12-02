@@ -3108,9 +3108,9 @@ function TournamentDetail({
                 </p>
               )}
           <TournamentStageResults stages={stageResults} />
-          <Card className="detail-main wiki-section" id="statistics">
-            <h2 className="wiki-heading">Statistics</h2>
-            {playerStats.length > 0 && (
+          {playerStats.length > 0 && (
+            <Card className="detail-main wiki-section" id="statistics">
+              <h2 className="wiki-heading">Statistics</h2>
               <div className="stat-players-card">
                 <h3 className="wiki-subheading">Player statistics</h3>
                 <div className="stat-player-list">
@@ -3127,13 +3127,8 @@ function TournamentDetail({
                   ))}
                 </div>
               </div>
-            )}
-            {!tournamentScoringRules[item.id] && playerStats.length === 0 && (
-              <p className="wiki-empty">
-                No statistics are available for this tournament yet.
-              </p>
-            )}
-          </Card>
+            </Card>
+          )}
 
             </Card>
           )}
