@@ -2091,17 +2091,47 @@ function TournamentMatchResultsSection({
   expectedMatchCount?: number;
   scoringRules?: (typeof tournamentScoringRules)[string];
 }) {
+  const [selectedStage, setSelectedStage] = useState<string>("all");
   if (!matches.length) return null;
+
+  const stages = [
+    ...new Set(matches.map((m) => m.stage).filter(Boolean)),
+  ].sort();
+  const filteredMatches =
+    selectedStage === "all"
+      ? matches
+      : matches.filter((m) => m.stage === selectedStage);
+
   return (
     <Card
       className="detail-main wiki-section match-results-section"
       id="match-results"
     >
       <h2 className="wiki-heading">Match results</h2>
+      <div className="match-filter-wrap">
+        <label className="match-filter-label">Stage</label>
+        <select
+          className="match-filter-select"
+          value={selectedStage}
+          onChange={(e) => setSelectedStage(e.target.value)}
+        >
+          <option value="all">All stages ({matches.length} matches)</option>
+          {stages.map((stage) => {
+            const count = matches.filter((m) => m.stage === stage).length;
+            return (
+              <option key={stage} value={stage}>
+                {stage} ({count} matches)
+              </option>
+            );
+          })}
+        </select>
+      </div>
       <p className="body-copy">
         {coverage === "complete"
-          ? `Complete match records · ${matches.length} matches.`
-          : `Partial match records · ${matches.length}${expectedMatchCount ? ` of ${expectedMatchCount}` : ""} matches. Totals below cover only the listed records.`}
+          ? `Complete match records · ${filteredMatches.length} matches.`
+          : `Partial match records · ${filteredMatches.length}${
+              expectedMatchCount ? ` of ${expectedMatchCount}` : ""
+            } matches. Totals below cover only the listed records.`}
       </p>
       {scoringRules?.notes && (
         <p className="match-scoring-note">Scoring: {scoringRules.notes}</p>
@@ -2117,7 +2147,7 @@ function TournamentMatchResultsSection({
         </>
       )}
       <div className="match-result-list">
-        {matches.map((match) => (
+        {filteredMatches.map((match) => (
           <details className="match-result-card" key={match.id}>
             <summary>
               <b>Match {match.matchNumber}</b>

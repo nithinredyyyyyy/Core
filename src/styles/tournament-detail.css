@@ -99,6 +99,35 @@
   color: #575d68;
   font-size: 10px;
 }
+.match-filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.match-filter-label {
+  font-size: 10px;
+  color: #6c6f77;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.match-filter-select {
+  font-size: 11px;
+  padding: 6px 10px;
+  border: 1px solid #d7d9dd;
+  border-radius: 6px;
+  background: #fff;
+  color: #383d47;
+  min-width: 200px;
+  cursor: pointer;
+}
+.match-filter-select:focus {
+  outline: 3px solid #cf3140;
+  outline-offset: -1px;
+  border-color: #cf3140;
+}
 .tournament-source-list {
   display: grid;
   gap: 10px;
