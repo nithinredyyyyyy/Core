@@ -2956,6 +2956,43 @@ function TournamentDetail({
               {item.formatDetail}{" "}
               {item.tier ? `Competition tier: ${item.tier}.` : ""}
             </p>
+            {tournamentScoringRules[item.id] && (
+              <div className="format-scoring-card">
+                <h3 className="wiki-subheading">Scoring rules</h3>
+                <div className="format-scoring-list">
+                  {tournamentScoringRules[item.id]?.placementPointsByRank &&
+                    Object.entries(
+                      tournamentScoringRules[item.id].placementPointsByRank,
+                    ).map(([rank, points]) => (
+                      <div className="format-scoring-row" key={`placement-${rank}`}>
+                        <span>Placement {rank}</span>
+                        <span>{points} pts</span>
+                      </div>
+                    ))}
+                  {tournamentScoringRules[item.id]?.eliminationPointsPerFinish !==
+                    undefined && (
+                    <div className="format-scoring-row">
+                      <span>Elimination per finish</span>
+                      <span>
+                        {tournamentScoringRules[item.id].eliminationPointsPerFinish} pts
+                      </span>
+                    </div>
+                  )}
+                  {tournamentScoringRules[item.id]?.tieBreakers && (
+                    <div className="format-scoring-row">
+                      <span>Tie-breakers</span>
+                      <span>{tournamentScoringRules[item.id].tieBreakers}</span>
+                    </div>
+                  )}
+                  {tournamentScoringRules[item.id]?.notes && (
+                    <div className="format-scoring-row">
+                      <span>Notes</span>
+                      <span>{tournamentScoringRules[item.id].notes}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
             <div className="format-extra">
               <span>
                 <small>ORGANIZER</small>
@@ -3073,43 +3110,6 @@ function TournamentDetail({
           <TournamentStageResults stages={stageResults} />
           <Card className="detail-main wiki-section" id="statistics">
             <h2 className="wiki-heading">Statistics</h2>
-            {tournamentScoringRules[item.id] && (
-              <div className="stat-rules-card">
-                <h3 className="wiki-subheading">Scoring rules</h3>
-                <div className="stat-rules-list">
-                  {tournamentScoringRules[item.id]?.placementPointsByRank &&
-                    Object.entries(
-                      tournamentScoringRules[item.id].placementPointsByRank,
-                    ).map(([rank, points]) => (
-                      <div className="stat-rule-row" key={`placement-${rank}`}>
-                        <span>Placement {rank}</span>
-                        <span>{points} pts</span>
-                      </div>
-                    ))}
-                  {tournamentScoringRules[item.id]?.eliminationPointsPerFinish !==
-                    undefined && (
-                    <div className="stat-rule-row">
-                      <span>Elimination per finish</span>
-                      <span>
-                        {tournamentScoringRules[item.id].eliminationPointsPerFinish} pts
-                      </span>
-                    </div>
-                  )}
-                  {tournamentScoringRules[item.id]?.tieBreakers && (
-                    <div className="stat-rule-row">
-                      <span>Tie-breakers</span>
-                      <span>{tournamentScoringRules[item.id].tieBreakers}</span>
-                    </div>
-                  )}
-                  {tournamentScoringRules[item.id]?.notes && (
-                    <div className="stat-rule-row">
-                      <span>Notes</span>
-                      <span>{tournamentScoringRules[item.id].notes}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
             {playerStats.length > 0 && (
               <div className="stat-players-card">
                 <h3 className="wiki-subheading">Player statistics</h3>
@@ -3252,7 +3252,7 @@ function TournamentDetail({
             {stageResults.length > 0 && (
               <a href="#stage-results">Stage results</a>
             )}
-            {(tournamentScoringRules[item.id] || playerStats.length > 0) && (
+            {playerStats.length > 0 && (
               <a href="#statistics">Statistics</a>
             )}
             {(standings.length > 0 || item.id === "cegc-2026") && (
