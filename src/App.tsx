@@ -43,6 +43,10 @@ import {
   Users,
   X,
   Target,
+  Instagram,
+  Youtube,
+  Medal,
+  Shield,
 } from "lucide-react";
 import {
   articles,
@@ -3432,75 +3436,240 @@ function TeamDetail() {
   const rosters = teamRosters(team);
   const activeRoster = rosters[0];
   const titles = results.filter(({ rank }) => rank === 1).length;
-  const podiums = results.filter(({ rank }) => rank && rank <= 3).length;
+  const topFive = results.filter(({ rank }) => rank && rank <= 5).length;
+  const matchesPlayed = results.length;
+  const winRate =
+    matchesPlayed > 0 ? Math.round((titles / matchesPlayed) * 100) : 0;
+  const topFiveRate =
+    matchesPlayed > 0 ? Math.round((topFive / matchesPlayed) * 100) : 0;
+  const totalPoints = results.reduce((sum, { points }) => sum + (points ?? 0), 0);
+  const avgPoints =
+    matchesPlayed > 0 ? Math.round(totalPoints / matchesPlayed) : 0;
+  const last20 = results.slice(0, 20);
+  const last20Avg =
+    last20.length > 0
+      ? Math.round(
+          last20.reduce((sum, { points }) => sum + (points ?? 0), 0) /
+            last20.length,
+        )
+      : 0;
+  const recentForm = last20.slice(0, 10).reverse();
+
+  const socialLinks: Array<{ label: string; url: string; icon: any }> = [
+    {
+      label: "X",
+      url: `https://x.com/search?q=${encodeURIComponent(team.name)}`,
+      icon: X,
+    },
+    {
+      label: "Instagram",
+      url: `https://instagram.com/search?q=${encodeURIComponent(team.name)}`,
+      icon: Instagram,
+    },
+    {
+      label: "YouTube",
+      url: `https://www.youtube.com/results?search_query=${encodeURIComponent(
+        team.name,
+      )}`,
+      icon: Youtube,
+    },
+  ];
+
   return (
-    <div className="page-content profile-page">
+    <div className="page-content team-detail-page">
       <Link to="/teams" className="back-link">
-        <ChevronLeft size={16} />
+        <ChevronLeft size={14} />
         All teams
       </Link>
-      <PageHeader
-        eyebrow={`${team.game} · ${team.region} · KIE #${team.rank}`}
-        title={team.name}
-        description={`Season standings reviewed ${rankingUpdatedAt}.`}
-      />
-      <div className="team-profile-grid">
-        <Card className="team-profile-card">
+      <div className="team-hero">
+        <div className="team-hero-logo">
           <TeamLogo team={team} size="large" />
-          <div>
-            <h2>{team.name}</h2>
-            <p>
-              {team.game} · {team.region}
-            </p>
-            <span className="status-label">
-              #{team.rank} KIE ranking · {team.trend}
+        </div>
+        <div className="team-hero-info">
+          <div className="team-hero-badge-row">
+            <span className="team-status-badge">ACTIVE</span>
+            <span className="team-rank-badge">
+              #{team.rank} KRAFTON
             </span>
           </div>
-        </Card>
-        <Card className="profile-stat">
-          <small>KIE RANKING POINTS</small>
-          <b>{team.points.toLocaleString()}</b>
-          <span>Rank #{team.rank} · leaderboard snapshot</span>
-        </Card>
-        <Card className="profile-stat">
-          <small>RECORDED RESULTS</small>
-          <b>{results.length}</b>
-          <span>
-            {titles} titles · {podiums} podiums
-          </span>
-        </Card>
-      </div>
-      <SectionHeading title="Tournament achievements" />
-      {results.length ? (
-        <Card className="profile-results">
-          {results.map(({ event, rank, points }) => (
-            <Link
-              className="profile-result-row"
-              to={`/tournaments/${event.id}`}
-              key={event.id}
-            >
-              <span className="profile-result-rank">
-                {rank ? `#${rank}` : "•"}
-              </span>
-              <span>
-                <b>{event.name}</b>
-                <small>
-                  {event.archiveYear ?? event.date} ·{" "}
-                  {rank ? `Place ${rank}` : "Participant"}
-                  {points !== undefined ? ` · ${points} pts` : ""}
-                </small>
-              </span>
-              <ChevronRight size={16} />
-            </Link>
-          ))}
-        </Card>
-      ) : (
-        <Card className="profile-results">
-          <p className="profile-note">
-            No tournament result is currently linked to this team record.
+          <h1 className="team-hero-name">{team.name}</h1>
+          <p className="team-hero-region">
+            {team.region} · {team.game}
           </p>
-        </Card>
-      )}
+          <div className="team-social-links">
+            {socialLinks.map((s) => (
+              <a
+                key={s.label}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="team-social-link"
+                aria-label={s.label}
+              >
+                <s.icon size={16} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="team-tabs">
+        <button className="team-tab is-active">Overview</button>
+        <button className="team-tab">Roster</button>
+        <button className="team-tab">Matches</button>
+        <button className="team-tab">Stats</button>
+        <button className="team-tab">Honours & Winnings</button>
+      </div>
+      <div className="team-overview">
+        <div className="team-stat-grid">
+          <div className="team-stat-card">
+            <small>MATCHES PLAYED</small>
+            <b>{matchesPlayed}</b>
+            <span>games tracked</span>
+          </div>
+          <div className="team-stat-card">
+            <small>WIN RATE</small>
+            <b>{winRate}%</b>
+            <span>{titles} wins · {matchesPlayed} games</span>
+          </div>
+          <div className="team-stat-card">
+            <small>TOP-5 RATE</small>
+            <b>{topFiveRate}%</b>
+            <span>{topFive} finishes · {matchesPlayed} games</span>
+          </div>
+          <div className="team-stat-card">
+            <small>AVG TOTAL PTS</small>
+            <b>{avgPoints}</b>
+            <span>per game · {matchesPlayed} games</span>
+          </div>
+          <div className="team-stat-card">
+            <small>LAST 20 AVG</small>
+            <b>{last20Avg}</b>
+            <span>of last 20 games</span>
+          </div>
+          <div className="team-stat-card">
+            <small>KIE RANKING</small>
+            <b>#{team.rank}</b>
+            <span>{team.points.toLocaleString()} pts</span>
+          </div>
+        </div>
+        <div className="team-form-card">
+          <h2 className="team-section-title">Recent form</h2>
+          <p className="team-form-note">
+            Points scored in the team’s last {recentForm.length} games, oldest
+            to newest.
+          </p>
+          <div className="team-form-chart">
+            {recentForm.map(({ event, rank, points }) => {
+              const pct = Math.max(
+                10,
+                Math.min(100, ((points ?? 0) / 30) * 100),
+              );
+              return (
+                  <div
+                    key={event.id}
+                    className="team-form-bar"
+                    style={{ height: `${pct}%` }}
+                >
+                  <span className="team-form-label">
+                    {rank ? `#${rank}` : "•"}
+                  </span>
+                  <span className="team-form-points">
+                    {points !== undefined ? `${points} pts` : "—"}
+                  </span>
+                  <span className="team-form-event">
+                    {event.archiveYear ?? event.date.match(/\d{4}/)?.[0]}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="team-trophy-card">
+          <h2 className="team-section-title">Trophy summary</h2>
+          <div className="team-trophy-grid">
+            <div className="team-trophy-stat">
+              <Trophy size={16} />
+              <div>
+                <small>CHAMPIONSHIPS</small>
+                <b>{titles}</b>
+              </div>
+            </div>
+            <div className="team-trophy-stat">
+              <Shield size={16} />
+              <div>
+                <small>RUNNER-UP FINISHES</small>
+                <b>
+                  {results.filter(({ rank }) => rank === 2).length}
+                </b>
+              </div>
+            </div>
+            <div className="team-trophy-stat">
+              <Medal size={16} />
+              <div>
+                <small>THIRD-PLACE FINISHES</small>
+                <b>
+                  {results.filter(({ rank }) => rank === 3).length}
+                </b>
+              </div>
+            </div>
+          </div>
+          <a
+            href="#"
+            className="team-trophy-link"
+            onClick={(e) => {
+              e.preventDefault();
+            }}
+          >
+            Open trophy cabinet <ArrowUpRight size={12} />
+          </a>
+        </div>
+        <div className="team-events-card">
+          <h2 className="team-section-title">Recent events</h2>
+          <div className="team-events-list">
+            {results.slice(0, 8).map(({ event, rank, points }) => (
+              <Link
+                key={event.id}
+                className="team-event-row"
+                to={`/tournaments/${event.id}`}
+              >
+                <div className="team-event-info">
+                  <b>{event.name}</b>
+                  <small>
+                    {event.archiveYear ?? event.date.match(/\d{4}/)?.[0]}
+                  </small>
+                </div>
+                <div className="team-event-placement">
+                  {rank ? `#${rank}` : "Participant"}
+                  {points !== undefined ? ` · ${points} pts` : ""}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="team-details-card">
+          <h2 className="team-section-title">Team details</h2>
+          <div className="team-details-list">
+            <div className="team-detail-row">
+              <small>Region</small>
+              <span>{team.region}</span>
+            </div>
+            <div className="team-detail-row">
+              <small>Game</small>
+              <span>{team.game}</span>
+            </div>
+            <div className="team-detail-row">
+              <small>Status</small>
+              <span>ACTIVE</span>
+            </div>
+            <div className="team-detail-row">
+              <small>Roster</small>
+              <span>
+                {activeRoster?.roster.players.length ?? 0} players
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
       <SectionHeading title="Active roster" />
       {activeRoster ? (
         <Card className="profile-roster">
@@ -3542,17 +3711,6 @@ function TeamDetail() {
           </p>
         </Card>
       )}
-      <SectionHeading title="About the team" />
-      <Card className="team-about-card">
-        <p className="body-copy">
-          {team.name} competes in {team.game} across {team.region}. CORE tracks
-          its current ranking, published tournament results, and registered
-          event lineups.
-        </p>
-        <p className="profile-note">
-          Team ranking points are separate from tournament placement points.
-        </p>
-      </Card>
     </div>
   );
 }

@@ -695,3 +695,352 @@
     font-size: 14px;
   }
 }
+
+/* ============ Team Detail Page (esportsamaze-inspired) ============ */
+.team-detail-page {
+  max-width: 1260px;
+}
+.team-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eff0f2;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.team-hero-logo {
+  flex: none;
+}
+.team-hero-info {
+  min-width: 0;
+  flex: 1;
+}
+.team-hero-badge-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.team-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #eef7ee;
+  color: #2e7d32;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+}
+.team-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #f3e8ff;
+  color: #6a1b9a;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+}
+.team-hero-name {
+  margin: 0 0 4px;
+  font: 800 28px/1.2 var(--serif);
+  color: #383d47;
+  letter-spacing: -0.5px;
+}
+.team-hero-region {
+  margin: 0;
+  color: #6c6f76;
+  font-size: 11px;
+}
+.team-social-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.team-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e9eaed;
+  border-radius: 8px;
+  background: #fff;
+  color: #6a6f78;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.team-social-link:hover {
+  color: var(--red);
+  border-color: #e7cfd2;
+}
+.team-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #e9eaed;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.team-tab {
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #6a6f78;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.team-tab.is-active {
+  border-bottom-color: var(--red);
+  color: var(--red);
+}
+.team-tab:hover {
+  color: #383d47;
+}
+.team-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.team-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.team-stat-card {
+  padding: 14px;
+  border: 1px solid #eff0f2;
+  border-radius: 9px;
+  background: #fff;
+}
+.team-stat-card small {
+  display: block;
+  color: #6c6f76;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+  font-weight: 750;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.team-stat-card b {
+  font: 800 20px var(--serif);
+  color: #383d47;
+  display: block;
+  margin-bottom: 2px;
+}
+.team-stat-card span {
+  color: #6c6f77;
+  font-size: 9px;
+  line-height: 1.4;
+}
+.team-form-card,
+.team-trophy-card,
+.team-events-card,
+.team-details-card {
+  padding: 16px;
+  border: 1px solid #eff0f2;
+  border-radius: 9px;
+  background: #fff;
+}
+.team-section-title {
+  margin: 0 0 10px;
+  font: 800 14px/1.3 var(--serif);
+  color: #383d47;
+}
+.team-form-note {
+  margin: 0 0 12px;
+  color: #6c6f76;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.team-form-chart {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 120px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.team-form-chart::-webkit-scrollbar {
+  display: none;
+}
+.team-form-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 28px;
+  background: linear-gradient(to top, #fbf1f2, #fff);
+  border-radius: 6px;
+  padding: 4px 2px;
+  flex: none;
+}
+.team-form-bar span {
+  color: #6c6f76;
+  font-size: 8px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.team-form-label {
+  font-weight: 750;
+  color: #474c56;
+}
+.team-form-points {
+  font: 750 10px var(--serif);
+  color: var(--red);
+}
+.team-trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.team-trophy-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #fbfbfc;
+  border-radius: 8px;
+  border: 1px solid #f0f1f3;
+}
+.team-trophy-stat svg {
+  color: #b54753;
+}
+.team-trophy-stat div small {
+  display: block;
+  color: #6c6f76;
+  font-size: 8px;
+  letter-spacing: 0.4px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+.team-trophy-stat div b {
+  font: 800 16px var(--serif);
+  color: #383d47;
+}
+.team-trophy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.team-trophy-link:hover {
+  text-decoration: underline;
+}
+.team-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.team-event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid #f0f1f3;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.team-event-row:hover {
+  border-color: #e7cfd2;
+}
+.team-event-info {
+  min-width: 0;
+  flex: 1;
+}
+.team-event-info b {
+  font-size: 11px;
+  color: #383d47;
+  overflow-wrap: anywhere;
+  display: block;
+}
+.team-event-info small {
+  color: #6c6f76;
+  font-size: 9px;
+}
+.team-event-placement {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.team-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.team-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f6;
+}
+.team-detail-row:last-child {
+  border-bottom: 0;
+}
+.team-detail-row small {
+  color: #6c6f76;
+  font-size: 9px;
+  font-weight: 750;
+}
+.team-detail-row span {
+  color: #383d47;
+  font-size: 9px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .team-hero {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 14px;
+  }
+  .team-hero-info {
+    text-align: center;
+  }
+  .team-hero-badge-row {
+    justify-content: center;
+  }
+  .team-social-links {
+    justify-content: center;
+  }
+  .team-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .team-trophy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .team-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-trophy-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-form-chart {
+    height: 100px;
+  }
+  .team-form-bar {
+    width: 24px;
+  }
+}
