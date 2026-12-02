@@ -683,13 +683,21 @@ function HomePage({
   favorites: string[];
   toggleFavorite: (id: string) => void;
 }) {
+  const featuredTeams = teams.slice(0, 6);
+  const featuredTournaments = tournaments.filter(
+    (item) => item.status !== "Completed",
+  ).slice(0, 4);
+  const recentNews = articles.slice(0, 3);
+
   return (
     <div className="page-content dashboard-page">
       <div className="welcome-row">
         <div>
           <div className="eyebrow">SEASON OVERVIEW</div>
           <h1>Your esports dashboard</h1>
-          <p>Follow the tournaments, teams and stories shaping the season.</p>
+          <p>
+            Follow the tournaments, teams and stories shaping the season.
+          </p>
         </div>
         <Link className="button button-secondary" to="/calendar">
           <CalendarDays size={16} />
@@ -733,6 +741,42 @@ function HomePage({
             </div>
           </Card>
           <SectionHeading
+            title="Featured teams"
+            action={
+              <Link className="text-link" to="/teams">
+                View all <ArrowRight size={14} />
+              </Link>
+            }
+          />
+          <div className="team-grid">
+            {featuredTeams.map((team) => (
+              <Link
+                key={team.id}
+                className="team-card"
+                to={`/teams/${team.id}`}
+              >
+                <div className="team-card-logo">
+                  <TeamLogo team={team} size="normal" />
+                </div>
+                <div className="team-card-info">
+                  <div className="team-card-name-row">
+                    <b className="team-card-name">{team.name}</b>
+                    <span className="team-card-rank">#{team.rank}</span>
+                  </div>
+                  <p className="team-card-region">
+                    {team.region} · {team.game}
+                  </p>
+                  {team.earnings && team.earnings > 0 && (
+                    <div className="team-card-earnings">
+                      <span>₹{(team.earnings / 100000).toFixed(1)}L</span>
+                      <small>Career earnings</small>
+                    </div>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+          <SectionHeading
             title="Live & upcoming"
             action={
               <Link className="text-link" to="/tournaments">
@@ -741,17 +785,14 @@ function HomePage({
             }
           />
           <div className="tournament-grid">
-            {tournaments
-              .filter((item) => item.status !== "Completed")
-              .slice(0, 3)
-              .map((item) => (
-                <TournamentCard
-                  key={item.id}
-                  item={item}
-                  favorite={favorites.includes(item.id)}
-                  onFavorite={() => toggleFavorite(item.id)}
-                />
-              ))}
+            {featuredTournaments.map((item) => (
+              <TournamentCard
+                key={item.id}
+                item={item}
+                favorite={favorites.includes(item.id)}
+                onFavorite={() => toggleFavorite(item.id)}
+              />
+            ))}
           </div>
           <SectionHeading
             title="Event calendar"
@@ -814,7 +855,7 @@ function HomePage({
                 </Link>
               }
             />
-            {articles.slice(0, 2).map((article) => (
+            {recentNews.map((article) => (
               <ArticleRow key={article.id} article={article} />
             ))}
           </Card>
@@ -3454,6 +3495,7 @@ function TeamDetail() {
         )
       : 0;
   const recentForm = last20.slice(0, 10).reverse();
+  const teamEarnings = team.earnings ?? 0;
 
   const socialLinks: Array<{ label: string; url: string; icon: any }> = [
     {
@@ -3491,6 +3533,11 @@ function TeamDetail() {
             <span className="team-rank-badge">
               #{team.rank} KRAFTON
             </span>
+            {teamEarnings > 0 && (
+              <span className="team-earnings-badge">
+                ₹{(teamEarnings / 100000).toFixed(1)}L
+              </span>
+            )}
           </div>
           <h1 className="team-hero-name">{team.name}</h1>
           <p className="team-hero-region">
@@ -3552,6 +3599,38 @@ function TeamDetail() {
             <span>{team.points.toLocaleString()} pts</span>
           </div>
         </div>
+        {teamEarnings > 0 && (
+          <div className="team-earnings-card">
+            <h2 className="team-section-title">Career earnings</h2>
+            <div className="team-earnings-display">
+              <b className="team-earnings-amount">
+                ₹{(teamEarnings / 100000).toFixed(1)}L
+              </b>
+              <span className="team-earnings-label">
+                Total prize money across recorded events
+              </span>
+            </div>
+            <div className="team-earnings-by-event">
+              {results
+                .filter(({ points }) => points !== undefined && points > 0)
+                .slice(0, 5)
+                .map(({ event, rank, points }) => (
+                  <div
+                    key={event.id}
+                    className="team-earning-row"
+                  >
+                    <span className="team-earning-event">{event.name}</span>
+                    <span className="team-earning-place">
+                      {rank ? `#${rank}` : "•"}
+                    </span>
+                    <span className="team-earning-value">
+                      ₹{(points ?? 0).toLocaleString()}
+                    </span>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
         <div className="team-form-card">
           <h2 className="team-section-title">Recent form</h2>
           <p className="team-form-note">
@@ -4132,11 +4211,21 @@ function RankingsPage() {
   const [board, setBoard] = useState<"teams" | "players">("teams");
   const [limit, setLimit] = useState<10 | 25 | 50>(50);
   const [query, setQuery] = useState("");
+  const [regionFilter, setRegionFilter] = useState("");
   const isTeams = board === "teams";
   const term = query.trim().toLowerCase();
   const { profiles: playerProfiles } = usePlayerProfiles();
   const teamRows = teamRankingRows
-    .filter((row) => !term || row.name.toLowerCase().includes(term))
+    .filter((row) => {
+      if (term && !row.name.toLowerCase().includes(term)) return false;
+      if (regionFilter) {
+        const team = teams.find(
+          (entry) => normalizedName(entry.name) === normalizedName(row.name),
+        );
+        return team?.region === regionFilter;
+      }
+      return true;
+    })
     .slice(0, limit);
   const playerRows = playerRankingRows
     .filter(
@@ -4194,6 +4283,7 @@ function RankingsPage() {
             onClick={() => {
               setBoard("teams");
               setQuery("");
+              setRegionFilter("");
             }}
           >
             KIE team leaderboard
@@ -4251,6 +4341,31 @@ function RankingsPage() {
             </button>
           ))}
         </div>
+        {isTeams && (
+          <div className="ranking-range-tabs" aria-label="Filter by region">
+            {[
+              "All regions",
+              "India",
+              "South Korea",
+              "Japan",
+              "Middle East",
+              "Brazil",
+              "Mongolia",
+            ].map((region) => (
+              <button
+                key={region}
+                onClick={() => setRegionFilter(region === "All regions" ? "" : region)}
+                className={
+                  regionFilter === (region === "All regions" ? "" : region)
+                    ? "active"
+                    : ""
+                }
+              >
+                {region}
+              </button>
+            ))}
+          </div>
+        )}
         {isTeams ? (
           <div className="table-scroll" data-horizontal-scroll>
             <table className="kie-ranking-table kie-team-table">
@@ -4258,9 +4373,11 @@ function RankingsPage() {
                 <tr>
                   <th>RANK</th>
                   <th>TEAM</th>
+                  <th>REGION</th>
                   <th>EVENTS</th>
                   <th>CHANGE</th>
                   <th className="align-right">KIE POINTS</th>
+                  <th className="align-right">EARNINGS</th>
                 </tr>
               </thead>
               <tbody>
@@ -4302,12 +4419,22 @@ function RankingsPage() {
                           <span className="table-team">{name}</span>
                         )}
                       </td>
+                      <td>
+                        <span className="ranking-region-tag">
+                          {team?.region || "—"}
+                        </span>
+                      </td>
                       <td>{row.events ?? "—"}</td>
                       <td>
                         <span className="ranking-trend">{row.change}</span>
                       </td>
                       <td className="align-right points-cell">
                         {row.points.toLocaleString()}
+                      </td>
+                      <td className="align-right points-cell">
+                        {team?.earnings
+                          ? `₹${(team.earnings / 100000).toFixed(1)}L`
+                          : "—"}
                       </td>
                     </tr>
                   );

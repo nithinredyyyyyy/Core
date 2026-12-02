@@ -4194,3 +4194,76 @@ body,
     transform: rotate(360deg);
   }
 }
+
+/* ============ Home Page Enhancements ============ */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #eff0f2;
+  border-radius: 9px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.team-card:hover {
+  border-color: #e7cfd2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+.team-card-logo {
+  flex: none;
+}
+.team-card-info {
+  min-width: 0;
+}
+.team-card-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.team-card-name {
+  font: 700 14px var(--serif);
+  color: #383d47;
+  overflow-wrap: anywhere;
+  display: block;
+}
+.team-card-rank {
+  font-size: 10px;
+  font-weight: 750;
+  color: #6c6f76;
+  background: #f5f5f6;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.team-card-region {
+  margin: 0;
+  color: #6c6f76;
+  font-size: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.team-card-earnings {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.team-card-earnings span {
+  font: 750 12px var(--serif);
+  color: #e65100;
+}
+.team-card-earnings small {
+  color: #6c6f76;
+  font-size: 8px;
+}
+

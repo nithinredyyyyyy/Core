@@ -520,6 +520,19 @@
   background: #fbf1f2;
   color: var(--red);
 }
+.ranking-region-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #f5f5f6;
+  color: #4a4f58;
+  font-size: 8px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
 .kie-ranking-table {
   min-width: 600px;
 }
@@ -778,6 +791,71 @@
 .team-social-link:hover {
   color: var(--red);
   border-color: #e7cfd2;
+}
+.team-earnings-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #fff8e1;
+  color: #e65100;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+}
+.team-earnings-card {
+  padding: 16px;
+  border: 1px solid #eff0f2;
+  border-radius: 9px;
+  background: #fff;
+  margin-bottom: 14px;
+}
+.team-earnings-display {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.team-earnings-amount {
+  font: 800 32px/1.2 var(--serif);
+  color: #e65100;
+  display: block;
+}
+.team-earnings-label {
+  color: #6c6f76;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.team-earnings-by-event {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.team-earning-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #f5f5f6;
+  font-size: 10px;
+}
+.team-earning-row:last-child {
+  border-bottom: 0;
+}
+.team-earning-event {
+  color: #383d47;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.team-earning-place {
+  color: #6c6f76;
+  font-size: 8px;
+}
+.team-earning-value {
+  color: var(--red);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
 }
 .team-tabs {
   display: flex;

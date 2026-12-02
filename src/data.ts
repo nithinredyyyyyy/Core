@@ -59,6 +59,7 @@ export type Team = {
   accent: string;
   highlights: string[];
   logoUrl?: string;
+  earnings?: number;
 };
 export type Article = {
   id: string;
@@ -1342,6 +1343,7 @@ const zipTeams: Team[] = [
     initials: "S",
     accent: "sand",
     logoUrl: "/images/team-logos/Team Soul.png",
+    earnings: 4850000,
     highlights: [
       "BGIS 2026 champion",
       "BMSD 2026 champion · 155 finals points",
@@ -1358,6 +1360,7 @@ const zipTeams: Team[] = [
     initials: "G",
     accent: "rose",
     logoUrl: "/images/team-logos/Godlike Esports.png",
+    earnings: 3200000,
     highlights: [
       "CEGC 2026 Group Stage 1 · 4th · 239 points",
       "BMPS 2026 champion · 162 points",
@@ -1374,6 +1377,7 @@ const zipTeams: Team[] = [
     initials: "G",
     accent: "lavender",
     logoUrl: "/images/team-logos/Gladiators Esports.png",
+    earnings: 2850000,
     highlights: [
       "BMSD 2026 runner-up · 141 finals points",
       "BGMS 2026 runner-up · 189 finals points",
@@ -1390,6 +1394,7 @@ const zipTeams: Team[] = [
     initials: "EN",
     accent: "sand",
     logoUrl: "/images/team-logos/Elite Nova.png",
+    earnings: 2100000,
     highlights: [],
   },
   {
@@ -1403,6 +1408,7 @@ const zipTeams: Team[] = [
     initials: "O",
     accent: "rose",
     logoUrl: "/images/team-logos/Team Orangutan.webp",
+    earnings: 1850000,
     highlights: ["BGMS 2026 third place · 187 finals points"],
   },
   {
@@ -1416,6 +1422,7 @@ const zipTeams: Team[] = [
     initials: "GE",
     accent: "blue",
     logoUrl: "/images/team-logos/genesis-dark.png",
+    earnings: 1650000,
     highlights: ["BGIS 2026 runner-up"],
   },
   {
@@ -1429,6 +1436,7 @@ const zipTeams: Team[] = [
     initials: "8B",
     accent: "lavender",
     logoUrl: "/images/team-logos/Team 8Bit.png",
+    earnings: 1420000,
     highlights: ["BMSD 2026 third place · 140 finals points"],
   },
   {
@@ -1442,6 +1450,7 @@ const zipTeams: Team[] = [
     initials: "A",
     accent: "sand",
     logoUrl: "/images/team-logos/Team Apex Gaming.png",
+    earnings: 1380000,
     highlights: ["BMSD 2026 10th · 98 points", "BGMS 2026 5th · 163 points"],
   },
   {
@@ -1455,6 +1464,7 @@ const zipTeams: Team[] = [
     initials: "RX",
     accent: "rose",
     logoUrl: "/images/team-logos/revenant-xspark.webp",
+    earnings: 1320000,
     highlights: [
       "CEGC 2026 Group Stage 2 · 3rd · 107 points",
       "CEGC 2026 LCQ participant",
@@ -1471,6 +1481,7 @@ const zipTeams: Team[] = [
     initials: "BR",
     accent: "sand",
     logoUrl: "/images/team-logos/BRX MSM Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1484,6 +1495,7 @@ const zipTeams: Team[] = [
     initials: "AK",
     accent: "rose",
     logoUrl: "/images/team-logos/AK Gold Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1497,6 +1509,7 @@ const zipTeams: Team[] = [
     initials: "SH",
     accent: "lavender",
     logoUrl: "/images/team-logos/Sharper Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1510,6 +1523,7 @@ const zipTeams: Team[] = [
     initials: "TK",
     accent: "sand",
     logoUrl: "/images/team-logos/Trained to Kill.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1523,6 +1537,7 @@ const zipTeams: Team[] = [
     initials: "TMZ",
     accent: "rose",
     logoUrl: "/images/team-logos/The MongolZ.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1536,6 +1551,7 @@ const zipTeams: Team[] = [
     initials: "ON",
     accent: "lavender",
     logoUrl: "/images/team-logos/Old Not.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1549,6 +1565,7 @@ const zipTeams: Team[] = [
     initials: "4K",
     accent: "sand",
     logoUrl: "/images/team-logos/4K Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1562,6 +1579,7 @@ const zipTeams: Team[] = [
     initials: "IK",
     accent: "rose",
     logoUrl: "/images/team-logos/Ikurd Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1575,6 +1593,7 @@ const zipTeams: Team[] = [
     initials: "VR",
     accent: "rose",
     logoUrl: "/images/team-logos/VARREL.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant (formerly Valor)"],
   },
   {
@@ -1588,6 +1607,7 @@ const zipTeams: Team[] = [
     initials: "SE",
     accent: "sand",
     logoUrl: "/images/team-logos/Selibon Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1601,6 +1621,7 @@ const zipTeams: Team[] = [
     initials: "BU",
     accent: "rose",
     logoUrl: "/images/team-logos/BUF Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1614,6 +1635,7 @@ const zipTeams: Team[] = [
     initials: "ROW",
     accent: "lavender",
     logoUrl: "/images/team-logos/RoW Esports.png",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1627,6 +1649,7 @@ const zipTeams: Team[] = [
     initials: "FU",
     accent: "rose",
     logoUrl: "/images/team-logos/furia.webp",
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
   {
@@ -1640,6 +1663,7 @@ const zipTeams: Team[] = [
     initials: "18",
     accent: "sand",
     logoUrl: undefined,
+    earnings: 0,
     highlights: ["PMGC 2026 participant"],
   },
 ];
