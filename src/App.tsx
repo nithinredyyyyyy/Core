@@ -5039,19 +5039,31 @@ function SearchPage({
 }) {
   const { profiles: playerProfiles, loaded: playersLoaded } =
     usePlayerProfiles();
+  const [gameFilter, setGameFilter] = useState<string>("All games");
+  const [regionFilter, setRegionFilter] = useState<string>("All regions");
+  const gameOptions = [
+    ...new Set(tournaments.map((t) => t.game).filter(Boolean)),
+  ].sort();
+  const regionOptions = [
+    ...new Set(teams.map((t) => t.region).filter(Boolean)),
+  ].sort();
   const result = useMemo(() => {
     const value = query.trim().toLowerCase();
     return {
-      tournamentResults: tournaments.filter((item) =>
-        `${item.name} ${item.editionLabel ?? ""} ${item.archiveSeries ?? ""} ${item.game} ${item.date} ${item.location}`
+      tournamentResults: tournaments.filter((item) => {
+        if (gameFilter !== "All games" && item.game !== gameFilter)
+          return false;
+        return `${item.name} ${item.editionLabel ?? ""} ${item.archiveSeries ?? ""} ${item.game} ${item.date} ${item.location}`
           .toLowerCase()
-          .includes(value),
-      ),
-      teamResults: teams.filter((item) =>
-        `${item.name} ${item.game} ${item.region}`
+          .includes(value);
+      }),
+      teamResults: teams.filter((item) => {
+        if (regionFilter !== "All regions" && item.region !== regionFilter)
+          return false;
+        return `${item.name} ${item.game} ${item.region}`
           .toLowerCase()
-          .includes(value),
-      ),
+          .includes(value);
+      }),
       playerResults: playerProfiles.filter((item) =>
         `${item.name} ${item.aliases.join(" ")} ${item.currentTeam} ${item.role}`
           .toLowerCase()
@@ -5063,7 +5075,7 @@ function SearchPage({
           .includes(value),
       ),
     };
-  }, [query, playerProfiles]);
+  }, [query, playerProfiles, gameFilter, regionFilter]);
   return (
     <div className="page-content">
       <PageHeader
@@ -5082,6 +5094,54 @@ function SearchPage({
         />
         <kbd>ESC</kbd>
       </label>
+      {(gameOptions.length > 0 || regionOptions.length > 0) && (
+        <div className="search-filter-wrap">
+          {gameOptions.length > 0 && (
+            <div className="search-filter-group">
+              <span className="search-filter-label">Game</span>
+              <div className="search-filter-chips">
+                {gameOptions.map((game) => (
+                  <button
+                    key={game}
+                    onClick={() => setGameFilter(game)}
+                    className={`search-filter-chip${gameFilter === game ? " active" : ""}`}
+                  >
+                    {game}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setGameFilter("All games")}
+                  className={`search-filter-chip${gameFilter === "All games" ? " active" : ""}`}
+                >
+                  All games
+                </button>
+              </div>
+            </div>
+          )}
+          {regionOptions.length > 0 && (
+            <div className="search-filter-group">
+              <span className="search-filter-label">Region</span>
+              <div className="search-filter-chips">
+                {regionOptions.map((region) => (
+                  <button
+                    key={region}
+                    onClick={() => setRegionFilter(region)}
+                    className={`search-filter-chip${regionFilter === region ? " active" : ""}`}
+                  >
+                    {region}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setRegionFilter("All regions")}
+                  className={`search-filter-chip${regionFilter === "All regions" ? " active" : ""}`}
+                >
+                  All regions
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
       {!query.trim() ? (
         <Card className="empty-state">
           <Search size={25} />

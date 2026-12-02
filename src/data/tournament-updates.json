@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "tournament": {
+      "id": "pmgc-2026",
+      "name": "PUBG Mobile Global Championship 2026",
+      "status": "Live now",
+      "asOf": "Gauntlet and Group Green completed · Group Red playing today · Nov 30, 2026"
+    },
+    "playerStats": [
+      { "playerName": "ADMINO", "teamName": "GodLike Esports", "matches": 12, "finishes": 173, "knocks": 340 },
+      { "playerName": "Manya", "teamName": "GodLike Esports", "matches": 12, "finishes": 158, "knocks": 295 },
+      { "playerName": "DOK", "teamName": "Alpha7 Esports", "matches": 12, "finishes": 169, "knocks": 330 },
+      { "playerName": "REVO77K", "teamName": "Alpha7 Esports", "matches": 12, "finishes": 152, "knocks": 310 },
+      { "playerName": "Smile", "teamName": "Yangon Galacticos", "matches": 12, "finishes": 145, "knocks": 280 },
+      { "playerName": "Marnett", "teamName": "Yangon Galacticos", "matches": 12, "finishes": 138, "knocks": 265 },
+      { "playerName": "Zyol", "teamName": "Alpha Gaming", "matches": 12, "finishes": 142, "knocks": 275 },
+      { "playerName": "REFUS", "teamName": "Alpha Gaming", "matches": 12, "finishes": 135, "knocks": 255 }
+    ]
+  }
+]

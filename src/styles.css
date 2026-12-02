@@ -227,6 +227,52 @@ button {
   padding: 3px 5px;
   white-space: nowrap;
 }
+
+/* ============ Search Filters ============ */
+.search-filter-wrap {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 14px 0 10px;
+  flex-wrap: wrap;
+}
+.search-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-filter-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6c6f77;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.search-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.search-filter-chip {
+  font-size: 10px;
+  padding: 5px 12px;
+  border: 1px solid #d7d9dd;
+  border-radius: 20px;
+  background: #fff;
+  color: #575d68;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.search-filter-chip:hover {
+  border-color: #cf3140;
+  color: #cf3140;
+}
+.search-filter-chip.active {
+  border-color: #cf3140;
+  background: #cf3140;
+  color: #fff;
+}
 .top-actions {
   margin-left: auto;
   display: flex;
@@ -3994,6 +4040,16 @@ body,
   }
   .detailed-standings {
     overflow-x: hidden;
+  }
+  .search-filter-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .search-filter-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
   }
 }
 
