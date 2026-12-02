@@ -1348,7 +1348,177 @@ function PickemsPage() {
                                 submittedEvents: submittedEvents.filter(
                                   (id) => id !== event.id,
                                 ),
-                              });
+});
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function BroadcastStandings({
+  title,
+  subtitle,
+  dateLabel,
+  rows,
+}: {
+  title: string;
+  subtitle: string;
+  dateLabel: string;
+  rows: TournamentStanding[];
+}) {
+  const countryRegions = new Set(
+    rows
+      .map((row) => findKnownTeam(row.name)?.region)
+      .filter((region): region is string => Boolean(region)),
+  );
+  const showCountryFlags = countryRegions.size > 1;
+
+  const statusForRow = (row: TournamentStanding): "advance" | "lastchance" | "eliminated" | undefined => {
+    const rank = row.rank;
+    if (rank <= 8) return "advance";
+    if (rank <= 16) return "lastchance";
+    return "eliminated";
+  };
+
+  const getCountryFlag = (region: string | undefined): string => {
+    if (!region) return "";
+    const flag = countryFlags[region];
+    if (flag) return flag;
+    return "";
+  };
+
+  const getTeamLogo = (row: TournamentStanding): string | undefined => {
+    const team = findKnownTeam(row.name);
+    const participant = tournamentParticipants["cegc-2026"]?.find(
+      (entry) =>
+        entry.name === row.name ||
+        (row.name === "Team Tamilas" && entry.name === "iQOO Team Tamilas") ||
+        (row.name === "Revenant XSpark" &&
+          entry.name === "iQOO Revenant XSpark") ||
+        (row.name === "Orangutan" && entry.name === "iQOO Orangutan") ||
+        (row.name === "Epigrotive Gaming" &&
+          entry.name === "GoSolo Epigrotive Gaming") ||
+        (row.name === "Rapid Chaos Esports" &&
+          entry.name === "GoSolo Rapid Chaos") ||
+        (row.name === "Higgboson Esports" &&
+          entry.name === "GoSolo Higgboson") ||
+        (row.name === "8Bit" && entry.name === "iQOO 8Bit"),
+    );
+    return team?.logoUrl ?? participant?.logoUrl;
+  };
+
+  if (!rows.length) return null;
+
+  return (
+    <section className="broadcast-theme" id="broadcast-standings">
+      <div className="broadcast-title-block">
+        <img
+          src="/assets/tournaments/pmgc-2026.webp"
+          alt="PMGC 2026 logo"
+          className="broadcast-event-logo"
+        />
+        <h1 className="broadcast-main-title">{title}</h1>
+        <h2 className="broadcast-subtitle">{subtitle}</h2>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 8 }}>
+          <span className="broadcast-date-pill">{dateLabel}</span>
+          <span className="broadcast-day-label">DAY 1</span>
+        </div>
+      </div>
+      <div className="broadcast-table-wrap">
+        <table className="broadcast-table" aria-label="Broadcast standings">
+          <thead>
+            <tr>
+              <th className="rank-col">#</th>
+              {showCountryFlags && <th className="flag-col">FLAG</th>}
+              <th className="logo-col">LOGO</th>
+              <th className="team-col">TEAM</th>
+              <th className="num-col">MATCHES</th>
+              <th className="num-col">WWCD</th>
+              <th className="num-col">PLACEMENT</th>
+              <th className="num-col">FINISHES</th>
+              <th className="total-col">TOTAL</th>
+              <th style={{ width: 20 }}>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, index) => {
+              const team = findKnownTeam(row.name);
+              const region = team?.region;
+              const flag = getCountryFlag(region);
+              const logoUrl = getTeamLogo(row);
+              const status = statusForRow(row);
+              const isLast = index === rows.length - 1;
+              return (
+                <tr
+                  key={`${row.rank}-${row.name}`}
+                  style={{ borderBottom: isLast ? "none" : "4px solid #0b6bbf" }}
+                >
+                  <td className="rank-cell">{row.rank}</td>
+                  {showCountryFlags && (
+                    <td className="flag-cell" style={{ paddingRight: 0 }}>
+                      <span style={{ fontSize: 16, lineHeight: 1 }}>{flag}</span>
+                    </td>
+                  )}
+                  <td className="logo-cell" style={{ paddingRight: 0 }}>
+                    {logoUrl ? (
+                      <img
+                        src={logoUrl}
+                        alt={row.name}
+                        className="team-logo-sm"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span style={{ width: 28, height: 28, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 6, background: "#f0f1f3", fontSize: 10, fontWeight: 700 }}>
+                        {row.name
+                          .split(/\s+/)
+                          .map((p) => p[0])
+                          .join("")
+                          .slice(0, 2)
+                          .toUpperCase()}
+                      </span>
+                    )}
+                  </td>
+                  <td className="team-cell">
+                    <div className="team-display">
+{logoUrl ? (
+  <img
+    src={logoUrl}
+    alt={row.name}
+    className="team-logo-sm"
+    loading="lazy"
+    style={{ marginRight: 8 }}
+  />
+) : null}
+                      <span className="team-name">{row.name.toUpperCase()}</span>
+                    </div>
+                  </td>
+                  <td className="num-cell">{row.matchesPlayed ?? "—"}</td>
+                  <td className="num-cell">{row.wins ?? "—"}</td>
+                  <td className="num-cell">{row.placementPoints ?? "—"}</td>
+                  <td className="num-cell">{row.eliminations ?? "—"}</td>
+                  <td className="total-cell">{row.points ?? "—"}</td>
+                  <td>
+                    {status && (
+                      <span className={`broadcast-status-strip ${status}`}>
+                        {status === "advance"
+                          ? "GRAND FINALS"
+                          : status === "lastchance"
+                            ? "MOVE TO LAST CHANCE"
+                            : "ELIMINATED"}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="broadcast-footer">
+        <div className="broadcast-sponsor-logos">
+          <img src="/images/core-logo.svg" alt="Core Esports" />
+        </div>
+        <div className="broadcast-footer-title">PMGC 2026</div>
+      </div>
+    </section>
+  );
+}
                               setMessage("");
                               setError("");
                             }}
@@ -2514,6 +2684,175 @@ function buildStageResultsFromSeed(tournamentId: string) {
   });
 }
 
+function BroadcastStandings({
+  title,
+  subtitle,
+  dateLabel,
+  rows,
+}: {
+  title: string;
+  subtitle: string;
+  dateLabel: string;
+  rows: TournamentStanding[];
+}) {
+  const countryRegions = new Set(
+    rows
+      .map((row) => findKnownTeam(row.name)?.region)
+      .filter((region): region is string => Boolean(region)),
+  );
+  const showCountryFlags = countryRegions.size > 1;
+
+  const statusForRow = (row: TournamentStanding): "advance" | "lastchance" | "eliminated" | undefined => {
+    const rank = row.rank;
+    if (rank <= 8) return "advance";
+    if (rank <= 16) return "lastchance";
+    return "eliminated";
+  };
+
+  const getCountryFlag = (region: string | undefined): string => {
+    if (!region) return "";
+    const flag = countryFlags[region];
+    if (flag) return flag;
+    return "";
+  };
+
+  const getTeamLogo = (row: TournamentStanding): string | undefined => {
+    const team = findKnownTeam(row.name);
+    const participant = tournamentParticipants["cegc-2026"]?.find(
+      (entry) =>
+        entry.name === row.name ||
+        (row.name === "Team Tamilas" && entry.name === "iQOO Team Tamilas") ||
+        (row.name === "Revenant XSpark" &&
+          entry.name === "iQOO Revenant XSpark") ||
+        (row.name === "Orangutan" && entry.name === "iQOO Orangutan") ||
+        (row.name === "Epigrotive Gaming" &&
+          entry.name === "GoSolo Epigrotive Gaming") ||
+        (row.name === "Rapid Chaos Esports" &&
+          entry.name === "GoSolo Rapid Chaos") ||
+        (row.name === "Higgboson Esports" &&
+          entry.name === "GoSolo Higgboson") ||
+        (row.name === "8Bit" && entry.name === "iQOO 8Bit"),
+    );
+    return team?.logoUrl ?? participant?.logoUrl;
+  };
+
+  if (!rows.length) return null;
+
+  return (
+    <section className="broadcast-theme" id="broadcast-standings">
+      <div className="broadcast-title-block">
+        <img
+          src="/assets/tournaments/pmgc-2026.webp"
+          alt="PMGC 2026 logo"
+          className="broadcast-event-logo"
+        />
+        <h1 className="broadcast-main-title">{title}</h1>
+        <h2 className="broadcast-subtitle">{subtitle}</h2>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 8 }}>
+          <span className="broadcast-date-pill">{dateLabel}</span>
+          <span className="broadcast-day-label">DAY 1</span>
+        </div>
+      </div>
+      <div className="broadcast-table-wrap">
+        <table className="broadcast-table" aria-label="Broadcast standings">
+          <thead>
+            <tr>
+              <th className="rank-col">#</th>
+              {showCountryFlags && <th className="flag-col">FLAG</th>}
+              <th className="logo-col">LOGO</th>
+              <th className="team-col">TEAM</th>
+              <th className="num-col">MATCHES</th>
+              <th className="num-col">WWCD</th>
+              <th className="num-col">PLACEMENT</th>
+              <th className="num-col">FINISHES</th>
+              <th className="total-col">TOTAL</th>
+              <th style={{ width: 20 }}>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, index) => {
+              const team = findKnownTeam(row.name);
+              const region = team?.region;
+              const flag = getCountryFlag(region);
+              const logoUrl = getTeamLogo(row);
+              const status = statusForRow(row);
+              const isLast = index === rows.length - 1;
+              return (
+                <tr
+                  key={`${row.rank}-${row.name}`}
+                  style={{ borderBottom: isLast ? "none" : "4px solid #0b6bbf" }}
+                >
+                  <td className="rank-cell">{row.rank}</td>
+                  {showCountryFlags && (
+                    <td className="flag-cell" style={{ paddingRight: 0 }}>
+                      <span style={{ fontSize: 16, lineHeight: 1 }}>{flag}</span>
+                    </td>
+                  )}
+                  <td className="logo-cell" style={{ paddingRight: 0 }}>
+                    {logoUrl ? (
+                      <img
+                        src={logoUrl}
+                        alt={row.name}
+                        className="team-logo-sm"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span style={{ width: 28, height: 28, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 6, background: "#f0f1f3", fontSize: 10, fontWeight: 700 }}>
+                        {row.name
+                          .split(/\s+/)
+                          .map((p) => p[0])
+                          .join("")
+                          .slice(0, 2)
+                          .toUpperCase()}
+                      </span>
+                    )}
+                  </td>
+                  <td className="team-cell">
+                    <div className="team-display">
+                      {logoUrl ? (
+                        <img
+                          src={logoUrl}
+                          alt={row.name}
+                          className="team-logo-sm"
+                          loading="lazy"
+                          style={{ marginRight: 8 }}
+                        />
+                      ) : null}
+                      <span className="team-name">{row.name.toUpperCase()}</span>
+                    </div>
+                  </td>
+                  <td className="num-cell">{row.matchesPlayed ?? "—"}</td>
+                  <td className="num-cell">{row.wins ?? "—"}</td>
+                  <td className="num-cell">{row.placementPoints ?? "—"}</td>
+                  <td className="num-cell">{row.eliminations ?? "—"}</td>
+                  <td className="total-cell">{row.points ?? "—"}</td>
+                  <td>
+                    {status && (
+                      <span className={`broadcast-status-strip ${status}`}>
+                        {status === "advance"
+                          ? "GRAND FINALS"
+                          : status === "lastchance"
+                            ? "MOVE TO LAST CHANCE"
+                            : "ELIMINATED"}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="broadcast-footer">
+        <div className="broadcast-sponsor-logos">
+          <img src="/images/core-logo.svg" alt="Core Esports" />
+        </div>
+        <div className="broadcast-footer-title">PMGC 2026</div>
+      </div>
+    </section>
+  );
+}
+
 function TournamentDetail({
   favorites,
   toggleFavorite,
@@ -3043,6 +3382,14 @@ function TournamentDetail({
                 </p>
               )}
           <TournamentStageResults stages={stageResults} />
+          {item.id === "pmgc-2026" && (
+            <BroadcastStandings
+              title="GROUP STAGE"
+              subtitle="OVERALL STANDINGS"
+              dateLabel="Nov 23 – Dec 13, 2026 · Istanbul, Turkey"
+              rows={tournamentStandings[item.id] ?? []}
+            />
+          )}
           {playerStats.length > 0 && (
             <Card className="detail-main wiki-section" id="statistics">
               <h2 className="wiki-heading">Statistics</h2>
