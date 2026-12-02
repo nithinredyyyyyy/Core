@@ -45,6 +45,45 @@ const mark = (name: string) =>
     .join("")
     .toUpperCase();
 
+const MONTHS: Record<string, number> = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6,
+  aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+};
+
+const parseWeekRange = (week: string, year: number): { start: string; end: string } | null => {
+  const m = week.match(/(\w{3,})\s+(\d{1,2})\s*[–-]\s*(\w{3,})\s+(\d{1,2})/);
+  if (!m) return null;
+  const [, sm, sd, em, ed] = m;
+  const sMonth = MONTHS[sm.toLowerCase().slice(0, 3)];
+  const eMonth = MONTHS[em.toLowerCase().slice(0, 3)];
+  if (sMonth === undefined || eMonth === undefined) return null;
+  const start = new Date(Date.UTC(year, sMonth, Number(sd)));
+  const end = new Date(Date.UTC(year, eMonth, Number(ed)));
+  return {
+    start: start.toISOString().slice(0, 10),
+    end: end.toISOString().slice(0, 10),
+  };
+};
+
+const formatDateLabel = (start: string, end?: string): string => {
+  const fmt = (v: string, withYear: boolean) => {
+    const d = new Date(`${v}T00:00:00Z`);
+    if (!Number.isFinite(d.getTime())) return v;
+    return new Intl.DateTimeFormat("en", {
+      month: "short",
+      day: "numeric",
+      ...(withYear ? { year: "numeric" } : {}),
+      timeZone: "UTC",
+    }).format(d);
+  };
+  if (!end) return fmt(start, true);
+  const sd = new Date(`${start}T00:00:00Z`);
+  const ed = new Date(`${end}T00:00:00Z`);
+  if (!Number.isFinite(sd.getTime()) || !Number.isFinite(ed.getTime()))
+    return `${start} – ${end}`;
+  return `${fmt(start, false)}–${fmt(end, true)}`;
+};
+
 export const currentTournaments: Tournament[] = source.tournaments
   .filter((row) => text(row.source_url))
   .map((row) => {
@@ -411,6 +450,52 @@ for (const row of source.tournaments) {
       dateLabel: undefined,
       detail: text(s.summary),
     }));
+  }
+
+  // Calendar dates from stages (match calendar labels to stage names)
+  const calendarEntries = json(row.calendar);
+  const year = Number(text(row.start_date).slice(0, 4)) || 2026;
+  if (calendarEntries.length > 0 && currentTournamentSchedules[id]) {
+    const calByLabel = new Map(
+      calendarEntries
+        .filter((e) => text(e.label))
+        .map((e) => [text(e.label).toLowerCase(), text(e.week)]),
+    );
+    const schedules = currentTournamentSchedules[id];
+    for (const s of schedules) {
+      const stageName = s.stage.toLowerCase();
+      let matchedWeek: string | undefined;
+      for (const [calLabel, week] of calByLabel) {
+        if (stageName.startsWith(calLabel)) {
+          matchedWeek = week;
+          break;
+        }
+        // Handle "Upper / Lower Brackets" -> "Upper Bracket" / "Lower Bracket"
+        if (calLabel.includes("/")) {
+          const calParts = calLabel.split(/\s*[/]\s*/);
+          const stageFirstWord = stageName.split(/\s+/)[0];
+          if (
+            calParts.some(
+              (p) =>
+                stageName.startsWith(p.trim()) ||
+                (p.trim().length > stageFirstWord.length &&
+                  p.trim().startsWith(stageFirstWord)),
+            )
+          ) {
+            matchedWeek = week;
+            break;
+          }
+        }
+      }
+      if (matchedWeek) {
+        const dates = parseWeekRange(matchedWeek, year);
+        if (dates) {
+          s.startDate = dates.start;
+          s.endDate = dates.end;
+          s.dateLabel = formatDateLabel(dates.start, dates.end);
+        }
+      }
+    }
   }
 
   // Prizes from prize_breakdown
