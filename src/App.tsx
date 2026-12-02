@@ -2999,7 +2999,6 @@ function TournamentDetail({
               </div>
             </Card>
           )}
-          <TournamentStageResults stages={stageResults} />
           <Card className="detail-main wiki-section" id="prize-pool">
             <h2 className="wiki-heading">Prize pool</h2>
             <div className="prize-pool-total">
@@ -3071,6 +3070,71 @@ function TournamentDetail({
                   Participant names are not published yet.
                 </p>
               )}
+          <TournamentStageResults stages={stageResults} />
+          <Card className="detail-main wiki-section" id="statistics">
+            <h2 className="wiki-heading">Statistics</h2>
+            {tournamentScoringRules[item.id] && (
+              <div className="stat-rules-card">
+                <h3 className="wiki-subheading">Scoring rules</h3>
+                <div className="stat-rules-list">
+                  {tournamentScoringRules[item.id]?.placementPointsByRank &&
+                    Object.entries(
+                      tournamentScoringRules[item.id].placementPointsByRank,
+                    ).map(([rank, points]) => (
+                      <div className="stat-rule-row" key={`placement-${rank}`}>
+                        <span>Placement {rank}</span>
+                        <span>{points} pts</span>
+                      </div>
+                    ))}
+                  {tournamentScoringRules[item.id]?.eliminationPointsPerFinish !==
+                    undefined && (
+                    <div className="stat-rule-row">
+                      <span>Elimination per finish</span>
+                      <span>
+                        {tournamentScoringRules[item.id].eliminationPointsPerFinish} pts
+                      </span>
+                    </div>
+                  )}
+                  {tournamentScoringRules[item.id]?.tieBreakers && (
+                    <div className="stat-rule-row">
+                      <span>Tie-breakers</span>
+                      <span>{tournamentScoringRules[item.id].tieBreakers}</span>
+                    </div>
+                  )}
+                  {tournamentScoringRules[item.id]?.notes && (
+                    <div className="stat-rule-row">
+                      <span>Notes</span>
+                      <span>{tournamentScoringRules[item.id].notes}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+            {playerStats.length > 0 && (
+              <div className="stat-players-card">
+                <h3 className="wiki-subheading">Player statistics</h3>
+                <div className="stat-player-list">
+                  {playerStats.map((stat) => (
+                    <div className="stat-player-row" key={`${stat.playerName}-${stat.teamName}`}>
+                      <span>
+                        <b>{stat.playerName}</b>
+                        <small>{stat.teamName}</small>
+                      </span>
+                      <span>
+                        {stat.finishes} finishes · {stat.matches} matches
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {!tournamentScoringRules[item.id] && playerStats.length === 0 && (
+              <p className="wiki-empty">
+                No statistics are available for this tournament yet.
+              </p>
+            )}
+          </Card>
+
             </Card>
           )}
           {(standings.length > 0 || item.id === "cegc-2026") && (
@@ -3151,27 +3215,6 @@ function TournamentDetail({
               </div>
             </Card>
           )}
-          {playerStats.length > 0 && (
-            <Card className="detail-main wiki-section" id="player-statistics">
-              <h2 className="wiki-heading">Player statistics</h2>
-              <div className="tournament-player-stat-list">
-                {playerStats.map((stat) => (
-                  <div
-                    className="tournament-player-stat-row"
-                    key={`${stat.playerName}-${stat.teamName}`}
-                  >
-                    <span>
-                      <b>{stat.playerName}</b>
-                      <small>{stat.teamName}</small>
-                    </span>
-                    <span>
-                      {stat.finishes} finishes · {stat.matches} matches
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </Card>
-          )}
           {newsReferences.length > 0 && (
             <Card className="detail-main wiki-section" id="tournament-news">
               <h2 className="wiki-heading">Tournament news</h2>
@@ -3202,12 +3245,15 @@ function TournamentDetail({
             <a href="#about">About</a>
             <a href="#format">Format</a>
             {schedule.length > 0 && <a href="#schedule">Tournament schedule</a>}
-            {stageResults.length > 0 && (
-              <a href="#stage-results">Stage results</a>
-            )}
             <a href="#prize-pool">Prize pool</a>
             {(participants.length > 0 || Boolean(item.confirmedTeams)) && (
               <a href="#participants">Participants</a>
+            )}
+            {stageResults.length > 0 && (
+              <a href="#stage-results">Stage results</a>
+            )}
+            {(tournamentScoringRules[item.id] || playerStats.length > 0) && (
+              <a href="#statistics">Statistics</a>
             )}
             {(standings.length > 0 || item.id === "cegc-2026") && (
               <a href="#results">Results</a>
@@ -3216,9 +3262,6 @@ function TournamentDetail({
               <a href="#match-results">Match results</a>
             )}
             {awards.length > 0 && <a href="#awards">Awards</a>}
-            {playerStats.length > 0 && (
-              <a href="#player-statistics">Player statistics</a>
-            )}
             {newsReferences.length > 0 && (
               <a href="#tournament-news">Tournament news</a>
             )}
