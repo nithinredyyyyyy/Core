@@ -65,6 +65,7 @@ import {
   tournamentRosters,
   tournamentScoringRules,
   tournamentSchedules,
+  tournamentStageStandings,
   tournamentStandings,
   type Article,
   type Event,
@@ -2385,6 +2386,28 @@ function TournamentsPage({
   );
 }
 
+function buildStageResultsFromSeed(tournamentId: string) {
+  const stageStandings = tournamentStageStandings[tournamentId] ?? [];
+  const schedules = tournamentSchedules[tournamentId] ?? [];
+  const scheduleByStage = new Map(
+    schedules.map((s) => [s.stage, s]),
+  );
+  return stageStandings.map(({ stage, standings }) => {
+    const schedule = scheduleByStage.get(stage);
+    return {
+      title: stage,
+      date: schedule?.dateLabel ?? "",
+      views: [
+        {
+          label: "Standings",
+          rows: standings,
+          note: "",
+        },
+      ],
+    };
+  });
+}
+
 function TournamentDetail({
   favorites,
   toggleFavorite,
@@ -2659,7 +2682,15 @@ function TournamentDetail({
         stage.detail ?? "",
       ])
     : defaultSchedule;
-  const stageResults =
+  const stageResults: Array<{
+    title: string;
+    date: string;
+    views: Array<{
+      label: string;
+      rows: TournamentStanding[];
+      note: string;
+    }>;
+  }> =
     item.id === "cegc-2026"
       ? [
           {
@@ -2759,7 +2790,7 @@ function TournamentDetail({
             ],
           },
         ]
-      : [];
+      : buildStageResultsFromSeed(item.id);
   return (
     <div className="page-content tournament-detail-page">
       <Link to="/tournaments" className="back-link">

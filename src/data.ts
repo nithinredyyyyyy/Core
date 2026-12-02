@@ -26,6 +26,7 @@ import {
   currentTournamentSchedules,
   currentTournamentPrizes,
   currentTournamentStandings,
+  currentTournamentStageStandings,
   currentTournamentNames,
 } from "./data/current.ts";
 
@@ -3651,6 +3652,11 @@ export const tournamentStandings: Record<string, TournamentStanding[]> = {
   ],
 };
 
+export const tournamentStageStandings: Record<string, Array<{
+  stage: string;
+  standings: TournamentStanding[];
+}>> = {};
+
 for (const item of tournaments.filter(
   (entry) =>
     entry.isArchiveEdition && entry.winner && !tournamentStandings[entry.id],
@@ -4034,6 +4040,7 @@ mergeBySeedId(currentTournamentPlayerStats, tournamentPlayerStats);
 mergeBySeedId(currentTournamentAwards, tournamentAwards);
 mergeBySeedId(currentTournamentPrizes, tournamentPrizes);
 mergeBySeedId(currentTournamentStandings, tournamentStandings);
+mergeBySeedId(currentTournamentStageStandings, tournamentStageStandings);
 
 // Curated tournament updates are imported from JSON so reviewed additions do
 // not need to be appended to the legacy catalogue. Runtime details are keyed

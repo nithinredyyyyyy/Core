@@ -342,6 +342,10 @@ const currentTournamentSchedules: Record<string, TournamentScheduleStage[]> =
   {};
 const currentTournamentPrizes: Record<string, TournamentPrize[]> = {};
 const currentTournamentStandings: Record<string, TournamentStanding[]> = {};
+const currentTournamentStageStandings: Record<string, Array<{
+  stage: string;
+  standings: TournamentStanding[];
+}>> = {};
 
 for (const row of source.tournaments) {
   const id = text(row.id);
@@ -420,6 +424,10 @@ for (const row of source.tournaments) {
 
   // Standings from stage results
   const allStandings: TournamentStanding[] = [];
+  const stageStandingsList: Array<{
+    stage: string;
+    standings: TournamentStanding[];
+  }> = [];
   for (const stage of stageRows) {
     const stageStandingsRaw = stage.standings;
     if (!stageStandingsRaw) continue;
@@ -428,8 +436,9 @@ for (const row of source.tournaments) {
         ? JSON.parse(stageStandingsRaw)
         : stageStandingsRaw;
     if (!Array.isArray(stageStandings)) continue;
+    const parsed: TournamentStanding[] = [];
     for (const entry of stageStandings) {
-      allStandings.push({
+      const standing: TournamentStanding = {
         rank: Number(entry.placement) || 0,
         name: text(entry.fullTeam || entry.team),
         points: Number(entry.points) || undefined,
@@ -437,6 +446,14 @@ for (const row of source.tournaments) {
         placementPoints: undefined,
         eliminations: Number(entry.elimins) || undefined,
         matchesPlayed: Number(entry.matches) || undefined,
+      };
+      parsed.push(standing);
+      allStandings.push(standing);
+    }
+    if (parsed.length > 0) {
+      stageStandingsList.push({
+        stage: text(stage.name),
+        standings: parsed.sort((a, b) => a.rank - b.rank),
       });
     }
   }
@@ -453,6 +470,9 @@ for (const row of source.tournaments) {
       (a, b) => a.rank - b.rank,
     );
   }
+  if (stageStandingsList.length > 0) {
+    currentTournamentStageStandings[id] = stageStandingsList;
+  }
 }
 
 export {
@@ -462,6 +482,7 @@ export {
   currentTournamentSchedules,
   currentTournamentPrizes,
   currentTournamentStandings,
+  currentTournamentStageStandings,
 };
 
 // Map current-seed.json UUID → tournament name for cross-referencing with
