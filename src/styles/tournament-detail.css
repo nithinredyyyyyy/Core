@@ -434,13 +434,25 @@
   border-radius: 9px;
   background: #fff;
 }
-.share-instagram {
-  width: 100%;
+.share-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.share-instagram,
+.share-story {
+  flex: 1 1 calc(50% - 4px);
+  min-width: 140px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 10px 16px;
+}
+.share-story {
+  background: linear-gradient(135deg, #ffb74d, #ee2b3b);
+  border: none;
+  color: #fff;
 }
 .share-hint {
   margin-top: 10px;

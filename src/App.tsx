@@ -48,6 +48,7 @@ import {
   Medal,
   Shield,
   Share2,
+  Send,
 } from "lucide-react";
 import {
   articles,
@@ -2414,6 +2415,42 @@ function copyInstagramPost(
   });
 }
 
+function copyInstagramStory(
+  item: { name: string; prize: string; date: string; winner?: string },
+  standings: { name: string; points?: number; rank: number }[],
+) {
+  const top3 = standings.slice(0, 3);
+  const podium = top3
+    .map((s, i) => {
+      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
+      return `${medal} #${s.rank} ${s.name}${s.points ? ` · ${s.points}` : ""}`;
+    })
+    .join("  ");
+
+  const storyText = [
+    `🏆 ${item.name}`,
+    `📅 ${item.date}`,
+    "",
+    podium,
+    "",
+    item.winner ? `Champion: ${item.winner}` : "",
+    "",
+    "#Esports #BGMI #PUBGMobile #COREEsports",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  if (navigator.share) {
+    navigator.share({
+      title: `${item.name} – Standings`,
+      text: storyText,
+      url: window.location.href,
+    });
+  } else {
+    navigator.clipboard.writeText(storyText);
+  }
+}
+
 function formatTournamentDateRange(start: string, end?: string): string {
   const format = (value: string, includeYear: boolean) => {
     const date = new Date(`${value}T00:00:00Z`);
@@ -2861,6 +2898,7 @@ function TournamentDetail({
   toggleFavorite: (id: string) => void;
 }) {
   const [copiedInstagram, setCopiedInstagram] = useState(false);
+  const [copiedStory, setCopiedStory] = useState(false);
   const { id = "" } = useParams();
   const item = tournaments.find((entry) => entry.id === id);
   if (!item)
@@ -3447,22 +3485,35 @@ function TournamentDetail({
             <Card className="detail-main wiki-section" id="results-share">
               <h2 className="wiki-heading">Share Results</h2>
               <div className="share-card">
-                <button
-                className="button button-secondary share-instagram"
-                onClick={() => {
-                  copyInstagramPost(item, standings);
-                  setCopiedInstagram(true);
-                  setTimeout(() => setCopiedInstagram(false), 2000);
-                }}
-              >
-                <Share2 size={16} />
-                {copiedInstagram ? "Copied!" : "Share as Instagram post"}
-              </button>
-                <p className="share-hint">
-                  Tap to copy tournament results formatted as an Instagram
-                  post caption.
-                </p>
-              </div>
+                <div className="share-actions">
+                  <button
+                    className="button button-secondary share-instagram"
+                    onClick={() => {
+                      copyInstagramPost(item, standings);
+                      setCopiedInstagram(true);
+                      setTimeout(() => setCopiedInstagram(false), 2000);
+                    }}
+                  >
+                    <Share2 size={16} />
+                    {copiedInstagram ? "Copied!" : "Share as Instagram post"}
+                  </button>
+                  <button
+                    className="button button-secondary share-story"
+                    onClick={() => {
+                      copyInstagramStory(item, standings);
+                      setCopiedStory(true);
+                      setTimeout(() => setCopiedStory(false), 2000);
+                    }}
+                  >
+                    <Send size={16} />
+                    {copiedStory ? "Story Shared!" : "Share to Story"}
+                  </button>
+                </div>
+                  <p className="share-hint">
+                    Copy results as an Instagram post caption or share directly
+                    to your story.
+                  </p>
+                </div>
             </Card>
           )}
           <TournamentMatchResultsSection
