@@ -1,0 +1,536 @@
+/* ============================================================
+   Story Export - StandingsStoryCard
+   9:16 (1080x1920) export card, Core Esports themed
+   ============================================================ */
+
+.story-card {
+  width: 1080px;
+  height: 1920px;
+  background: #ffffff;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(246, 218, 218, 0.4) 0px,
+    rgba(246, 218, 218, 0.4) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  color: #0a0a0a;
+  font-family: "Montserrat", sans-serif;
+  padding: 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.story-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.story-event-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.story-card-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.story-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 2px solid #1b2a6b;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #1b2a6b;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.story-event-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 48px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin: 0;
+  line-height: 1;
+}
+
+.story-group-title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 8px 0 4px 0;
+}
+
+.story-stage-label {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1b2a6b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   Story table
+   ============================================================ */
+
+.story-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.story-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  letter-spacing: 0.5px;
+}
+
+.story-table thead {
+  background: #000000;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+
+.story-table th {
+  padding: 16px 10px;
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: none;
+}
+
+.story-table th.col-rank {
+  width: 44px;
+}
+
+.story-table th.col-squad {
+  text-align: left;
+  padding-left: 14px;
+}
+
+.story-table th.col-num {
+  width: 68px;
+}
+
+.story-table th.col-total {
+  width: 80px;
+}
+
+.story-table th.col-move {
+  width: 64px;
+}
+
+.story-table tbody tr {
+  height: 64px;
+  border-bottom: 3px solid #0b6bbf;
+}
+
+.story-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.story-table td {
+  padding: 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.story-table td.col-rank-cell {
+  font-weight: 800;
+  font-size: 18px;
+  color: #0a0a0a;
+  text-align: center;
+}
+
+.story-table td.col-squad-cell {
+  text-align: left;
+}
+
+.squad-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-team-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.story-initials {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #f0f1f3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.squad-tag {
+  font-weight: 800;
+  font-size: 15px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+}
+
+.story-table td.col-num-cell {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-table td.col-total-cell {
+  font-weight: 800;
+  font-size: 16px;
+  color: #0a0a0a;
+}
+
+.story-table td.col-move-cell {
+  text-align: center;
+}
+
+.move-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 28px;
+  border-radius: 14px;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.move-pill.move-neutral {
+  background: #f0f1f3;
+  color: #6c6f77;
+}
+
+/* ============================================================
+   Status strips on left edge
+   ============================================================ */
+
+.story-table td.col-rank-cell {
+  position: relative;
+}
+
+.story-table td.col-rank-cell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  border-radius: 3px 0 0 3px;
+}
+
+.story-table tbody tr:nth-child(-n+8) .col-rank-cell::before {
+  background-color: #8bc34a;
+}
+.story-table tbody tr:nth-child(n+9):nth-child(-n+16) .col-rank-cell::before {
+  background-color: #ffb74d;
+}
+.story-table tbody tr:nth-child(n+17) .col-rank-cell::before {
+  background-color: #ee2b3b;
+}
+
+/* ============================================================
+   Legend
+   ============================================================ */
+
+.story-legend {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  padding-left: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 24px;
+  border-radius: 2px 0 0 2px;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.story-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #0a0a0a;
+}
+
+.story-core-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.story-follow {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   StoryExportModal
+   ============================================================ */
+
+.story-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.story-modal {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 1020px;
+  max-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+}
+
+.story-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-modal-icon {
+  color: #0b6bbf;
+}
+
+.story-modal-title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.story-modal-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  color: #0a0a0a;
+}
+
+.story-modal-divider {
+  height: 1px;
+  background: #e5e5e5;
+}
+
+.story-modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.story-control-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.story-control-label {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.story-control-select {
+  flex: 1;
+  max-width: 280px;
+  padding: 10px 14px;
+  border: 2px solid #1b2a6b;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.story-control-select:focus {
+  outline: none;
+  border-color: #0b6bbf;
+}
+
+.story-preview-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.story-preview-backdrop {
+  background: #e8edf2;
+  border-radius: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.story-preview-card-container {
+  display: flex;
+  justify-content: center;
+}
+
+.story-modal-footer {
+  display: flex;
+  gap: 12px;
+  padding: 20px 28px;
+  border-top: 1px solid #e5e5e5;
+  background: #fafafa;
+}
+
+.story-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  transition: all 0.2s;
+}
+
+.story-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.story-btn-share {
+  background: #0b6bbf;
+  color: #ffffff;
+}
+
+.story-btn-share:hover:not(:disabled) {
+  background: #095aa6;
+}
+
+.story-btn-download,
+.story-btn-copy {
+  background: #ffffff;
+  border: 2px solid #0a0a0a;
+  color: #0a0a0a;
+}
+
+.story-btn-download:hover:not(:disabled),
+.story-btn-copy:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+@media (max-width: 720px) {
+  .story-modal-backdrop {
+    padding: 12px;
+  }
+  .story-modal-body {
+    padding: 16px 20px;
+  }
+  .story-modal-footer {
+    padding: 16px 20px;
+    flex-direction: column;
+  }
+  .story-btn {
+    width: 100%;
+  }
+  .story-card {
+    width: 540px;
+    height: 960px;
+    padding: 20px;
+  }
+  .story-event-name {
+    font-size: 32px;
+  }
+  .story-group-title {
+    font-size: 20px;
+  }
+}

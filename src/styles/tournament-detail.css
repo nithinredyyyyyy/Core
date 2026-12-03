@@ -792,3 +792,37 @@
   text-transform: uppercase;
   letter-spacing: 1px;
 }
+
+/* ============================================================
+   Export Story button row
+   ============================================================ */
+
+.story-export-button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #eff0f2;
+}
+
+.story-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #0b6bbf;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.story-export-btn:hover {
+  background: #095aa6;
+}

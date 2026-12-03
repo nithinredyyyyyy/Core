@@ -125,7 +125,7 @@ describe("CORE ESPORTS navigation and workflows", () => {
     const cegcLink = cegcLinks.find(
       (el) => el.closest(".tournament-card") !== null,
     );
-    const card = cegcLink.closest(".tournament-card");
+    const card = cegcLink!.closest(".tournament-card");
     expect(card).not.toBeNull();
     await user.click(
       within(card as HTMLElement).getByRole("button", { name: "Add favorite" }),
