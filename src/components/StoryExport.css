@@ -555,3 +555,362 @@
     font-size: 20px;
   }
 }
+
+/* ============================================================
+   StandingsStoryCard4x5 - 4:5 layout (1080x1350)
+   ============================================================ */
+
+.story-card-4x5 {
+  width: 1080px;
+  height: 1350px;
+  background: #ffffff;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(246, 218, 218, 0.4) 0px,
+    rgba(246, 218, 218, 0.4) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  color: #0a0a0a;
+  font-family: "Montserrat", sans-serif;
+  padding: 32px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.story-card-header-4x5 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.story-event-logo-4x5 {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.story-card-title-block-4x5 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.story-pill-4x5 {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 2px solid #1b2a6b;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1b2a6b;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.story-event-name-4x5 {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 36px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin: 0;
+  line-height: 1;
+}
+
+.story-group-title-4x5 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 6px 0 3px 0;
+}
+
+.story-stage-label-4x5 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #1b2a6b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   Story table 4x5
+   ============================================================ */
+
+.story-table-wrap-4x5 {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.story-table-4x5 {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  letter-spacing: 0.5px;
+}
+
+.story-table-4x5 thead {
+  background: #000000;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+
+.story-table-4x5 th {
+  padding: 12px 8px;
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: none;
+}
+
+.story-table-4x5 th.col-rank { width: 40px; }
+.story-table-4x5 th.col-squad { text-align: left; padding-left: 12px; }
+.story-table-4x5 th.col-num { width: 60px; }
+.story-table-4x5 th.col-total { width: 72px; }
+.story-table-4x5 th.col-move { width: 56px; }
+
+.story-table-4x5 tbody tr {
+  height: 52px;
+  border-bottom: 2px solid #0b6bbf;
+}
+
+.story-table-4x5 tbody tr:last-child { border-bottom: none; }
+
+.story-table-4x5 td {
+  padding: 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.story-table-4x5 td.col-rank-cell {
+  font-weight: 800;
+  font-size: 16px;
+  color: #0a0a0a;
+  text-align: center;
+}
+
+.story-table-4x5 td.col-squad-cell { text-align: left; }
+
+.squad-row-4x5 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-team-logo-4x5 {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
+.story-initials-4x5 {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: #f0f1f3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.squad-tag-4x5 {
+  font-weight: 800;
+  font-size: 13px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+}
+
+.story-table-4x5 td.col-num-cell {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-table-4x5 td.col-total-cell {
+  font-weight: 800;
+  font-size: 14px;
+  color: #0a0a0a;
+}
+
+.story-table-4x5 td.col-move-cell { text-align: center; }
+
+.move-pill-4x5 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.move-pill-4x5.move-neutral {
+  background: #f0f1f3;
+  color: #6c6f77;
+}
+
+/* ============================================================
+   Status strips on left edge 4x5
+   ============================================================ */
+
+.story-table-4x5 td.col-rank-cell {
+  position: relative;
+}
+
+.story-table-4x5 td.col-rank-cell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  border-radius: 2px 0 0 2px;
+}
+
+.story-table-4x5 tbody tr:nth-child(-n+8) .col-rank-cell::before {
+  background-color: #8bc34a;
+}
+.story-table-4x5 tbody tr:nth-child(n+9):nth-child(-n+16) .col-rank-cell::before {
+  background-color: #ffb74d;
+}
+.story-table-4x5 tbody tr:nth-child(n+17) .col-rank-cell::before {
+  background-color: #ee2b3b;
+}
+
+/* ============================================================
+   Legend 4x5
+   ============================================================ */
+
+.story-legend-4x5 {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  padding-left: 8px;
+}
+
+.legend-item-4x5 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.legend-item-4x5::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 20px;
+  border-radius: 1px 0 0 1px;
+}
+
+/* ============================================================
+   Footer 4x5
+   ============================================================ */
+
+.story-card-footer-4x5 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #0a0a0a;
+}
+
+.story-core-logo-4x5 {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.story-follow-4x5 {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   Layout selector
+   ============================================================ */
+
+.story-layout-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.story-layout-selector {
+  display: flex;
+  gap: 8px;
+  border: 2px solid #1b2a6b;
+  border-radius: 10px;
+  padding: 4px;
+  background: #ffffff;
+}
+
+.story-layout-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #0a0a0a;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.story-layout-btn:hover {
+  background: #f5f5f5;
+}
+
+.story-layout-active {
+  background: #0b6bbf;
+  color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .story-card-4x5 {
+    width: 540px;
+    height: 675px;
+    padding: 16px;
+  }
+  .story-event-name-4x5 { font-size: 24px; }
+  .story-group-title-4x5 { font-size: 16px; }
+}

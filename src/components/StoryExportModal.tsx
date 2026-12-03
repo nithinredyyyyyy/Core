@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
-import { Download, Send, X } from "lucide-react";
+import { Download, Layout, Send, X } from "lucide-react";
 import { StandingsStoryCard } from "./StandingsStoryCard";
+import { StandingsStoryCard4x5 } from "./StandingsStoryCard4x5";
 
 type Standing = {
   rank: number;
@@ -22,6 +23,8 @@ type Props = {
   logoUrl?: string;
 };
 
+type LayoutType = "9:16" | "4:5";
+
 export function StoryExportModal({
   isOpen,
   onClose,
@@ -31,11 +34,14 @@ export function StoryExportModal({
   logoUrl,
 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [layout, setLayout] = useState<LayoutType>("9:16");
   const [isExporting, setIsExporting] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied">("idle");
-  const cardRef = useRef<HTMLDivElement>(null);
+  const card916Ref = useRef<HTMLDivElement>(null);
+  const card4x5Ref = useRef<HTMLDivElement>(null);
 
   const latestIndex = stages.length - 1;
+  const cardRef = layout === "9:16" ? card916Ref : card4x5Ref;
 
   const handleEsc = useCallback((e: KeyboardEvent) => {
     if (e.key === "Escape") onClose();
@@ -55,6 +61,63 @@ export function StoryExportModal({
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) onClose();
   };
+
+  const handleExport = async (type: "share" | "download" | "copy") => {
+    if (!cardRef.current || isExporting) return;
+    setIsExporting(true);
+
+    try {
+      const width = layout === "9:16" ? 1080 : 1080;
+      const height = layout === "9:16" ? 1920 : 1350;
+      const dataUrl = await toPng(cardRef.current, {
+        quality: 1,
+        pixelRatio: 2,
+        cacheBust: true,
+        width,
+        height,
+      });
+
+      if (type === "copy") {
+        const blob = await (await fetch(dataUrl)).blob();
+        await navigator.clipboard.write([
+          new ClipboardItem({ [blob.type]: blob }),
+        ]);
+        setCopyStatus("copied");
+        setTimeout(() => setCopyStatus("idle"), 2000);
+      } else if (type === "download") {
+        const link = document.createElement("a");
+        const safeName = tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase();
+        const layoutTag = layout === "9:16" ? "story" : "post";
+        link.download = `core-esports-${safeName}-${layoutTag}.png`;
+        link.href = dataUrl;
+        link.click();
+      } else if (type === "share") {
+        const blob = await (await fetch(dataUrl)).blob();
+        const file = new File([blob], `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`, { type: blob.type });
+        if (navigator.share) {
+          await navigator.share({
+            title: `${tournamentName} – Standings`,
+            text: `Check out the ${tournamentName} standings story.`,
+            files: [file],
+          });
+        } else {
+          const link = document.createElement("a");
+          link.download = `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`;
+          link.href = dataUrl;
+          link.click();
+        }
+      }
+    } catch (err) {
+      console.error("Export failed:", err);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  if (!isOpen) return null;
+
+  const currentStage = stages[selectedIndex];
+  const prevStage = selectedIndex > 0 ? stages[selectedIndex - 1] : undefined;
 
   if (stages.length === 0) {
     return (
@@ -100,58 +163,6 @@ export function StoryExportModal({
     );
   }
 
-  const currentStage = stages[selectedIndex];
-  const prevStage = selectedIndex > 0 ? stages[selectedIndex - 1] : undefined;
-
-  const handleExport = async (type: "share" | "download" | "copy") => {
-    if (!cardRef.current || isExporting) return;
-    setIsExporting(true);
-
-    try {
-      const dataUrl = await toPng(cardRef.current, {
-        quality: 1,
-        pixelRatio: 2,
-        cacheBust: true,
-      });
-
-      if (type === "copy") {
-        const blob = await (await fetch(dataUrl)).blob();
-        await navigator.clipboard.write([
-          new ClipboardItem({ [blob.type]: blob }),
-        ]);
-        setCopyStatus("copied");
-        setTimeout(() => setCopyStatus("idle"), 2000);
-      } else if (type === "download") {
-        const link = document.createElement("a");
-        const safeName = tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase();
-        link.download = `core-esports-${safeName}-standings.png`;
-        link.href = dataUrl;
-        link.click();
-      } else if (type === "share") {
-        const blob = await (await fetch(dataUrl)).blob();
-        const file = new File([blob], `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`, { type: blob.type });
-        if (navigator.share) {
-          await navigator.share({
-            title: `${tournamentName} – Standings`,
-            text: `Check out the ${tournamentName} standings story.`,
-            files: [file],
-          });
-        } else {
-          const link = document.createElement("a");
-          link.download = `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`;
-          link.href = dataUrl;
-          link.click();
-        }
-      }
-    } catch (err) {
-      console.error("Export failed:", err);
-    } finally {
-      setIsExporting(false);
-    }
-  };
-
-  if (!isOpen) return null;
-
   return (
     <div
       className="story-modal-backdrop"
@@ -163,7 +174,7 @@ export function StoryExportModal({
       <div className="story-modal">
         <div className="story-modal-header">
           <div className="story-modal-title-row">
-            <Send size={20} className="story-modal-icon" />
+            <Layout size={20} className="story-modal-icon" />
             <h2 className="story-modal-title">Story export</h2>
           </div>
           <button
@@ -192,22 +203,58 @@ export function StoryExportModal({
             </select>
           </div>
 
+          <div className="story-control-row story-layout-row">
+            <label className="story-control-label">Layout</label>
+            <div className="story-layout-selector">
+              <button
+                className={`story-layout-btn ${layout === "9:16" ? "story-layout-active" : ""}`}
+                onClick={() => setLayout("9:16")}
+                title="9:16 Story"
+              >
+                9:16
+              </button>
+              <button
+                className={`story-layout-btn ${layout === "4:5" ? "story-layout-active" : ""}`}
+                onClick={() => setLayout("4:5")}
+                title="4:5 Post"
+              >
+                4:5
+              </button>
+            </div>
+          </div>
+
           <div className="story-preview-wrap">
             <div className="story-preview-backdrop">
               <div className="story-preview-card-container">
-                <StandingsStoryCard
-                  ref={cardRef}
-                  standings={currentStage.standings}
-                  tournamentName={tournamentName}
-                  groupTitle={currentStage.label}
-                  stageLabel={
-                    selectedIndex === latestIndex
-                      ? "Final standings"
-                      : `Match ${selectedIndex + 1}`
-                  }
-                  logoUrl={logoUrl}
-                  previousStandings={prevStage?.standings}
-                />
+                {layout === "9:16" ? (
+                  <StandingsStoryCard
+                    ref={card916Ref}
+                    standings={currentStage.standings}
+                    tournamentName={tournamentName}
+                    groupTitle={currentStage.label}
+                    stageLabel={
+                      selectedIndex === latestIndex
+                        ? "Final standings"
+                        : `Match ${selectedIndex + 1}`
+                    }
+                    logoUrl={logoUrl}
+                    previousStandings={prevStage?.standings}
+                  />
+                ) : (
+                  <StandingsStoryCard4x5
+                    ref={card4x5Ref}
+                    standings={currentStage.standings}
+                    tournamentName={tournamentName}
+                    groupTitle={currentStage.label}
+                    stageLabel={
+                      selectedIndex === latestIndex
+                        ? "Final standings"
+                        : `Match ${selectedIndex + 1}`
+                    }
+                    logoUrl={logoUrl}
+                    previousStandings={prevStage?.standings}
+                  />
+                )}
               </div>
             </div>
           </div>

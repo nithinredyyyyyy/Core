@@ -2273,13 +2273,17 @@ function copyInstagramStory(
     .filter(Boolean)
     .join("\n");
 
-  if (navigator.share) {
-    navigator.share({
-      title: `${item.name} – Standings`,
-      text: storyText,
-      url: window.location.href,
-    });
-  } else {
+  try {
+    if (navigator.share) {
+      navigator.share({
+        title: `${item.name} – Standings`,
+        text: storyText,
+        url: window.location.href,
+      }).catch(() => navigator.clipboard.writeText(storyText));
+    } else {
+      navigator.clipboard.writeText(storyText);
+    }
+  } catch {
     navigator.clipboard.writeText(storyText);
   }
 }
