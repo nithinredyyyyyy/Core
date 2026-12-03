@@ -2036,7 +2036,7 @@ function TournamentStageResults({
   const view = stage.views[viewIndex] ?? stage.views[0];
   return (
     <div
-      className="detail-main wiki-section stage-results-section"
+      className="wiki-section stage-results-section"
       id="stage-results"
     >
       <h2 className="wiki-heading">Stage results</h2>
