@@ -2035,7 +2035,7 @@ function TournamentStageResults({
   const stage = stages[stageIndex];
   const view = stage.views[viewIndex] ?? stage.views[0];
   return (
-    <Card
+    <div
       className="detail-main wiki-section stage-results-section"
       id="stage-results"
     >
@@ -2087,7 +2087,7 @@ function TournamentStageResults({
         rows={view.rows}
         note={view.note}
       />
-    </Card>
+    </div>
   );
 }
 
