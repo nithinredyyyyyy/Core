@@ -613,6 +613,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
+  table-layout: fixed;
   font-family: "Montserrat", sans-serif;
   font-weight: 700;
   font-size: 13px;
@@ -654,6 +655,15 @@
 
 .broadcast-table th.team-col {
   text-align: left;
+  max-width: 220px;
+}
+
+.broadcast-table td.team-cell {
+  text-align: left;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .broadcast-table th.num-col {
@@ -693,10 +703,6 @@
 
 .broadcast-table td.logo-cell {
   text-align: center;
-}
-
-.broadcast-table td.team-cell {
-  text-align: left;
 }
 
 .broadcast-table td.team-cell .team-display {

@@ -2687,15 +2687,6 @@ function BroadcastStandings({
                   </td>
                   <td className="team-cell">
                     <div className="team-display">
-                      {logoUrl ? (
-                        <img
-                          src={logoUrl}
-                          alt={row.name}
-                          className="team-logo-sm"
-                          loading="lazy"
-                          style={{ marginRight: 8 }}
-                        />
-                      ) : null}
                       <span className="team-name">{row.name.toUpperCase()}</span>
                     </div>
                   </td>
