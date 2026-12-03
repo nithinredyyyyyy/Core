@@ -246,10 +246,10 @@ describe("mock data integrity", () => {
   it("keeps the verified CEGC snapshot timestamp and standings data explicit", () => {
     const cegc = tournaments.find((item) => item.id === "cegc-2026");
     expect(cegc?.asOf).toContain("Nov 30, 2026");
-    expect(cegc?.matches).toBe(240);
+    expect(cegc?.matches).toBe(130);
     expect(cegc?.dataNotes).toContain("esportsamaze.com");
     expect(cegc?.dataNotes).toContain("All 8 stages completed");
-    expect(cegc?.status).toBe("Live now");
+    expect(cegc?.status).toBe("Completed");
     expect(cegc?.tier).toBe("B-Tier");
     expect(cegc?.stages).toBe(8);
   });
