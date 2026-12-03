@@ -801,8 +801,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  padding: 12px 16px;
-  background: #fff;
+  padding: 10px 16px 10px 0;
   border-bottom: 1px solid #eff0f2;
 }
 
@@ -825,6 +824,16 @@
 
 .story-export-btn:hover {
   background: #095aa6;
+}
+
+/* ============================================================
+   Stage results section (now inside Results block as div)
+   ============================================================ */
+
+.stage-results-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #eff0f2;
 }
 
 /* ============================================================
