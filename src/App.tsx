@@ -3255,16 +3255,14 @@ function TournamentDetail({
                 </p>
               )}
           <TournamentStageResults stages={stageResults} />
-          {stageResults.length > 0 && (
-            <div className="story-export-button-row">
-              <button
-                className="button button-secondary story-export-btn"
-                onClick={() => setStoryExportOpen(true)}
-              >
-                <Share size={16} /> Export Story
-              </button>
-            </div>
-          )}
+          <div className="story-export-button-row">
+            <button
+              className="button button-secondary story-export-btn"
+              onClick={() => setStoryExportOpen(true)}
+            >
+              <Share size={16} /> Export Story
+            </button>
+          </div>
           {item.id === "pmgc-2026" && (
             <BroadcastStandings
               title="GROUP STAGE"
@@ -3326,41 +3324,39 @@ function TournamentDetail({
               />
             </Card>
           )}
-          {standings.length > 0 && (
-            <Card className="detail-main wiki-section" id="results-share">
-              <h2 className="wiki-heading">Share Results</h2>
-              <div className="share-card">
-                <div className="share-actions">
-                  <button
-                    className="button button-secondary share-instagram"
-                    onClick={() => {
-                      copyInstagramPost(item, standings);
-                      setCopiedInstagram(true);
-                      setTimeout(() => setCopiedInstagram(false), 2000);
-                    }}
-                  >
-                    <Share2 size={16} />
-                    {copiedInstagram ? "Copied!" : "Share as Instagram post"}
-                  </button>
-                  <button
-                    className="button button-secondary share-story"
-                    onClick={() => {
-                      copyInstagramStory(item, standings);
-                      setCopiedStory(true);
-                      setTimeout(() => setCopiedStory(false), 2000);
-                    }}
-                  >
-                    <Send size={16} />
-                    {copiedStory ? "Story Shared!" : "Share to Story"}
-                  </button>
-                </div>
-                  <p className="share-hint">
-                    Copy results as an Instagram post caption or share directly
-                    to your story.
-                  </p>
-                </div>
-            </Card>
-          )}
+          <Card className="detail-main wiki-section" id="results-share">
+            <h2 className="wiki-heading">Share Results</h2>
+            <div className="share-card">
+              <div className="share-actions">
+                <button
+                  className="button button-secondary share-instagram"
+                  onClick={() => {
+                    copyInstagramPost(item, standings);
+                    setCopiedInstagram(true);
+                    setTimeout(() => setCopiedInstagram(false), 2000);
+                  }}
+                >
+                  <Share2 size={16} />
+                  {copiedInstagram ? "Copied!" : "Share as Instagram post"}
+                </button>
+                <button
+                  className="button button-secondary share-story"
+                  onClick={() => {
+                    copyInstagramStory(item, standings);
+                    setCopiedStory(true);
+                    setTimeout(() => setCopiedStory(false), 2000);
+                  }}
+                >
+                  <Send size={16} />
+                  {copiedStory ? "Story Shared!" : "Share to Story"}
+                </button>
+              </div>
+              <p className="share-hint">
+                Copy results as an Instagram post caption or share directly
+                to your story.
+              </p>
+            </div>
+          </Card>
           <TournamentMatchResultsSection
             matches={matchResults}
             coverage={matchCoverage}

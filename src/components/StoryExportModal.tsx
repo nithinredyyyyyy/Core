@@ -56,6 +56,50 @@ export function StoryExportModal({
     if (e.target === e.currentTarget) onClose();
   };
 
+  if (stages.length === 0) {
+    return (
+      <div
+        className="story-modal-backdrop"
+        onClick={handleBackdropClick}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Story export"
+      >
+        <div className="story-modal">
+          <div className="story-modal-header">
+            <div className="story-modal-title-row">
+              <Send size={20} className="story-modal-icon" />
+              <h2 className="story-modal-title">Story export</h2>
+            </div>
+            <button
+              className="story-modal-close"
+              onClick={onClose}
+              aria-label="Close"
+            >
+              <X size={20} />
+            </button>
+          </div>
+          <div className="story-modal-divider"></div>
+          <div className="story-modal-body">
+            <div className="story-empty-state">
+              <p>No stage standings data available for this tournament.</p>
+              <p>Story export will be available once match results are published.</p>
+            </div>
+          </div>
+          <div className="story-modal-footer">
+            <button
+              className="story-btn story-btn-share"
+              onClick={onClose}
+              disabled
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const currentStage = stages[selectedIndex];
   const prevStage = selectedIndex > 0 ? stages[selectedIndex - 1] : undefined;
 

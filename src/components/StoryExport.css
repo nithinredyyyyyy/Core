@@ -327,6 +327,27 @@
 }
 
 /* ============================================================
+   Empty state
+   ============================================================ */
+
+.story-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.story-empty-state p {
+  margin: 8px 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #0a0a0a;
+}
+
+/* ============================================================
    StoryExportModal
    ============================================================ */
 
