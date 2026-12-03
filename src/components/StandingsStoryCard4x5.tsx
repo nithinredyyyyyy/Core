@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { teams } from "../data";
 
 type Standing = {
@@ -30,30 +30,32 @@ export const StandingsStoryCard4x5 = forwardRef<HTMLDivElement, Props>(
     previousStandings,
   }, ref) {
     const [imagesLoaded, setImagesLoaded] = useState(false);
-    const imgRefs = useRef<HTMLImageElement[]>([]);
 
-    useEffect(() => {
-      const refObj = ref as React.RefObject<HTMLDivElement> | null;
-      const imgs = (refObj?.current?.querySelectorAll("img") ?? []) as Element[];
-      let loadedCount = 0;
-      const total = imgs.length;
-      if (total === 0) {
-        setImagesLoaded(true);
-        return;
+  useEffect(() => {
+    const refObj = ref as React.RefObject<HTMLDivElement> | null;
+    const imgs = (refObj?.current?.querySelectorAll("img") ?? []) as Element[];
+    let loadedCount = 0;
+    const total = imgs.length;
+    if (total === 0) {
+      setImagesLoaded(true);
+      return;
+    }
+    const onLoad = () => {
+      loadedCount++;
+      if (loadedCount >= total) setImagesLoaded(true);
+    };
+    imgs.forEach((img) => {
+      if ((img as HTMLImageElement).complete) onLoad();
+      else {
+        img.addEventListener("load", onLoad);
+        img.addEventListener("error", onLoad);
       }
-      const onLoad = () => {
-        loadedCount++;
-        if (loadedCount >= total) setImagesLoaded(true);
-      };
-      imgs.forEach((img) => {
-        if ((img as HTMLImageElement).complete) onLoad();
-        else img.addEventListener("load", onLoad);
-        imgRefs.current.push(img as HTMLImageElement);
-      });
-      return () => {
-        imgs.forEach((img) => (img as HTMLImageElement).removeEventListener("load", onLoad));
-      };
-    }, [standings, ref]);
+    });
+    return () => {
+      imgs.forEach((img) => (img as HTMLImageElement).removeEventListener("load", onLoad));
+      imgs.forEach((img) => (img as HTMLImageElement).removeEventListener("error", onLoad));
+    };
+  }, [standings, ref]);
 
     const teamLogoMap = new Map<string, string | undefined>();
     teams.forEach((t) => {

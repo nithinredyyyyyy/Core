@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { teams } from "../data";
 
 type Standing = {
@@ -30,7 +30,6 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
     previousStandings,
   }, ref) {
     const [imagesLoaded, setImagesLoaded] = useState(false);
-  const imgRefs = useRef<HTMLImageElement[]>([]);
 
   useEffect(() => {
     const refObj = ref as React.RefObject<HTMLDivElement> | null;
@@ -47,11 +46,14 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
     };
     imgs.forEach((img) => {
       if ((img as HTMLImageElement).complete) onLoad();
-      else img.addEventListener("load", onLoad);
-      imgRefs.current.push(img as HTMLImageElement);
+      else {
+        img.addEventListener("load", onLoad);
+        img.addEventListener("error", onLoad);
+      }
     });
     return () => {
       imgs.forEach((img) => (img as HTMLImageElement).removeEventListener("load", onLoad));
+      imgs.forEach((img) => (img as HTMLImageElement).removeEventListener("error", onLoad));
     };
   }, [standings, ref]);
 
