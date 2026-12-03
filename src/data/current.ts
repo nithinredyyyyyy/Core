@@ -137,24 +137,35 @@ export type CurrentTeam = {
   logoUrl?: string;
 };
 
-export const currentTeams: CurrentTeam[] = [...source.teams]
-  .sort((left, right) => number(right.total_points) - number(left.total_points))
-  .map((row, index) => {
+const teamId = (row: Row) => {
+  const id = text(row.id);
+  if (id) return id;
+  return `seed-${text(row.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+};
+
+export const currentTeams: CurrentTeam[] = (() => {
+  const byId = new Map<string, CurrentTeam>();
+  for (const row of [...source.teams].sort(
+    (left, right) => number(right.total_points) - number(left.total_points),
+  )) {
     const name = text(row.name, "Unknown team");
-    return {
-      id: text(row.id),
+    const item: CurrentTeam = {
+      id: teamId(row),
       name,
       game: text(row.game, "BGMI"),
       region: text(row.region, "India"),
       points: number(row.total_points),
-      rank: index + 1,
+      rank: 0,
       trend: "—",
       initials: mark(name).slice(0, 3),
       accent: "rose",
       highlights: [],
       logoUrl: text(row.logo_url) || undefined,
     };
-  });
+    if (!byId.has(item.id)) byId.set(item.id, item);
+  }
+  return [...byId.values()].map((item, index) => ({ ...item, rank: index + 1 }));
+})();
 
 const playerLogoMap: Record<string, string> = {
   "3more": "/images/players/3More.png",
