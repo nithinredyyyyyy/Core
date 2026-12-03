@@ -48,8 +48,6 @@ import {
   Medal,
   Shield,
   Share,
-  Share2,
-  Send,
 } from "lucide-react";
 import {
   articles,
@@ -2215,79 +2213,6 @@ function TournamentMatchResultsSection({
   );
 }
 
-function copyInstagramPost(
-  item: { name: string; prize: string; date: string; winner?: string; runnerUp?: string },
-  standings: { name: string; points?: number; rank: number }[],
-) {
-  const top3 = standings.slice(0, 3);
-  const podium = top3
-    .map((s, i) => {
-      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
-      return `${medal} #${s.rank} ${s.name}${s.points ? ` · ${s.points} pts` : ""}`;
-    })
-    .join("\n");
-
-  const caption = [
-    `🏆 ${item.name}`,
-    `📅 ${item.date}`,
-    `💰 Prize Pool: ${item.prize}`,
-    "",
-    "📊 Final Standings:",
-    podium,
-    "",
-    item.winner ? `🏆 Champion: ${item.winner}` : "",
-    item.runnerUp ? `🥈 Runner-up: ${item.runnerUp}` : "",
-    "",
-    "#Esports #BGMI #PUBGMobile #Gaming #COREEsports #TournamentResults",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  navigator.clipboard.writeText(caption).then(() => {
-    // Button text is handled by the component via state; keep simple here
-  });
-}
-
-function copyInstagramStory(
-  item: { name: string; prize: string; date: string; winner?: string },
-  standings: { name: string; points?: number; rank: number }[],
-) {
-  const top3 = standings.slice(0, 3);
-  const podium = top3
-    .map((s, i) => {
-      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
-      return `${medal} #${s.rank} ${s.name}${s.points ? ` · ${s.points}` : ""}`;
-    })
-    .join("  ");
-
-  const storyText = [
-    `🏆 ${item.name}`,
-    `📅 ${item.date}`,
-    "",
-    podium,
-    "",
-    item.winner ? `Champion: ${item.winner}` : "",
-    "",
-    "#Esports #BGMI #PUBGMobile #COREEsports",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  try {
-    if (navigator.share) {
-      navigator.share({
-        title: `${item.name} – Standings`,
-        text: storyText,
-        url: window.location.href,
-      }).catch(() => navigator.clipboard.writeText(storyText));
-    } else {
-      navigator.clipboard.writeText(storyText);
-    }
-  } catch {
-    navigator.clipboard.writeText(storyText);
-  }
-}
-
 function formatTournamentDateRange(start: string, end?: string): string {
   const format = (value: string, includeYear: boolean) => {
     const date = new Date(`${value}T00:00:00Z`);
@@ -2734,8 +2659,6 @@ function TournamentDetail({
   favorites: string[];
   toggleFavorite: (id: string) => void;
 }) {
-  const [copiedInstagram, setCopiedInstagram] = useState(false);
-  const [copiedStory, setCopiedStory] = useState(false);
   const [storyExportOpen, setStoryExportOpen] = useState(false);
   void storyExportOpen;
   const { id = "" } = useParams();
@@ -3328,39 +3251,6 @@ function TournamentDetail({
               />
             </Card>
           )}
-          <Card className="detail-main wiki-section" id="results-share">
-            <h2 className="wiki-heading">Share Results</h2>
-            <div className="share-card">
-              <div className="share-actions">
-                <button
-                  className="button button-secondary share-instagram"
-                  onClick={() => {
-                    copyInstagramPost(item, standings);
-                    setCopiedInstagram(true);
-                    setTimeout(() => setCopiedInstagram(false), 2000);
-                  }}
-                >
-                  <Share2 size={16} />
-                  {copiedInstagram ? "Copied!" : "Share as Instagram post"}
-                </button>
-                <button
-                  className="button button-secondary share-story"
-                  onClick={() => {
-                    copyInstagramStory(item, standings);
-                    setCopiedStory(true);
-                    setTimeout(() => setCopiedStory(false), 2000);
-                  }}
-                >
-                  <Send size={16} />
-                  {copiedStory ? "Story Shared!" : "Share to Story"}
-                </button>
-              </div>
-              <p className="share-hint">
-                Copy results as an Instagram post caption or share directly
-                to your story.
-              </p>
-            </div>
-          </Card>
           <TournamentMatchResultsSection
             matches={matchResults}
             coverage={matchCoverage}
