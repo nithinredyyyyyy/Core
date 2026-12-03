@@ -109,7 +109,7 @@ export type TournamentMatchRecord = {
 export type TournamentScoringRules = {
   eliminationPointsPerFinish: number;
   placementPointsByRank: Record<string, number>;
-  tieBreakers?: ("wins" | "placementPoints" | "eliminations")[];
+  tieBreakers?: ("wins" | "placementPoints" | "eliminations" | "lastMatchHeadToHead")[];
   notes?: string;
 };
 

@@ -4247,6 +4247,36 @@ mergeBySeedId(currentTournamentPrizes, tournamentPrizes);
 mergeBySeedId(currentTournamentStandings, tournamentStandings);
 mergeBySeedId(currentTournamentStageStandings, tournamentStageStandings);
 
+// PMGC 2026 scoring rules (hardcoded; not in current-seed.json)
+tournamentScoringRules["pmgc-2026"] = {
+  eliminationPointsPerFinish: 1,
+  placementPointsByRank: {
+    "1": 10,
+    "2": 6,
+    "3": 5,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 1,
+    "8": 1,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+  },
+  tieBreakers: [
+    "wins",
+    "placementPoints",
+    "eliminations",
+    "lastMatchHeadToHead",
+  ],
+  notes: "Placement: 1st 10, 2nd 6, 3rd 5, 4th 4, 5th 3, 6th 2, 7th-8th 1, 9th-16th 0. 1 point per elimination. Tiebreakers: total WWCDs > total placement points > total elimination points > last match rank head-to-head.",
+};
+
 // Curated tournament updates are imported from JSON so reviewed additions do
 // not need to be appended to the legacy catalogue. Runtime details are keyed
 // by stable tournament ID and optional sections leave existing data intact.

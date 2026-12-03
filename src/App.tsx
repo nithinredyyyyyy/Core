@@ -894,6 +894,8 @@ function PointsPage() {
   const [results, setResults] = useState<PointsResult[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
 
+  const rules = tournamentScoringRules[tournamentId];
+
   const loadSample = () => {
     setSource(
       teams
@@ -907,22 +909,22 @@ function PointsPage() {
 
   const calculate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const placementPointsPerRank = Number(placementValue);
-    const eliminationPointsPerFinish = Number(eliminationValue);
+    const placementPointsByRank = rules?.placementPointsByRank;
+    const elimValue = rules?.eliminationPointsPerFinish ?? Number(eliminationValue);
     const nextErrors: string[] = [];
     const nextResults: PointsResult[] = [];
     const seenTeams = new Set<string>();
 
-    if (
-      !Number.isFinite(placementPointsPerRank) ||
-      placementPointsPerRank < 0
-    ) {
-      nextErrors.push("Placement points must be a zero or positive number.");
+    if (!rules) {
+      if (
+        !Number.isFinite(Number(placementValue)) ||
+        Number(placementValue) < 0
+      ) {
+        nextErrors.push("Placement points must be a zero or positive number.");
+      }
     }
-    if (
-      !Number.isFinite(eliminationPointsPerFinish) ||
-      eliminationPointsPerFinish < 0
-    ) {
+
+    if (!Number.isFinite(elimValue) || elimValue < 0) {
       nextErrors.push("Elimination points must be a zero or positive number.");
     }
 
@@ -952,9 +954,10 @@ function PointsPage() {
         return;
       }
       seenTeams.add(key);
-      const placementPoints =
-        Math.max(0, 11 - placement) * placementPointsPerRank;
-      const eliminationPoints = eliminations * eliminationPointsPerFinish;
+      const placementPoints = placementPointsByRank
+        ? Number(placementPointsByRank[String(placement)] ?? 0)
+        : Math.max(0, 11 - placement) * Number(placementValue);
+      const eliminationPoints = eliminations * elimValue;
       nextResults.push({
         team,
         placement,
@@ -1036,6 +1039,16 @@ function PointsPage() {
                 />
               </label>
             </div>
+            {tournamentScoringRules[tournamentId] && (
+              <div className="points-scoring-info">
+                <h4>Scoring rules for {tournaments.find((t) => t.id === tournamentId)?.name}</h4>
+                <div className="points-scoring-grid">
+                  <span>Placement: {groupPlacementPoints(tournamentScoringRules[tournamentId].placementPointsByRank).map(g => `${g.label} → ${g.points} pts`).join(", ")}</span>
+                  <span>Elimination: {tournamentScoringRules[tournamentId].eliminationPointsPerFinish} pts/finish</span>
+                  <span>Tiebreakers: {tournamentScoringRules[tournamentId].tieBreakers?.map(formatTiebreaker).join(" > ") ?? "—"}</span>
+                </div>
+              </div>
+            )}
             <label className="points-source-label" htmlFor="points-source">
               Match rows
               <span>One row per team: Team,Placement,Eliminations</span>
@@ -2213,6 +2226,72 @@ function TournamentMatchResultsSection({
   );
 }
 
+function formatTiebreaker(tb: string): string {
+  switch (tb) {
+    case "wins":
+      return "Total WWCD count";
+    case "placementPoints":
+      return "Total placement points";
+    case "eliminations":
+      return "Total elimination points";
+    case "lastMatchHeadToHead":
+      return "Last match rank head-to-head";
+    default:
+      return tb;
+  }
+}
+
+function groupPlacementPoints(
+  placementPointsByRank: Record<string, number>,
+): Array<{ label: string; points: number }> {
+  const entries = Object.entries(placementPointsByRank).map(([rank, points]) => ({
+    rank: Number(rank),
+    points,
+  }));
+  entries.sort((a, b) => a.rank - b.rank);
+
+  const groups: Array<{ label: string; points: number }> = [];
+  let currentGroup: { start: number; end: number; points: number } | null =
+    null;
+
+  for (const entry of entries) {
+    if (
+      currentGroup &&
+      currentGroup.points === entry.points &&
+      currentGroup.end + 1 === entry.rank
+    ) {
+      currentGroup.end = entry.rank;
+    } else {
+      if (currentGroup) {
+        groups.push({
+          label:
+            currentGroup.start === currentGroup.end
+              ? `${ordinal(currentGroup.start)}`
+              : `${ordinal(currentGroup.start)}–${ordinal(currentGroup.end)}`,
+          points: currentGroup.points,
+        });
+      }
+      currentGroup = { start: entry.rank, end: entry.rank, points: entry.points };
+    }
+  }
+  if (currentGroup) {
+    groups.push({
+      label:
+        currentGroup.start === currentGroup.end
+          ? `${ordinal(currentGroup.start)}`
+          : `${ordinal(currentGroup.start)}–${ordinal(currentGroup.end)}`,
+      points: currentGroup.points,
+    });
+  }
+  return groups;
+}
+
+function ordinal(n: number): string {
+  const suffixes = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0]);
+}
+
 function formatTournamentDateRange(start: string, end?: string): string {
   const format = (value: string, includeYear: boolean) => {
     const date = new Date(`${value}T00:00:00Z`);
@@ -3032,12 +3111,12 @@ function TournamentDetail({
                 </summary>
                 <div className="format-scoring-list">
                   {tournamentScoringRules[item.id]?.placementPointsByRank &&
-                    Object.entries(
+                    groupPlacementPoints(
                       tournamentScoringRules[item.id].placementPointsByRank,
-                    ).map(([rank, points]) => (
-                      <div className="format-scoring-row" key={`placement-${rank}`}>
-                        <span>Placement {rank}</span>
-                        <span>{points} pts</span>
+                    ).map((group) => (
+                      <div className="format-scoring-row" key={group.label}>
+                        <span>Placement {group.label}</span>
+                        <span>{group.points} pts</span>
                       </div>
                     ))}
                   {tournamentScoringRules[item.id]?.eliminationPointsPerFinish !==
@@ -3049,12 +3128,19 @@ function TournamentDetail({
                       </span>
                     </div>
                   )}
-                  {tournamentScoringRules[item.id]?.tieBreakers && (
-                    <div className="format-scoring-row">
-                      <span>Tie-breakers</span>
-                      <span>{tournamentScoringRules[item.id].tieBreakers}</span>
-                    </div>
-                  )}
+                  <div className="format-scoring-row">
+                    <span>Tie-breakers</span>
+                    <span>
+                      {tournamentScoringRules[item.id]?.tieBreakers?.map(
+                        (tb, i) => (
+                          <span key={tb}>
+                            {i + 1}. {formatTiebreaker(tb)}
+                            {i < (tournamentScoringRules[item.id]?.tieBreakers?.length ?? 0) - 1 ? " · " : ""}
+                          </span>
+                        ),
+                      )}
+                    </span>
+                  </div>
                   {tournamentScoringRules[item.id]?.notes && (
                     <div className="format-scoring-row">
                       <span>Notes</span>

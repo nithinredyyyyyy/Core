@@ -355,6 +355,8 @@ const parseScoringRules = (rulesText: string): TournamentScoringRules => {
       tieBreakers.push("wins");
     if (tbText.includes("placement")) tieBreakers.push("placementPoints");
     if (tbText.includes("elimination")) tieBreakers.push("eliminations");
+    if (tbText.includes("head-to-head") || tbText.includes("head to head") || tbText.includes("last match"))
+      tieBreakers.push("lastMatchHeadToHead");
     if (tieBreakers.length === 0)
       tieBreakers = ["wins", "placementPoints", "eliminations"];
   }
