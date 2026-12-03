@@ -3267,15 +3267,8 @@ function TournamentDetail({
                   Participant names are not published yet.
                 </p>
               )}
-          <TournamentStageResults stages={stageResults} />
-          <div className="story-export-button-row">
-            <button
-              className="button button-secondary story-export-btn"
-              onClick={() => setStoryExportOpen(true)}
-            >
-              <Share size={16} /> Export Story
-            </button>
-          </div>
+          </Card>
+          )}
           {item.id === "pmgc-2026" && (
             <BroadcastStandings
               title="GROUP STAGE"
@@ -3283,30 +3276,6 @@ function TournamentDetail({
               dateLabel="Nov 23 – Dec 13, 2026 · Istanbul, Turkey"
               rows={tournamentStandings[item.id] ?? []}
             />
-          )}
-          {playerStats.length > 0 && (
-            <Card className="detail-main wiki-section" id="statistics">
-              <h2 className="wiki-heading">Statistics</h2>
-              <div className="stat-players-card">
-                <h3 className="wiki-subheading">Player statistics</h3>
-                <div className="stat-player-list">
-                  {playerStats.map((stat) => (
-                    <div className="stat-player-row" key={`${stat.playerName}-${stat.teamName}`}>
-                      <span>
-                        <b>{stat.playerName}</b>
-                        <small>{stat.teamName}</small>
-                      </span>
-                      <span>
-                        {stat.finishes} finishes · {stat.matches} matches
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Card>
-          )}
-
-            </Card>
           )}
           {(standings.length > 0) && (
             <Card className="detail-main wiki-section" id="results">
@@ -3316,6 +3285,35 @@ function TournamentDetail({
                   {item.asOf}. Match totals and team points reflect the latest
                   available stage snapshot; this page is not a live feed.
                 </p>
+              )}
+              <div className="story-export-button-row">
+                <button
+                  className="button button-secondary story-export-btn"
+                  onClick={() => setStoryExportOpen(true)}
+                >
+                  <Share size={16} /> Export Story
+                </button>
+              </div>
+              {stageResults.length > 0 && (
+                <TournamentStageResults stages={stageResults} />
+              )}
+              {playerStats.length > 0 && (
+                <div className="results-statistics">
+                  <h3 className="wiki-subheading">Player statistics</h3>
+                  <div className="stat-player-list">
+                    {playerStats.map((stat) => (
+                      <div className="stat-player-row" key={`${stat.playerName}-${stat.teamName}`}>
+                        <span>
+                          <b>{stat.playerName}</b>
+                          <small>{stat.teamName}</small>
+                        </span>
+                        <span>
+                          {stat.finishes} finishes · {stat.matches} matches
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
               <ResultSubsection
                 title={
@@ -3402,12 +3400,6 @@ function TournamentDetail({
             <a href="#prize-pool">Prize pool</a>
             {(participants.length > 0 || Boolean(item.confirmedTeams)) && (
               <a href="#participants">Participants</a>
-            )}
-            {stageResults.length > 0 && (
-              <a href="#stage-results">Stage results</a>
-            )}
-            {playerStats.length > 0 && (
-              <a href="#statistics">Statistics</a>
             )}
             {(standings.length > 0) && (
               <a href="#results">Results</a>

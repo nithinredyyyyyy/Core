@@ -826,3 +826,38 @@
 .story-export-btn:hover {
   background: #095aa6;
 }
+
+/* ============================================================
+   Results statistics (moved into Results block)
+   ============================================================ */
+
+.results-statistics {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eff0f2;
+}
+
+.results-statistics .stat-player-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.results-statistics .stat-player-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fafbfc;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.results-statistics .stat-player-row span {
+  color: #0a0a0a;
+}
+
+.results-statistics .stat-player-row span small {
+  color: #6c6f77;
+  font-weight: 400;
+}
