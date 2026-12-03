@@ -134,6 +134,10 @@ const archiveSeriesFullNames: Record<string, string> = {
   "IN-KR": "India – Korea Invitational",
 };
 
+function sanitizeInput(value: string): string {
+  return value.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "").trim();
+}
+
 function Brand() {
   return (
     <Link className="brand" to="/">
@@ -425,7 +429,7 @@ function AppShell() {
               ref={searchInputRef}
               value={query}
               onChange={(e) => {
-                runSearch(e.target.value);
+                runSearch(sanitizeInput(e.target.value));
                 navigate("/search");
               }}
               onFocus={() => navigate("/search")}
@@ -3486,7 +3490,7 @@ function TeamsPage() {
           <Search size={16} />
           <input
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => setSearch(sanitizeInput(event.target.value))}
             placeholder="Find a team"
           />
         </label>
