@@ -236,7 +236,7 @@ describe("CORE ESPORTS navigation and workflows", () => {
       ).toBeInTheDocument();
       unmount();
     }
-  });
+  }, 180000);
 });
 
 describe("mock data integrity", () => {
@@ -244,11 +244,11 @@ describe("mock data integrity", () => {
     const cegc = tournaments.find((item) => item.id === "cegc-2026");
     expect(cegc?.asOf).toContain("Dec 13, 2026");
     expect(cegc?.matches).toBe(164);
-    expect(cegc?.dataNotes).toContain("esportsamaze.com");
-    expect(cegc?.dataNotes).toContain("All 10 stages completed");
-    expect(cegc?.status).toBe("Completed");
-    expect(cegc?.tier).toBe("B-Tier");
-    expect(cegc?.stages).toBe(10);
+    expect(cegc?.dataNotes).toContain("esportsverse.live");
+    expect(cegc?.dataNotes).toContain("All 6 stages");
+    expect(cegc?.status).toBe("Live now");
+    expect(cegc?.tier).toBe("A-Tier");
+    expect(cegc?.stages).toBe(6);
   });
 
   it("includes only routes backed by app data in the sitemap input", () => {

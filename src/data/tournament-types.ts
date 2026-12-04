@@ -164,6 +164,10 @@ export type TournamentUpdate = {
   tournament: Partial<Tournament> & Pick<Tournament, "id">;
   schedule?: TournamentScheduleStage[];
   standings?: TournamentStanding[];
+  stageStandings?: Array<{
+    stage: string;
+    standings: TournamentStanding[];
+  }>;
   prizes?: TournamentPrize[];
   participants?: TournamentParticipant[];
   rosters?: Record<string, TournamentRoster>;

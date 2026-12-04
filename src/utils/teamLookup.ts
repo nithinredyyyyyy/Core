@@ -1,5 +1,11 @@
 import { teams } from "../data";
 
+export function normalizedName(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
 export function findKnownTeam(name: string) {
   return teams.find(
     (entry) =>

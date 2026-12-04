@@ -90,6 +90,34 @@
         }
       }
     },
+    "stageStandings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "standings"],
+        "properties": {
+          "stage": { "type": "string", "minLength": 1 },
+          "standings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rank", "name"],
+              "properties": {
+                "rank": { "type": "integer", "minimum": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "points": { "type": "integer", "minimum": 0 },
+                "wins": { "type": "integer", "minimum": 0 },
+                "placementPoints": { "type": "integer", "minimum": 0 },
+                "eliminations": { "type": "integer", "minimum": 0 },
+                "matchesPlayed": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
     "prizes": {
       "type": "array",
       "items": {
@@ -151,7 +179,14 @@
         "tieBreakers": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["wins", "placementPoints", "eliminations"] }
+          "items": {
+            "enum": [
+              "wins",
+              "placementPoints",
+              "eliminations",
+              "lastMatchHeadToHead"
+            ]
+          }
         },
         "notes": { "type": "string" }
       }

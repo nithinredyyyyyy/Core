@@ -5,7 +5,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type FormEvent,
   type ReactNode,
 } from "react";
 import {
@@ -28,11 +27,9 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  CircleHelp,
   Compass,
   Calculator,
   Crown,
-  Download,
   Gamepad2,
   Heart,
   Home,
@@ -55,7 +52,6 @@ import {
   articles,
   dataCheckedAt,
   events,
-  rankingUpdatedAt,
   teams,
   tournaments,
   tournamentAwards,
@@ -89,11 +85,6 @@ import "./styles/pickems.css";
 import "./styles/layout-fixes.css";
 import "./components/StoryExport.css";
 import { StoryExportModal } from "./components/StoryExportModal";
-import {
-  clearPickemEvent,
-  getPickemState,
-  savePickemState,
-} from "./pickems-storage";
 import { canonicalBaseUrl } from "./seo-config";
 
 const BGIS2026Detail = lazy(() => import("./components/BGIS2026Detail"));
@@ -102,6 +93,10 @@ const TeamCompareSelector = lazy(() =>
     default: m.default,
   })),
 );
+import { HomePage } from "./features/home/HomePage";
+import { PointsPage } from "./features/points/PointsPage";
+import { PickemsPage } from "./features/pickems/PickemsPage";
+
 const TeamHeadToHead = lazy(() =>
   import("./features/teams/TeamHeadToHead").then((m) => ({
     default: m.default,
@@ -509,29 +504,19 @@ function AppShell() {
           <Route
             path="/tournaments"
             element={
-              <TournamentsPage
-                favorites={favorites}
-                toggleFavorite={toggleFavorite}
-              />
+              <TournamentsPage favorites={favorites} toggleFavorite={toggleFavorite} />
             }
           />
           <Route
             path="/tournaments/:id"
             element={
-              <TournamentDetail
-                favorites={favorites}
-                toggleFavorite={toggleFavorite}
-              />
+              <TournamentDetail favorites={favorites} toggleFavorite={toggleFavorite} />
             }
           />
           <Route
             path="/tournaments/:id/analytics"
             element={
-              <Suspense
-                fallback={
-                  <div className="route-loading">Loading analytics…</div>
-                }
-              >
+              <Suspense fallback={<div className="route-loading">Loading analytics…</div>}>
                 <TournamentAnalytics />
               </Suspense>
             }
@@ -565,10 +550,7 @@ function AppShell() {
           <Route
             path="/favorites"
             element={
-              <FavoritesPage
-                favorites={favorites}
-                toggleFavorite={toggleFavorite}
-              />
+              <FavoritesPage favorites={favorites} toggleFavorite={toggleFavorite} />
             }
           />
           <Route path="*" element={<NotFoundPage />} />
@@ -747,809 +729,6 @@ function Card({
   );
 }
 
-function HomePage({
-  favorites,
-  toggleFavorite,
-}: {
-  favorites: string[];
-  toggleFavorite: (id: string) => void;
-}) {
-  const featuredTeams = teams.slice(0, 6);
-  const featuredTournaments = tournaments
-    .filter((item) => item.status !== "Completed")
-    .slice(0, 4);
-  const recentNews = articles.slice(0, 3);
-
-  return (
-    <div className="page-content dashboard-page">
-      <div className="welcome-row">
-        <div>
-          <div className="eyebrow">SEASON OVERVIEW</div>
-          <h1>Your esports dashboard</h1>
-          <p>Follow the tournaments, teams and stories shaping the season.</p>
-        </div>
-        <Link className="button button-secondary" to="/calendar">
-          <CalendarDays size={16} />
-          This week
-          <ChevronRight size={15} />
-        </Link>
-      </div>
-      <DataNotice />
-      <div className="dashboard-grid">
-        <div className="dashboard-primary">
-          <Card className="hero-card">
-            <div className="hero-copy">
-              <span className="hero-kicker">
-                <span className="live-dot" /> INDIA'S ESPORTS HUB
-              </span>
-              <h2>
-                Where every
-                <br />
-                match matters.
-              </h2>
-              <p>
-                Your home for tournaments, teams and the stories behind every
-                match.
-              </p>
-              <Link className="button button-primary" to="/tournaments">
-                Explore tournaments
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-            <div className="hero-art">
-              <div className="hero-art-circle">
-                <Trophy size={47} strokeWidth={1.3} />
-              </div>
-              <div className="hero-stat">
-                <span>BGMI · CEGC 2026</span>
-                <b>Live now</b>
-                <small>
-                  <span className="live-dot" /> Group Stage 1
-                </small>
-              </div>
-            </div>
-          </Card>
-          <SectionHeading
-            title="Featured teams"
-            action={
-              <Link className="text-link" to="/teams">
-                View all <ArrowRight size={14} />
-              </Link>
-            }
-          />
-          <div className="team-grid">
-            {featuredTeams.map((team) => (
-              <Link
-                key={team.id}
-                className="home-team-card"
-                to={`/teams/${team.id}`}
-              >
-                <div className="home-team-card-logo">
-                  <TeamLogo team={team} size="normal" />
-                </div>
-                <div className="home-team-card-info">
-                  <div className="home-team-card-name-row">
-                    <b className="home-team-card-name">{team.name}</b>
-                    <span className="home-team-card-rank">#{team.rank}</span>
-                  </div>
-                  <p className="home-team-card-region">
-                    {team.region} · {team.game}
-                  </p>
-                  {team.earnings && team.earnings > 0 && (
-                    <div className="home-team-card-earnings">
-                      <span>₹{(team.earnings / 100000).toFixed(1)}L</span>
-                      <small>Career earnings</small>
-                    </div>
-                  )}
-                </div>
-              </Link>
-            ))}
-          </div>
-          <SectionHeading
-            title="Live & upcoming"
-            action={
-              <Link className="text-link" to="/tournaments">
-                View all <ArrowRight size={14} />
-              </Link>
-            }
-          />
-          <div className="tournament-grid">
-            {featuredTournaments.map((item) => (
-              <TournamentCard
-                key={item.id}
-                item={item}
-                favorite={favorites.includes(item.id)}
-                onFavorite={() => toggleFavorite(item.id)}
-              />
-            ))}
-          </div>
-          <SectionHeading
-            title="Event calendar"
-            action={
-              <Link className="text-link" to="/calendar">
-                Full calendar <ArrowRight size={14} />
-              </Link>
-            }
-          />
-          <EventList items={events.slice(0, 3)} />
-        </div>
-        <aside className="dashboard-aside">
-          <Card className="summary-card">
-            <div className="card-topline">
-              <span className="card-overline">BGMI DATA SNAPSHOT</span>
-              <span className="soft-icon">
-                <Activity size={17} />
-              </span>
-            </div>
-            <div className="snapshot-number">
-              {kieRankingsSnapshot.teamsTotal} <span>ranked teams</span>
-            </div>
-            <p className="snapshot-note">KRAFTON India Esports leaderboard</p>
-            <div className="snapshot-metrics">
-              <div>
-                <span>Rankings updated</span>
-                <b>{kieRankingsSnapshot.teamDate}</b>
-              </div>
-              <div>
-                <span>Next BGMI event</span>
-                <b>Nov 15</b>
-              </div>
-            </div>
-          </Card>
-          <Card className="standings-card">
-            <SectionHeading
-              title="Top KIE standings"
-              action={
-                <Link
-                  className="icon-link"
-                  to="/rankings"
-                  aria-label="View rankings"
-                >
-                  <ArrowUpRight size={17} />
-                </Link>
-              }
-            />
-            <div className="standings-tabs">
-              <span className="tab-active">BGMI · KIE POINTS</span>
-              <span className="result-count">Updated {rankingUpdatedAt}</span>
-            </div>
-            <Standings rows={teams.slice(0, 4)} />
-          </Card>
-          <Card className="news-card">
-            <SectionHeading
-              title="Latest news"
-              action={
-                <Link className="icon-link" to="/news" aria-label="View news">
-                  <ArrowUpRight size={17} />
-                </Link>
-              }
-            />
-            {recentNews.map((article) => (
-              <ArticleRow key={article.id} article={article} />
-            ))}
-          </Card>
-          <div className="tip-card">
-            <div className="tip-icon">
-              <CircleHelp size={18} />
-            </div>
-            <div>
-              <b>New to CORE ESPORTS?</b>
-              <p>Find your team and follow your favorite tournaments.</p>
-              <Link to="/teams">
-                Explore teams <ArrowRight size={13} />
-              </Link>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  );
-}
-
-type PointsResult = {
-  team: string;
-  placement: number;
-  eliminations: number;
-  placementPoints: number;
-  eliminationPoints: number;
-  total: number;
-};
-
-function PointsPage() {
-  const [tournamentId, setTournamentId] = useState(tournaments[0]?.id ?? "");
-  const [placementValue, setPlacementValue] = useState("10");
-  const [eliminationValue, setEliminationValue] = useState("1");
-  const [source, setSource] = useState("");
-  const [results, setResults] = useState<PointsResult[]>([]);
-  const [errors, setErrors] = useState<string[]>([]);
-
-  const rules = tournamentScoringRules[tournamentId];
-
-  const loadSample = () => {
-    setSource(
-      teams
-        .slice(0, 4)
-        .map((team, index) => `${team.name},${index + 1},${10 - index * 2}`)
-        .join("\n"),
-    );
-    setErrors([]);
-    setResults([]);
-  };
-
-  const calculate = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const placementPointsByRank = rules?.placementPointsByRank;
-    const elimValue =
-      rules?.eliminationPointsPerFinish ?? Number(eliminationValue);
-    const nextErrors: string[] = [];
-    const nextResults: PointsResult[] = [];
-    const seenTeams = new Set<string>();
-
-    if (!rules) {
-      if (
-        !Number.isFinite(Number(placementValue)) ||
-        Number(placementValue) < 0
-      ) {
-        nextErrors.push("Placement points must be a zero or positive number.");
-      }
-    }
-
-    if (!Number.isFinite(elimValue) || elimValue < 0) {
-      nextErrors.push("Elimination points must be a zero or positive number.");
-    }
-
-    source.split(/\r?\n/).forEach((line, index) => {
-      if (!line.trim()) return;
-      const fields = line.split(",").map((field) => field.trim());
-      const rowNumber = index + 1;
-      const placement = Number(fields[1]);
-      const eliminations = Number(fields[2]);
-      const team = fields[0] ?? "";
-      if (
-        fields.length !== 3 ||
-        !team ||
-        !/^\d+$/.test(fields[1] ?? "") ||
-        !/^\d+$/.test(fields[2] ?? "") ||
-        placement < 1 ||
-        eliminations < 0
-      ) {
-        nextErrors.push(
-          `Row ${rowNumber}: use Team,Placement,Eliminations with whole numbers.`,
-        );
-        return;
-      }
-      const key = team.toLowerCase();
-      if (seenTeams.has(key)) {
-        nextErrors.push(`Row ${rowNumber}: ${team} is listed more than once.`);
-        return;
-      }
-      seenTeams.add(key);
-      const placementPoints = placementPointsByRank
-        ? Number(placementPointsByRank[String(placement)] ?? 0)
-        : Math.max(0, 11 - placement) * Number(placementValue);
-      const eliminationPoints = eliminations * elimValue;
-      nextResults.push({
-        team,
-        placement,
-        eliminations,
-        placementPoints,
-        eliminationPoints,
-        total: placementPoints + eliminationPoints,
-      });
-    });
-
-    setErrors(nextErrors);
-    setResults(nextResults.sort((left, right) => right.total - left.total));
-  };
-
-  const exportCsv = () => {
-    const csv = [
-      "Rank,Team,Placement,Eliminations,Placement points,Elimination points,Total",
-      ...results.map(
-        (row, index) =>
-          `${index + 1},"${row.team.replaceAll('"', '""')}",${row.placement},${row.eliminations},${row.placementPoints},${row.eliminationPoints},${row.total}`,
-      ),
-    ].join("\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${tournamentId || "tournament"}-points.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
-  return (
-    <div className="page-content points-page">
-      <PageHeader
-        eyebrow="LOCAL AUTOMATION"
-        title="Points extractor"
-        description="Paste match rows or enter them below. Totals are calculated locally in your browser."
-      />
-      <div className="points-layout">
-        <Card className="points-input-card">
-          <div className="card-topline">
-            <span className="card-overline">EXTRACTION SETUP</span>
-            <span className="soft-icon">
-              <Calculator size={17} />
-            </span>
-          </div>
-          <form onSubmit={calculate}>
-            <div className="points-form-grid">
-              <label>
-                Tournament
-                <select
-                  value={tournamentId}
-                  onChange={(event) => setTournamentId(event.target.value)}
-                >
-                  {tournaments.map((tournament) => (
-                    <option value={tournament.id} key={tournament.id}>
-                      {tournament.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Placement points / rank
-                <input
-                  type="number"
-                  min="0"
-                  step="0.5"
-                  value={placementValue}
-                  onChange={(event) => setPlacementValue(event.target.value)}
-                />
-              </label>
-              <label>
-                Elimination points / finish
-                <input
-                  type="number"
-                  min="0"
-                  step="0.5"
-                  value={eliminationValue}
-                  onChange={(event) => setEliminationValue(event.target.value)}
-                />
-              </label>
-            </div>
-            {tournamentScoringRules[tournamentId] && (
-              <div className="points-scoring-info">
-                <h4>
-                  Scoring rules for{" "}
-                  {tournaments.find((t) => t.id === tournamentId)?.name}
-                </h4>
-                <div className="points-scoring-grid">
-                  <span>
-                    Placement:{" "}
-                    {groupPlacementPoints(
-                      tournamentScoringRules[tournamentId]
-                        .placementPointsByRank,
-                    )
-                      .map((g) => `${g.label} → ${g.points} pts`)
-                      .join(", ")}
-                  </span>
-                  <span>
-                    Elimination:{" "}
-                    {
-                      tournamentScoringRules[tournamentId]
-                        .eliminationPointsPerFinish
-                    }{" "}
-                    pts/finish
-                  </span>
-                  <span>
-                    Tiebreakers:{" "}
-                    {tournamentScoringRules[tournamentId].tieBreakers
-                      ?.map(formatTiebreaker)
-                      .join(" > ") ?? "—"}
-                  </span>
-                </div>
-              </div>
-            )}
-            <label className="points-source-label" htmlFor="points-source">
-              Match rows
-              <span>One row per team: Team,Placement,Eliminations</span>
-            </label>
-            <textarea
-              id="points-source"
-              value={source}
-              onChange={(event) => setSource(event.target.value)}
-              placeholder={"Team Tamilas,1,12\nGodLike Esports,2,8"}
-              rows={9}
-            />
-            <div className="points-form-actions">
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={loadSample}
-              >
-                Load sample
-              </button>
-              <button type="submit" className="button button-primary">
-                <Calculator size={15} />
-                Calculate points
-              </button>
-            </div>
-          </form>
-          <p className="points-helper">
-            Blank lines are ignored. Nonblank rows must have exactly three
-            comma-separated fields.
-          </p>
-        </Card>
-        <Card className="points-results-card">
-          <div className="points-results-header">
-            <div>
-              <span className="card-overline">CALCULATED RESULTS</span>
-              <h2>
-                {results.length
-                  ? `${results.length} teams scored`
-                  : "Ready for match rows"}
-              </h2>
-            </div>
-            <button
-              type="button"
-              className="button button-secondary"
-              onClick={exportCsv}
-              disabled={!results.length}
-            >
-              <Download size={15} />
-              Export CSV
-            </button>
-          </div>
-          {errors.length > 0 && (
-            <div className="points-errors" role="alert">
-              <CircleHelp size={16} />
-              <div>
-                <b>Check these rows</b>
-                {errors.map((error) => (
-                  <span key={error}>{error}</span>
-                ))}
-              </div>
-            </div>
-          )}
-          {results.length > 0 ? (
-            <div className="table-scroll" data-horizontal-scroll="true">
-              <table className="points-table">
-                <thead>
-                  <tr>
-                    <th>Rank</th>
-                    <th>Team</th>
-                    <th>Place</th>
-                    <th>Elims</th>
-                    <th>Placement</th>
-                    <th>Elimination</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {results.map((row, index) => (
-                    <tr key={row.team}>
-                      <td className="table-rank">{index + 1}</td>
-                      <td>
-                        <b className="points-team-name">{row.team}</b>
-                      </td>
-                      <td>{row.placement}</td>
-                      <td>{row.eliminations}</td>
-                      <td>{row.placementPoints}</td>
-                      <td>{row.eliminationPoints}</td>
-                      <td className="points-cell">{row.total}</td>
-                      <td>
-                        <span className="points-valid">
-                          <CheckCircle2 size={13} />
-                          Valid
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="points-empty">
-              <Calculator size={25} />
-              <b>No results yet</b>
-              <span>
-                Load a sample or paste rows, then calculate to see the
-                leaderboard.
-              </span>
-            </div>
-          )}
-        </Card>
-      </div>
-    </div>
-  );
-}
-
-function PickemsPage() {
-  const liveTournaments = tournaments.filter(
-    (item) =>
-      item.status === "Live now" &&
-      (tournamentParticipants[item.id]?.length ?? 0) > 0,
-  );
-  const [eventId, setEventId] = useState(() => liveTournaments[0]?.id ?? "");
-  const [storedState, setStoredState] = useState(getPickemState);
-  const { picks, submittedEvents } = storedState;
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-  const event =
-    liveTournaments.find((item) => item.id === eventId) ?? liveTournaments[0];
-  const participants = event ? (tournamentParticipants[event.id] ?? []) : [];
-  const groupLabels = [
-    ...new Set(
-      participants
-        .map((participant) => participant.route)
-        .filter((route): route is string =>
-          Boolean(route && /^Group\s/i.test(route)),
-        ),
-    ),
-  ];
-  const questions = [
-    ...(participants.length > 1
-      ? [
-          {
-            id: "champion",
-            title: `Who will win ${event?.name ?? "this tournament"}?`,
-            group: "All participants",
-            options: participants,
-          },
-          {
-            id: "runner-up",
-            title: "Who will finish as runner-up?",
-            group: "All participants",
-            options: participants,
-          },
-        ]
-      : []),
-    ...groupLabels.map((group) => ({
-      id: `leader-${group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-      title: `Which team will lead ${group.split("·")[0].trim()}?`,
-      group,
-      options: participants.filter(
-        (participant) => participant.route === group,
-      ),
-    })),
-  ];
-  const eventPicks = event ? (picks[event.id] ?? {}) : {};
-  const submitted = event ? submittedEvents.includes(event.id) : false;
-  const changeEvent = (nextId: string) => {
-    setEventId(nextId);
-    setMessage("");
-    setError("");
-  };
-  const savePicks = () => {
-    if (Object.keys(eventPicks).length !== questions.length) {
-      setError(
-        "Choose a team for every question before locking in your picks.",
-      );
-      setMessage("");
-      return;
-    }
-    if (!event) return;
-    const nextPicks = { ...picks, [event.id]: eventPicks };
-    const nextSubmitted = [...new Set([...submittedEvents, event.id])];
-    try {
-      const nextState = { picks: nextPicks, submittedEvents: nextSubmitted };
-      savePickemState(nextState);
-      setStoredState(nextState);
-      setError("");
-      setMessage("Your live tournament picks are saved on this device.");
-    } catch {
-      setError("Could not save picks on this device. Please try again.");
-      setMessage("");
-    }
-  };
-  const clearPicks = () => {
-    if (!event) return;
-    const nextState = clearPickemEvent(storedState, event.id);
-    setMessage("");
-    setError("");
-    try {
-      savePickemState(nextState);
-      setStoredState(nextState);
-    } catch {
-      setError(
-        "Picks were cleared for this view but could not be updated in storage.",
-      );
-    }
-  };
-  if (!event)
-    return (
-      <div className="page-content">
-        <EmptyPage
-          title="No live tournament"
-          description="Live tournament picks will appear here when an event is marked live and its participants are available."
-        />
-      </div>
-    );
-  return (
-    <div className="page-content pickems-page">
-      <PageHeader
-        eyebrow="LIVE TOURNAMENT PREDICTIONS"
-        title="Live Pick’ems"
-        description="Make your predictions for the tournament that’s live now."
-        action={
-          <Link
-            className="button button-secondary"
-            to={`/tournaments/${event.id}`}
-          >
-            <Trophy size={16} />
-            Event details
-          </Link>
-        }
-      />
-      <div className="pickems-note">
-        <Target size={16} />
-        <span>
-          Picks are saved only in this device and browser. They are not synced
-          to an account and are not part of an official leaderboard, scoring, or
-          prizes.
-        </span>
-      </div>
-      <div className="pickems-layout">
-        <div className="pickems-main">
-          <Card className="pickems-event-select">
-            <label htmlFor="pickems-event">Live tournament</label>
-            <select
-              id="pickems-event"
-              value={eventId}
-              onChange={(e) => changeEvent(e.target.value)}
-            >
-              {liveTournaments.map((item) => (
-                <option value={item.id} key={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-            <span
-              className={`status-label status-${event.status.toLowerCase().replaceAll(" ", "-")}`}
-            >
-              <i />
-              {event.status}
-            </span>
-          </Card>
-          {questions.length ? (
-            <>
-              <SectionHeading
-                title="Your predictions"
-                action={
-                  <span className="result-count">
-                    {Object.keys(eventPicks).length} of {questions.length}{" "}
-                    picked
-                  </span>
-                }
-              />
-              <div className="pickem-questions">
-                {questions.map((question, index) => (
-                  <Card className="pickem-question" key={question.id}>
-                    <div className="pickem-question-head">
-                      <span>PICK {String(index + 1).padStart(2, "0")}</span>
-                      <span>{question.group}</span>
-                    </div>
-                    <h3>{question.title}</h3>
-                    <div className="pickem-answer-list">
-                      {question.options.map((option) => {
-                        const selected =
-                          eventPicks[question.id] === option.name;
-                        const matchedTeam = teams.find(
-                          (team) =>
-                            normalizedName(team.name) ===
-                            normalizedName(option.name),
-                        );
-                        const initials = option.name
-                          .split(/\s+/)
-                          .map((part) => part[0])
-                          .join("")
-                          .slice(0, 2);
-                        return (
-                          <button
-                            type="button"
-                            key={option.name}
-                            className={`pickem-answer${selected ? " selected" : ""}`}
-                            aria-pressed={selected}
-                            onClick={() => {
-                              const nextPicks = {
-                                ...picks,
-                                [event.id]: {
-                                  ...eventPicks,
-                                  [question.id]: option.name,
-                                },
-                              };
-                              setStoredState({
-                                picks: nextPicks,
-                                submittedEvents: submittedEvents.filter(
-                                  (id) => id !== event.id,
-                                ),
-                              });
-                              setMessage("");
-                              setError("");
-                            }}
-                          >
-                            <TeamLogoBadge
-                              name={option.name}
-                              logoUrl={option.logoUrl ?? matchedTeam?.logoUrl}
-                              initials={initials}
-                              size="small"
-                            />
-                            <span>{option.name}</span>
-                            {selected && <CheckCircle2 size={16} />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </Card>
-                ))}
-              </div>
-              <div className="pickems-actions">
-                <button className="button button-primary" onClick={savePicks}>
-                  <CheckCircle2 size={16} />
-                  {submitted ? "Update picks" : "Lock in picks"}
-                </button>
-                <button
-                  className="button button-secondary"
-                  onClick={clearPicks}
-                >
-                  Clear picks
-                </button>
-              </div>
-              {message && (
-                <div className="pickems-feedback success" role="status">
-                  <CheckCircle2 size={16} />
-                  {message}
-                </div>
-              )}
-              {error && (
-                <div className="pickems-feedback error" role="alert">
-                  <CircleHelp size={16} />
-                  {error}
-                </div>
-              )}
-            </>
-          ) : (
-            <Card className="empty-state">
-              <b>Live event participant data is unavailable</b>
-              <p>Open the tournament page for its current event information.</p>
-              <Link className="text-link" to={`/tournaments/${event.id}`}>
-                View event details <ArrowRight size={14} />
-              </Link>
-            </Card>
-          )}
-        </div>
-        <aside className="pickems-aside">
-          <Card className="pickems-summary">
-            <span className="card-overline">YOUR PICKS</span>
-            <b className="pickems-score">
-              {Object.keys(eventPicks).length}
-              <small> / {questions.length}</small>
-            </b>
-            <p>
-              {submitted
-                ? "Your predictions are locked in on this device."
-                : "Complete each live tournament pick and lock them in."}
-            </p>
-            <div className="pickems-progress">
-              <i
-                style={{
-                  width: `${questions.length ? (Object.keys(eventPicks).length / questions.length) * 100 : 0}%`,
-                }}
-              />
-            </div>
-            <div className="pickems-summary-foot">
-              <span>Status</span>
-              <b>{submitted ? "Locked" : "Draft"}</b>
-            </div>
-          </Card>
-          <Card className="pickems-how">
-            <span className="card-overline">HOW TO PLAY</span>
-            <ol>
-              <li>Choose the live tournament question.</li>
-              <li>Pick a team from that event’s participant list.</li>
-              <li>Lock in your predictions on this device.</li>
-            </ol>
-            <p>Predictions do not affect official standings or prizes.</p>
-          </Card>
-        </aside>
-      </div>
-    </div>
-  );
-}
-
 function TournamentCard({
   item,
   favorite,
@@ -1600,10 +779,10 @@ function TournamentCard({
         </div>
         <div className="tournament-footer">
           <span
-            className={`status-label status-${item.status.toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {item.status}
+            {item.status ?? "—"}
           </span>
           <span className="prize-value">
             {item.isArchiveEdition && item.winner ? item.winner : item.prize}
@@ -1621,30 +800,6 @@ function TournamentCard({
     </Card>
   );
 }
-
-function Standings({ rows }: { rows: Team[] }) {
-  return (
-    <div className="standings-list">
-      {rows.map((team, i) => (
-        <Link key={team.id} className="standing-row" to={`/teams/${team.id}`}>
-          <span className={`rank-number${i === 0 ? " first" : ""}`}>
-            {String(team.rank).padStart(2, "0")}
-          </span>
-          <TeamLogo team={team} size="small" />
-          <span className="standing-name">
-            {team.name}
-            <small>{team.game}</small>
-          </span>
-          <span className="points">
-            {team.points.toLocaleString()}
-            <small>pts</small>
-          </span>
-        </Link>
-      ))}
-    </div>
-  );
-}
-
 function TournamentStandings({
   rows,
   matchesPlayed,
@@ -2720,8 +1875,8 @@ function BroadcastStandings({
           alt="PMGC 2026 logo"
           className="broadcast-event-logo"
         />
-        <h1 className="broadcast-main-title">{title}</h1>
-        <h2 className="broadcast-subtitle">{subtitle}</h2>
+        <h2 className="broadcast-main-title">{title}</h2>
+        <h3 className="broadcast-subtitle">{subtitle}</h3>
         <div
           style={{
             display: "flex",
@@ -3105,10 +2260,10 @@ function TournamentDetail({
         <TournamentLogo item={item} size="large" />
         <div className="event-identity-copy">
           <span
-            className={`status-label status-${item.status.toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {item.status}
+            {item.status ?? "—"}
           </span>
           {item.archiveYear && (
             <span className="event-edition-year">

@@ -74,6 +74,12 @@ button {
   border-radius: 10px;
   transform: rotate(0);
 }
+.brand-mark img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
 .brand b {
   display: block;
   font: 800 21px/0.88 var(--serif);
@@ -1788,6 +1794,12 @@ tbody tr:last-child td {
   .mobile-brand .brand-mark {
     height: 29px;
     width: 29px;
+  }
+  .mobile-brand .brand-mark img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
   }
   .mobile-brand .brand b {
     font-size: 17px;

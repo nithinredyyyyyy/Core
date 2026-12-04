@@ -104,21 +104,37 @@ export const currentTournaments: Tournament[] = source.tournaments
   .map((row) => {
     const status = text(row.status);
     const stages = json(row.stages);
+    const endDate = text(row.end_date);
+    const startDate = text(row.start_date);
+    const formatDate = (d: string) => {
+      const date = new Date(d);
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    };
     return {
       id: text(row.id),
       name: text(row.name, "Untitled tournament"),
       game: text(row.game, "BGMI"),
-      date: `${text(row.start_date)}${row.end_date ? ` – ${text(row.end_date)}` : ""}`,
-      startDate: text(row.start_date),
-      endDate: text(row.end_date),
+      date: `${formatDate(startDate)}${endDate ? ` – ${formatDate(endDate)}` : ""}`,
+      startDate,
+      endDate,
       location: text(row.location, "India"),
       prize: text(row.prize_pool, "TBA"),
       status:
-        status === "ongoing"
+        status === "ongoing" || status === "live"
           ? "Live now"
           : status === "upcoming"
             ? "Upcoming"
             : "Completed",
+      asOf:
+        status === "ongoing" || status === "live"
+          ? `Live · ${formatDate(endDate || startDate)}`
+          : `Completed · ${formatDate(endDate || startDate)}`,
+      lastVerifiedAt: text(row.updated_date) || text(row.created_date),
+      dataStatus:
+        status === "ongoing" || status === "live"
+          ? "partially_verified"
+          : "verified",
+      dataNotes: text(row.dataNotes, text(row.description)),
       color: "rose",
       sourceUrl: text(row.source_url, "#"),
       sourceLabel: text(row.source_name, "CORE Esports archive"),
@@ -131,10 +147,13 @@ export const currentTournaments: Tournament[] = source.tournaments
       broadcast: text(row.broadcast, "Details to be announced"),
       teams: number(row.max_teams),
       stages: stages.length,
+      matches: number(row.matches) || undefined,
       tier: text(row.tier, "A-Tier"),
       season: text(row.start_date).slice(0, 4),
       competitionMode: "Squads TPP",
       eventType: "LAN",
+      archiveSeries: text(row.archive_series),
+      editionLabel: text(row.edition_label),
     };
   });
 

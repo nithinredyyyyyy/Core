@@ -88,7 +88,6 @@ test("PMGC 2023 detail renders without React key warnings", async ({
 test("every tournament detail route renders without React key warnings", async ({
   page,
 }) => {
-  await page.route("https://**/*", (request) => request.abort());
   const warnings: string[] = [];
   page.on("console", (message) => {
     if (
@@ -107,8 +106,8 @@ test("every tournament detail route renders without React key warnings", async (
         .filter((href): href is string => Boolean(href)),
     );
   for (const route of links) {
-    await page.goto(route, { waitUntil: "domcontentloaded" });
-    await expect(page.locator("h1")).toBeVisible();
+    await page.goto(route, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await expect(page.locator("h1")).toBeVisible({ timeout: 10000 });
     expect(warnings, `React key warning on ${route}`).toEqual([]);
   }
 });

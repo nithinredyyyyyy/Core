@@ -1,0 +1,301 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Target, Trophy, CheckCircle2, CircleHelp, ArrowRight } from "lucide-react";
+import { tournaments, teams, tournamentParticipants } from "../../data";
+import { PageHeader, SectionHeading, Card, TeamLogoBadge, EmptyPage } from "../ui";
+import { normalizedName } from "../../utils/teamLookup";
+import { getPickemState, savePickemState, clearPickemEvent } from "../../pickems-storage";
+
+export function PickemsPage() {
+  const liveTournaments = tournaments.filter(
+    (item) =>
+      item.status === "Live now" &&
+      (tournamentParticipants[item.id]?.length ?? 0) > 0,
+  );
+  const [eventId, setEventId] = useState(() => liveTournaments[0]?.id ?? "");
+  const [storedState, setStoredState] = useState(getPickemState);
+  const { picks, submittedEvents } = storedState;
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const event =
+    liveTournaments.find((item) => item.id === eventId) ?? liveTournaments[0];
+  const participants = event ? (tournamentParticipants[event.id] ?? []) : [];
+  const groupLabels = [
+    ...new Set(
+      participants
+        .map((participant) => participant.route)
+        .filter((route): route is string =>
+          Boolean(route && /^Group\s/i.test(route)),
+        ),
+    ),
+  ];
+  const questions = [
+    ...(participants.length > 1
+      ? [
+          {
+            id: "champion",
+            title: `Who will win ${event?.name ?? "this tournament"}?`,
+            group: "All participants",
+            options: participants,
+          },
+          {
+            id: "runner-up",
+            title: "Who will finish as runner-up?",
+            group: "All participants",
+            options: participants,
+          },
+        ]
+      : []),
+    ...groupLabels.map((group) => ({
+      id: `leader-${group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      title: `Which team will lead ${group.split("·")[0].trim()}?`,
+      group,
+      options: participants.filter(
+        (participant) => participant.route === group,
+      ),
+    })),
+  ];
+  const eventPicks = event ? (picks[event.id] ?? {}) : {};
+  const submitted = event ? submittedEvents.includes(event.id) : false;
+  const changeEvent = (nextId: string) => {
+    setEventId(nextId);
+    setMessage("");
+    setError("");
+  };
+  const savePicks = () => {
+    if (Object.keys(eventPicks).length !== questions.length) {
+      setError(
+        "Choose a team for every question before locking in your picks.",
+      );
+      setMessage("");
+      return;
+    }
+    if (!event) return;
+    const nextPicks = { ...picks, [event.id]: eventPicks };
+    const nextSubmitted = [...new Set([...submittedEvents, event.id])];
+    try {
+      const nextState = { picks: nextPicks, submittedEvents: nextSubmitted };
+      savePickemState(nextState);
+      setStoredState(nextState);
+      setError("");
+      setMessage("Your live tournament picks are saved on this device.");
+    } catch {
+      setError("Could not save picks on this device. Please try again.");
+      setMessage("");
+    }
+  };
+  const clearPicks = () => {
+    if (!event) return;
+    const nextState = clearPickemEvent(storedState, event.id);
+    setMessage("");
+    setError("");
+    try {
+      savePickemState(nextState);
+      setStoredState(nextState);
+    } catch {
+      setError(
+        "Picks were cleared for this view but could not be updated in storage.",
+      );
+    }
+  };
+  if (!event)
+    return (
+      <div className="page-content">
+        <EmptyPage
+          title="No live tournament"
+          description="Live tournament picks will appear here when an event is marked live and its participants are available."
+        />
+      </div>
+    );
+  return (
+    <div className="page-content pickems-page">
+      <PageHeader
+        eyebrow="LIVE TOURNAMENT PREDICTIONS"
+        title="Live Pick'ems"
+        description="Make your predictions for the tournament that's live now."
+        action={
+          <Link
+            className="button button-secondary"
+            to={`/tournaments/${event.id}`}
+          >
+            <Trophy size={16} />
+            Event details
+          </Link>
+        }
+      />
+      <div className="pickems-note">
+        <Target size={16} />
+        <span>
+          Picks are saved only in this device and browser. They are not synced
+          to an account and are not part of an official leaderboard, scoring, or
+          prizes.
+        </span>
+      </div>
+      <div className="pickems-layout">
+        <div className="pickems-main">
+          <Card className="pickems-event-select">
+            <label htmlFor="pickems-event">Live tournament</label>
+            <select
+              id="pickems-event"
+              value={eventId}
+              onChange={(e) => changeEvent(e.target.value)}
+            >
+              {liveTournaments.map((item) => (
+                <option value={item.id} key={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+            <span
+              className={`status-label status-${event.status.toLowerCase().replaceAll(" ", "-")}`}
+            >
+              <i />
+              {event.status}
+            </span>
+          </Card>
+          {questions.length ? (
+            <>
+              <SectionHeading
+                title="Your predictions"
+                action={
+                  <span className="result-count">
+                    {Object.keys(eventPicks).length} of {questions.length}{" "}
+                    picked
+                  </span>
+                }
+              />
+              <div className="pickem-questions">
+                {questions.map((question, index) => (
+                  <Card className="pickem-question" key={question.id}>
+                    <div className="pickem-question-head">
+                      <span>PICK {String(index + 1).padStart(2, "0")}</span>
+                      <span>{question.group}</span>
+                    </div>
+                    <h3>{question.title}</h3>
+                    <div className="pickem-answer-list">
+                      {question.options.map((option) => {
+                        const selected =
+                          eventPicks[question.id] === option.name;
+                        const matchedTeam = teams.find(
+                          (team) =>
+                            normalizedName(team.name) ===
+                            normalizedName(option.name),
+                        );
+                        const initials = option.name
+                          .split(/\s+/)
+                          .map((part) => part[0])
+                          .join("")
+                          .slice(0, 2);
+                        return (
+                          <button
+                            type="button"
+                            key={option.name}
+                            className={`pickem-answer${selected ? " selected" : ""}`}
+                            aria-pressed={selected}
+                            onClick={() => {
+                              const nextPicks = {
+                                ...picks,
+                                [event.id]: {
+                                  ...eventPicks,
+                                  [question.id]: option.name,
+                                },
+                              };
+                              setStoredState({
+                                picks: nextPicks,
+                                submittedEvents: submittedEvents.filter(
+                                  (id) => id !== event.id,
+                                ),
+                              });
+                              setMessage("");
+                              setError("");
+                            }}
+                          >
+                            <TeamLogoBadge
+                              name={option.name}
+                              logoUrl={option.logoUrl ?? matchedTeam?.logoUrl}
+                              initials={initials}
+                              size="small"
+                              teams={teams}
+                            />
+                            <span>{option.name}</span>
+                            {selected && <CheckCircle2 size={16} />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </Card>
+                ))}
+              </div>
+              <div className="pickems-actions">
+                <button className="button button-primary" onClick={savePicks}>
+                  <CheckCircle2 size={16} />
+                  {submitted ? "Update picks" : "Lock in picks"}
+                </button>
+                <button
+                  className="button button-secondary"
+                  onClick={clearPicks}
+                >
+                  Clear picks
+                </button>
+              </div>
+              {message && (
+                <div className="pickems-feedback success" role="status">
+                  <CheckCircle2 size={16} />
+                  {message}
+                </div>
+              )}
+              {error && (
+                <div className="pickems-feedback error" role="alert">
+                  <CircleHelp size={16} />
+                  {error}
+                </div>
+              )}
+            </>
+          ) : (
+            <Card className="empty-state">
+              <b>Live event participant data is unavailable</b>
+              <p>Open the tournament page for its current event information.</p>
+              <Link className="text-link" to={`/tournaments/${event.id}`}>
+                View event details <ArrowRight size={14} />
+              </Link>
+            </Card>
+          )}
+        </div>
+        <aside className="pickems-aside">
+          <Card className="pickems-summary">
+            <span className="card-overline">YOUR PICKS</span>
+            <b className="pickems-score">
+              {Object.keys(eventPicks).length}
+              <small> / {questions.length}</small>
+            </b>
+            <p>
+              {submitted
+                ? "Your predictions are locked in on this device."
+                : "Complete each live tournament pick and lock them in."}
+            </p>
+            <div className="pickems-progress">
+              <i
+                style={{
+                  width: `${questions.length ? (Object.keys(eventPicks).length / questions.length) * 100 : 0}%`,
+                }}
+              />
+            </div>
+            <div className="pickems-summary-foot">
+              <span>Status</span>
+              <b>{submitted ? "Locked" : "Draft"}</b>
+            </div>
+          </Card>
+          <Card className="pickems-how">
+            <span className="card-overline">HOW TO PLAY</span>
+            <ol>
+              <li>Choose the live tournament question.</li>
+              <li>Pick a team from that event's participant list.</li>
+              <li>Lock in your predictions on this device.</li>
+            </ol>
+            <p>Predictions do not affect official standings or prizes.</p>
+          </Card>
+        </aside>
+      </div>
+    </div>
+  );
+}

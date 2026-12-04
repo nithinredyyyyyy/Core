@@ -111,39 +111,6 @@ export const sourceLinks = [
 
 const zipTournaments: Tournament[] = [
   {
-    id: "cegc-2026",
-    name: "Chennai Esports Global Championship 2026",
-    game: "BGMI",
-    date: "Nov 3 – Dec 13, 2026",
-    location: "Chennai, India",
-    prize: "₹80,00,000 (~$86,743 USD)",
-    status: "Completed",
-    asOf: "Completed · Dec 13, 2026",
-    lastVerifiedAt: "2026-12-13T00:00:00.000Z",
-    dataStatus: "verified",
-    dataNotes:
-      "Full stage standings extracted from esportsamaze.com. All 10 stages completed: Group Stage Phase 1 (Groups A & B, Nov 3–13), Group Stage Phase 2 (Groups A & B, Nov 14–16), Group Stage 2 (Nov 14–16), Upper Bracket (Nov 17–19), Lower Bracket (Nov 20–22), Last Chance Qualifiers (Nov 28–30), Grand Finals – The Rise (Dec 9–10), Grand Finals – The Smashdown (Dec 11–13).",
-    color: "rose",
-    mark: "CEGC",
-    logoUrl: "/assets/tournaments/cegc-2026.webp",
-    organizer: "Skyesports · Sports Development Authority of Tamil Nadu",
-    format: "32 Qualified Squads · Squads TPP · Grand Finals",
-    formatDetail:
-      "Group Stage 1 (Nov 3–13): 32 invited teams across two groups of 16. Top 8 advance to Upper Bracket; remaining 24 proceed to Group Stage 2. Group Stage 2 (Nov 14–16): 24 teams. Top 8 advance to Upper Bracket; remaining 16 proceed to Lower Bracket. Upper Bracket (Nov 17–19): 16 teams. Top 8 qualify for Grand Finals; remaining 8 proceed to Last Chance. Lower Bracket (Nov 20–22): 16 teams. Top 8 qualify for Last Chance; remaining 8 eliminated. Last Chance (Nov 28–30): 16 teams. Top 8 qualify for Grand Finals; remaining 8 eliminated. Grand Finals 1 – The Rise (Dec 9–10): 16 teams; teams earn Bonus points; all qualify for Grand Finals 2. Grand Finals 2 – The Smashdown (Dec 11–13): 16 teams, 18 matches (6/day); Smash Rule applied.",
-    broadcast: "Skyesports · Kick",
-    sourceUrl: `${amaze}/bgmi/tournaments/chennai-esports-global-championship-2026`,
-    sourceLabel: "eSportsAmaze",
-    teams: 32,
-    tier: "B-Tier",
-    stages: 10,
-    matches: 164,
-    season: "2026",
-    competitionMode: "Squads TPP",
-    eventType: "Online",
-    description:
-      "Chennai Esports Global Championship (CEGC) 2026 is a completed BGMI tournament featuring 32 teams competing across 10 stages from Nov 3 to Dec 13, 2026 in Chennai. Group Stage 1 narrows 32 teams to 24 for Group Stage 2; Upper and Lower Brackets feed Last Chance; Grand Finals contested across The Rise (Dec 9–10) and The Smashdown (Dec 11–13). Prize pool is ₹80,00,000 (~$86,743 USD).",
-  },
-  {
     id: "cegc-2025",
     name: "Chennai Esports Global Championship 2025",
     game: "BGMI",
@@ -4317,9 +4284,14 @@ for (const update of tournamentUpdateFile as TournamentUpdate[]) {
   if (update.standings)
     tournamentStandings[update.tournament.id] = update.standings;
   if (update.prizes) tournamentPrizes[update.tournament.id] = update.prizes;
+  if (update.stageStandings) tournamentStageStandings[update.tournament.id] = update.stageStandings;
   if (update.participants)
     tournamentParticipants[update.tournament.id] = update.participants;
-  if (update.rosters) tournamentRosters[update.tournament.id] = update.rosters;
+  if (update.rosters)
+    tournamentRosters[update.tournament.id] = {
+      ...(tournamentRosters[update.tournament.id] ?? {}),
+      ...update.rosters,
+    };
   if (update.schedule)
     tournamentSchedules[update.tournament.id] = update.schedule;
   if (update.scoringRules)
