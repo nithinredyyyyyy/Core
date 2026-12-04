@@ -1,7 +1,6 @@
 import {
   useState,
   Suspense,
-  useMemo,
 } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -16,13 +15,12 @@ import {
   Trophy,
   Users,
   Gamepad2,
+  Award,
+  Sparkles,
 } from "lucide-react";
 import {
   tournaments,
   tournamentAwards,
-  tournamentMatchCoverage,
-  tournamentMatches,
-  tournamentMatchStandings,
   tournamentNews,
   tournamentParticipants,
   tournamentPlayerStats,
@@ -47,6 +45,7 @@ import {
 } from "../ui";
 import { StoryExportModal } from "../../components/StoryExportModal";
 import { BGIS2026Detail } from "../../components/BGIS2026Detail";
+import { findKnownTeam } from "../../utils/teamLookup";
 
 function ordinal(n: number): string {
   const suffixes = ["th", "st", "nd", "rd"];
@@ -340,334 +339,6 @@ function ResultSubsection({
   );
 }
 
-function TournamentStageResults({
-  stages,
-}: {
-  stages: Array<{
-    title: string;
-    date: string;
-    views: Array<{
-      label: string;
-      rows: TournamentStanding[];
-      note: string;
-    }>;
-  }>;
-}) {
-  if (!stages.length) return null;
-  return (
-    <div className="stage-results-section">
-      <h2 className="wiki-heading">Stage results</h2>
-      {stages.map((stage, stageIndex) => (
-        <Card
-          key={`${stage.title}-${stageIndex}`}
-          className="stage-results-card"
-          id={`stage-results-stage-${stageIndex}`}
-        >
-          <div className="stage-results-header">
-            <div>
-              <small className="stage-date">{stage.date}</small>
-              <b className="stage-title">{stage.title}</b>
-            </div>
-          </div>
-          {stage.views.map((view, viewIndex) => (
-            <div
-              key={`${stage.title}-${view.label}-${viewIndex}`}
-              className="stage-view"
-            >
-              {stage.views.length > 1 && (
-                <h3 className="stage-view-label">{view.label}</h3>
-              )}
-              <div className="result-table-wrap" data-horizontal-scroll="true">
-                <table className="result-table">
-                  <thead>
-                    <tr>
-                      <th scope="col" className="rank-col">#</th>
-                      <th scope="col" className="team-col">TEAM</th>
-                      <th scope="col" className="num-col">WWCD</th>
-                      <th scope="col" className="num-col">PLACEMENT</th>
-                      <th scope="col" className="num-col">ELIMS</th>
-                      <th scope="col" className="total-col">TOTAL</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {view.rows.map((row) => (
-                      <tr key={`${row.rank}-${row.name}`}>
-                        <td className="rank-cell">{row.rank}</td>
-                        <td className="team-cell">
-                          {findKnownTeam(row.name) ? (
-                            <Link to={`/teams/${findKnownTeam(row.name)!.id}`}>
-                              <TeamLogoBadge
-                                name={row.name}
-                                logoUrl={findKnownTeam(row.name)?.logoUrl}
-                                initials={row.name
-                                  .split(/\s+/)
-                                  .map((p) => p[0])
-                                  .join("")
-                                  .slice(0, 2)}
-                                size="small"
-                              />
-                              <b>{row.name}</b>
-                            </Link>
-                          ) : (
-                            <span>
-                              <TeamLogoBadge
-                                name={row.name}
-                                logoUrl={undefined}
-                                initials={row.name
-                                  .split(/\s+/)
-                                  .map((p) => p[0])
-                                  .join("")
-                                  .slice(0, 2)}
-                                size="small"
-                              />
-                              <b>{row.name}</b>
-                            </span>
-                          )}
-                        </td>
-                        <td className="num-cell">{row.wins ?? "—"}</td>
-                        <td className="num-cell">{row.placementPoints ?? "—"}</td>
-                        <td className="num-cell">{row.eliminations ?? "—"}</td>
-                        <td className="total-cell">
-                          <b>{row.points ?? "—"}</b>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              {view.note && <p className="wiki-empty">{view.note}</p>}
-            </div>
-          ))}
-        </Card>
-      ))}
-    </div>
-  );
-}
-
-function TournamentMatchResultsSection({
-  matches,
-  coverage,
-  standings,
-  expectedMatchCount,
-  scoringRules,
-}: {
-  matches: Array<{
-    id: string;
-    matchNumber: number;
-    stage: string;
-    map: string;
-    date: string;
-    group?: string;
-    matchNumber: number;
-    stage: string;
-    map: string;
-    date: string;
-    group?: string;
-    teamResults: Array<{
-      teamName: string;
-      placement: number;
-      eliminations: number;
-      placementPoints: number;
-      totalPoints: number;
-      wwcd?: boolean;
-    }>;
-  }>;
-  coverage?: { total: number; completed: number; progress: number };
-  standings: TournamentStanding[];
-  expectedMatchCount?: number;
-  scoringRules?: {
-    placementPointsByRank?: Record<string, number>;
-    eliminationPointsPerFinish?: number;
-    tieBreakers?: string[];
-  };
-}) {
-  const matchGroups = useMemo(() => {
-    const groups: Record<string, typeof matches> = {};
-    for (const match of matches) {
-      (groups[match.stage] ??= []).push(match);
-    }
-    return groups;
-  }, [matches]);
-
-  if (!matches.length && !coverage) return null;
-
-  const parsePlacementPoints = (
-    placement: number,
-    rules?: typeof scoringRules,
-  ): number => {
-    if (!rules?.placementPointsByRank) return 0;
-    const entry = Object.entries(rules.placementPointsByRank).find(
-      ([rank]) => Number(rank) === placement,
-    );
-    return entry ? entry[1] : 0;
-  };
-
-  return (
-    <Card className="detail-main wiki-section" id="match-results">
-      <h2 className="wiki-heading">Match results</h2>
-      {coverage && (
-        <div className="match-coverage-bar">
-          <div className="match-coverage-progress">
-            <i
-              style={{
-                width: `${coverage.progress}%`,
-              }}
-            />
-          </div>
-          <span className="match-coverage-text">
-            {coverage.completed} of {coverage.total} matches
-            {expectedMatchCount && ` (expected ${expectedMatchCount})`}
-            · {Math.round(coverage.progress)}% complete
-          </span>
-        </div>
-      )}
-      {Object.entries(matchGroups).map(([stage, stageMatches]) => (
-        <div key={stage} className="match-stage-group">
-          <h3 className="match-stage-title">
-            {stage} · {stageMatches.length} match{stageMatches.length !== 1 ? "es" : ""}
-          </h3>
-          {stageMatches.map((match) => (
-            <details key={match.id} className="match-result-card">
-              <summary className="match-result-summary">
-                <span className="match-meta">
-                  <b>Match {match.matchNumber}</b>
-                  <small>{match.map}</small>
-                  {match.group && <small>Group {match.group}</small>}
-                  <small>{match.date}</small>
-                </span>
-                <ChevronDown size={15} aria-hidden="true" />
-              </summary>
-              <div className="match-result-body">
-                <div className="result-table-wrap" data-horizontal-scroll="true">
-                  <table className="result-table">
-                    <thead>
-                      <tr>
-                        <th scope="col" className="rank-col">#</th>
-                        <th scope="col" className="team-col">TEAM</th>
-                        <th scope="col" className="num-col">WWCD</th>
-                        <th scope="col" className="num-col">ELIMS</th>
-                        <th scope="col" className="num-col">PLACE</th>
-                        <th scope="col" className="total-col">PTS</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[...match.teamResults].sort((a, b) => a.placement - b.placement).map((row, index) => (
-                        <tr key={`${match.id}-${index}-${row.teamName}`}>
-                          <td className="rank-cell">{row.placement}</td>
-                          <td className="team-cell">
-                            {findKnownTeam(row.teamName) ? (
-                              <Link to={`/teams/${findKnownTeam(row.teamName)!.id}`}>
-                                <TeamLogoBadge
-                                  name={row.teamName}
-                                  logoUrl={findKnownTeam(row.teamName)?.logoUrl}
-                                  initials={row.teamName
-                                    .split(/\s+/)
-                                    .map((p) => p[0])
-                                    .join("")
-                                    .slice(0, 2)}
-                                  size="small"
-                                />
-                                <b>{row.teamName}</b>
-                              </Link>
-                            ) : (
-                              <span>
-                                <TeamLogoBadge
-                                  name={row.teamName}
-                                  logoUrl={undefined}
-                                  initials={row.teamName
-                                    .split(/\s+/)
-                                    .map((p) => p[0])
-                                    .join("")
-                                    .slice(0, 2)}
-                                  size="small"
-                                />
-                                <b>{row.teamName}</b>
-                              </span>
-                            )}
-                          </td>
-                          <td className="num-cell">{row.wwcd ? "✓" : "—"}</td>
-                          <td className="num-cell">{row.eliminations}</td>
-                          <td className="num-cell">{parsePlacementPoints(row.placement, scoringRules)}</td>
-                          <td className="total-cell">
-                            <b>{row.totalPoints}</b>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                {standings.length > 0 && (
-                  <div className="match-standings-snapshot">
-                    <h4>Standings after match {match.matchNumber}</h4>
-                    <div className="result-table-wrap" data-horizontal-scroll="true">
-                      <table className="result-table">
-                        <thead>
-                          <tr>
-                            <th scope="col" className="rank-col">#</th>
-                            <th scope="col" className="team-col">TEAM</th>
-                            <th scope="col" className="num-col">WWCD</th>
-                            <th scope="col" className="num-col">PLACEMENT</th>
-                            <th scope="col" className="num-col">ELIMS</th>
-                            <th scope="col" className="total-col">TOTAL</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {standings.map((row) => (
-                            <tr key={`${match.id}-${row.rank}-${row.name}`}>
-                              <td className="rank-cell">{row.rank}</td>
-                              <td className="team-cell">
-                                {findKnownTeam(row.name) ? (
-                                  <Link to={`/teams/${findKnownTeam(row.name)!.id}`}>
-                                    <TeamLogoBadge
-                                      name={row.name}
-                                      logoUrl={findKnownTeam(row.name)?.logoUrl}
-                                      initials={row.name
-                                        .split(/\s+/)
-                                        .map((p) => p[0])
-                                        .join("")
-                                        .slice(0, 2)}
-                                      size="small"
-                                    />
-                                    <b>{row.name}</b>
-                                  </Link>
-                                ) : (
-                                  <span>
-                                    <TeamLogoBadge
-                                      name={row.name}
-                                      logoUrl={undefined}
-                                      initials={row.name
-                                        .split(/\s+/)
-                                        .map((p) => p[0])
-                                        .join("")
-                                        .slice(0, 2)}
-                                      size="small"
-                                    />
-                                    <b>{row.name}</b>
-                                  </span>
-                                )}
-                              </td>
-                              <td className="num-cell">{row.wins ?? "—"}</td>
-                              <td className="num-cell">{row.placementPoints ?? "—"}</td>
-                              <td className="num-cell">{row.eliminations ?? "—"}</td>
-                              <td className="total-cell">
-                                <b>{row.points ?? "—"}</b>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
-      ))}
-    </Card>
-  );
-}
-
 function BroadcastStandings({
   title,
   subtitle,
@@ -880,9 +551,6 @@ export function TournamentDetail({
   const standings: TournamentStanding[] = tournamentStandings[item.id] ?? [];
   const prizeRows = tournamentPrizes[item.id] ?? [];
   const participants = tournamentParticipants[item.id] ?? [];
-  const matchResults = tournamentMatches[item.id] ?? [];
-  const matchStandings = tournamentMatchStandings[item.id] ?? [];
-  const matchCoverage = tournamentMatchCoverage[item.id];
   const playerStats = tournamentPlayerStats[item.id] ?? [];
   const awards = tournamentAwards[item.id] ?? [];
   const newsReferences = tournamentNews[item.id] ?? [];
@@ -1470,23 +1138,22 @@ export function TournamentDetail({
               />
             </Card>
           )}
-          <TournamentMatchResultsSection
-            matches={matchResults}
-            coverage={matchCoverage}
-            standings={matchStandings}
-            expectedMatchCount={item.matches}
-            scoringRules={tournamentScoringRules[item.id]}
-          />
           {awards.length > 0 && (
             <Card className="detail-main wiki-section" id="awards">
-              <h2 className="wiki-heading">Awards</h2>
+              <h2 className="wiki-heading">
+                <Award size={18} aria-hidden="true" />
+                Awards
+              </h2>
               <div className="tournament-award-list">
                 {awards.map((award) => (
                   <div
                     className="tournament-award-row"
                     key={`${award.award}-${award.player ?? ""}-${award.team ?? ""}`}
                   >
-                    <span>
+                    <div className="award-icon">
+                      <Sparkles size={20} />
+                    </div>
+                    <div className="award-content">
                       <b>{award.award}</b>
                       {(award.player || award.team) && (
                         <small>
@@ -1495,8 +1162,8 @@ export function TournamentDetail({
                             .join(" · ")}
                         </small>
                       )}
-                    </span>
-                    {award.prize && <b>{award.prize}</b>}
+                    </div>
+                    {award.prize && <b className="award-prize">{award.prize}</b>}
                   </div>
                 ))}
               </div>
@@ -1553,9 +1220,6 @@ export function TournamentDetail({
               <a href="#participants">Participants</a>
             )}
             {standings.length > 0 && <a href="#results">Results</a>}
-            {matchResults.length > 0 && (
-              <a href="#match-results">Match results</a>
-            )}
             {awards.length > 0 && <a href="#awards">Awards</a>}
             {newsReferences.length > 0 && (
               <a href="#tournament-news">Tournament news</a>

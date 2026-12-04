@@ -81,14 +81,10 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
       });
     }
 
-    const getMovement = (
-      row: Standing,
-    ): { value: number; color: string } | null => {
-      const prev = prevMap.get(row.rank);
-      if (prev === undefined || prev === null) return null;
-      const diff = (row.points ?? 0) - prev;
-      if (diff === 0) return null;
-      return { value: diff, color: diff > 0 ? "#8BC34A" : "#EE2B3B" };
+    const getStatus = (rank: number): { label: string; color: string; bg: string } => {
+      if (rank <= 8) return { label: "GRAND FINALS", color: "#8BC34A", bg: "rgba(139, 195, 74, 0.15)" };
+      if (rank <= 16) return { label: "LAST CHANCE", color: "#FFB74D", bg: "rgba(255, 183, 77, 0.15)" };
+      return { label: "ELIMINATED", color: "#EE2B3B", bg: "rgba(238, 43, 59, 0.15)" };
     };
 
     return (
@@ -97,6 +93,9 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
         className="story-card"
         style={{ opacity: imagesLoaded ? 1 : 0 }}
       >
+        {/* Background watermark */}
+        <div className="story-card-bg" />
+        
         <div className="story-card-header">
           {logoUrl ? (
             <img
@@ -119,13 +118,13 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
             <thead>
               <tr>
                 <th className="col-rank">#</th>
-                <th className="col-squad">SQUAD</th>
+                <th className="col-squad">TEAM</th>
                 <th className="col-num">MP</th>
                 <th className="col-num">WWCD</th>
                 <th className="col-num">ELIMS</th>
                 <th className="col-num">PLACE</th>
                 <th className="col-total">TOTAL</th>
-                <th className="col-move">+/-</th>
+                <th className="col-status">STATUS</th>
               </tr>
             </thead>
             <tbody>
@@ -137,10 +136,10 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
                   .join("")
                   .slice(0, 2)
                   .toUpperCase();
-                const movement = getMovement(row);
+                const status = getStatus(row.rank);
 
                 return (
-                  <tr key={`${row.rank}-${row.name}`}>
+                  <tr key={`${row.rank}-${row.name}`} style={{ backgroundColor: status.bg }}>
                     <td className="col-rank-cell">{row.rank}</td>
                     <td className="col-squad-cell">
                       <div className="squad-row">
@@ -164,18 +163,10 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
                       {row.placementPoints ?? "—"}
                     </td>
                     <td className="col-total-cell">{row.points ?? "—"}</td>
-                    <td className="col-move-cell">
-                      {movement ? (
-                        <span
-                          className="move-pill"
-                          style={{ backgroundColor: movement.color }}
-                        >
-                          {movement.value > 0 ? "+" : ""}
-                          {movement.value}
-                        </span>
-                      ) : (
-                        <span className="move-pill move-neutral">—</span>
-                      )}
+                    <td className="col-status-cell">
+                      <span className="status-pill" style={{ backgroundColor: status.color }}>
+                        {status.label}
+                      </span>
                     </td>
                   </tr>
                 );
@@ -184,25 +175,18 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
           </table>
         </div>
 
-        <div className="story-legend">
-          <span className="legend-item" style={{ borderLeftColor: "#8BC34A" }}>
-            GRAND FINALS
-          </span>
-          <span className="legend-item" style={{ borderLeftColor: "#FFB74D" }}>
-            LAST CHANCE
-          </span>
-          <span className="legend-item" style={{ borderLeftColor: "#EE2B3B" }}>
-            ELIMINATED
-          </span>
-        </div>
-
         <div className="story-card-footer">
-          <img
-            src="/images/core-logo.svg"
-            alt="Core Esports"
-            className="story-core-logo"
-          />
-          <span className="story-follow">FOLLOW LIVE AT COREESPORTS.GG</span>
+          <div className="footer-left">
+            <img
+              src="/images/core-logo.svg"
+              alt="Core Esports"
+              className="story-core-logo"
+            />
+            <span className="story-follow">FOLLOW LIVE AT COREESPORTS.GG</span>
+          </div>
+          <div className="footer-right">
+            <span className="story-date">Generated {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+          </div>
         </div>
       </div>
     );
