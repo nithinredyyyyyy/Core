@@ -7,10 +7,13 @@ export function normalizedName(value: string) {
 }
 
 export function findKnownTeam(name: string) {
+  const normalizedInput = normalizedName(name);
   return teams.find(
     (entry) =>
       entry.name === name ||
-      (entry.id === "8bit" && name === "iQOO 8Bit") ||
+      normalizedName(entry.name) === normalizedInput ||
+      (entry.id === "8bit" && (name === "iQOO 8Bit" || name === "8Bit")) ||
+      (entry.name === "Blitz Esports" && name === "Blitz") ||
       (entry.name === "Team Tamilas" && name === "iQOO Team Tamilas") ||
       (entry.name === "Revenant XSpark" && name === "iQOO Revenant XSpark") ||
       (entry.name === "Orangutan" && name === "iQOO Orangutan"),
