@@ -1,4 +1,13 @@
-import { Home, Trophy, Users, Activity, Calculator, Target, Newspaper, CalendarDays } from "lucide-react";
+import {
+  Home,
+  Trophy,
+  Users,
+  Activity,
+  Calculator,
+  Target,
+  Newspaper,
+  CalendarDays,
+} from "lucide-react";
 
 export interface NavItem {
   label: string;

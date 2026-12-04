@@ -44,6 +44,22 @@ export function aggregateTournamentStandings(
     const points = (right.points ?? 0) - (left.points ?? 0);
     if (points) return points;
     for (const field of tieBreakers) {
+      if (field === "lastMatchHeadToHead") {
+        const lastMatch = matches[matches.length - 1];
+        if (lastMatch) {
+          const leftResult = lastMatch.teamResults.find(
+            (r) => r.teamName === left.name,
+          );
+          const rightResult = lastMatch.teamResults.find(
+            (r) => r.teamName === right.name,
+          );
+          if (leftResult && rightResult) {
+            const placementDelta = leftResult.placement - rightResult.placement;
+            if (placementDelta) return placementDelta;
+          }
+        }
+        continue;
+      }
       const delta = (right[fields[field]] ?? 0) - (left[fields[field]] ?? 0);
       if (delta) return delta;
     }

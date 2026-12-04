@@ -79,9 +79,11 @@ describe("tournament inventory integrity", () => {
       path.startsWith("/tournaments/"),
     );
 
-    expect(tournamentPaths).toHaveLength(tournaments.length);
+    // Each tournament has a detail page and an analytics page
+    expect(tournamentPaths).toHaveLength(tournaments.length * 2);
     for (const { id } of tournaments) {
       expect(sitemapRouteExists(`/tournaments/${id}`)).toBe(true);
+      expect(sitemapRouteExists(`/tournaments/${id}/analytics`)).toBe(true);
     }
   });
 

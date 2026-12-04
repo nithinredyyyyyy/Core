@@ -1,20 +1,38 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Search, X } from "lucide-react";
 import { teams } from "../../data";
 import { PageHeader, SectionHeading, Card } from "../../features/ui";
 
 function TeamCompareSelector() {
   const [team1, setTeam1] = useState<string | null>(null);
   const [team2, setTeam2] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
+  const [query1, setQuery1] = useState("");
+  const [query2, setQuery2] = useState("");
 
-  const filteredTeams = useMemo(() => {
-    const term = query.trim().toLowerCase();
+  const filteredTeams1 = useMemo(() => {
+    const term = query1.trim().toLowerCase();
     return teams
-      .filter((t) => !term || t.name.toLowerCase().includes(term) || t.region.toLowerCase().includes(term))
+      .filter(
+        (t) =>
+          !term ||
+          t.name.toLowerCase().includes(term) ||
+          t.region.toLowerCase().includes(term),
+      )
       .sort((a, b) => a.rank - b.rank);
-  }, [query]);
+  }, [query1]);
+
+  const filteredTeams2 = useMemo(() => {
+    const term = query2.trim().toLowerCase();
+    return teams
+      .filter(
+        (t) =>
+          !term ||
+          t.name.toLowerCase().includes(term) ||
+          t.region.toLowerCase().includes(term),
+      )
+      .sort((a, b) => a.rank - b.rank);
+  }, [query2]);
 
   const handleSelect = (teamId: string, slot: 1 | 2) => {
     if (slot === 1) {
@@ -22,11 +40,13 @@ function TeamCompareSelector() {
         setTeam2(team1);
       }
       setTeam1(teamId);
+      setQuery1("");
     } else {
       if (teamId === team1) {
         setTeam1(team2);
       }
       setTeam2(teamId);
+      setQuery2("");
     }
   };
 
@@ -42,39 +62,60 @@ function TeamCompareSelector() {
 
       <Card className="compare-selector">
         <div className="team-slots">
-          <div className={`team-slot ${team1 ? "filled" : ""} ${team1 && team2 && team1 === team2 ? "error" : ""}`}>
+          <div
+            className={`team-slot ${team1 ? "filled" : ""} ${team1 && team2 && team1 === team2 ? "error" : ""}`}
+          >
             <div className="slot-label">Team 1</div>
             {team1 ? (
-              <Link to={`/teams/${team1}`} className="selected-team" onClick={(e) => { e.preventDefault(); setTeam1(null); }}>
+              <div className="selected-team">
                 {(() => {
                   const t = teams.find((x) => x.id === team1);
                   return t ? (
                     <>
-                      <span className="team-avatar-small">{t.logoUrl ? <img src={t.logoUrl} alt="" /> : t.initials}</span>
+                      <span className="team-avatar-small">
+                        {t.logoUrl ? (
+                          <img src={t.logoUrl} alt="" />
+                        ) : (
+                          t.initials
+                        )}
+                      </span>
                       <span>{t.name}</span>
-                      <button className="remove-btn" onClick={(e) => { e.stopPropagation(); setTeam1(null); }} aria-label="Remove">×</button>
+                      <button
+                        type="button"
+                        className="remove-btn"
+                        onClick={() => setTeam1(null)}
+                        aria-label="Remove"
+                      >
+                        <X size={16} />
+                      </button>
                     </>
                   ) : null;
                 })()}
-              </Link>
+              </div>
             ) : (
-              <button className="add-team-btn" onClick={() => {}}>+ Add Team</button>
+              <button className="add-team-btn" onClick={() => {}}>
+                + Add Team
+              </button>
             )}
             {!team1 && (
               <div className="team-search-dropdown">
-                <input
-                  type="text"
-                  placeholder="Search teams..."
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  onFocus={() => {}}
-                />
+                <div className="search-input-wrapper">
+                  <Search size={16} />
+                  <input
+                    type="text"
+                    placeholder="Search teams..."
+                    value={query1}
+                    onChange={(e) => setQuery1(e.target.value)}
+                  />
+                </div>
                 <ul>
-                  {filteredTeams.slice(0, 10).map((t) => (
+                  {filteredTeams1.slice(0, 10).map((t) => (
                     <li key={t.id} onClick={() => handleSelect(t.id, 1)}>
                       <span>{t.initials}</span>
                       <span>{t.name}</span>
-                      <small>#{t.rank} · {t.region}</small>
+                      <small>
+                        #{t.rank} · {t.region}
+                      </small>
                     </li>
                   ))}
                 </ul>
@@ -87,35 +128,55 @@ function TeamCompareSelector() {
           <div className={`team-slot ${team2 ? "filled" : ""}`}>
             <div className="slot-label">Team 2</div>
             {team2 ? (
-              <Link to={`/teams/${team2}`} className="selected-team" onClick={(e) => { e.preventDefault(); setTeam2(null); }}>
+              <div className="selected-team">
                 {(() => {
                   const t = teams.find((x) => x.id === team2);
                   return t ? (
                     <>
-                      <span className="team-avatar-small">{t.logoUrl ? <img src={t.logoUrl} alt="" /> : t.initials}</span>
+                      <span className="team-avatar-small">
+                        {t.logoUrl ? (
+                          <img src={t.logoUrl} alt="" />
+                        ) : (
+                          t.initials
+                        )}
+                      </span>
                       <span>{t.name}</span>
-                      <button className="remove-btn" onClick={(e) => { e.stopPropagation(); setTeam2(null); }} aria-label="Remove">×</button>
+                      <button
+                        type="button"
+                        className="remove-btn"
+                        onClick={() => setTeam2(null)}
+                        aria-label="Remove"
+                      >
+                        <X size={16} />
+                      </button>
                     </>
                   ) : null;
                 })()}
-              </Link>
+              </div>
             ) : (
-              <button className="add-team-btn" onClick={() => {}}>+ Add Team</button>
+              <button className="add-team-btn" onClick={() => {}}>
+                + Add Team
+              </button>
             )}
             {!team2 && (
               <div className="team-search-dropdown">
-                <input
-                  type="text"
-                  placeholder="Search teams..."
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
+                <div className="search-input-wrapper">
+                  <Search size={16} />
+                  <input
+                    type="text"
+                    placeholder="Search teams..."
+                    value={query2}
+                    onChange={(e) => setQuery2(e.target.value)}
+                  />
+                </div>
                 <ul>
-                  {filteredTeams.slice(0, 10).map((t) => (
+                  {filteredTeams2.slice(0, 10).map((t) => (
                     <li key={t.id} onClick={() => handleSelect(t.id, 2)}>
                       <span>{t.initials}</span>
                       <span>{t.name}</span>
-                      <small>#{t.rank} · {t.region}</small>
+                      <small>
+                        #{t.rank} · {t.region}
+                      </small>
                     </li>
                   ))}
                 </ul>
@@ -125,9 +186,13 @@ function TeamCompareSelector() {
         </div>
 
         {canCompare && (
-          <Link to={`/teams/${team1}/vs/${team2}`} className="button button-primary compare-btn">
+          <Link
+            to={`/teams/${team1}/vs/${team2}`}
+            className="button button-primary compare-btn"
+          >
             <ChevronRight size={16} />
-            Compare {teams.find((t) => t.id === team1)?.name} vs {teams.find((t) => t.id === team2)?.name}
+            Compare {teams.find((t) => t.id === team1)?.name} vs{" "}
+            {teams.find((t) => t.id === team2)?.name}
           </Link>
         )}
       </Card>
@@ -144,7 +209,11 @@ function TeamCompareSelector() {
           const t2 = teams.find((t) => t.id === id2);
           if (!t1 || !t2) return null;
           return (
-            <Link key={`${id1}-${id2}`} to={`/teams/${id1}/vs/${id2}`} className="popular-matchup">
+            <Link
+              key={`${id1}-${id2}`}
+              to={`/teams/${id1}/vs/${id2}`}
+              className="popular-matchup"
+            >
               <span className="team-name">{t1.name}</span>
               <span className="vs-small">vs</span>
               <span className="team-name">{t2.name}</span>

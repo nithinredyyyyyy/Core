@@ -22,6 +22,7 @@ import {
   Activity,
   ArrowRight,
   ArrowUpRight,
+  BarChart2,
   CalendarDays,
   CheckCircle2,
   ChevronDown,
@@ -96,9 +97,21 @@ import {
 import { canonicalBaseUrl } from "./seo-config";
 
 const BGIS2026Detail = lazy(() => import("./components/BGIS2026Detail"));
-const TeamCompareSelector = lazy(() => import("./features/teams/TeamCompareSelector").then((m) => ({ default: m.default })));
-const TeamHeadToHead = lazy(() => import("./features/teams/TeamHeadToHead").then((m) => ({ default: m.default })));
-const TournamentAnalytics = lazy(() => import("./features/tournaments/TournamentAnalytics").then((m) => ({ default: m.default })));
+const TeamCompareSelector = lazy(() =>
+  import("./features/teams/TeamCompareSelector").then((m) => ({
+    default: m.default,
+  })),
+);
+const TeamHeadToHead = lazy(() =>
+  import("./features/teams/TeamHeadToHead").then((m) => ({
+    default: m.default,
+  })),
+);
+const TournamentAnalytics = lazy(() =>
+  import("./features/tournaments/TournamentAnalytics").then((m) => ({
+    default: m.default,
+  })),
+);
 
 function usePlayerProfiles() {
   const [profiles, setProfiles] = useState<PlayerProfileRecord[]>([]);
@@ -140,7 +153,9 @@ const archiveSeriesFullNames: Record<string, string> = {
 };
 
 function sanitizeInput(value: string): string {
-  return value.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "").trim();
+  return value
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+    .trim();
 }
 
 function Brand() {
@@ -209,13 +224,18 @@ function AppShell() {
   }, [navigate]);
   useEffect(() => {
     const path = location.pathname;
-    const detailId = decodeURIComponent(path.split("/")[2] ?? "");
-    const tournamentPage = path.startsWith("/tournaments/")
-      ? tournaments.find((entry) => entry.id === detailId)
-      : undefined;
-    const teamPage = path.startsWith("/teams/")
-      ? teams.find((entry) => entry.id === detailId)
-      : undefined;
+    const pathParts = path.split("/").filter(Boolean);
+    const detailId = decodeURIComponent(pathParts[1] ?? "");
+    const tournamentPage =
+      path.startsWith("/tournaments/") && !path.includes("/analytics")
+        ? tournaments.find((entry) => entry.id === detailId)
+        : undefined;
+    const teamPage =
+      path.startsWith("/teams/") &&
+      !path.includes("/compare") &&
+      !path.includes("/vs/")
+        ? teams.find((entry) => entry.id === detailId)
+        : undefined;
     const articlePage = path.startsWith("/news/")
       ? articles.find((entry) => entry.id === detailId)
       : undefined;
@@ -230,19 +250,26 @@ function AppShell() {
       "/search": "Search",
       "/favorites": "Favorites",
       "/pickems": "Pick'ems",
+      "/teams/compare": "Compare Teams",
     };
     const section =
       tournamentPage?.name ??
-      (path.startsWith("/tournaments/")
-        ? "Tournament"
-        : teamPage
-          ? `${teamPage.name} profile`
-          : path.startsWith("/teams/")
-            ? "Team profile"
-            : path.startsWith("/players/")
-              ? `${detailId.replaceAll("-", " ")} profile`
-              : (articlePage?.title ??
-                (path.startsWith("/news/") ? "Story" : titles[path])));
+      (path.startsWith("/tournaments/") && path.includes("/analytics")
+        ? "Tournament Analytics"
+        : path.startsWith("/tournaments/")
+          ? "Tournament"
+          : teamPage
+            ? `${teamPage.name} profile`
+            : path.startsWith("/teams/compare")
+              ? "Compare Teams"
+              : path.startsWith("/teams/") && path.includes("/vs/")
+                ? "Head-to-Head"
+                : path.startsWith("/players/")
+                  ? `${detailId.replaceAll("-", " ")} profile`
+                  : path.startsWith("/matches/")
+                    ? "Match Detail"
+                    : (articlePage?.title ??
+                      (path.startsWith("/news/") ? "Story" : titles[path])));
     const title = section ?? "Page not found";
     const pageTitle = `${title} | CORE ESPORTS`;
     document.title = pageTitle;
@@ -262,14 +289,26 @@ function AppShell() {
       "/search": "Search CORE ESPORTS tournaments, teams, players and news.",
       "/favorites": "Your saved CORE ESPORTS tournaments, teams and stories.",
       "/pickems": "Make picks for currently live CORE ESPORTS tournaments.",
+      "/teams/compare":
+        "Select two teams to compare their tournament history, stats, and achievements side by side.",
+      "/tournaments/analytics":
+        "Data-driven insights: recent form, win probabilities, stage competitiveness.",
     };
     const pageDescription =
       tournamentPage?.description ??
       (teamPage
         ? `${teamPage.name} team profile, current KIE ranking, tournament placements, registered lineups and player profiles.`
-        : (articlePage?.summary ??
-          descriptions[path] ??
-          `Explore CORE ESPORTS ${title.toLowerCase()}, tournament schedules, teams, rankings and stories.`));
+        : path.startsWith("/tournaments/") && path.includes("/analytics")
+          ? "Data-driven insights: recent form, win probabilities, stage competitiveness for this tournament."
+          : path.startsWith("/teams/compare")
+            ? "Select two teams to compare their tournament history, stats, and achievements side by side."
+            : path.startsWith("/teams/") && path.includes("/vs/")
+              ? "Head-to-head comparison of tournament history, stats, and achievements."
+              : path.startsWith("/matches/")
+                ? "Match details, results, and statistics."
+                : (articlePage?.summary ??
+                  descriptions[path] ??
+                  `Explore CORE ESPORTS ${title.toLowerCase()}, tournament schedules, teams, rankings and stories.`));
     const absoluteUrl = `${canonicalBaseUrl}${path}`;
     const setMeta = (selector: string, attribute: string, value: string) => {
       const meta = document.querySelector<HTMLMetaElement>(selector);
@@ -292,8 +331,13 @@ function AppShell() {
     setMeta('meta[name="twitter:description"]', "content", pageDescription);
     const notFound =
       !section ||
-      (path.startsWith("/tournaments/") && !tournamentPage) ||
-      (path.startsWith("/teams/") && !teamPage) ||
+      (path.startsWith("/tournaments/") &&
+        !path.includes("/analytics") &&
+        !tournamentPage) ||
+      (path.startsWith("/teams/") &&
+        !path.includes("/compare") &&
+        !path.includes("/vs/") &&
+        !teamPage) ||
       (path.startsWith("/news/") && !articlePage);
     const robots = document.querySelector<HTMLMetaElement>(
       'meta[name="robots"]',
@@ -483,14 +527,21 @@ function AppShell() {
           <Route
             path="/tournaments/:id/analytics"
             element={
-              <Suspense fallback={<div className="route-loading">Loading analytics…</div>}>
+              <Suspense
+                fallback={
+                  <div className="route-loading">Loading analytics…</div>
+                }
+              >
                 <TournamentAnalytics />
               </Suspense>
             }
           />
           <Route path="/teams" element={<TeamsPage />} />
           <Route path="/teams/compare" element={<TeamCompareSelector />} />
-          <Route path="/teams/:id/vs/:opponentId" element={<TeamHeadToHead />} />
+          <Route
+            path="/teams/:id/vs/:opponentId"
+            element={<TeamHeadToHead />}
+          />
           <Route path="/teams/:id" element={<TeamDetail />} />
           <Route path="/players/:id" element={<PlayerDetail />} />
           <Route path="/matches/:id" element={<MatchDetail />} />
@@ -704,9 +755,9 @@ function HomePage({
   toggleFavorite: (id: string) => void;
 }) {
   const featuredTeams = teams.slice(0, 6);
-  const featuredTournaments = tournaments.filter(
-    (item) => item.status !== "Completed",
-  ).slice(0, 4);
+  const featuredTournaments = tournaments
+    .filter((item) => item.status !== "Completed")
+    .slice(0, 4);
   const recentNews = articles.slice(0, 3);
 
   return (
@@ -715,9 +766,7 @@ function HomePage({
         <div>
           <div className="eyebrow">SEASON OVERVIEW</div>
           <h1>Your esports dashboard</h1>
-          <p>
-            Follow the tournaments, teams and stories shaping the season.
-          </p>
+          <p>Follow the tournaments, teams and stories shaping the season.</p>
         </div>
         <Link className="button button-secondary" to="/calendar">
           <CalendarDays size={16} />
@@ -930,7 +979,8 @@ function PointsPage() {
   const calculate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const placementPointsByRank = rules?.placementPointsByRank;
-    const elimValue = rules?.eliminationPointsPerFinish ?? Number(eliminationValue);
+    const elimValue =
+      rules?.eliminationPointsPerFinish ?? Number(eliminationValue);
     const nextErrors: string[] = [];
     const nextResults: PointsResult[] = [];
     const seenTeams = new Set<string>();
@@ -1061,11 +1111,34 @@ function PointsPage() {
             </div>
             {tournamentScoringRules[tournamentId] && (
               <div className="points-scoring-info">
-                <h4>Scoring rules for {tournaments.find((t) => t.id === tournamentId)?.name}</h4>
+                <h4>
+                  Scoring rules for{" "}
+                  {tournaments.find((t) => t.id === tournamentId)?.name}
+                </h4>
                 <div className="points-scoring-grid">
-                  <span>Placement: {groupPlacementPoints(tournamentScoringRules[tournamentId].placementPointsByRank).map(g => `${g.label} → ${g.points} pts`).join(", ")}</span>
-                  <span>Elimination: {tournamentScoringRules[tournamentId].eliminationPointsPerFinish} pts/finish</span>
-                  <span>Tiebreakers: {tournamentScoringRules[tournamentId].tieBreakers?.map(formatTiebreaker).join(" > ") ?? "—"}</span>
+                  <span>
+                    Placement:{" "}
+                    {groupPlacementPoints(
+                      tournamentScoringRules[tournamentId]
+                        .placementPointsByRank,
+                    )
+                      .map((g) => `${g.label} → ${g.points} pts`)
+                      .join(", ")}
+                  </span>
+                  <span>
+                    Elimination:{" "}
+                    {
+                      tournamentScoringRules[tournamentId]
+                        .eliminationPointsPerFinish
+                    }{" "}
+                    pts/finish
+                  </span>
+                  <span>
+                    Tiebreakers:{" "}
+                    {tournamentScoringRules[tournamentId].tieBreakers
+                      ?.map(formatTiebreaker)
+                      .join(" > ") ?? "—"}
+                  </span>
                 </div>
               </div>
             )}
@@ -1383,7 +1456,7 @@ function PickemsPage() {
                                 submittedEvents: submittedEvents.filter(
                                   (id) => id !== event.id,
                                 ),
-})
+                              });
                               setMessage("");
                               setError("");
                             }}
@@ -2055,10 +2128,7 @@ function TournamentStageResults({
   const stage = stages[stageIndex];
   const view = stage.views[viewIndex] ?? stage.views[0];
   return (
-    <div
-      className="wiki-section stage-results-section"
-      id="stage-results"
-    >
+    <div className="wiki-section stage-results-section" id="stage-results">
       <h2 className="wiki-heading">Stage results</h2>
       <div className="stage-results-controls">
         <div
@@ -2264,10 +2334,12 @@ function formatTiebreaker(tb: string): string {
 function groupPlacementPoints(
   placementPointsByRank: Record<string, number>,
 ): Array<{ label: string; points: number }> {
-  const entries = Object.entries(placementPointsByRank).map(([rank, points]) => ({
-    rank: Number(rank),
-    points,
-  }));
+  const entries = Object.entries(placementPointsByRank).map(
+    ([rank, points]) => ({
+      rank: Number(rank),
+      points,
+    }),
+  );
   entries.sort((a, b) => a.rank - b.rank);
 
   const groups: Array<{ label: string; points: number }> = [];
@@ -2291,7 +2363,11 @@ function groupPlacementPoints(
           points: currentGroup.points,
         });
       }
-      currentGroup = { start: entry.rank, end: entry.rank, points: entry.points };
+      currentGroup = {
+        start: entry.rank,
+        end: entry.rank,
+        points: entry.points,
+      };
     }
   }
   if (currentGroup) {
@@ -2563,9 +2639,7 @@ function TournamentsPage({
 function buildStageResultsFromSeed(tournamentId: string) {
   const stageStandings = tournamentStageStandings[tournamentId] ?? [];
   const schedules = tournamentSchedules[tournamentId] ?? [];
-  const scheduleByStage = new Map(
-    schedules.map((s) => [s.stage, s]),
-  );
+  const scheduleByStage = new Map(schedules.map((s) => [s.stage, s]));
   return stageStandings.map(({ stage, standings }) => {
     const schedule = scheduleByStage.get(stage);
     return {
@@ -2600,7 +2674,9 @@ function BroadcastStandings({
   );
   const showCountryFlags = countryRegions.size > 1;
 
-  const statusForRow = (row: TournamentStanding): "advance" | "lastchance" | "eliminated" | undefined => {
+  const statusForRow = (
+    row: TournamentStanding,
+  ): "advance" | "lastchance" | "eliminated" | undefined => {
     const rank = row.rank;
     if (rank <= 8) return "advance";
     if (rank <= 16) return "lastchance";
@@ -2646,7 +2722,14 @@ function BroadcastStandings({
         />
         <h1 className="broadcast-main-title">{title}</h1>
         <h2 className="broadcast-subtitle">{subtitle}</h2>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 8 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginTop: 8,
+          }}
+        >
           <span className="broadcast-date-pill">{dateLabel}</span>
           <span className="broadcast-day-label">DAY 1</span>
         </div>
@@ -2678,12 +2761,16 @@ function BroadcastStandings({
               return (
                 <tr
                   key={`${row.rank}-${row.name}`}
-                  style={{ borderBottom: isLast ? "none" : "4px solid #0b6bbf" }}
+                  style={{
+                    borderBottom: isLast ? "none" : "4px solid #0b6bbf",
+                  }}
                 >
                   <td className="rank-cell">{row.rank}</td>
                   {showCountryFlags && (
                     <td className="flag-cell" style={{ paddingRight: 0 }}>
-                      <span style={{ fontSize: 16, lineHeight: 1 }}>{flag}</span>
+                      <span style={{ fontSize: 16, lineHeight: 1 }}>
+                        {flag}
+                      </span>
                     </td>
                   )}
                   <td className="logo-cell" style={{ paddingRight: 0 }}>
@@ -2695,7 +2782,19 @@ function BroadcastStandings({
                         loading="lazy"
                       />
                     ) : (
-                      <span style={{ width: 28, height: 28, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 6, background: "#f0f1f3", fontSize: 10, fontWeight: 700 }}>
+                      <span
+                        style={{
+                          width: 28,
+                          height: 28,
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          borderRadius: 6,
+                          background: "#f0f1f3",
+                          fontSize: 10,
+                          fontWeight: 700,
+                        }}
+                      >
                         {row.name
                           .split(/\s+/)
                           .map((p) => p[0])
@@ -2707,7 +2806,9 @@ function BroadcastStandings({
                   </td>
                   <td className="team-cell">
                     <div className="team-display">
-                      <span className="team-name">{row.name.toUpperCase()}</span>
+                      <span className="team-name">
+                        {row.name.toUpperCase()}
+                      </span>
                     </div>
                   </td>
                   <td className="num-cell">{row.matchesPlayed ?? "—"}</td>
@@ -2750,7 +2851,7 @@ function TournamentDetail({
   toggleFavorite: (id: string) => void;
 }) {
   const [storyExportOpen, setStoryExportOpen] = useState(false);
-  void storyExportOpen;
+
   const { id = "" } = useParams();
   const item = tournaments.find((entry) => entry.id === id);
   if (!item)
@@ -2804,179 +2905,179 @@ function TournamentDetail({
   ];
   const defaultSchedule: [string, string, string][] =
     item.id === "cegc-2025"
+      ? [
+          [
+            "Luna Open Qualifier",
+            "Oct 21–22, 2025",
+            "Open qualifier; the leading team advanced to the semi-finals.",
+          ],
+          [
+            "Closed Qualifier",
+            "Oct 23–24, 2025",
+            "Three teams advanced from the closed qualifier to the semi-finals.",
+          ],
+          [
+            "Semi-Finals",
+            "Nov 4–7, 2025",
+            "Twenty-four teams played 16 matches each. The top eight advanced directly to the Grand Finals; the rest moved to the Last Chance Qualifier.",
+          ],
+          [
+            "Last Chance Qualifier",
+            "Nov 8–11, 2025",
+            "Sixteen teams contested 24 matches for the final eight Grand Finals places.",
+          ],
+          [
+            "Grand Finals",
+            "Nov 14–16 · Chennai LAN",
+            "Sixteen teams played for the ₹50 lakh prize pool. The Smash Rule was activated; Team SouL won on Match 16 after reaching the target-point threshold.",
+          ],
+        ]
+      : item.id === "bmic-2025"
         ? [
             [
-              "Luna Open Qualifier",
-              "Oct 21–22, 2025",
-              "Open qualifier; the leading team advanced to the semi-finals.",
+              "Matchday 1",
+              "Oct 31, 2025",
+              "Six matches opened the 16-team international finals.",
             ],
             [
-              "Closed Qualifier",
-              "Oct 23–24, 2025",
-              "Three teams advanced from the closed qualifier to the semi-finals.",
+              "Matchday 2",
+              "Nov 1, 2025",
+              "Six matches contributed to the overall standings.",
             ],
             [
-              "Semi-Finals",
-              "Nov 4–7, 2025",
-              "Twenty-four teams played 16 matches each. The top eight advanced directly to the Grand Finals; the rest moved to the Last Chance Qualifier.",
-            ],
-            [
-              "Last Chance Qualifier",
-              "Nov 8–11, 2025",
-              "Sixteen teams contested 24 matches for the final eight Grand Finals places.",
-            ],
-            [
-              "Grand Finals",
-              "Nov 14–16 · Chennai LAN",
-              "Sixteen teams played for the ₹50 lakh prize pool. The Smash Rule was activated; Team SouL won on Match 16 after reaching the target-point threshold.",
+              "Matchday 3",
+              "Nov 2, 2025",
+              "The final six matches decided the champion and PMGC qualification.",
             ],
           ]
-        : item.id === "bmic-2025"
+        : item.id === "bmps-2026"
           ? [
               [
-                "Matchday 1",
-                "Oct 31, 2025",
-                "Six matches opened the 16-team international finals.",
+                "Round 1",
+                "May 6 onward · detailed match dates vary",
+                "Opening stage of the 64-team series.",
               ],
               [
-                "Matchday 2",
-                "Nov 1, 2025",
-                "Six matches contributed to the overall standings.",
+                "Round 2",
+                "May · detailed match dates vary",
+                "Teams progress through the second qualifying stage.",
               ],
               [
-                "Matchday 3",
-                "Nov 2, 2025",
-                "The final six matches decided the champion and PMGC qualification.",
+                "Round 3",
+                "May · detailed match dates vary",
+                "The field narrows ahead of the final qualification stages.",
+              ],
+              [
+                "Round 4",
+                "May · detailed match dates vary",
+                "The top eight from Group A qualify directly for Grand Finals.",
+              ],
+              [
+                "Survival Stage",
+                "Jun 2–5",
+                "Thirty-two teams compete for advancement.",
+              ],
+              [
+                "Semi Finals",
+                "Jun 9–12",
+                "The top six teams qualify for Grand Finals.",
+              ],
+              [
+                "Last Chance",
+                "Jun 13–14",
+                "Sixteen teams play 12 matches; the top two qualify for Grand Finals.",
+              ],
+              [
+                "Grand Finals",
+                "Jun 19–21",
+                "Sixteen teams play 18 matches at Jaipur Exhibition & Convention Centre. GodLike Esports finish first on 162 points.",
               ],
             ]
-          : item.id === "bmps-2026"
+          : item.id === "bgms-2026"
             ? [
                 [
-                  "Round 1",
-                  "May 6 onward · detailed match dates vary",
-                  "Opening stage of the 64-team series.",
+                  "League · Week 1",
+                  "Aug 10–13",
+                  "The 26-team league opens with four matchdays.",
                 ],
                 [
-                  "Round 2",
-                  "May · detailed match dates vary",
-                  "Teams progress through the second qualifying stage.",
+                  "Bounty Weekend",
+                  "Aug 14–16",
+                  "A special weekend stage follows the opening league week.",
                 ],
                 [
-                  "Round 3",
-                  "May · detailed match dates vary",
-                  "The field narrows ahead of the final qualification stages.",
+                  "League · Week 2",
+                  "Aug 17–20",
+                  "Teams continue the league campaign over four matchdays.",
                 ],
                 [
-                  "Round 4",
-                  "May · detailed match dates vary",
-                  "The top eight from Group A qualify directly for Grand Finals.",
+                  "Super Weekend 1",
+                  "Aug 21–23",
+                  "The first super weekend adds to cumulative league standings.",
                 ],
                 [
-                  "Survival Stage",
-                  "Jun 2–5",
-                  "Thirty-two teams compete for advancement.",
+                  "League · Week 3",
+                  "Aug 24–27",
+                  "Teams play the final league week.",
                 ],
                 [
-                  "Semi Finals",
-                  "Jun 9–12",
-                  "The top six teams qualify for Grand Finals.",
+                  "Super Weekend 2",
+                  "Aug 28–30",
+                  "The second super weekend completes the league standings.",
                 ],
                 [
-                  "Last Chance",
-                  "Jun 13–14",
-                  "Sixteen teams play 12 matches; the top two qualify for Grand Finals.",
+                  "Playoffs",
+                  "Aug 31–Sep 2",
+                  "The playoff stage determines the finalists.",
                 ],
                 [
                   "Grand Finals",
-                  "Jun 19–21",
-                  "Sixteen teams play 18 matches at Jaipur Exhibition & Convention Centre. GodLike Esports finish first on 162 points.",
+                  "Sep 4–6",
+                  "The final stage decides the Season 5 champion. Nebula Esports finish first.",
                 ],
               ]
-            : item.id === "bgms-2026"
+            : item.id === "bmic-2026"
               ? [
                   [
-                    "League · Week 1",
-                    "Aug 10–13",
-                    "The 26-team league opens with four matchdays.",
+                    "Matchday 1",
+                    "Oct 30",
+                    "Six Squads TPP matches across the scheduled map rotation.",
                   ],
                   [
-                    "Bounty Weekend",
-                    "Aug 14–16",
-                    "A special weekend stage follows the opening league week.",
+                    "Matchday 2",
+                    "Oct 31",
+                    "Six matches continue the cumulative overall standings.",
                   ],
                   [
-                    "League · Week 2",
-                    "Aug 17–20",
-                    "Teams continue the league campaign over four matchdays.",
-                  ],
-                  [
-                    "Super Weekend 1",
-                    "Aug 21–23",
-                    "The first super weekend adds to cumulative league standings.",
-                  ],
-                  [
-                    "League · Week 3",
-                    "Aug 24–27",
-                    "Teams play the final league week.",
-                  ],
-                  [
-                    "Super Weekend 2",
-                    "Aug 28–30",
-                    "The second super weekend completes the league standings.",
-                  ],
-                  [
-                    "Playoffs",
-                    "Aug 31–Sep 2",
-                    "The playoff stage determines the finalists.",
-                  ],
-                  [
-                    "Grand Finals",
-                    "Sep 4–6",
-                    "The final stage decides the Season 5 champion. Nebula Esports finish first.",
+                    "Matchday 3",
+                    "Nov 1",
+                    "The final six matches decide the champion and PMGC qualification.",
                   ],
                 ]
-              : item.id === "bmic-2026"
+              : item.id === "bmsd-2026"
                 ? [
                     [
-                      "Matchday 1",
-                      "Oct 30",
-                      "Six Squads TPP matches across the scheduled map rotation.",
+                      "League stages",
+                      "Sep 22–Oct 8",
+                      "The 48-team field progresses through the opening league stages.",
                     ],
                     [
-                      "Matchday 2",
-                      "Oct 31",
-                      "Six matches continue the cumulative overall standings.",
+                      "Playoffs & qualification",
+                      "Oct 9–15",
+                      "Teams compete for places in the final stage.",
                     ],
                     [
-                      "Matchday 3",
-                      "Nov 1",
-                      "The final six matches decide the champion and PMGC qualification.",
+                      "Grand Finals",
+                      "Oct 16–18",
+                      "The final 18 matches decide the title. Team SouL wins with 155 points.",
                     ],
                   ]
-                : item.id === "bmsd-2026"
-                  ? [
-                      [
-                        "League stages",
-                        "Sep 22–Oct 8",
-                        "The 48-team field progresses through the opening league stages.",
-                      ],
-                      [
-                        "Playoffs & qualification",
-                        "Oct 9–15",
-                        "Teams compete for places in the final stage.",
-                      ],
-                      [
-                        "Grand Finals",
-                        "Oct 16–18",
-                        "The final 18 matches decide the title. Team SouL wins with 155 points.",
-                      ],
-                    ]
-                  : item.id === "pmgc-2026" ||
-                      item.id === "google-play-arena-2026"
+                : item.id === "pmgc-2026" ||
+                    item.id === "google-play-arena-2026"
+                  ? []
+                  : item.isArchiveEdition
                     ? []
-                    : item.isArchiveEdition
-                      ? []
-                      : [[item.name, item.date, item.formatDetail]];
+                    : [[item.name, item.date, item.formatDetail]];
   const schedule: [string, string, string][] = tournamentSchedules[item.id]
     ? tournamentSchedules[item.id].map((stage) => [
         stage.stage,
@@ -2993,8 +3094,7 @@ function TournamentDetail({
       rows: TournamentStanding[];
       note: string;
     }>;
-  }> =
-    buildStageResultsFromSeed(item.id);
+  }> = buildStageResultsFromSeed(item.id);
   return (
     <div className="page-content tournament-detail-page">
       <Link to="/tournaments" className="back-link">
@@ -3053,7 +3153,9 @@ function TournamentDetail({
         <Card>
           <small>PARTICIPANTS</small>
           <b>{item.teams ? `${item.teams} teams` : "—"}</b>
-          <span>{item.status === "Completed" ? "Final field" : "Registered teams"}</span>
+          <span>
+            {item.status === "Completed" ? "Final field" : "Registered teams"}
+          </span>
         </Card>
         <Card>
           <small>STAGES</small>
@@ -3111,9 +3213,7 @@ function TournamentDetail({
                 <b>{item.eventType ?? "—"}</b>
               </div>
             </div>
-            <p className="body-copy">
-              {item.formatDetail}{" "}
-            </p>
+            <p className="body-copy">{item.formatDetail} </p>
             {tournamentScoringRules[item.id] && (
               <details className="format-scoring-card">
                 <summary>
@@ -3130,12 +3230,16 @@ function TournamentDetail({
                         <span>{group.points} pts</span>
                       </div>
                     ))}
-                  {tournamentScoringRules[item.id]?.eliminationPointsPerFinish !==
-                    undefined && (
+                  {tournamentScoringRules[item.id]
+                    ?.eliminationPointsPerFinish !== undefined && (
                     <div className="format-scoring-row">
                       <span>Elimination per finish</span>
                       <span>
-                        {tournamentScoringRules[item.id].eliminationPointsPerFinish} pts
+                        {
+                          tournamentScoringRules[item.id]
+                            .eliminationPointsPerFinish
+                        }{" "}
+                        pts
                       </span>
                     </div>
                   )}
@@ -3146,7 +3250,12 @@ function TournamentDetail({
                         (tb, i) => (
                           <span key={tb}>
                             {i + 1}. {formatTiebreaker(tb)}
-                            {i < (tournamentScoringRules[item.id]?.tieBreakers?.length ?? 0) - 1 ? " · " : ""}
+                            {i <
+                            (tournamentScoringRules[item.id]?.tieBreakers
+                              ?.length ?? 0) -
+                              1
+                              ? " · "
+                              : ""}
                           </span>
                         ),
                       )}
@@ -3278,7 +3387,7 @@ function TournamentDetail({
                   Participant names are not published yet.
                 </p>
               )}
-          </Card>
+            </Card>
           )}
           {item.id === "pmgc-2026" && (
             <BroadcastStandings
@@ -3288,7 +3397,7 @@ function TournamentDetail({
               rows={tournamentStandings[item.id] ?? []}
             />
           )}
-          {(standings.length > 0) && (
+          {standings.length > 0 && (
             <Card className="detail-main wiki-section" id="results">
               <h2 className="wiki-heading">Results</h2>
               {item.status === "Live now" && item.asOf && (
@@ -3304,6 +3413,12 @@ function TournamentDetail({
                 >
                   <Share size={16} /> Export Story
                 </button>
+                <Link
+                  to={`/tournaments/${item.id}/analytics`}
+                  className="button button-secondary story-export-btn"
+                >
+                  <BarChart2 size={16} /> Analytics
+                </Link>
               </div>
               {stageResults.length > 0 && (
                 <TournamentStageResults stages={stageResults} />
@@ -3313,7 +3428,10 @@ function TournamentDetail({
                   <h3 className="wiki-subheading">Player statistics</h3>
                   <div className="stat-player-list">
                     {playerStats.map((stat) => (
-                      <div className="stat-player-row" key={`${stat.playerName}-${stat.teamName}`}>
+                      <div
+                        className="stat-player-row"
+                        key={`${stat.playerName}-${stat.teamName}`}
+                      >
                         <span>
                           <b>{stat.playerName}</b>
                           <small>{stat.teamName}</small>
@@ -3412,9 +3530,7 @@ function TournamentDetail({
             {(participants.length > 0 || Boolean(item.confirmedTeams)) && (
               <a href="#participants">Participants</a>
             )}
-            {(standings.length > 0) && (
-              <a href="#results">Results</a>
-            )}
+            {standings.length > 0 && <a href="#results">Results</a>}
             {matchResults.length > 0 && (
               <a href="#match-results">Match results</a>
             )}
@@ -3422,7 +3538,7 @@ function TournamentDetail({
             {newsReferences.length > 0 && (
               <a href="#tournament-news">Tournament news</a>
             )}
-            {(standings.length > 0) && (
+            {standings.length > 0 && (
               <a href="#result-finals">Final standings</a>
             )}
           </nav>
@@ -3482,6 +3598,23 @@ function TournamentDetail({
           </div>
         </Card>
       </div>
+      <StoryExportModal
+        isOpen={storyExportOpen}
+        onClose={() => setStoryExportOpen(false)}
+        tournamentId={item.id}
+        tournamentName={item.name}
+        stages={
+          stageResults.length > 0
+            ? stageResults.map((s) => ({
+                label: s.title,
+                standings: s.views[0]?.rows ?? [],
+              }))
+            : standings.length > 0
+              ? [{ label: "Overall standings", standings }]
+              : []
+        }
+        logoUrl={item.logoUrl}
+      />
     </div>
   );
 }
@@ -3513,6 +3646,9 @@ function TeamsPage() {
         <span className="result-count">
           Showing {shown.length} of {teams.length} ranked teams
         </span>
+        <Link to="/teams/compare" className="button button-secondary">
+          <Users size={14} /> Compare Teams
+        </Link>
       </div>
       {shown.length ? (
         <div className="team-grid">
@@ -3662,12 +3798,13 @@ function playerLineups(name: string, aliases: string[] = []) {
 }
 function TeamDetail() {
   const { id = "" } = useParams();
+  const [activeTab, setActiveTab] = useState<string>("overview");
   const team = teams.find((entry) => entry.id === id);
   if (!team)
     return (
       <EmptyPage
         title="Team not found"
-        description="We couldn’t find this team profile."
+        description="We couldn't find this team profile."
       />
     );
   const results = teamRecords(team);
@@ -3680,7 +3817,10 @@ function TeamDetail() {
     matchesPlayed > 0 ? Math.round((titles / matchesPlayed) * 100) : 0;
   const topFiveRate =
     matchesPlayed > 0 ? Math.round((topFive / matchesPlayed) * 100) : 0;
-  const totalPoints = results.reduce((sum, { points }) => sum + (points ?? 0), 0);
+  const totalPoints = results.reduce(
+    (sum, { points }) => sum + (points ?? 0),
+    0,
+  );
   const avgPoints =
     matchesPlayed > 0 ? Math.round(totalPoints / matchesPlayed) : 0;
   const last20 = results.slice(0, 20);
@@ -3714,6 +3854,14 @@ function TeamDetail() {
     },
   ];
 
+  const tabs = [
+    { id: "overview", label: "Overview" },
+    { id: "roster", label: "Roster" },
+    { id: "matches", label: "Matches" },
+    { id: "stats", label: "Stats" },
+    { id: "honours", label: "Honours & Winnings" },
+  ];
+
   return (
     <div className="page-content team-detail-page">
       <Link to="/teams" className="back-link">
@@ -3727,9 +3875,7 @@ function TeamDetail() {
         <div className="team-hero-info">
           <div className="team-hero-badge-row">
             <span className="team-status-badge">ACTIVE</span>
-            <span className="team-rank-badge">
-              #{team.rank} KRAFTON
-            </span>
+            <span className="team-rank-badge">#{team.rank} KRAFTON</span>
             {teamEarnings > 0 && (
               <span className="team-earnings-badge">
                 ₹{(teamEarnings / 100000).toFixed(1)}L
@@ -3757,247 +3903,347 @@ function TeamDetail() {
         </div>
       </div>
       <div className="team-tabs">
-        <button className="team-tab is-active">Overview</button>
-        <button className="team-tab">Roster</button>
-        <button className="team-tab">Matches</button>
-        <button className="team-tab">Stats</button>
-        <button className="team-tab">Honours & Winnings</button>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            className={`team-tab ${activeTab === tab.id ? "is-active" : ""}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
-      <div className="team-overview">
-        <div className="team-stat-grid">
-          <div className="team-stat-card">
-            <small>MATCHES PLAYED</small>
-            <b>{matchesPlayed}</b>
-            <span>games tracked</span>
-          </div>
-          <div className="team-stat-card">
-            <small>WIN RATE</small>
-            <b>{winRate}%</b>
-            <span>{titles} wins · {matchesPlayed} games</span>
-          </div>
-          <div className="team-stat-card">
-            <small>TOP-5 RATE</small>
-            <b>{topFiveRate}%</b>
-            <span>{topFive} finishes · {matchesPlayed} games</span>
-          </div>
-          <div className="team-stat-card">
-            <small>AVG TOTAL PTS</small>
-            <b>{avgPoints}</b>
-            <span>per game · {matchesPlayed} games</span>
-          </div>
-          <div className="team-stat-card">
-            <small>LAST 20 AVG</small>
-            <b>{last20Avg}</b>
-            <span>of last 20 games</span>
-          </div>
-          <div className="team-stat-card">
-            <small>KIE RANKING</small>
-            <b>#{team.rank}</b>
-            <span>{team.points.toLocaleString()} pts</span>
-          </div>
-        </div>
-        {teamEarnings > 0 && (
-          <div className="team-earnings-card">
-            <h2 className="team-section-title">Career earnings</h2>
-            <div className="team-earnings-display">
-              <b className="team-earnings-amount">
-                ₹{(teamEarnings / 100000).toFixed(1)}L
-              </b>
-              <span className="team-earnings-label">
-                Total prize money across recorded events
+      {activeTab === "overview" && (
+        <div className="team-overview">
+          <div className="team-stat-grid">
+            <div className="team-stat-card">
+              <small>MATCHES PLAYED</small>
+              <b>{matchesPlayed}</b>
+              <span>games tracked</span>
+            </div>
+            <div className="team-stat-card">
+              <small>WIN RATE</small>
+              <b>{winRate}%</b>
+              <span>
+                {titles} wins · {matchesPlayed} games
               </span>
             </div>
-            <div className="team-earnings-by-event">
-              {results
-                .filter(({ points }) => points !== undefined && points > 0)
-                .slice(0, 5)
-                .map(({ event, rank, points }) => (
-                  <div
-                    key={event.id}
-                    className="team-earning-row"
-                  >
-                    <span className="team-earning-event">{event.name}</span>
-                    <span className="team-earning-place">
-                      {rank ? `#${rank}` : "•"}
-                    </span>
-                    <span className="team-earning-value">
-                      ₹{(points ?? 0).toLocaleString()}
-                    </span>
-                  </div>
-                ))}
+            <div className="team-stat-card">
+              <small>TOP-5 RATE</small>
+              <b>{topFiveRate}%</b>
+              <span>
+                {topFive} finishes · {matchesPlayed} games
+              </span>
+            </div>
+            <div className="team-stat-card">
+              <small>AVG TOTAL PTS</small>
+              <b>{avgPoints}</b>
+              <span>per game · {matchesPlayed} games</span>
+            </div>
+            <div className="team-stat-card">
+              <small>LAST 20 AVG</small>
+              <b>{last20Avg}</b>
+              <span>of last 20 games</span>
+            </div>
+            <div className="team-stat-card">
+              <small>KIE RANKING</small>
+              <b>#{team.rank}</b>
+              <span>{team.points.toLocaleString()} pts</span>
             </div>
           </div>
-        )}
-        <div className="team-form-card">
-          <h2 className="team-section-title">Recent form</h2>
-          <p className="team-form-note">
-            Points scored in the team’s last {recentForm.length} games, oldest
-            to newest.
-          </p>
-          <div className="team-form-chart">
-            {recentForm.map(({ event, rank, points }) => {
-              const pct = Math.max(
-                10,
-                Math.min(100, ((points ?? 0) / 30) * 100),
-              );
-              return (
+          {teamEarnings > 0 && (
+            <div className="team-earnings-card">
+              <h2 className="team-section-title">Career earnings</h2>
+              <div className="team-earnings-display">
+                <b className="team-earnings-amount">
+                  ₹{(teamEarnings / 100000).toFixed(1)}L
+                </b>
+                <span className="team-earnings-label">
+                  Total prize money across recorded events
+                </span>
+              </div>
+              <div className="team-earnings-by-event">
+                {results
+                  .filter(({ points }) => points !== undefined && points > 0)
+                  .slice(0, 5)
+                  .map(({ event, rank, points }) => (
+                    <div key={event.id} className="team-earning-row">
+                      <span className="team-earning-event">{event.name}</span>
+                      <span className="team-earning-place">
+                        {rank ? `#${rank}` : "•"}
+                      </span>
+                      <span className="team-earning-value">
+                        ₹{(points ?? 0).toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
+          <div className="team-form-card">
+            <h2 className="team-section-title">Recent form</h2>
+            <p className="team-form-note">
+              Points scored in the team’s last {recentForm.length} games, oldest
+              to newest.
+            </p>
+            <div className="team-form-chart">
+              {recentForm.map(({ event, rank, points }) => {
+                const pct = Math.max(
+                  10,
+                  Math.min(100, ((points ?? 0) / 30) * 100),
+                );
+                return (
                   <div
                     key={event.id}
                     className="team-form-bar"
                     style={{ height: `${pct}%` }}
+                  >
+                    <span className="team-form-label">
+                      {rank ? `#${rank}` : "•"}
+                    </span>
+                    <span className="team-form-points">
+                      {points !== undefined ? `${points} pts` : "—"}
+                    </span>
+                    <span className="team-form-event">
+                      {event.archiveYear ?? event.date.match(/\d{4}/)?.[0]}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="team-trophy-card">
+            <h2 className="team-section-title">Trophy summary</h2>
+            <div className="team-trophy-grid">
+              <div className="team-trophy-stat">
+                <Trophy size={16} />
+                <div>
+                  <small>CHAMPIONSHIPS</small>
+                  <b>{titles}</b>
+                </div>
+              </div>
+              <div className="team-trophy-stat">
+                <Shield size={16} />
+                <div>
+                  <small>RUNNER-UP FINISHES</small>
+                  <b>{results.filter(({ rank }) => rank === 2).length}</b>
+                </div>
+              </div>
+              <div className="team-trophy-stat">
+                <Medal size={16} />
+                <div>
+                  <small>THIRD-PLACE FINISHES</small>
+                  <b>{results.filter(({ rank }) => rank === 3).length}</b>
+                </div>
+              </div>
+            </div>
+            <a
+              href="#"
+              className="team-trophy-link"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+            >
+              Open trophy cabinet <ArrowUpRight size={12} />
+            </a>
+          </div>
+          <div className="team-events-card">
+            <h2 className="team-section-title">Recent events</h2>
+            <div className="team-events-list">
+              {results.slice(0, 8).map(({ event, rank, points }) => (
+                <Link
+                  key={event.id}
+                  className="team-event-row"
+                  to={`/tournaments/${event.id}`}
                 >
-                  <span className="team-form-label">
-                    {rank ? `#${rank}` : "•"}
-                  </span>
-                  <span className="team-form-points">
-                    {points !== undefined ? `${points} pts` : "—"}
-                  </span>
-                  <span className="team-form-event">
-                    {event.archiveYear ?? event.date.match(/\d{4}/)?.[0]}
-                  </span>
-                </div>
-              );
-            })}
+                  <div className="team-event-info">
+                    <b>{event.name}</b>
+                    <small>
+                      {event.archiveYear ?? event.date.match(/\d{4}/)?.[0]}
+                    </small>
+                  </div>
+                  <div className="team-event-placement">
+                    {rank ? `#${rank}` : "Participant"}
+                    {points !== undefined ? ` · ${points} pts` : ""}
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="team-trophy-card">
-          <h2 className="team-section-title">Trophy summary</h2>
-          <div className="team-trophy-grid">
-            <div className="team-trophy-stat">
-              <Trophy size={16} />
-              <div>
-                <small>CHAMPIONSHIPS</small>
-                <b>{titles}</b>
+          <div className="team-details-card">
+            <h2 className="team-section-title">Team details</h2>
+            <div className="team-details-list">
+              <div className="team-detail-row">
+                <small>Region</small>
+                <span>{team.region}</span>
               </div>
-            </div>
-            <div className="team-trophy-stat">
-              <Shield size={16} />
-              <div>
-                <small>RUNNER-UP FINISHES</small>
-                <b>
-                  {results.filter(({ rank }) => rank === 2).length}
-                </b>
+              <div className="team-detail-row">
+                <small>Game</small>
+                <span>{team.game}</span>
               </div>
-            </div>
-            <div className="team-trophy-stat">
-              <Medal size={16} />
-              <div>
-                <small>THIRD-PLACE FINISHES</small>
-                <b>
-                  {results.filter(({ rank }) => rank === 3).length}
-                </b>
+              <div className="team-detail-row">
+                <small>Status</small>
+                <span>ACTIVE</span>
+              </div>
+              <div className="team-detail-row">
+                <small>Roster</small>
+                <span>{activeRoster?.roster.players.length ?? 0} players</span>
               </div>
             </div>
           </div>
-          <a
-            href="#"
-            className="team-trophy-link"
-            onClick={(e) => {
-              e.preventDefault();
-            }}
-          >
-            Open trophy cabinet <ArrowUpRight size={12} />
-          </a>
         </div>
-        <div className="team-events-card">
-          <h2 className="team-section-title">Recent events</h2>
-          <div className="team-events-list">
-            {results.slice(0, 8).map(({ event, rank, points }) => (
-              <Link
-                key={event.id}
-                className="team-event-row"
-                to={`/tournaments/${event.id}`}
-              >
-                <div className="team-event-info">
-                  <b>{event.name}</b>
-                  <small>
-                    {event.archiveYear ?? event.date.match(/\d{4}/)?.[0]}
-                  </small>
-                </div>
-                <div className="team-event-placement">
-                  {rank ? `#${rank}` : "Participant"}
-                  {points !== undefined ? ` · ${points} pts` : ""}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div className="team-details-card">
-          <h2 className="team-section-title">Team details</h2>
-          <div className="team-details-list">
-            <div className="team-detail-row">
-              <small>Region</small>
-              <span>{team.region}</span>
-            </div>
-            <div className="team-detail-row">
-              <small>Game</small>
-              <span>{team.game}</span>
-            </div>
-            <div className="team-detail-row">
-              <small>Status</small>
-              <span>ACTIVE</span>
-            </div>
-            <div className="team-detail-row">
-              <small>Roster</small>
-              <span>
-                {activeRoster?.roster.players.length ?? 0} players
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <SectionHeading title="Active roster" />
-      {activeRoster ? (
-        <Card className="profile-roster">
-          <div className="profile-roster-head">
-            <span>
-              <small>ACTIVE LINEUP</small>
-              <b>{team.name}</b>
-            </span>
-          </div>
-          <div className="profile-player-grid">
-            {activeRoster.roster.players.map((name) => (
-              <Link
-                className="profile-player-card"
-                to={`/players/${playerSlug(name)}`}
-                key={name}
-              >
-                <span className="profile-player-initials">
-                  {name.slice(0, 2).toUpperCase()}
-                </span>
-                <span>
-                  <b>{name}</b>
-                  <small>
-                    {normalizedName(name) ===
-                    normalizedName(activeRoster.roster.captain ?? "")
-                      ? "Captain · "
-                      : ""}
-                    Player profile
-                  </small>
-                </span>
-                <ArrowUpRight size={14} />
-              </Link>
-            ))}
-          </div>
-        </Card>
-      ) : (
-        <Card className="profile-results">
-          <p className="profile-note">
-            An active lineup is not recorded for this team yet.
-          </p>
-        </Card>
       )}
-      <StoryExportModal
-        isOpen={storyExportOpen}
-        onClose={() => setStoryExportOpen(false)}
-        tournamentId={item.id}
-        tournamentName={item.name}
-        stages={stageResults.map((s) => ({
-          label: s.title,
-          standings: s.views[0]?.rows ?? [],
-        }))}
-        logoUrl={item.logoUrl}
-      />
+      {activeTab === "roster" && (
+        <div className="team-tab-content">
+          <SectionHeading title="Active roster" />
+          {activeRoster ? (
+            <Card className="profile-roster">
+              <div className="profile-roster-head">
+                <span>
+                  <small>ACTIVE LINEUP</small>
+                  <b>{team.name}</b>
+                </span>
+              </div>
+              <div className="profile-player-grid">
+                {activeRoster.roster.players.map((name) => (
+                  <Link
+                    className="profile-player-card"
+                    to={`/players/${playerSlug(name)}`}
+                    key={name}
+                  >
+                    <span className="profile-player-initials">
+                      {name.slice(0, 2).toUpperCase()}
+                    </span>
+                    <span>
+                      <b>{name}</b>
+                      <small>
+                        {normalizedName(name) ===
+                        normalizedName(activeRoster.roster.captain ?? "")
+                          ? "Captain · "
+                          : ""}
+                        Player profile
+                      </small>
+                    </span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          ) : (
+            <Card className="profile-results">
+              <p className="profile-note">
+                An active lineup is not recorded for this team yet.
+              </p>
+            </Card>
+          )}
+        </div>
+      )}
+      {activeTab === "matches" && (
+        <div className="team-tab-content">
+          <SectionHeading title="Recent matches" />
+          <Card className="profile-results">
+            <p className="profile-note">Match history view coming soon.</p>
+          </Card>
+        </div>
+      )}
+      {activeTab === "stats" && (
+        <div className="team-tab-content">
+          <SectionHeading title="Statistics" />
+          <Card className="profile-results">
+            <p className="profile-note">
+              Detailed statistics view coming soon.
+            </p>
+          </Card>
+        </div>
+      )}
+      {activeTab === "honours" && (
+        <div className="team-tab-content">
+          <SectionHeading title="Honours & Winnings" />
+          <Card>
+            <div className="team-trophy-card">
+              <h2 className="team-section-title">Trophy summary</h2>
+              <div className="team-trophy-grid">
+                <div className="team-trophy-stat">
+                  <Trophy size={16} />
+                  <div>
+                    <small>CHAMPIONSHIPS</small>
+                    <b>{titles}</b>
+                  </div>
+                </div>
+                <div className="team-trophy-stat">
+                  <Shield size={16} />
+                  <div>
+                    <small>RUNNER-UP FINISHES</small>
+                    <b>{results.filter(({ rank }) => rank === 2).length}</b>
+                  </div>
+                </div>
+                <div className="team-trophy-stat">
+                  <Medal size={16} />
+                  <div>
+                    <small>THIRD-PLACE FINISHES</small>
+                    <b>{results.filter(({ rank }) => rank === 3).length}</b>
+                  </div>
+                </div>
+              </div>
+              <Link to={`/teams/compare`} className="team-trophy-link">
+                Open trophy cabinet <ArrowUpRight size={12} />
+              </Link>
+            </div>
+            {teamEarnings > 0 && (
+              <div className="team-earnings-card">
+                <h2 className="team-section-title">Career earnings</h2>
+                <div className="team-earnings-display">
+                  <b className="team-earnings-amount">
+                    ₹{(teamEarnings / 100000).toFixed(1)}L
+                  </b>
+                  <span className="team-earnings-label">
+                    Total prize money across recorded events
+                  </span>
+                </div>
+                <div className="team-earnings-by-event">
+                  {results
+                    .filter(({ points }) => points !== undefined && points > 0)
+                    .slice(0, 5)
+                    .map(({ event, rank, points }) => (
+                      <div key={event.id} className="team-earning-row">
+                        <span className="team-earning-event">{event.name}</span>
+                        <span className="team-earning-place">
+                          {rank ? `#${rank}` : "•"}
+                        </span>
+                        <span className="team-earning-value">
+                          ₹{(points ?? 0).toLocaleString()}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+            <div className="team-events-card">
+              <h2 className="team-section-title">Recent events</h2>
+              <div className="team-events-list">
+                {results.slice(0, 8).map(({ event, rank, points }) => (
+                  <Link
+                    key={event.id}
+                    className="team-event-row"
+                    to={`/tournaments/${event.id}`}
+                  >
+                    <div className="team-event-info">
+                      <b>{event.name}</b>
+                      <small>
+                        {event.archiveYear ?? event.date.match(/\d{4}/)?.[0]}
+                      </small>
+                    </div>
+                    <div className="team-event-placement">
+                      {rank ? `#${rank}` : "Participant"}
+                      {points !== undefined ? ` · ${points} pts` : ""}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
@@ -4245,8 +4491,8 @@ function PlayerDetail() {
                     <td>
                       <b>{result.place}</b>
                     </td>
-                      <td>{result.event}</td>
-                      <td>{result.team}</td>
+                    <td>{result.event}</td>
+                    <td>{result.team}</td>
                     <td>{result.prize}</td>
                   </tr>
                 ))}
@@ -4395,8 +4641,18 @@ function PlayerDetail() {
 
 function MatchDetail() {
   const { id = "" } = useParams();
-  const match = tournamentMatches[id];
-  const results = tournamentMatchResults[id];
+  const matchEntry = Object.entries(tournamentMatches).find(([, matches]) =>
+    matches.some((m) => m.id === id),
+  );
+  const tournamentId = matchEntry?.[0];
+  const match = matchEntry?.[1].find((m) => m.id === id);
+  const results = match
+    ? match.teamResults.length > 0
+      ? [...match.teamResults].sort((a, b) => a.placement - b.placement)
+      : [...(tournamentMatchResults[id] ?? [])].sort(
+          (a, b) => a.placement - b.placement,
+        )
+    : [];
   if (!match)
     return (
       <EmptyPage
@@ -4404,10 +4660,13 @@ function MatchDetail() {
         description="This match may not have detailed results available yet."
       />
     );
-  const tournament = tournaments.find((t) => t.id === match.stage);
+  const tournament = tournaments.find((t) => t.id === tournamentId);
   return (
     <div className="page-content match-page">
-      <Link to={tournament ? `/tournaments/${tournament.id}` : "/tournaments"} className="back-link">
+      <Link
+        to={tournament ? `/tournaments/${tournament.id}` : "/tournaments"}
+        className="back-link"
+      >
         <ChevronLeft size={16} />
         {tournament ? `Back to ${tournament.name}` : "All tournaments"}
       </Link>
@@ -4429,12 +4688,24 @@ function MatchDetail() {
           <table aria-label="Match results">
             <thead>
               <tr>
-                <th scope="col" className="rank-col">#</th>
-                <th scope="col" className="team-col">TEAM</th>
-                <th scope="col" className="num-col">WWCD</th>
-                <th scope="col" className="num-col">ELIMS</th>
-                <th scope="col" className="num-col">PLACE</th>
-                <th scope="col" className="total-col">PTS</th>
+                <th scope="col" className="rank-col">
+                  #
+                </th>
+                <th scope="col" className="team-col">
+                  TEAM
+                </th>
+                <th scope="col" className="num-col">
+                  WWCD
+                </th>
+                <th scope="col" className="num-col">
+                  ELIMS
+                </th>
+                <th scope="col" className="num-col">
+                  PLACE
+                </th>
+                <th scope="col" className="total-col">
+                  PTS
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -4447,7 +4718,11 @@ function MatchDetail() {
                         <TeamLogoBadge
                           name={row.teamName}
                           logoUrl={findKnownTeam(row.teamName)?.logoUrl}
-                          initials={row.teamName.split(/\s+/).map(p => p[0]).join("").slice(0,2)}
+                          initials={row.teamName
+                            .split(/\s+/)
+                            .map((p) => p[0])
+                            .join("")
+                            .slice(0, 2)}
                           size="small"
                         />
                         <b>{row.teamName}</b>
@@ -4457,7 +4732,11 @@ function MatchDetail() {
                         <TeamLogoBadge
                           name={row.teamName}
                           logoUrl={undefined}
-                          initials={row.teamName.split(/\s+/).map(p => p[0]).join("").slice(0,2)}
+                          initials={row.teamName
+                            .split(/\s+/)
+                            .map((p) => p[0])
+                            .join("")
+                            .slice(0, 2)}
                           size="small"
                         />
                         <b>{row.teamName}</b>
@@ -4467,7 +4746,9 @@ function MatchDetail() {
                   <td className="num-cell">{row.wwcd ? "✓" : "—"}</td>
                   <td className="num-cell">{row.eliminations}</td>
                   <td className="num-cell">{row.placementPoints}</td>
-                  <td className="total-cell"><b>{row.totalPoints}</b></td>
+                  <td className="total-cell">
+                    <b>{row.totalPoints}</b>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -4644,7 +4925,9 @@ function RankingsPage() {
             ].map((region) => (
               <button
                 key={region}
-                onClick={() => setRegionFilter(region === "All regions" ? "" : region)}
+                onClick={() =>
+                  setRegionFilter(region === "All regions" ? "" : region)
+                }
                 className={
                   regionFilter === (region === "All regions" ? "" : region)
                     ? "active"
@@ -4797,7 +5080,8 @@ function RankingsPage() {
           </div>
         )}
         <div className="table-footer">
-          Showing {shownCount} of {total} ranked {isTeams ? "teams" : "players"} · displayed rows are the available top 50 snapshot
+          Showing {shownCount} of {total} ranked {isTeams ? "teams" : "players"}{" "}
+          · displayed rows are the available top 50 snapshot
         </div>
       </Card>
     </div>

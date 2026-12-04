@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 import {
   teams,
+  tournaments,
   tournamentStandings,
   tournamentStageStandings,
   tournamentPrizes,
@@ -10,7 +11,10 @@ import {
 import { SectionHeading, Card, EmptyPage } from "../../features/ui";
 
 function TeamHeadToHead() {
-  const { team1, team2 } = useParams<{ team1: string; team2: string }>();
+  const { id: team1, opponentId: team2 } = useParams<{
+    id: string;
+    opponentId: string;
+  }>();
   const t1 = team1 ? teams.find((t) => t.id === team1) : null;
   const t2 = team2 ? teams.find((t) => t.id === team2) : null;
 
@@ -47,14 +51,24 @@ function TeamHeadToHead() {
     const s1 = standings.find((s) => s.name === t1.name);
     const s2 = standings.find((s) => s.name === t2.name);
     if (s1 || s2) {
+      const tournamentName = tournaments.find((t) => t.id === tid)?.name ?? tid;
       commonTournaments.push({
         id: tid,
-        name: tid,
+        name: tournamentName,
         t1Rank: s1?.rank ?? null,
         t2Rank: s2?.rank ?? null,
         t1Stage: null,
         t2Stage: null,
-        winner: s1 && s2 ? (s1.rank < s2.rank ? "t1" : s2.rank < s1.rank ? "t2" : "tie") : s1 ? "t1" : "t2",
+        winner:
+          s1 && s2
+            ? s1.rank < s2.rank
+              ? "t1"
+              : s2.rank < s1.rank
+                ? "t2"
+                : "tie"
+            : s1
+              ? "t1"
+              : "t2",
       });
     }
   }
@@ -82,11 +96,17 @@ function TeamHeadToHead() {
 
   // Get prizes/awards for each team
   const getTeamPrizes = (teamName: string) => {
-    const prizes: Array<{ tournament: string; place: string; amount: string }> = [];
+    const prizes: Array<{ tournament: string; place: string; amount: string }> =
+      [];
     for (const [tid, prizeList] of Object.entries(tournamentPrizes)) {
+      const tournamentName = tournaments.find((t) => t.id === tid)?.name ?? tid;
       for (const p of prizeList) {
         if (p.place.toLowerCase().includes(teamName.toLowerCase())) {
-          prizes.push({ tournament: tid, place: p.place, amount: p.amount });
+          prizes.push({
+            tournament: tournamentName,
+            place: p.place,
+            amount: p.amount,
+          });
         }
       }
     }
@@ -98,11 +118,22 @@ function TeamHeadToHead() {
 
   // Team awards
   const getTeamAwards = (teamName: string) => {
-    const awards: Array<{ tournament: string; award: string; player?: string; prize?: string }> = [];
+    const awards: Array<{
+      tournament: string;
+      award: string;
+      player?: string;
+      prize?: string;
+    }> = [];
     for (const [tid, awardList] of Object.entries(tournamentAwards)) {
+      const tournamentName = tournaments.find((t) => t.id === tid)?.name ?? tid;
       for (const a of awardList) {
         if (a.team?.toLowerCase().includes(teamName.toLowerCase())) {
-          awards.push({ tournament: tid, award: a.award, player: a.player, prize: a.prize });
+          awards.push({
+            tournament: tournamentName,
+            award: a.award,
+            player: a.player,
+            prize: a.prize,
+          });
         }
       }
     }
@@ -125,7 +156,11 @@ function TeamHeadToHead() {
             <div className="team-avatar">
               <span className="team-logo-wrapper">
                 {t1.logoUrl ? (
-                  <img src={t1.logoUrl} alt={t1.name} className="team-logo-large" />
+                  <img
+                    src={t1.logoUrl}
+                    alt={t1.name}
+                    className="team-logo-large"
+                  />
                 ) : (
                   <b className="team-initials-large">{t1.initials}</b>
                 )}
@@ -133,7 +168,9 @@ function TeamHeadToHead() {
             </div>
             <div className="team-info">
               <b>{t1.name}</b>
-              <span>#{t1.rank} · {t1.region} · {t1.points.toLocaleString()} pts</span>
+              <span>
+                #{t1.rank} · {t1.region} · {t1.points.toLocaleString()} pts
+              </span>
             </div>
           </Link>
         </div>
@@ -157,12 +194,18 @@ function TeamHeadToHead() {
           <Link to={`/teams/${t2.id}`} className="team-link">
             <div className="team-info right">
               <b>{t2.name}</b>
-              <span>#{t2.rank} · {t2.region} · {t2.points.toLocaleString()} pts</span>
+              <span>
+                #{t2.rank} · {t2.region} · {t2.points.toLocaleString()} pts
+              </span>
             </div>
             <div className="team-avatar">
               <span className="team-logo-wrapper">
                 {t2.logoUrl ? (
-                  <img src={t2.logoUrl} alt={t2.name} className="team-logo-large" />
+                  <img
+                    src={t2.logoUrl}
+                    alt={t2.name}
+                    className="team-logo-large"
+                  />
                 ) : (
                   <b className="team-initials-large">{t2.initials}</b>
                 )}
@@ -179,17 +222,33 @@ function TeamHeadToHead() {
             <div className="stat-row">
               <span className="stat-label">Current KIE Rank</span>
               <div className="stat-values">
-                <span className={`stat-value ${t1.rank < t2.rank ? "better" : ""}`}>#{t1.rank}</span>
+                <span
+                  className={`stat-value ${t1.rank < t2.rank ? "better" : ""}`}
+                >
+                  #{t1.rank}
+                </span>
                 <span className="stat-separator">—</span>
-                <span className={`stat-value ${t2.rank < t1.rank ? "better" : ""}`}>#{t2.rank}</span>
+                <span
+                  className={`stat-value ${t2.rank < t1.rank ? "better" : ""}`}
+                >
+                  #{t2.rank}
+                </span>
               </div>
             </div>
             <div className="stat-row">
               <span className="stat-label">Total Points</span>
               <div className="stat-values">
-                <span className={`stat-value ${t1.points > t2.points ? "better" : ""}`}>{t1.points.toLocaleString()}</span>
+                <span
+                  className={`stat-value ${t1.points > t2.points ? "better" : ""}`}
+                >
+                  {t1.points.toLocaleString()}
+                </span>
                 <span className="stat-separator">—</span>
-                <span className={`stat-value ${t2.points > t1.points ? "better" : ""}`}>{t2.points.toLocaleString()}</span>
+                <span
+                  className={`stat-value ${t2.points > t1.points ? "better" : ""}`}
+                >
+                  {t2.points.toLocaleString()}
+                </span>
               </div>
             </div>
             <div className="stat-row">
@@ -236,7 +295,10 @@ function TeamHeadToHead() {
                 {commonTournaments.map((ct) => (
                   <tr key={ct.id}>
                     <td>
-                      <Link to={`/tournaments/${ct.id}`} className="tournament-link">
+                      <Link
+                        to={`/tournaments/${ct.id}`}
+                        className="tournament-link"
+                      >
                         {ct.name}
                       </Link>
                     </td>
@@ -261,10 +323,18 @@ function TeamHeadToHead() {
                       )}
                     </td>
                     <td>
-                      {ct.winner === "t1" && <span className="advantage-badge t1">{t1.name}</span>}
-                      {ct.winner === "t2" && <span className="advantage-badge t2">{t2.name}</span>}
-                      {ct.winner === "tie" && <span className="advantage-badge tie">Tie</span>}
-                      {ct.winner === null && <span className="advantage-badge na">N/A</span>}
+                      {ct.winner === "t1" && (
+                        <span className="advantage-badge t1">{t1.name}</span>
+                      )}
+                      {ct.winner === "t2" && (
+                        <span className="advantage-badge t2">{t2.name}</span>
+                      )}
+                      {ct.winner === "tie" && (
+                        <span className="advantage-badge tie">Tie</span>
+                      )}
+                      {ct.winner === null && (
+                        <span className="advantage-badge na">N/A</span>
+                      )}
                     </td>
                   </tr>
                 ))}

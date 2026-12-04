@@ -4269,7 +4269,9 @@ body,
   background: #fff;
   text-decoration: none;
   color: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 .home-team-card:hover {
   border-color: #e7cfd2;
@@ -4323,4 +4325,3 @@ body,
   color: #6c6f76;
   font-size: 8px;
 }
-

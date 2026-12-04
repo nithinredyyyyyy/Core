@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Heart, Search, Sparkles, X, CheckCircle2 } from "lucide-react";
 import { nav } from "../../config/nav";
 import { Brand } from "./Brand";
@@ -80,7 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             : path.startsWith("/players/")
               ? `${detailId.replaceAll("-", " ")} profile`
               : (articlePage?.title ??
-                  (path.startsWith("/news/") ? "Story" : titles[path])));
+                (path.startsWith("/news/") ? "Story" : titles[path])));
     const title = section ?? "Page not found";
     const pageTitle = `${title} | CORE ESPORTS`;
     document.title = pageTitle;
@@ -106,8 +106,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       (teamPage
         ? `${teamPage.name} team profile, current KIE ranking, tournament placements, registered lineups and player profiles.`
         : (articlePage?.summary ??
-            descriptions[path] ??
-            `Explore CORE ESPORTS ${title.toLowerCase()}, tournament schedules, teams, rankings and stories.`));
+          descriptions[path] ??
+          `Explore CORE ESPORTS ${title.toLowerCase()}, tournament schedules, teams, rankings and stories.`));
     const absoluteUrl = `${canonicalBaseUrl}${path}`;
     const setMeta = (selector: string, attribute: string, value: string) => {
       const meta = document.querySelector<HTMLMetaElement>(selector);

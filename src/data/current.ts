@@ -48,11 +48,24 @@ const mark = (name: string) =>
     .toUpperCase();
 
 const MONTHS: Record<string, number> = {
-  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6,
-  aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
 };
 
-const parseWeekRange = (week: string, year: number): { start: string; end: string } | null => {
+const parseWeekRange = (
+  week: string,
+  year: number,
+): { start: string; end: string } | null => {
   const m = week.match(/(\w{3,})\s+(\d{1,2})\s*[–-]\s*(\w{3,})\s+(\d{1,2})/);
   if (!m) return null;
   const [, sm, sd, em, ed] = m;
@@ -142,7 +155,9 @@ export type CurrentTeam = {
 const teamId = (row: Row) => {
   const id = text(row.id);
   if (id) return id;
-  return `seed-${text(row.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  return `seed-${text(row.name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")}`;
 };
 
 export const currentTeams: CurrentTeam[] = (() => {
@@ -166,7 +181,10 @@ export const currentTeams: CurrentTeam[] = (() => {
     };
     if (!byId.has(item.id)) byId.set(item.id, item);
   }
-  return [...byId.values()].map((item, index) => ({ ...item, rank: index + 1 }));
+  return [...byId.values()].map((item, index) => ({
+    ...item,
+    rank: index + 1,
+  }));
 })();
 
 const playerLogoMap: Record<string, string> = {
@@ -355,7 +373,7 @@ const parseScoringRules = (rulesText: string): TournamentScoringRules => {
     const elimMatch2 = rulesText.match(/elimination points?\s*:?\s*(\d+)/i);
     if (elimMatch2) eliminationPointsPerFinish = Number(elimMatch2[1]);
   }
-  let tieBreakers: ("wins" | "placementPoints" | "eliminations")[] = [
+  let tieBreakers: NonNullable<TournamentScoringRules["tieBreakers"]> = [
     "wins",
     "placementPoints",
     "eliminations",
@@ -368,7 +386,11 @@ const parseScoringRules = (rulesText: string): TournamentScoringRules => {
       tieBreakers.push("wins");
     if (tbText.includes("placement")) tieBreakers.push("placementPoints");
     if (tbText.includes("elimination")) tieBreakers.push("eliminations");
-    if (tbText.includes("head-to-head") || tbText.includes("head to head") || tbText.includes("last match"))
+    if (
+      tbText.includes("head-to-head") ||
+      tbText.includes("head to head") ||
+      tbText.includes("last match")
+    )
       tieBreakers.push("lastMatchHeadToHead");
     if (tieBreakers.length === 0)
       tieBreakers = ["wins", "placementPoints", "eliminations"];
@@ -396,15 +418,18 @@ const currentTournamentSchedules: Record<string, TournamentScheduleStage[]> =
   {};
 const currentTournamentPrizes: Record<string, TournamentPrize[]> = {};
 const currentTournamentStandings: Record<string, TournamentStanding[]> = {};
-const currentTournamentStageStandings: Record<string, Array<{
-  stage: string;
-  standings: TournamentStanding[];
-}>> = {};
+const currentTournamentStageStandings: Record<
+  string,
+  Array<{
+    stage: string;
+    standings: TournamentStanding[];
+  }>
+> = {};
 const currentTournamentMatches: Record<string, TournamentMatchRecord[]> = {};
 const currentMatchResults: Record<string, TournamentMatchTeamResult[]> = {};
 
 // Player career stats aggregation across all tournaments
-export interface PlayerCareerStats {
+interface PlayerCareerStats {
   playerName: string;
   totalMatches: number;
   totalFinishes: number;
@@ -479,7 +504,10 @@ for (const row of source.tournaments) {
         existing.totalFinishes += stat.finishes;
         existing.totalKnocks += stat.knocks ?? 0;
         if (stat.averageSurvivalSeconds) {
-          const totalSurvival = existing.avgSurvivalSeconds * (existing.totalMatches - stat.matches) + stat.averageSurvivalSeconds * stat.matches;
+          const totalSurvival =
+            existing.avgSurvivalSeconds *
+              (existing.totalMatches - stat.matches) +
+            stat.averageSurvivalSeconds * stat.matches;
           existing.avgSurvivalSeconds = totalSurvival / existing.totalMatches;
         }
         existing.tournamentsPlayed += 1;
@@ -494,8 +522,10 @@ for (const row of source.tournaments) {
           totalHeadshots: 0,
           totalGrenadeFinishes: 0,
           avgSurvivalSeconds: stat.averageSurvivalSeconds ?? 0,
-          avgFinishesPerMatch: stat.matches > 0 ? stat.finishes / stat.matches : 0,
-          avgKnocksPerMatch: stat.matches > 0 ? (stat.knocks ?? 0) / stat.matches : 0,
+          avgFinishesPerMatch:
+            stat.matches > 0 ? stat.finishes / stat.matches : 0,
+          avgKnocksPerMatch:
+            stat.matches > 0 ? (stat.knocks ?? 0) / stat.matches : 0,
           tournamentsPlayed: 1,
           tournamentNames: [tournamentName],
           teamNames: [stat.teamName ?? "Unknown"],
@@ -667,7 +697,8 @@ for (const row of source.tournaments) {
     if (matches) {
       for (const match of matches) {
         const results = currentMatchResults[match.id];
-        if (results) match.teamResults = results.sort((a, b) => a.placement - b.placement);
+        if (results)
+          match.teamResults = results.sort((a, b) => a.placement - b.placement);
       }
     }
   }

@@ -2,10 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "./App";
-import {
-  teams,
-  tournaments,
-} from "./data";
+import { teams, tournaments } from "./data";
 import { playerProfiles } from "./data/players";
 import { getSitemapPaths, sitemapRouteExists } from "./sitemap";
 

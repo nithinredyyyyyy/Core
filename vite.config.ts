@@ -31,6 +31,17 @@ const canonicalBasePlugin: Plugin = {
 
 export default defineConfig({
   plugins: [react(), sitemapPlugin, canonicalBasePlugin],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("src/data/current.ts")) {
+            return "tournament-seed";
+          }
+        },
+      },
+    },
+  },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
     environment: "jsdom",

@@ -21,41 +21,49 @@ type Props = {
 };
 
 export const StandingsStoryCard4x5 = forwardRef<HTMLDivElement, Props>(
-  function StandingsStoryCard4x5({
-    standings,
-    tournamentName,
-    groupTitle,
-    stageLabel,
-    logoUrl,
-    previousStandings,
-  }, ref) {
+  function StandingsStoryCard4x5(
+    {
+      standings,
+      tournamentName,
+      groupTitle,
+      stageLabel,
+      logoUrl,
+      previousStandings,
+    },
+    ref,
+  ) {
     const [imagesLoaded, setImagesLoaded] = useState(false);
 
-  useEffect(() => {
-    const refObj = ref as React.RefObject<HTMLDivElement> | null;
-    const imgs = (refObj?.current?.querySelectorAll("img") ?? []) as Element[];
-    let loadedCount = 0;
-    const total = imgs.length;
-    if (total === 0) {
-      setImagesLoaded(true);
-      return;
-    }
-    const onLoad = () => {
-      loadedCount++;
-      if (loadedCount >= total) setImagesLoaded(true);
-    };
-    imgs.forEach((img) => {
-      if ((img as HTMLImageElement).complete) onLoad();
-      else {
-        img.addEventListener("load", onLoad);
-        img.addEventListener("error", onLoad);
+    useEffect(() => {
+      const refObj = ref as React.RefObject<HTMLDivElement> | null;
+      const imgs = (refObj?.current?.querySelectorAll("img") ??
+        []) as Element[];
+      let loadedCount = 0;
+      const total = imgs.length;
+      if (total === 0) {
+        setImagesLoaded(true);
+        return;
       }
-    });
-    return () => {
-      imgs.forEach((img) => (img as HTMLImageElement).removeEventListener("load", onLoad));
-      imgs.forEach((img) => (img as HTMLImageElement).removeEventListener("error", onLoad));
-    };
-  }, [standings, ref]);
+      const onLoad = () => {
+        loadedCount++;
+        if (loadedCount >= total) setImagesLoaded(true);
+      };
+      imgs.forEach((img) => {
+        if ((img as HTMLImageElement).complete) onLoad();
+        else {
+          img.addEventListener("load", onLoad);
+          img.addEventListener("error", onLoad);
+        }
+      });
+      return () => {
+        imgs.forEach((img) =>
+          (img as HTMLImageElement).removeEventListener("load", onLoad),
+        );
+        imgs.forEach((img) =>
+          (img as HTMLImageElement).removeEventListener("error", onLoad),
+        );
+      };
+    }, [standings, ref]);
 
     const teamLogoMap = new Map<string, string | undefined>();
     teams.forEach((t) => {
@@ -73,7 +81,9 @@ export const StandingsStoryCard4x5 = forwardRef<HTMLDivElement, Props>(
       });
     }
 
-    const getMovement = (row: Standing): { value: number; color: string } | null => {
+    const getMovement = (
+      row: Standing,
+    ): { value: number; color: string } | null => {
       const prev = prevMap.get(row.rank);
       if (prev === undefined || prev === null) return null;
       const diff = (row.points ?? 0) - prev;
@@ -150,7 +160,9 @@ export const StandingsStoryCard4x5 = forwardRef<HTMLDivElement, Props>(
                     <td className="col-num-cell">{row.matchesPlayed ?? "—"}</td>
                     <td className="col-num-cell">{row.wins ?? "—"}</td>
                     <td className="col-num-cell">{row.eliminations ?? "—"}</td>
-                    <td className="col-num-cell">{row.placementPoints ?? "—"}</td>
+                    <td className="col-num-cell">
+                      {row.placementPoints ?? "—"}
+                    </td>
                     <td className="col-total-cell">{row.points ?? "—"}</td>
                     <td className="col-move-cell">
                       {movement ? (
@@ -158,7 +170,8 @@ export const StandingsStoryCard4x5 = forwardRef<HTMLDivElement, Props>(
                           className="move-pill-4x5"
                           style={{ backgroundColor: movement.color }}
                         >
-                          {movement.value > 0 ? "+" : ""}{movement.value}
+                          {movement.value > 0 ? "+" : ""}
+                          {movement.value}
                         </span>
                       ) : (
                         <span className="move-pill-4x5 move-neutral">—</span>
@@ -172,22 +185,37 @@ export const StandingsStoryCard4x5 = forwardRef<HTMLDivElement, Props>(
         </div>
 
         <div className="story-legend-4x5">
-          <span className="legend-item-4x5" style={{ borderLeftColor: "#8BC34A" }}>
+          <span
+            className="legend-item-4x5"
+            style={{ borderLeftColor: "#8BC34A" }}
+          >
             GRAND FINALS
           </span>
-          <span className="legend-item-4x5" style={{ borderLeftColor: "#FFB74D" }}>
+          <span
+            className="legend-item-4x5"
+            style={{ borderLeftColor: "#FFB74D" }}
+          >
             LAST CHANCE
           </span>
-          <span className="legend-item-4x5" style={{ borderLeftColor: "#EE2B3B" }}>
+          <span
+            className="legend-item-4x5"
+            style={{ borderLeftColor: "#EE2B3B" }}
+          >
             ELIMINATED
           </span>
         </div>
 
         <div className="story-card-footer-4x5">
-          <img src="/images/core-logo.svg" alt="Core Esports" className="story-core-logo-4x5" />
-          <span className="story-follow-4x5">FOLLOW LIVE AT COREESPORTS.GG</span>
+          <img
+            src="/images/core-logo.svg"
+            alt="Core Esports"
+            className="story-core-logo-4x5"
+          />
+          <span className="story-follow-4x5">
+            FOLLOW LIVE AT COREESPORTS.GG
+          </span>
         </div>
       </div>
     );
-  }
+  },
 );

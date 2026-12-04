@@ -43,9 +43,12 @@ export function StoryExportModal({
   const latestIndex = stages.length - 1;
   const cardRef = layout === "9:16" ? card916Ref : card4x5Ref;
 
-  const handleEsc = useCallback((e: KeyboardEvent) => {
-    if (e.key === "Escape") onClose();
-  }, [onClose]);
+  const handleEsc = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    },
+    [onClose],
+  );
 
   useEffect(() => {
     if (isOpen) {
@@ -93,7 +96,11 @@ export function StoryExportModal({
         link.click();
       } else if (type === "share") {
         const blob = await (await fetch(dataUrl)).blob();
-        const file = new File([blob], `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`, { type: blob.type });
+        const file = new File(
+          [blob],
+          `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`,
+          { type: blob.type },
+        );
         if (navigator.share) {
           await navigator.share({
             title: `${tournamentName} – Standings`,
@@ -146,15 +153,13 @@ export function StoryExportModal({
           <div className="story-modal-body">
             <div className="story-empty-state">
               <p>No stage standings data available for this tournament.</p>
-              <p>Story export will be available once match results are published.</p>
+              <p>
+                Story export will be available once match results are published.
+              </p>
             </div>
           </div>
           <div className="story-modal-footer">
-            <button
-              className="story-btn story-btn-share"
-              onClick={onClose}
-              disabled
-            >
+            <button className="story-btn story-btn-share" onClick={onClose}>
               Close
             </button>
           </div>
@@ -266,7 +271,13 @@ export function StoryExportModal({
             onClick={() => handleExport("share")}
             disabled={isExporting}
           >
-            {isExporting ? "Sharing…" : <><Send size={18} /> Share</>}
+            {isExporting ? (
+              "Sharing…"
+            ) : (
+              <>
+                <Send size={18} /> Share
+              </>
+            )}
           </button>
           <button
             className="story-btn story-btn-download"

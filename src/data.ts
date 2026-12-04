@@ -3866,10 +3866,13 @@ export const tournamentStandings: Record<string, TournamentStanding[]> = {
   ],
 };
 
-export const tournamentStageStandings: Record<string, Array<{
-  stage: string;
-  standings: TournamentStanding[];
-}>> = {};
+export const tournamentStageStandings: Record<
+  string,
+  Array<{
+    stage: string;
+    standings: TournamentStanding[];
+  }>
+> = {};
 
 for (const item of tournaments.filter(
   (entry) =>
@@ -4210,8 +4213,10 @@ export const events: Event[] = [
 export const tournamentSchedules: Record<string, TournamentScheduleStage[]> =
   {};
 export const tournamentMatches: Record<string, TournamentMatchRecord[]> = {};
-export const tournamentMatchResults: Record<string, TournamentMatchTeamResult[]> =
-  {};
+export const tournamentMatchResults: Record<
+  string,
+  TournamentMatchTeamResult[]
+> = {};
 export const tournamentMatchCoverage: Record<string, TournamentMatchCoverage> =
   {};
 export const tournamentScoringRules: Record<string, TournamentScoringRules> =
@@ -4221,7 +4226,8 @@ export const tournamentMatchStandings: Record<string, TournamentStanding[]> =
 export const tournamentPlayerStats: Record<string, TournamentPlayerStat[]> = {};
 export const tournamentAwards: Record<string, TournamentAward[]> = {};
 export const tournamentNews: Record<string, TournamentNewsReference[]> = {};
-export const tournamentPlayerCareerStats: Record<string, PlayerCareerStats> = {};
+export const tournamentPlayerCareerStats: Record<string, PlayerCareerStats> =
+  {};
 
 // Merge rich data extracted from current-seed.json into the catalogue records.
 // current-seed.json UUIDs are matched to published stable IDs by normalized
@@ -4259,8 +4265,15 @@ mergeBySeedId(currentTournamentPrizes, tournamentPrizes);
 mergeBySeedId(currentTournamentStandings, tournamentStandings);
 mergeBySeedId(currentTournamentStageStandings, tournamentStageStandings);
 mergeBySeedId(currentTournamentMatches, tournamentMatches);
-mergeBySeedId(currentMatchResults, tournamentMatchResults);
-mergeBySeedId(currentPlayerCareerStats, tournamentPlayerCareerStats);
+Object.assign(tournamentMatchResults, currentMatchResults);
+for (const matches of Object.values(tournamentMatches)) {
+  for (const match of matches) {
+    if (match.teamResults.length > 0 && !tournamentMatchResults[match.id]) {
+      tournamentMatchResults[match.id] = match.teamResults;
+    }
+  }
+}
+Object.assign(tournamentPlayerCareerStats, currentPlayerCareerStats);
 
 // PMGC 2026 scoring rules (hardcoded; not in current-seed.json)
 tournamentScoringRules["pmgc-2026"] = {
@@ -4289,7 +4302,8 @@ tournamentScoringRules["pmgc-2026"] = {
     "eliminations",
     "lastMatchHeadToHead",
   ],
-  notes: "Placement: 1st 10, 2nd 6, 3rd 5, 4th 4, 5th 3, 6th 2, 7th-8th 1, 9th-16th 0. 1 point per elimination. Tiebreakers: total WWCDs > total placement points > total elimination points > last match rank head-to-head.",
+  notes:
+    "Placement: 1st 10, 2nd 6, 3rd 5, 4th 4, 5th 3, 6th 2, 7th-8th 1, 9th-16th 0. 1 point per elimination. Tiebreakers: total WWCDs > total placement points > total elimination points > last match rank head-to-head.",
 };
 
 // Curated tournament updates are imported from JSON so reviewed additions do
@@ -4314,6 +4328,11 @@ for (const update of tournamentUpdateFile as TournamentUpdate[]) {
     tournamentMatchCoverage[update.tournament.id] = update.matchCoverage;
   if (update.matchResults) {
     tournamentMatches[update.tournament.id] = update.matchResults;
+    for (const match of update.matchResults) {
+      if (match.teamResults.length > 0) {
+        tournamentMatchResults[match.id] = match.teamResults;
+      }
+    }
     const rules =
       update.scoringRules ?? tournamentScoringRules[update.tournament.id];
     if (rules) {
