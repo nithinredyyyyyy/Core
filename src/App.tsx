@@ -96,6 +96,8 @@ import {
 import { canonicalBaseUrl } from "./seo-config";
 
 const BGIS2026Detail = lazy(() => import("./components/BGIS2026Detail"));
+const TeamCompareSelector = lazy(() => import("./features/teams/TeamCompareSelector").then((m) => ({ default: m.default })));
+const TeamHeadToHead = lazy(() => import("./features/teams/TeamHeadToHead").then((m) => ({ default: m.default })));
 
 function usePlayerProfiles() {
   const [profiles, setProfiles] = useState<PlayerProfileRecord[]>([]);
@@ -478,6 +480,8 @@ function AppShell() {
             }
           />
           <Route path="/teams" element={<TeamsPage />} />
+          <Route path="/teams/compare" element={<TeamCompareSelector />} />
+          <Route path="/teams/:id/vs/:opponentId" element={<TeamHeadToHead />} />
           <Route path="/teams/:id" element={<TeamDetail />} />
           <Route path="/players/:id" element={<PlayerDetail />} />
           <Route path="/matches/:id" element={<MatchDetail />} />

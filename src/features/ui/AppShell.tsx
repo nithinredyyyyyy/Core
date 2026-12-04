@@ -6,7 +6,7 @@ import { Brand } from "./Brand";
 import { sanitizeInput } from "../../utils/sanitize";
 import { canonicalBaseUrl } from "../../seo-config";
 import { tournaments, teams, articles } from "../../data";
-import { playerSlug } from "../../data/players";
+import { playerSlug } from "../../utils/teamLookup";
 
 interface Toast {
   message: string;
