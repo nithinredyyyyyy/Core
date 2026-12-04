@@ -126,6 +126,23 @@ export type TournamentPlayerStat = {
   averageSurvivalSeconds?: number;
 };
 
+export type PlayerCareerStats = {
+  playerName: string;
+  totalMatches: number;
+  totalFinishes: number;
+  totalKnocks: number;
+  totalHeadshots: number;
+  totalGrenadeFinishes: number;
+  avgSurvivalSeconds: number;
+  avgFinishesPerMatch: number;
+  avgKnocksPerMatch: number;
+  tournamentsPlayed: number;
+  tournamentNames: string[];
+  teamNames: string[];
+  bestFinish: number | null;
+  bestTournament: string | null;
+};
+
 export type TournamentAward = {
   award: string;
   player?: string;

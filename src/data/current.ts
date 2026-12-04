@@ -7,6 +7,8 @@ import type {
   TournamentScheduleStage,
   TournamentStanding,
   TournamentPrize,
+  TournamentMatchRecord,
+  TournamentMatchTeamResult,
 } from "./tournament-types.ts";
 
 type Row = Record<string, unknown>;
@@ -398,6 +400,28 @@ const currentTournamentStageStandings: Record<string, Array<{
   stage: string;
   standings: TournamentStanding[];
 }>> = {};
+const currentTournamentMatches: Record<string, TournamentMatchRecord[]> = {};
+const currentMatchResults: Record<string, TournamentMatchTeamResult[]> = {};
+
+// Player career stats aggregation across all tournaments
+export interface PlayerCareerStats {
+  playerName: string;
+  totalMatches: number;
+  totalFinishes: number;
+  totalKnocks: number;
+  totalHeadshots: number;
+  totalGrenadeFinishes: number;
+  avgSurvivalSeconds: number;
+  avgFinishesPerMatch: number;
+  avgKnocksPerMatch: number;
+  tournamentsPlayed: number;
+  tournamentNames: string[];
+  teamNames: string[];
+  bestFinish: number | null;
+  bestTournament: string | null;
+}
+
+const currentPlayerCareerStats: Record<string, PlayerCareerStats> = {};
 
 for (const row of source.tournaments) {
   const id = text(row.id);
@@ -445,6 +469,41 @@ for (const row of source.tournaments) {
       }
     }
     currentTournamentPlayerStats[id] = [...byPlayer.values()];
+
+    // Aggregate into career stats
+    for (const stat of byPlayer.values()) {
+      const existing = currentPlayerCareerStats[stat.playerName];
+      const tournamentName = text(row.name);
+      if (existing) {
+        existing.totalMatches += stat.matches;
+        existing.totalFinishes += stat.finishes;
+        existing.totalKnocks += stat.knocks ?? 0;
+        if (stat.averageSurvivalSeconds) {
+          const totalSurvival = existing.avgSurvivalSeconds * (existing.totalMatches - stat.matches) + stat.averageSurvivalSeconds * stat.matches;
+          existing.avgSurvivalSeconds = totalSurvival / existing.totalMatches;
+        }
+        existing.tournamentsPlayed += 1;
+        existing.tournamentNames.push(tournamentName);
+        existing.teamNames.push(stat.teamName ?? "Unknown");
+      } else {
+        currentPlayerCareerStats[stat.playerName] = {
+          playerName: stat.playerName,
+          totalMatches: stat.matches,
+          totalFinishes: stat.finishes,
+          totalKnocks: stat.knocks ?? 0,
+          totalHeadshots: 0,
+          totalGrenadeFinishes: 0,
+          avgSurvivalSeconds: stat.averageSurvivalSeconds ?? 0,
+          avgFinishesPerMatch: stat.matches > 0 ? stat.finishes / stat.matches : 0,
+          avgKnocksPerMatch: stat.matches > 0 ? (stat.knocks ?? 0) / stat.matches : 0,
+          tournamentsPlayed: 1,
+          tournamentNames: [tournamentName],
+          teamNames: [stat.teamName ?? "Unknown"],
+          bestFinish: stat.finishes > 0 ? 1 : null,
+          bestTournament: tournamentName,
+        };
+      }
+    }
   }
 
   // Scoring rules
@@ -571,6 +630,47 @@ for (const row of source.tournaments) {
   if (stageStandingsList.length > 0) {
     currentTournamentStageStandings[id] = stageStandingsList;
   }
+
+  // Matches from match data
+  const matchRows = json(row.matches);
+  if (matchRows.length > 0) {
+    currentTournamentMatches[id] = matchRows.map((m) => ({
+      id: text(m.id),
+      matchNumber: Number(m.match_number) || 0,
+      date: text(m.scheduled_time || m.created_date).slice(0, 10),
+      map: text(m.map),
+      stage: text(m.stage),
+      group: text(m.group_name) || undefined,
+      teamResults: [],
+    }));
+  }
+
+  // Match results from match_results
+  const resultRows = json(row.match_results);
+  if (resultRows.length > 0) {
+    for (const result of resultRows) {
+      const matchId = text(result.match_id);
+      if (!matchId) continue;
+      const teamResult: TournamentMatchTeamResult = {
+        teamName: text(result.team_name) || text(result.team_id) || "Unknown",
+        placement: Number(result.placement) || 0,
+        wwcd: (Number(result.wins_count) || 0) > 0,
+        eliminations: Number(result.kill_points) || 0,
+        placementPoints: Number(result.placement_points) || 0,
+        totalPoints: Number(result.total_points) || 0,
+      };
+      if (!currentMatchResults[matchId]) currentMatchResults[matchId] = [];
+      currentMatchResults[matchId].push(teamResult);
+    }
+    // Attach results to matches
+    const matches = currentTournamentMatches[id];
+    if (matches) {
+      for (const match of matches) {
+        const results = currentMatchResults[match.id];
+        if (results) match.teamResults = results.sort((a, b) => a.placement - b.placement);
+      }
+    }
+  }
 }
 
 export {
@@ -581,7 +681,11 @@ export {
   currentTournamentPrizes,
   currentTournamentStandings,
   currentTournamentStageStandings,
+  currentTournamentMatches,
+  currentMatchResults,
+  currentPlayerCareerStats,
 };
+export type { PlayerCareerStats };
 
 // Map current-seed.json UUID → tournament name for cross-referencing with
 // published (stable-ID) tournaments in data.ts.

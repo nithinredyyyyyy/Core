@@ -30,11 +30,12 @@ import {
   CircleHelp,
   Compass,
   Calculator,
-  Download,
   Crown,
+  Download,
   Gamepad2,
   Heart,
   Home,
+  MapPin,
   Menu,
   Newspaper,
   Search,
@@ -59,6 +60,7 @@ import {
   tournamentAwards,
   tournamentMatchCoverage,
   tournamentMatches,
+  tournamentMatchResults,
   tournamentMatchStandings,
   tournamentNews,
   tournamentParticipants,
@@ -478,6 +480,7 @@ function AppShell() {
           <Route path="/teams" element={<TeamsPage />} />
           <Route path="/teams/:id" element={<TeamDetail />} />
           <Route path="/players/:id" element={<PlayerDetail />} />
+          <Route path="/matches/:id" element={<MatchDetail />} />
           <Route path="/rankings" element={<RankingsPage />} />
           <Route path="/points" element={<PointsPage />} />
           <Route path="/pickems" element={<PickemsPage />} />
@@ -4373,6 +4376,91 @@ function PlayerDetail() {
           </Card>
         </>
       )}
+    </div>
+  );
+}
+
+function MatchDetail() {
+  const { id = "" } = useParams();
+  const match = tournamentMatches[id];
+  const results = tournamentMatchResults[id];
+  if (!match)
+    return (
+      <EmptyPage
+        title="Match not found"
+        description="This match may not have detailed results available yet."
+      />
+    );
+  const tournament = tournaments.find((t) => t.id === match.stage);
+  return (
+    <div className="page-content match-page">
+      <Link to={tournament ? `/tournaments/${tournament.id}` : "/tournaments"} className="back-link">
+        <ChevronLeft size={16} />
+        {tournament ? `Back to ${tournament.name}` : "All tournaments"}
+      </Link>
+      <PageHeader
+        eyebrow={`MATCH ${match.matchNumber} · ${match.stage}`}
+        title={match.map}
+        description={`Scheduled: ${match.date}${match.group ? ` · Group ${match.group}` : ""}`}
+      />
+      <Card className="match-results">
+        <div className="match-meta">
+          <span className="match-map">
+            <MapPin size={14} /> {match.map}
+          </span>
+          <span className="match-date">
+            <CalendarDays size={14} /> {match.date}
+          </span>
+        </div>
+        <div className="match-table-wrap" data-horizontal-scroll="true">
+          <table aria-label="Match results">
+            <thead>
+              <tr>
+                <th scope="col" className="rank-col">#</th>
+                <th scope="col" className="team-col">TEAM</th>
+                <th scope="col" className="num-col">WWCD</th>
+                <th scope="col" className="num-col">ELIMS</th>
+                <th scope="col" className="num-col">PLACE</th>
+                <th scope="col" className="total-col">PTS</th>
+              </tr>
+            </thead>
+            <tbody>
+              {results?.map((row) => (
+                <tr key={`${row.placement}-${row.teamName}`}>
+                  <td className="rank-cell">{row.placement}</td>
+                  <td className="team-cell">
+                    {findKnownTeam(row.teamName) ? (
+                      <Link to={`/teams/${findKnownTeam(row.teamName)!.id}`}>
+                        <TeamLogoBadge
+                          name={row.teamName}
+                          logoUrl={findKnownTeam(row.teamName)?.logoUrl}
+                          initials={row.teamName.split(/\s+/).map(p => p[0]).join("").slice(0,2)}
+                          size="small"
+                        />
+                        <b>{row.teamName}</b>
+                      </Link>
+                    ) : (
+                      <span>
+                        <TeamLogoBadge
+                          name={row.teamName}
+                          logoUrl={undefined}
+                          initials={row.teamName.split(/\s+/).map(p => p[0]).join("").slice(0,2)}
+                          size="small"
+                        />
+                        <b>{row.teamName}</b>
+                      </span>
+                    )}
+                  </td>
+                  <td className="num-cell">{row.wwcd ? "✓" : "—"}</td>
+                  <td className="num-cell">{row.eliminations}</td>
+                  <td className="num-cell">{row.placementPoints}</td>
+                  <td className="total-cell"><b>{row.totalPoints}</b></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
     </div>
   );
 }

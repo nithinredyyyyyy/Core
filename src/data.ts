@@ -5,6 +5,7 @@ import type {
   TournamentAward,
   TournamentMatchCoverage,
   TournamentMatchRecord,
+  TournamentMatchTeamResult,
   TournamentNewsReference,
   TournamentPlayerStat,
   TournamentParticipant,
@@ -14,6 +15,7 @@ import type {
   TournamentScheduleStage,
   TournamentStanding,
   TournamentUpdate,
+  PlayerCareerStats,
 } from "./data/tournament-types.ts";
 import {
   currentArticles,
@@ -28,6 +30,9 @@ import {
   currentTournamentStandings,
   currentTournamentStageStandings,
   currentTournamentNames,
+  currentTournamentMatches,
+  currentMatchResults,
+  currentPlayerCareerStats,
 } from "./data/current.ts";
 
 export type {
@@ -4205,6 +4210,8 @@ export const events: Event[] = [
 export const tournamentSchedules: Record<string, TournamentScheduleStage[]> =
   {};
 export const tournamentMatches: Record<string, TournamentMatchRecord[]> = {};
+export const tournamentMatchResults: Record<string, TournamentMatchTeamResult[]> =
+  {};
 export const tournamentMatchCoverage: Record<string, TournamentMatchCoverage> =
   {};
 export const tournamentScoringRules: Record<string, TournamentScoringRules> =
@@ -4214,6 +4221,7 @@ export const tournamentMatchStandings: Record<string, TournamentStanding[]> =
 export const tournamentPlayerStats: Record<string, TournamentPlayerStat[]> = {};
 export const tournamentAwards: Record<string, TournamentAward[]> = {};
 export const tournamentNews: Record<string, TournamentNewsReference[]> = {};
+export const tournamentPlayerCareerStats: Record<string, PlayerCareerStats> = {};
 
 // Merge rich data extracted from current-seed.json into the catalogue records.
 // current-seed.json UUIDs are matched to published stable IDs by normalized
@@ -4250,6 +4258,9 @@ mergeBySeedId(currentTournamentAwards, tournamentAwards);
 mergeBySeedId(currentTournamentPrizes, tournamentPrizes);
 mergeBySeedId(currentTournamentStandings, tournamentStandings);
 mergeBySeedId(currentTournamentStageStandings, tournamentStageStandings);
+mergeBySeedId(currentTournamentMatches, tournamentMatches);
+mergeBySeedId(currentMatchResults, tournamentMatchResults);
+mergeBySeedId(currentPlayerCareerStats, tournamentPlayerCareerStats);
 
 // PMGC 2026 scoring rules (hardcoded; not in current-seed.json)
 tournamentScoringRules["pmgc-2026"] = {
