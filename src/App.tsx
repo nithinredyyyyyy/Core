@@ -98,6 +98,7 @@ import { canonicalBaseUrl } from "./seo-config";
 const BGIS2026Detail = lazy(() => import("./components/BGIS2026Detail"));
 const TeamCompareSelector = lazy(() => import("./features/teams/TeamCompareSelector").then((m) => ({ default: m.default })));
 const TeamHeadToHead = lazy(() => import("./features/teams/TeamHeadToHead").then((m) => ({ default: m.default })));
+const TournamentAnalytics = lazy(() => import("./features/tournaments/TournamentAnalytics").then((m) => ({ default: m.default })));
 
 function usePlayerProfiles() {
   const [profiles, setProfiles] = useState<PlayerProfileRecord[]>([]);
@@ -477,6 +478,14 @@ function AppShell() {
                 favorites={favorites}
                 toggleFavorite={toggleFavorite}
               />
+            }
+          />
+          <Route
+            path="/tournaments/:id/analytics"
+            element={
+              <Suspense fallback={<div className="route-loading">Loading analytics…</div>}>
+                <TournamentAnalytics />
+              </Suspense>
             }
           />
           <Route path="/teams" element={<TeamsPage />} />
