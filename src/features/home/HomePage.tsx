@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import { CalendarDays, Trophy, ArrowRight, Activity, CircleHelp, ArrowUpRight, ChevronRight } from "lucide-react";
+import { CalendarDays, Trophy, ArrowRight, Activity, ArrowUpRight, ChevronRight, TrendingUp, Target, Sparkles, Users, Zap } from "lucide-react";
 import { tournaments, teams, articles, events, rankingUpdatedAt } from "../../data";
 import { kieRankingsSnapshot } from "../../data/rankings";
 import { DataNotice, SectionHeading, Card, TournamentCard, EventList, Standings, TeamLogo, ArticleRow } from "../ui";
+import { calculateTeamEarnings, getTeamEarningsDisplay } from "../../utils/teamEarnings";
 
 interface HomePageProps {
   favorites: string[];
@@ -16,13 +17,26 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     .slice(0, 4);
   const recentNews = articles.slice(0, 3);
 
+  // Get live tournament for hero
+  const liveTournament = tournaments.find(t => t.status === "Live") || tournaments[0];
+
+  // Stats for hero section
+  const totalTeams = teams.length;
+  const liveEvents = tournaments.filter(t => t.status === "Live").length;
+  const upcomingEvents = tournaments.filter(t => t.status === "Upcoming").length;
+  const totalPrizePool = tournaments.reduce((sum, t) => {
+    const prize = t.prizePool?.match(/[\d,.]+/);
+    return sum + (prize ? parseFloat(prize[0].replace(/,/g, '')) : 0);
+  }, 0);
+
   return (
     <div className="page-content dashboard-page">
+      {/* Welcome Section */}
       <div className="welcome-row">
         <div>
-          <div className="eyebrow">SEASON OVERVIEW</div>
-          <h1>Your esports dashboard</h1>
-          <p>Follow the tournaments, teams and stories shaping the season.</p>
+          <div className="eyebrow">SEASON 2026 OVERVIEW</div>
+          <h1>Your esports command center</h1>
+          <p>Track live tournaments, follow your favorite teams, and never miss a match.</p>
         </div>
         <Link className="button button-secondary" to="/calendar">
           <CalendarDays size={16} />
@@ -31,85 +45,168 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         </Link>
       </div>
       <DataNotice />
+
+      {/* Hero Stats Bar */}
+      <div className="hero-stats-bar">
+        <div className="hero-stat-item">
+          <span className="hero-stat-icon">
+            <Users size={18} />
+          </span>
+          <div>
+            <b className="hero-stat-value">{totalTeams}+</b>
+            <span className="hero-stat-label">Tracked Teams</span>
+          </div>
+        </div>
+        <div className="hero-stat-item">
+          <span className="hero-stat-icon live">
+            <Zap size={18} />
+          </span>
+          <div>
+            <b className="hero-stat-value">{liveEvents}</b>
+            <span className="hero-stat-label">Live Events</span>
+          </div>
+        </div>
+        <div className="hero-stat-item">
+          <span className="hero-stat-icon upcoming">
+            <Target size={18} />
+          </span>
+          <div>
+            <b className="hero-stat-value">{upcomingEvents}</b>
+            <span className="hero-stat-label">Upcoming</span>
+          </div>
+        </div>
+        <div className="hero-stat-item">
+          <span className="hero-stat-icon prize">
+            <Trophy size={18} />
+          </span>
+          <div>
+            <b className="hero-stat-value">₹{totalPrizePool.toLocaleString()}L+</b>
+            <span className="hero-stat-label">Prize Pool</span>
+          </div>
+        </div>
+      </div>
+
       <div className="dashboard-grid">
         <div className="dashboard-primary">
-          <Card className="hero-card">
-            <div className="hero-copy">
-              <span className="hero-kicker">
-                <span className="live-dot" /> INDIA'S ESPORTS HUB
+          {/* Featured Live Tournament Hero */}
+          <Card className="hero-card featured-tournament">
+            <div className="hero-badge">
+              <span className="live-indicator">
+                <span className="pulse-dot" />
+                LIVE NOW
               </span>
-              <h2>
-                Where every
-                <br />
-                match matters.
-              </h2>
-              <p>
-                Your home for tournaments, teams and the stories behind every
-                match.
-              </p>
-              <Link className="button button-primary" to="/tournaments">
-                Explore tournaments
-                <ArrowRight size={16} />
-              </Link>
+              <span className="tournament-tier">S-TIER EVENT</span>
             </div>
-            <div className="hero-art">
-              <div className="hero-art-circle">
-                <Trophy size={47} strokeWidth={1.3} />
+            <div className="hero-content">
+              <div className="hero-left">
+                <div className="tournament-meta">
+                  <img 
+                    src={liveTournament.logoUrl || "/images/core-logo.svg"} 
+                    alt={liveTournament.name}
+                    className="tournament-logo"
+                  />
+                  <div>
+                    <h2>{liveTournament.name}</h2>
+                    <p>{liveTournament.location} · {liveTournament.date}</p>
+                  </div>
+                </div>
+                <div className="tournament-prize">
+                  <span className="prize-label">Prize Pool</span>
+                  <b className="prize-amount">{liveTournament.prizePool}</b>
+                </div>
               </div>
-              <div className="hero-stat">
-                <span>BGMI · CEGC 2026</span>
-                <b>Live now</b>
-                <small>
-                  <span className="live-dot" /> Group Stage 1
-                </small>
+              <div className="hero-right">
+                <Link to={`/tournaments/${liveTournament.id}`} className="button button-primary hero-cta">
+                  <Zap size={16} />
+                  Follow Live
+                  <ArrowRight size={15} />
+                </Link>
+                <div className="hero-stats">
+                  <div className="hero-stat-mini">
+                    <span className="stat-value">16</span>
+                    <span className="stat-label">Teams</span>
+                  </div>
+                  <div className="hero-stat-divider" />
+                  <div className="hero-stat-mini">
+                    <span className="stat-value">18</span>
+                    <span className="stat-label">Matches</span>
+                  </div>
+                  <div className="hero-stat-divider" />
+                  <div className="hero-stat-mini">
+                    <span className="stat-value">3</span>
+                    <span className="stat-label">Days</span>
+                  </div>
+                </div>
               </div>
+            </div>
+            <div className="hero-background">
+              <div className="hero-gradient" />
             </div>
           </Card>
+
+          {/* Featured Teams */}
           <SectionHeading
-            title="Featured teams"
+            title="Top Teams"
+            subtitle="Ranked by KIE Points"
             action={
               <Link className="text-link" to="/teams">
                 View all <ArrowRight size={14} />
               </Link>
             }
           />
-          <div className="team-grid">
-            {featuredTeams.map((team) => (
-              <Link
-                key={team.id}
-                className="home-team-card"
-                to={`/teams/${team.id}`}
-              >
-                <div className="home-team-card-logo">
-                  <TeamLogo team={team} size="normal" teams={teams} />
-                </div>
-                <div className="home-team-card-info">
-                  <div className="home-team-card-name-row">
-                    <b className="home-team-card-name">{team.name}</b>
-                    <span className="home-team-card-rank">#{team.rank}</span>
+          <div className="team-grid-modern">
+            {featuredTeams.map((team) => {
+              const earnings = calculateTeamEarnings(team.name);
+              return (
+                <Link
+                  key={team.id}
+                  className="home-team-card-modern"
+                  to={`/teams/${team.id}`}
+                >
+                  <div className="team-card-rank-badge">
+                    #{team.rank}
                   </div>
-                  <p className="home-team-card-region">
-                    {team.region} · {team.game}
-                  </p>
-                  {team.earnings && team.earnings > 0 && (
-                    <div className="home-team-card-earnings">
-                      <span>₹{(team.earnings / 100000).toFixed(1)}L</span>
-                      <small>Career earnings</small>
+                  <div className="team-card-logo-wrapper">
+                    <TeamLogo team={team} size="large" teams={teams} />
+                  </div>
+                  <div className="team-card-info">
+                    <h3 className="team-card-name">{team.name}</h3>
+                    <p className="team-card-meta">
+                      <span>{team.region}</span>
+                      <span className="dot-separator" />
+                      <span>{team.game}</span>
+                    </p>
+                    <div className="team-card-stats">
+                      <div className="stat-mini">
+                        <span className="stat-value-mini">{team.points.toLocaleString()}</span>
+                        <span className="stat-label-mini">KIE Points</span>
+                      </div>
+                      <div className="stat-mini">
+                        <span className="stat-value-mini">{getTeamEarningsDisplay(earnings.totalEarnings)}</span>
+                        <span className="stat-label-mini">Career Earnings</span>
+                      </div>
                     </div>
-                  )}
-                </div>
-              </Link>
-            ))}
+                    <div className="team-card-trend">
+                      <TrendingUp size={12} className="trend-up" />
+                      <span>Top {team.rank <= 3 ? '3' : team.rank <= 10 ? '10' : '20'}</span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
+
+          {/* Live & Upcoming Tournaments */}
           <SectionHeading
-            title="Live & upcoming"
+            title="Live & Upcoming"
+            subtitle="Tournaments you shouldn't miss"
             action={
               <Link className="text-link" to="/tournaments">
                 View all <ArrowRight size={14} />
               </Link>
             }
           />
-          <div className="tournament-grid">
+          <div className="tournament-grid-modern">
             {featuredTournaments.map((item) => (
               <TournamentCard
                 key={item.id}
@@ -119,8 +216,11 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
               />
             ))}
           </div>
+
+          {/* Event Calendar */}
           <SectionHeading
-            title="Event calendar"
+            title="Event Calendar"
+            subtitle="This week's schedule"
             action={
               <Link className="text-link" to="/calendar">
                 Full calendar <ArrowRight size={14} />
@@ -129,51 +229,71 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           />
           <EventList items={events.slice(0, 3)} />
         </div>
+
         <aside className="dashboard-aside">
-          <Card className="summary-card">
-            <div className="card-topline">
-              <span className="card-overline">BGMI DATA SNAPSHOT</span>
-              <span className="soft-icon">
-                <Activity size={17} />
-              </span>
-            </div>
-            <div className="snapshot-number">
-              {kieRankingsSnapshot.teamsTotal} <span>ranked teams</span>
-            </div>
-            <p className="snapshot-note">KRAFTON India Esports leaderboard</p>
-            <div className="snapshot-metrics">
-              <div>
-                <span>Rankings updated</span>
-                <b>{kieRankingsSnapshot.teamDate}</b>
+          {/* KIE Rankings Snapshot */}
+          <Card className="summary-card-modern">
+            <div className="card-header-modern">
+              <div className="card-icon-wrapper">
+                <Activity size={20} />
               </div>
               <div>
-                <span>Next BGMI event</span>
-                <b>Nov 15</b>
+                <span className="card-overline">BGMI DATA SNAPSHOT</span>
+                <h3 className="card-title">KRAFTON India Rankings</h3>
               </div>
             </div>
+            <div className="snapshot-main">
+              <b className="snapshot-number">{kieRankingsSnapshot.teamsTotal}</b>
+              <span className="snapshot-unit">Ranked Teams</span>
+            </div>
+            <div className="snapshot-metrics-modern">
+              <div className="metric-item">
+                <div className="metric-icon">
+                  <CalendarDays size={14} />
+                </div>
+                <div>
+                  <span className="metric-label">Last Updated</span>
+                  <b className="metric-value">{kieRankingsSnapshot.teamDate}</b>
+                </div>
+              </div>
+              <div className="metric-item">
+                <div className="metric-icon">
+                  <Target size={14} />
+                </div>
+                <div>
+                  <span className="metric-label">Next Event</span>
+                  <b className="metric-value">CEGC 2026</b>
+                </div>
+              </div>
+            </div>
+            <Link to="/rankings" className="card-footer-link">
+              View Full Rankings <ArrowRight size={13} />
+            </Link>
           </Card>
-          <Card className="standings-card">
+
+          {/* Top Standings */}
+          <Card className="standings-card-modern">
             <SectionHeading
-              title="Top KIE standings"
+              title="Top KIE Standings"
+              subtitle="Updated weekly"
               action={
-                <Link
-                  className="icon-link"
-                  to="/rankings"
-                  aria-label="View rankings"
-                >
+                <Link className="icon-link" to="/rankings" aria-label="View rankings">
                   <ArrowUpRight size={17} />
                 </Link>
               }
             />
-            <div className="standings-tabs">
+            <div className="standings-tabs-modern">
               <span className="tab-active">BGMI · KIE POINTS</span>
               <span className="result-count">Updated {rankingUpdatedAt}</span>
             </div>
-            <Standings rows={teams.slice(0, 4)} teams={teams} />
+            <Standings rows={teams.slice(0, 5)} teams={teams} />
           </Card>
-          <Card className="news-card">
+
+          {/* Latest News */}
+          <Card className="news-card-modern">
             <SectionHeading
-              title="Latest news"
+              title="Latest News"
+              subtitle="Breaking stories"
               action={
                 <Link className="icon-link" to="/news" aria-label="View news">
                   <ArrowUpRight size={17} />
@@ -183,19 +303,24 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             {recentNews.map((article) => (
               <ArticleRow key={article.id} article={article} />
             ))}
+            <Link to="/news" className="card-footer-link">
+              All Articles <ArrowRight size={13} />
+            </Link>
           </Card>
-          <div className="tip-card">
-            <div className="tip-icon">
-              <CircleHelp size={18} />
+
+          {/* CTA Card */}
+          <Card className="tip-card-modern">
+            <div className="tip-icon-wrapper">
+              <Sparkles size={20} />
             </div>
             <div>
-              <b>New to CORE ESPORTS?</b>
-              <p>Find your team and follow your favorite tournaments.</p>
-              <Link to="/teams">
-                Explore teams <ArrowRight size={13} />
+              <h4>New to CORE ESPORTS?</h4>
+              <p>Discover teams, track tournaments, and build your esports profile.</p>
+              <Link to="/teams" className="button button-primary button-sm">
+                Explore Teams <ArrowRight size={13} />
               </Link>
             </div>
-          </div>
+          </Card>
         </aside>
       </div>
     </div>
