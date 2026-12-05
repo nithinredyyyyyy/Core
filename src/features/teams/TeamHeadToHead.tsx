@@ -5,10 +5,10 @@ import {
   tournaments,
   tournamentStandings,
   tournamentStageStandings,
-  tournamentPrizes,
   tournamentAwards,
 } from "../../data";
 import { SectionHeading, Card, EmptyPage } from "../../features/ui";
+import { calculateTeamEarnings, getTeamEarningsDisplay } from "../../utils/teamEarnings";
 
 function TeamHeadToHead() {
   const { id: team1, opponentId: team2 } = useParams<{
@@ -94,27 +94,21 @@ function TeamHeadToHead() {
   const t2Wins = commonTournaments.filter((c) => c.winner === "t2").length;
   const ties = commonTournaments.filter((c) => c.winner === "tie").length;
 
-  // Get prizes/awards for each team
-  const getTeamPrizes = (teamName: string) => {
-    const prizes: Array<{ tournament: string; place: string; amount: string }> =
-      [];
-    for (const [tid, prizeList] of Object.entries(tournamentPrizes)) {
-      const tournamentName = tournaments.find((t) => t.id === tid)?.name ?? tid;
-      for (const p of prizeList) {
-        if (p.place.toLowerCase().includes(teamName.toLowerCase())) {
-          prizes.push({
-            tournament: tournamentName,
-            place: p.place,
-            amount: p.amount,
-          });
-        }
-      }
-    }
-    return prizes;
-  };
+  // Team prizes using accurate calculation
+  const t1Earnings = calculateTeamEarnings(t1.name);
+  const t2Earnings = calculateTeamEarnings(t2.name);
 
-  const t1Prizes = getTeamPrizes(t1.name);
-  const t2Prizes = getTeamPrizes(t2.name);
+  const t1Prizes = t1Earnings.earningsByEvent.map((e) => ({
+    tournament: e.tournamentName,
+    place: e.place,
+    amount: e.amountFormatted,
+  }));
+
+  const t2Prizes = t2Earnings.earningsByEvent.map((e) => ({
+    tournament: e.tournamentName,
+    place: e.place,
+    amount: e.amountFormatted,
+  }));
 
   // Team awards
   const getTeamAwards = (teamName: string) => {
@@ -265,6 +259,22 @@ function TeamHeadToHead() {
                 <span>{t1.game}</span>
                 <span className="stat-separator">—</span>
                 <span>{t2.game}</span>
+              </div>
+            </div>
+            <div className="stat-row">
+              <span className="stat-label">Career Earnings</span>
+              <div className="stat-values">
+                <span
+                  className={`stat-value ${t1Earnings.totalEarnings > t2Earnings.totalEarnings ? "better" : ""}`}
+                >
+                  {getTeamEarningsDisplay(t1Earnings.totalEarnings)}
+                </span>
+                <span className="stat-separator">—</span>
+                <span
+                  className={`stat-value ${t2Earnings.totalEarnings > t1Earnings.totalEarnings ? "better" : ""}`}
+                >
+                  {getTeamEarningsDisplay(t2Earnings.totalEarnings)}
+                </span>
               </div>
             </div>
           </div>

@@ -79,6 +79,7 @@ import "./styles/tournament-participants.css";
 import "./styles/tournament-detail.css";
 import type { PlayerProfileRecord } from "./data/players";
 import { kieRankingsSnapshot } from "./data/rankings-summary";
+import { calculateTeamEarnings } from "./utils/teamEarnings";
 import "./styles.css";
 import "./styles/profiles.css";
 import "./styles/pickems.css";
@@ -2987,7 +2988,7 @@ function TeamDetail() {
         )
       : 0;
   const recentForm = last20.slice(0, 10).reverse();
-  const teamEarnings = team.earnings ?? 0;
+  const { totalEarnings: teamEarnings, earningsByEvent } = calculateTeamEarnings(team.name);
 
   const socialLinks: Array<{ label: string; url: string; icon: any }> = [
     {
@@ -3033,7 +3034,7 @@ function TeamDetail() {
             <span className="team-rank-badge">#{team.rank} KRAFTON</span>
             {teamEarnings > 0 && (
               <span className="team-earnings-badge">
-                ₹{(teamEarnings / 100000).toFixed(1)}L
+                {getTeamEarningsDisplay(teamEarnings)}
               </span>
             )}
           </div>
@@ -3111,27 +3112,24 @@ function TeamDetail() {
               <h2 className="team-section-title">Career earnings</h2>
               <div className="team-earnings-display">
                 <b className="team-earnings-amount">
-                  ₹{(teamEarnings / 100000).toFixed(1)}L
+                  {getTeamEarningsDisplay(teamEarnings)}
                 </b>
                 <span className="team-earnings-label">
                   Total prize money across recorded events
                 </span>
               </div>
               <div className="team-earnings-by-event">
-                {results
-                  .filter(({ points }) => points !== undefined && points > 0)
-                  .slice(0, 5)
-                  .map(({ event, rank, points }) => (
-                    <div key={event.id} className="team-earning-row">
-                      <span className="team-earning-event">{event.name}</span>
-                      <span className="team-earning-place">
-                        {rank ? `#${rank}` : "•"}
-                      </span>
-                      <span className="team-earning-value">
-                        ₹{(points ?? 0).toLocaleString()}
-                      </span>
-                    </div>
-                  ))}
+                {earningsByEvent.slice(0, 5).map((earning, index) => (
+                  <div key={index} className="team-earning-row">
+                    <span className="team-earning-event">{earning.tournamentName}</span>
+                    <span className="team-earning-place">
+                      {earning.place}
+                    </span>
+                    <span className="team-earning-value">
+                      {earning.amountFormatted}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           )}
@@ -3349,27 +3347,24 @@ function TeamDetail() {
                 <h2 className="team-section-title">Career earnings</h2>
                 <div className="team-earnings-display">
                   <b className="team-earnings-amount">
-                    ₹{(teamEarnings / 100000).toFixed(1)}L
+                    {getTeamEarningsDisplay(teamEarnings)}
                   </b>
                   <span className="team-earnings-label">
                     Total prize money across recorded events
                   </span>
                 </div>
                 <div className="team-earnings-by-event">
-                  {results
-                    .filter(({ points }) => points !== undefined && points > 0)
-                    .slice(0, 5)
-                    .map(({ event, rank, points }) => (
-                      <div key={event.id} className="team-earning-row">
-                        <span className="team-earning-event">{event.name}</span>
-                        <span className="team-earning-place">
-                          {rank ? `#${rank}` : "•"}
-                        </span>
-                        <span className="team-earning-value">
-                          ₹{(points ?? 0).toLocaleString()}
-                        </span>
-                      </div>
-                    ))}
+                  {earningsByEvent.slice(0, 5).map((earning, index) => (
+                    <div key={index} className="team-earning-row">
+                      <span className="team-earning-event">{earning.tournamentName}</span>
+                      <span className="team-earning-place">
+                        {earning.place}
+                      </span>
+                      <span className="team-earning-value">
+                        {earning.amountFormatted}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
