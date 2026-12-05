@@ -88,54 +88,40 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
 
       <div className="dashboard-grid">
         <div className="dashboard-primary">
-          {/* Featured Live Tournament Hero */}
+          {/* Featured Live Tournament Hero - using base hero-card structure */}
           <Card className="hero-card featured-tournament">
-            <div className="hero-badge">
-              <span className="live-indicator">
-                <span className="pulse-dot" />
+            <div className="hero-copy">
+              <div className="hero-kicker">
+                <span className="live-dot" />
                 LIVE NOW
-              </span>
-              <span className="tournament-tier">S-TIER EVENT</span>
-            </div>
-            <div className="hero-content">
-              <div className="hero-left">
-                <div className="tournament-meta">
-                  <img 
-                    src={liveTournament.logoUrl || "/images/core-logo.svg"} 
-                    alt={liveTournament.name}
-                    className="tournament-logo"
-                  />
-                  <div>
-                    <h2>{liveTournament.name}</h2>
-                    <p>{liveTournament.location} · {liveTournament.date}</p>
-                  </div>
-                </div>
-                <div className="tournament-prize">
-                  <span className="prize-label">Prize Pool</span>
-                  <b className="prize-amount">{liveTournament.prizePool}</b>
-                </div>
               </div>
-              <div className="hero-right">
-                <Link to={`/tournaments/${liveTournament.id}`} className="button button-primary hero-cta">
-                  <Zap size={16} />
-                  Follow Live
-                  <ArrowRight size={15} />
-                </Link>
-                <div className="hero-stats">
-                  <div className="hero-stat-mini">
-                    <span className="stat-value">16</span>
-                    <span className="stat-label">Teams</span>
-                  </div>
-                  <div className="hero-stat-divider" />
-                  <div className="hero-stat-mini">
-                    <span className="stat-value">18</span>
-                    <span className="stat-label">Matches</span>
-                  </div>
-                  <div className="hero-stat-divider" />
-                  <div className="hero-stat-mini">
-                    <span className="stat-value">3</span>
-                    <span className="stat-label">Days</span>
-                  </div>
+              <h2>{liveTournament.name}</h2>
+              <p>{liveTournament.location} · {liveTournament.date}</p>
+              <div className="tournament-prize">
+                <span className="prize-label">Prize Pool</span>
+                <b className="prize-amount">{liveTournament.prizePool}</b>
+              </div>
+              <Link to={`/tournaments/${liveTournament.id}`} className="button button-primary hero-cta">
+                <Zap size={16} />
+                Follow Live
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div className="hero-art">
+              <div className="hero-stats">
+                <div className="hero-stat-mini">
+                  <span className="stat-value">16</span>
+                  <span className="stat-label">Teams</span>
+                </div>
+                <div className="hero-stat-divider" />
+                <div className="hero-stat-mini">
+                  <span className="stat-value">18</span>
+                  <span className="stat-label">Matches</span>
+                </div>
+                <div className="hero-stat-divider" />
+                <div className="hero-stat-mini">
+                  <span className="stat-value">3</span>
+                  <span className="stat-label">Days</span>
                 </div>
               </div>
             </div>
@@ -145,15 +131,11 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           </Card>
 
           {/* Featured Teams */}
-          <SectionHeading
-            title="Top Teams"
-            subtitle="Ranked by KIE Points"
-            action={
-              <Link className="text-link" to="/teams">
-                View all <ArrowRight size={14} />
-              </Link>
-            }
-          />
+          <SectionHeading title="Top Teams" action={
+            <Link className="text-link" to="/teams">
+              View all <ArrowRight size={14} />
+            </Link>
+          } />
           <div className="team-grid-modern">
             {featuredTeams.map((team) => {
               const earnings = calculateTeamEarnings(team.name);
@@ -197,15 +179,11 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           </div>
 
           {/* Live & Upcoming Tournaments */}
-          <SectionHeading
-            title="Live & Upcoming"
-            subtitle="Tournaments you shouldn't miss"
-            action={
-              <Link className="text-link" to="/tournaments">
-                View all <ArrowRight size={14} />
-              </Link>
-            }
-          />
+          <SectionHeading title="Live & Upcoming" action={
+            <Link className="text-link" to="/tournaments">
+              View all <ArrowRight size={14} />
+            </Link>
+          } />
           <div className="tournament-grid-modern">
             {featuredTournaments.map((item) => (
               <TournamentCard
@@ -218,52 +196,32 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           </div>
 
           {/* Event Calendar */}
-          <SectionHeading
-            title="Event Calendar"
-            subtitle="This week's schedule"
-            action={
-              <Link className="text-link" to="/calendar">
-                Full calendar <ArrowRight size={14} />
-              </Link>
-            }
-          />
+          <SectionHeading title="Event Calendar" action={
+            <Link className="text-link" to="/calendar">
+              Full calendar <ArrowRight size={14} />
+            </Link>
+          } />
           <EventList items={events.slice(0, 3)} />
         </div>
 
         <aside className="dashboard-aside">
-          {/* KIE Rankings Snapshot */}
-          <Card className="summary-card-modern">
-            <div className="card-header-modern">
-              <div className="card-icon-wrapper">
-                <Activity size={20} />
+          {/* KIE Rankings Snapshot - using base summary-card structure */}
+          <Card className="summary-card">
+            <div className="card-topline">
+              <span className="card-overline">BGMI DATA SNAPSHOT</span>
+              <div className="summary-icon">
+                <Activity size={16} />
+              </div>
+            </div>
+            <b className="snapshot-number">{kieRankingsSnapshot.teamsTotal} <span>Ranked Teams</span></b>
+            <div className="snapshot-metrics">
+              <div>
+                <span>Last Updated</span>
+                <b>{kieRankingsSnapshot.teamDate}</b>
               </div>
               <div>
-                <span className="card-overline">BGMI DATA SNAPSHOT</span>
-                <h3 className="card-title">KRAFTON India Rankings</h3>
-              </div>
-            </div>
-            <div className="snapshot-main">
-              <b className="snapshot-number">{kieRankingsSnapshot.teamsTotal}</b>
-              <span className="snapshot-unit">Ranked Teams</span>
-            </div>
-            <div className="snapshot-metrics-modern">
-              <div className="metric-item">
-                <div className="metric-icon">
-                  <CalendarDays size={14} />
-                </div>
-                <div>
-                  <span className="metric-label">Last Updated</span>
-                  <b className="metric-value">{kieRankingsSnapshot.teamDate}</b>
-                </div>
-              </div>
-              <div className="metric-item">
-                <div className="metric-icon">
-                  <Target size={14} />
-                </div>
-                <div>
-                  <span className="metric-label">Next Event</span>
-                  <b className="metric-value">CEGC 2026</b>
-                </div>
+                <span>Next Event</span>
+                <b>CEGC 2026</b>
               </div>
             </div>
             <Link to="/rankings" className="card-footer-link">
@@ -271,17 +229,13 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             </Link>
           </Card>
 
-          {/* Top Standings */}
-          <Card className="standings-card-modern">
-            <SectionHeading
-              title="Top KIE Standings"
-              subtitle="Updated weekly"
-              action={
-                <Link className="icon-link" to="/rankings" aria-label="View rankings">
-                  <ArrowUpRight size={17} />
-                </Link>
-              }
-            />
+          {/* Top Standings - using base standings-card structure */}
+          <Card className="standings-card">
+            <SectionHeading title="Top KIE Standings" action={
+              <Link className="icon-link" to="/rankings" aria-label="View rankings">
+                <ArrowUpRight size={17} />
+              </Link>
+            } />
             <div className="standings-tabs-modern">
               <span className="tab-active">BGMI · KIE POINTS</span>
               <span className="result-count">Updated {rankingUpdatedAt}</span>
@@ -289,17 +243,13 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             <Standings rows={teams.slice(0, 5)} teams={teams} />
           </Card>
 
-          {/* Latest News */}
-          <Card className="news-card-modern">
-            <SectionHeading
-              title="Latest News"
-              subtitle="Breaking stories"
-              action={
-                <Link className="icon-link" to="/news" aria-label="View news">
-                  <ArrowUpRight size={17} />
-                </Link>
-              }
-            />
+          {/* Latest News - using base news-card structure */}
+          <Card className="news-card">
+            <SectionHeading title="Latest News" action={
+              <Link className="icon-link" to="/news" aria-label="View news">
+                <ArrowUpRight size={17} />
+              </Link>
+            } />
             {recentNews.map((article) => (
               <ArticleRow key={article.id} article={article} />
             ))}
@@ -308,8 +258,8 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             </Link>
           </Card>
 
-          {/* CTA Card */}
-          <Card className="tip-card-modern">
+          {/* CTA Card - using base tip-card structure */}
+          <Card className="tip-card">
             <div className="tip-icon-wrapper">
               <Sparkles size={20} />
             </div>
