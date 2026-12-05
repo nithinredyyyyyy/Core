@@ -4851,7 +4851,7 @@ body,
 }
 
 /* ============================================================
-   HOME PAGE REDESIGN - Modern Dashboard
+   HOME PAGE REDESIGN - Modern Dashboard (Light Theme)
    ============================================================ */
 
 /* Hero Stats Bar */
@@ -4872,6 +4872,8 @@ body,
   border: 1px solid #eff0f2;
   border-radius: 12px;
   transition: all 0.2s;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .hero-stat-item:hover {
@@ -4889,6 +4891,7 @@ body,
   justify-content: center;
   color: #fff;
   font-size: 18px;
+  flex-shrink: 0;
 }
 
 .hero-stat-icon.live {
@@ -4908,6 +4911,9 @@ body,
   font: 700 20px/1.2 var(--serif);
   color: #0a0a0a;
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .hero-stat-label {
   font-size: 10px;
@@ -4915,16 +4921,18 @@ body,
   color: #6c6f77;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
-/* Hero Card - Featured Tournament */
+/* Hero Card - Featured Tournament (Light Theme) */
 .hero-card.featured-tournament {
   min-height: 280px;
   padding: 0;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-  border: none;
+  background: #fff;
+  border: 1px solid #eff0f2;
+  border-radius: 16px;
 }
 
 .hero-background {
@@ -4937,8 +4945,8 @@ body,
   position: absolute;
   inset: 0;
   background: 
-    radial-gradient(ellipse at 20% 30%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 70%, rgba(11, 107, 191, 0.12) 0%, transparent 50%);
+    radial-gradient(ellipse at 20% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(11, 107, 191, 0.06) 0%, transparent 50%);
 }
 
 .hero-badge {
@@ -4982,7 +4990,7 @@ body,
 .tournament-tier {
   font-size: 9px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
+  color: #6c6f77;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -4995,11 +5003,13 @@ body,
   justify-content: space-between;
   padding: 32px 40px;
   min-height: 280px;
+  gap: 24px;
 }
 
 .hero-left {
   flex: 1;
   max-width: 500px;
+  min-width: 0;
 }
 
 .tournament-meta {
@@ -5014,21 +5024,28 @@ body,
   height: 64px;
   border-radius: 12px;
   object-fit: contain;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #fafbfc;
+  border: 1px solid #eff0f2;
   padding: 8px;
+  flex-shrink: 0;
 }
 
 .tournament-meta h2 {
   font: 800 28px/1.2 var(--serif);
-  color: #fff;
+  color: #0a0a0a;
   margin: 0 0 4px;
   letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tournament-meta p {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
+  color: #6c6f77;
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tournament-prize {
@@ -5042,7 +5059,7 @@ body,
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: #6c6f77;
 }
 .prize-amount {
   font: 700 24px/1.2 var(--serif);
@@ -5054,12 +5071,14 @@ body,
   flex-direction: column;
   align-items: flex-end;
   gap: 20px;
+  flex-shrink: 0;
 }
 
 .hero-cta {
   padding: 14px 28px;
   font-size: 14px;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .hero-stats {
@@ -5073,25 +5092,28 @@ body,
   flex-direction: column;
   align-items: center;
   padding: 0 20px;
+  min-width: 60px;
 }
 
 .hero-stat-divider {
   width: 1px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #eff0f2;
 }
 
 .stat-value {
   font: 800 22px/1 var(--serif);
-  color: #fff;
+  color: #0a0a0a;
+  white-space: nowrap;
 }
 .stat-label {
   font-size: 9px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.4);
+  color: #6c6f77;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 /* Modern Team Grid */
@@ -5114,6 +5136,7 @@ body,
   color: inherit;
   transition: all 0.25s;
   overflow: hidden;
+  min-height: 220px;
 }
 
 .home-team-card-modern::before {
@@ -5167,12 +5190,16 @@ body,
 
 .team-card-info {
   text-align: center;
+  min-width: 0;
 }
 
 .team-card-name {
   font: 700 17px/1.3 var(--serif);
   color: #0a0a0a;
   margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .team-card-meta {
@@ -5183,6 +5210,7 @@ body,
   font-size: 11px;
   color: #6c6f77;
   margin: 0 0 16px;
+  flex-wrap: wrap;
 }
 
 .dot-separator {
@@ -5190,6 +5218,7 @@ body,
   height: 4px;
   border-radius: 50%;
   background: #c4c6cc;
+  flex-shrink: 0;
 }
 
 .team-card-stats {
@@ -5200,6 +5229,7 @@ body,
   border-top: 1px solid #f0f0f2;
   border-bottom: 1px solid #f0f0f2;
   margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 
 .stat-mini {
@@ -5207,11 +5237,15 @@ body,
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  min-width: 80px;
 }
 
 .stat-value-mini {
   font: 700 15px/1 var(--serif);
   color: #0a0a0a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .stat-label-mini {
   font-size: 9px;
@@ -5219,6 +5253,7 @@ body,
   color: #6c6f77;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .team-card-trend {
@@ -5234,6 +5269,7 @@ body,
   font-weight: 700;
   margin: 0 auto;
   width: fit-content;
+  white-space: nowrap;
 }
 
 .trend-up {
@@ -5254,6 +5290,7 @@ body,
   align-items: flex-start;
   gap: 14px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
 }
 
 .card-icon-wrapper {
@@ -5304,6 +5341,7 @@ body,
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  white-space: nowrap;
 }
 
 .snapshot-unit {
@@ -5330,6 +5368,7 @@ body,
   background: #fafbfc;
   border-radius: 10px;
   border: 1px solid #f0f0f2;
+  min-width: 0;
 }
 
 .metric-icon {
@@ -5353,11 +5392,15 @@ body,
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 2px;
+  white-space: nowrap;
 }
 
 .metric-value {
   font: 700 13px/1.3 var(--serif);
   color: #0a0a0a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-footer-link {
@@ -5386,6 +5429,8 @@ body,
   margin-bottom: 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid #eff0f2;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .tab-active {
@@ -5410,6 +5455,7 @@ body,
   background: linear-gradient(135deg, #fff8f0 0%, #fff 100%);
   border: 1px solid #ffe8cc;
   border-radius: 14px;
+  min-width: 0;
 }
 
 .tip-icon-wrapper {
@@ -5449,6 +5495,8 @@ body,
   align-items: center;
   justify-content: space-between;
   margin: 24px 0 12px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .section-heading h2 {
@@ -5574,8 +5622,8 @@ body,
   
   .hero-stats {
     padding: 12px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid #eff0f2;
+    border-bottom: 1px solid #eff0f2;
   }
   
   .hero-stat-mini {
@@ -5629,5 +5677,25 @@ body,
   .welcome-row .button-secondary {
     width: 100%;
     justify-content: center;
+  }
+  
+  .card-header-modern {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .snapshot-main {
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  
+  .card-footer-link {
+    margin: 0 -16px -16px;
+    border-radius: 0 0 14px 14px;
+  }
+  
+  .metric-item {
+    padding: 10px;
   }
 }
