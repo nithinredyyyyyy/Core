@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays } from "lucide-react";
-import { tournaments, events } from "../../data";
+import { tournaments, events, type Tournament } from "../../data";
 import { PageHeader, DataNotice, SectionHeading, Card, TournamentCard, EventList } from "../ui";
 
 interface TournamentsPageProps {

@@ -17,13 +17,13 @@ function parseIndianCurrency(amount: string): number {
     .replace(/[₹,]/g, "")
     .replace(/\s+/g, "")
     .trim();
-  const match = clean.match(/^([\d.]+)([LM]?)$/);
+  const match = clean.match(/^([\d.]+)(Cr|L|M)?$/i);
   if (!match) return 0;
   const value = parseFloat(match[1]);
-  const suffix = match[2];
+  const suffix = match[2]?.toUpperCase() ?? "";
   if (suffix === "L") return value * 100000;
   if (suffix === "M") return value * 1000000;
-  if (suffix === "Cr" || suffix === "CR" || suffix === "cr") return value * 10000000;
+  if (suffix === "CR") return value * 10000000;
   return value;
 }
 

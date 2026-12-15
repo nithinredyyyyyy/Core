@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import {
   tournaments,
+  teams,
   tournamentAwards,
   tournamentNews,
   tournamentParticipants,
@@ -33,6 +34,7 @@ import {
   type TournamentParticipant,
   type TournamentStanding,
 } from "../../data";
+import type { TournamentTab } from "../../data/tournament-types.ts";
 import {
   Card,
   SectionHeading,
@@ -66,6 +68,28 @@ function formatTiebreaker(tb: string): string {
     default:
       return tb;
   }
+}
+
+function getTournamentTabs(item: { tabs?: TournamentTab[] }): TournamentTab[] {
+  const defaultTabs: TournamentTab[] = [
+    { id: "", tab_key: "about", tab_label: "About", display_order: 10, is_visible: true },
+    { id: "", tab_key: "format", tab_label: "Format", display_order: 20, is_visible: true },
+    { id: "", tab_key: "schedule", tab_label: "Tournament schedule", display_order: 30, is_visible: true },
+    { id: "", tab_key: "prizes", tab_label: "Prize pool", display_order: 40, is_visible: true },
+    { id: "", tab_key: "participants", tab_label: "Participants", display_order: 50, is_visible: true },
+    { id: "", tab_key: "results", tab_label: "Results", display_order: 60, is_visible: true },
+    { id: "", tab_key: "awards", tab_label: "Awards", display_order: 70, is_visible: true },
+    { id: "", tab_key: "news", tab_label: "Tournament news", display_order: 80, is_visible: true },
+    { id: "", tab_key: "standings", tab_label: "Final standings", display_order: 90, is_visible: true },
+  ];
+  
+  if (!item.tabs || item.tabs.length === 0) {
+    return defaultTabs.filter(t => t.is_visible).sort((a, b) => a.display_order - b.display_order);
+  }
+  
+  return item.tabs
+    .filter(t => t.is_visible)
+    .sort((a, b) => a.display_order - b.display_order);
 }
 
 function groupPlacementPoints(
@@ -213,6 +237,7 @@ function TournamentParticipantList({
                       .join("")
                       .slice(0, 2)}
                     size="small"
+                    teams={teams}
                   />
                   <span>
                     <b>{entry.name}</b>
@@ -304,6 +329,7 @@ function ResultSubsection({
                           .join("")
                           .slice(0, 2)}
                         size="small"
+                        teams={teams}
                       />
                       <b>{row.name}</b>
                     </Link>
@@ -318,6 +344,7 @@ function ResultSubsection({
                           .join("")
                           .slice(0, 2)}
                         size="small"
+                        teams={teams}
                       />
                       <b>{row.name}</b>
                     </span>
@@ -548,6 +575,7 @@ export function TournamentDetail({
         />
       </Suspense>
     );
+  const tabs = getTournamentTabs(item);
   const standings: TournamentStanding[] = tournamentStandings[item.id] ?? [];
   const prizeRows = tournamentPrizes[item.id] ?? [];
   const participants = tournamentParticipants[item.id] ?? [];
@@ -1117,26 +1145,8 @@ export function TournamentDetail({
                     ))}
                   </div>
                 </div>
-              )}
-              <ResultSubsection
-                title={
-                  item.status === "Completed"
-                    ? item.isArchiveEdition
-                      ? "Final podium"
-                      : "Grand Finals standings"
-                    : "Tournament standings"
-                }
-                id="result-finals"
-                rows={item.status === "Completed" ? standings : []}
-                note={
-                  item.status === "Completed"
-                    ? item.winner
-                      ? `Champion: ${item.winner}${item.runnerUp ? ` · Runner-up: ${item.runnerUp}` : ""}. Complete match standings were not available for this archive page.`
-                      : "Final standings are not available yet."
-                    : `Standings will appear as matches are completed. Tournament dates: ${item.date}.`
-                }
-              />
-            </Card>
+               )}
+             </Card>
           )}
           {awards.length > 0 && (
             <Card className="detail-main wiki-section" id="awards">
@@ -1212,21 +1222,35 @@ export function TournamentDetail({
         <Card className="detail-side event-info-card">
           <span className="card-overline">ON THIS PAGE</span>
           <nav className="event-toc">
-            <a href="#about">About</a>
-            <a href="#format">Format</a>
-            {schedule.length > 0 && <a href="#schedule">Tournament schedule</a>}
-            <a href="#prize-pool">Prize pool</a>
-            {(participants.length > 0 || Boolean(item.confirmedTeams)) && (
-              <a href="#participants">Participants</a>
-            )}
-            {standings.length > 0 && <a href="#results">Results</a>}
-            {awards.length > 0 && <a href="#awards">Awards</a>}
-            {newsReferences.length > 0 && (
-              <a href="#tournament-news">Tournament news</a>
-            )}
-            {standings.length > 0 && (
-              <a href="#result-finals">Final standings</a>
-            )}
+            {tabs.map((tab) => {
+              const hasContent = () => {
+                switch (tab.tab_key) {
+                  case "about": return true;
+                  case "format": return true;
+                  case "schedule": return schedule.length > 0;
+                  case "prizes": return true;
+                  case "participants": return participants.length > 0 || Boolean(item.confirmedTeams);
+                  case "results": return standings.length > 0;
+                  case "awards": return awards.length > 0;
+                  case "news": return newsReferences.length > 0;
+                  case "standings": return standings.length > 0;
+                  default: return false;
+                }
+              };
+              if (!hasContent()) return null;
+              const hrefMap: Record<string, string> = {
+                about: "#about",
+                format: "#format",
+                schedule: "#schedule",
+                prizes: "#prize-pool",
+                participants: "#participants",
+                results: "#results",
+                awards: "#awards",
+                news: "#tournament-news",
+                standings: "#result-finals",
+              };
+              return <a key={tab.tab_key} href={hrefMap[tab.tab_key]}>{tab.tab_label}</a>;
+            })}
           </nav>
           <span className="card-overline event-info-label">
             EVENT INFORMATION

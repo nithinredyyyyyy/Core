@@ -4,6 +4,8 @@ import { tournaments, teams, articles, events, rankingUpdatedAt } from "../../da
 import { kieRankingsSnapshot } from "../../data/rankings";
 import { DataNotice, SectionHeading, Card, TournamentCard, EventList, Standings, TeamLogo, ArticleRow } from "../ui";
 import { calculateTeamEarnings, getTeamEarningsDisplay } from "../../utils/teamEarnings";
+import { fetchArticles, fetchTeams, fetchTournaments } from "../../utils/api";
+import { useApiResource } from "../../hooks/useApiResource";
 
 interface HomePageProps {
   favorites: string[];
@@ -11,23 +13,50 @@ interface HomePageProps {
 }
 
 export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
-  const featuredTeams = teams.slice(0, 6);
-  const featuredTournaments = tournaments
+  const {
+    data: teamList,
+    loading: teamsLoading,
+    error: teamsError,
+    reload: reloadTeams,
+  } = useApiResource(fetchTeams, teams);
+  const {
+    data: tournamentList,
+    loading: tournamentsLoading,
+    error: tournamentsError,
+    reload: reloadTournaments,
+  } = useApiResource(fetchTournaments, tournaments);
+  const {
+    data: articleList,
+    loading: articlesLoading,
+    error: articlesError,
+    reload: reloadArticles,
+  } = useApiResource(fetchArticles, articles);
+  const syncing =
+    teamsLoading || tournamentsLoading || articlesLoading;
+  const syncError = teamsError ?? tournamentsError ?? articlesError;
+  const reloadAll = () => {
+    reloadTeams();
+    reloadTournaments();
+    reloadArticles();
+  };
+
+  const featuredTeams = teamList.slice(0, 6);
+  const featuredTournaments = tournamentList
     .filter((item) => item.status !== "Completed")
     .slice(0, 4);
-  const recentNews = articles.slice(0, 3);
+  const recentNews = articleList.slice(0, 3);
 
-  // Get live tournament for hero
-  const liveTournament = tournaments.find(t => t.status === "Live") || tournaments[0];
+  // Get live or featured tournament for hero
+  const liveTournament = tournamentList.find(t => t.status === "Live now")
+    || tournamentList.find(t => t.status === "Upcoming")
+    || tournamentList[0];
+  const nextTournament = tournamentList.find(t => t.status === "Upcoming") || tournamentList[0];
 
   // Stats for hero section
-  const totalTeams = teams.length;
-  const liveEvents = tournaments.filter(t => t.status === "Live").length;
-  const upcomingEvents = tournaments.filter(t => t.status === "Upcoming").length;
-  const totalPrizePool = tournaments.reduce((sum, t) => {
-    const prize = t.prizePool?.match(/[\d,.]+/);
-    return sum + (prize ? parseFloat(prize[0].replace(/,/g, '')) : 0);
-  }, 0);
+  const totalTeams = teamList.length;
+  const liveEvents = tournamentList.filter(t => t.status === "Live now").length;
+  const upcomingEvents = tournamentList.filter(t => t.status === "Upcoming").length;
+  const totalTournaments = tournamentList.length;
 
   return (
     <div className="page-content dashboard-page">
@@ -45,6 +74,28 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         </Link>
       </div>
       <DataNotice />
+      {(syncing || syncError) && (
+        <div
+          className="data-notice"
+          role={syncError ? "alert" : "status"}
+          aria-live="polite"
+        >
+          <Activity size={14} />
+          {syncing ? (
+            <span>Loading latest data…</span>
+          ) : (
+            <>
+              <span>
+                Could not reach live data
+                {syncError ? ` (${syncError})` : ""}. Showing saved snapshot.
+              </span>
+              <button type="button" className="text-link" onClick={reloadAll}>
+                Retry
+              </button>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Hero Stats Bar */}
       <div className="hero-stats-bar">
@@ -80,8 +131,8 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             <Trophy size={18} />
           </span>
           <div>
-            <b className="hero-stat-value">₹{totalPrizePool.toLocaleString()}L+</b>
-            <span className="hero-stat-label">Prize Pool</span>
+            <b className="hero-stat-value">{totalTournaments}</b>
+            <span className="hero-stat-label">Tournaments</span>
           </div>
         </div>
       </div>
@@ -92,36 +143,31 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           <Card className="hero-card featured-tournament">
             <div className="hero-copy">
               <div className="hero-kicker">
-                <span className="live-dot" />
-                LIVE NOW
+                {liveTournament.status === "Live now" && <span className="live-dot" />}
+                {liveTournament.status === "Live now" ? "LIVE NOW" : liveTournament.status.toUpperCase()}
               </div>
               <h2>{liveTournament.name}</h2>
               <p>{liveTournament.location} · {liveTournament.date}</p>
               <div className="tournament-prize">
                 <span className="prize-label">Prize Pool</span>
-                <b className="prize-amount">{liveTournament.prizePool}</b>
+                <b className="prize-amount">{liveTournament.prize}</b>
               </div>
               <Link to={`/tournaments/${liveTournament.id}`} className="button button-primary hero-cta">
                 <Zap size={16} />
-                Follow Live
+                {liveTournament.status === "Live now" ? "Follow Live" : "View Tournament"}
                 <ArrowRight size={15} />
               </Link>
             </div>
             <div className="hero-art">
               <div className="hero-stats">
                 <div className="hero-stat-mini">
-                  <span className="stat-value">16</span>
-                  <span className="stat-label">Teams</span>
+                  <span className="stat-value">{liveTournament.game}</span>
+                  <span className="stat-label">Title</span>
                 </div>
                 <div className="hero-stat-divider" />
                 <div className="hero-stat-mini">
-                  <span className="stat-value">18</span>
-                  <span className="stat-label">Matches</span>
-                </div>
-                <div className="hero-stat-divider" />
-                <div className="hero-stat-mini">
-                  <span className="stat-value">3</span>
-                  <span className="stat-label">Days</span>
+                  <span className="stat-value">{liveTournament.tier}</span>
+                  <span className="stat-label">Tier</span>
                 </div>
               </div>
             </div>
@@ -149,7 +195,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                     #{team.rank}
                   </div>
                   <div className="team-card-logo-wrapper">
-                    <TeamLogo team={team} size="large" teams={teams} />
+                    <TeamLogo team={team} size="large" teams={teamList} />
                   </div>
                   <div className="team-card-info">
                     <h3 className="team-card-name">{team.name}</h3>
@@ -221,7 +267,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
               </div>
               <div>
                 <span>Next Event</span>
-                <b>CEGC 2026</b>
+                <b>{nextTournament?.name ?? "TBA"}</b>
               </div>
             </div>
             <Link to="/rankings" className="card-footer-link">
@@ -240,7 +286,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
               <span className="tab-active">BGMI · KIE POINTS</span>
               <span className="result-count">Updated {rankingUpdatedAt}</span>
             </div>
-            <Standings rows={teams.slice(0, 5)} teams={teams} />
+            <Standings rows={teamList.slice(0, 5)} />
           </Card>
 
           {/* Latest News - using base news-card structure */}

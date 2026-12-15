@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Search, Trophy, Activity, CalendarDays, X } from "lucide-react";
-import { teams, kieRankingsSnapshot } from "../../data";
+import { teams } from "../../data";
+import { kieRankingsSnapshot } from "../../data/rankings";
 import { PageHeader, PageLoading, Card, TeamLogoBadge } from "../ui";
 import { usePlayerProfiles } from "../../hooks/usePlayerProfiles";
 import { normalizedName, playerSlug, playerLineups } from "../../utils/teamLookup";

@@ -1,0 +1,12 @@
+name = "ludex"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "core-esports"
+database_id = "93254ac9-8ff0-4e45-a6bc-7beb6437a82e"
+
+[vars]
+ENVIRONMENT = "production"

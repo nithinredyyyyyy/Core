@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, Users, ArrowUpRight, Trophy } from "lucide-react";
-import { teams } from "../../data";
+import { teams, type Team } from "../../data";
 import { PageHeader, DataNotice, Card, TeamLogo } from "../ui";
-import { sanitizeInput } from "../../utils/sanitizeInput";
+import { sanitizeInput } from "../../utils/sanitize";
 
 export function TeamsPage() {
   const [search, setSearch] = useState("");

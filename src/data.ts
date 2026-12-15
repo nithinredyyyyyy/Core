@@ -51,6 +51,10 @@ export type {
   TournamentStatus,
   TournamentUpdate,
   TournamentVerificationStatus,
+  TournamentSeed,
+  TournamentProgressionRule,
+  TournamentAdvancement,
+  ProgressionConditionType,
 } from "./data/tournament-types.ts";
 export type Team = {
   id: string;

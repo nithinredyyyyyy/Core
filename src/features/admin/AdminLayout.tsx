@@ -1,0 +1,254 @@
+import { useState } from "react";
+import { Link, useLocation, NavLink, Outlet } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Trophy,
+  Users,
+  User,
+  Calendar,
+  ListChecks,
+  BarChart2,
+  Newspaper,
+  Settings,
+  LogOut,
+  Menu,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  XCircle,
+  Loader2,
+} from "lucide-react";
+import { useAuth } from "../../hooks/useAuth";
+import "./AdminPanel.css";
+
+const adminNav = [
+  { label: "Dashboard", to: "/admin", icon: LayoutDashboard },
+  { label: "Tournaments", to: "/admin/tournaments", icon: Trophy },
+  { label: "Teams", to: "/admin/teams", icon: Users },
+  { label: "Players", to: "/admin/players", icon: User },
+  { label: "Matches", to: "/admin/matches", icon: Calendar },
+  { label: "Results", to: "/admin/results", icon: ListChecks },
+  { label: "Standings", to: "/admin/standings", icon: BarChart2 },
+  { label: "News", to: "/admin/news", icon: Newspaper },
+  { label: "Audit Log", to: "/admin/audit", icon: Settings },
+];
+
+export function AdminLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const { user, logout, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="admin-loading">
+        <Loader2 className="spin" size={32} />
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Outlet />;
+  }
+
+  return (
+    <div className="admin-shell">
+      {/* Mobile menu backdrop */}
+      {mobileMenuOpen && (
+        <div 
+          className="admin-mobile-backdrop" 
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside className={`admin-sidebar ${sidebarOpen ? 'open' : 'collapsed'} ${mobileMenuOpen ? 'mobile-open' : ''}`}>
+        <div className="admin-sidebar-header">
+          <Link to="/admin" className="admin-brand">
+            <span className="admin-brand-mark">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </span>
+            {sidebarOpen && <span className="admin-brand-text">CORE ADMIN</span>}
+          </Link>
+          <button 
+            className="admin-sidebar-toggle"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+          >
+            {sidebarOpen ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
+          </button>
+        </div>
+
+        <nav className="admin-nav" role="navigation" aria-label="Admin navigation">
+          <ul>
+            {adminNav.map((item) => {
+              const isActive = location.pathname === item.to || location.pathname.startsWith(item.to + "/");
+              return (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    className={`admin-nav-link ${isActive ? 'active' : ''}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <item.icon size={20} aria-hidden="true" />
+                    {sidebarOpen && <span>{item.label}</span>}
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="admin-sidebar-footer">
+          {sidebarOpen && (
+            <div className="admin-user-info">
+              <div className="admin-user-avatar">
+                {user.name.charAt(0).toUpperCase()}
+              </div>
+              <div className="admin-user-details">
+                <span className="admin-user-name">{user.name}</span>
+                <span className="admin-user-role">{user.role}</span>
+              </div>
+            </div>
+          )}
+          <button 
+            className="admin-logout-btn"
+            onClick={logout}
+            aria-label="Logout"
+          >
+            <LogOut size={20} aria-hidden="true" />
+            {sidebarOpen && <span>Logout</span>}
+          </button>
+        </div>
+      </aside>
+
+      {/* Main content */}
+      <main className={`admin-main ${sidebarOpen ? 'with-sidebar' : 'full-width'} ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}>
+        {/* Mobile header */}
+        <header className="admin-mobile-header">
+          <button 
+            className="admin-mobile-menu-btn"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu size={24} />
+          </button>
+          <h1 className="admin-mobile-title">CORE ADMIN</h1>
+        </header>
+
+        {/* Desktop header */}
+        <header className="admin-desktop-header">
+          <h1 className="admin-page-title">
+            {adminNav.find(item => location.pathname === item.to || location.pathname.startsWith(item.to + "/"))?.label || "Admin"}
+          </h1>
+          <div className="admin-header-actions">
+            <Link to="/" target="_blank" className="admin-view-site" aria-label="View site">
+              <Eye size={20} />
+              <span>View Site</span>
+            </Link>
+          </div>
+        </header>
+
+        <div className="admin-content">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export function AdminLoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+        credentials: "include"
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Login failed");
+      }
+
+      await login(data.user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="admin-login-page">
+      <div className="admin-login-card">
+        <div className="admin-login-header">
+          <div className="admin-login-brand">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            <span>CORE ADMIN</span>
+          </div>
+          <p>Sign in to manage tournaments</p>
+        </div>
+
+        {error && (
+          <div className="admin-alert admin-alert-error">
+            <XCircle size={20} />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="admin-login-form">
+          <div className="admin-form-group">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              autoComplete="email"
+              disabled={loading}
+            />
+          </div>
+          <div className="admin-form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              autoComplete="current-password"
+              disabled={loading}
+            />
+          </div>
+          <button type="submit" className="admin-btn admin-btn-primary" disabled={loading}>
+            {loading ? <Loader2 className="spin" size={20} /> : <>Sign In</>}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

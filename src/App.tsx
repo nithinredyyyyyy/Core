@@ -79,7 +79,9 @@ import "./styles/tournament-participants.css";
 import "./styles/tournament-detail.css";
 import type { PlayerProfileRecord } from "./data/players";
 import { kieRankingsSnapshot } from "./data/rankings-summary";
-import { calculateTeamEarnings } from "./utils/teamEarnings";
+import { calculateTeamEarnings, getTeamEarningsDisplay } from "./utils/teamEarnings";
+import { fetchArticles, fetchTeams, fetchTournaments } from "./utils/api";
+import { useApiResource } from "./hooks/useApiResource";
 import "./styles.css";
 import "./styles/profiles.css";
 import "./styles/pickems.css";
@@ -106,6 +108,73 @@ const TeamHeadToHead = lazy(() =>
 const TournamentAnalytics = lazy(() =>
   import("./features/tournaments/TournamentAnalytics").then((m) => ({
     default: m.default,
+  })),
+);
+
+// Admin panel - lazy loaded
+const AdminLayout = lazy(() =>
+  import("./features/admin/AdminLayout").then((m) => ({
+    default: m.AdminLayout,
+  })),
+);
+const AdminDashboard = lazy(() =>
+  import("./features/admin/AdminDashboard").then((m) => ({
+    default: m.AdminDashboard,
+  })),
+);
+const AdminTournamentsList = lazy(() =>
+  import("./features/admin/AdminTournamentsList").then((m) => ({
+    default: m.AdminTournamentsList,
+  })),
+);
+const AdminTournamentForm = lazy(() =>
+  import("./features/admin/AdminTournamentForm").then((m) => ({
+    default: m.AdminTournamentForm,
+  })),
+);
+const AdminSeeds = lazy(() =>
+  import("./features/admin/AdminSeeds").then((m) => ({
+    default: m.AdminSeeds,
+  })),
+);
+const AdminProgression = lazy(() =>
+  import("./features/admin/AdminProgression").then((m) => ({
+    default: m.AdminProgression,
+  })),
+);
+const AdminAllocation = lazy(() =>
+  import("./features/admin/AdminAllocation").then((m) => ({
+    default: m.AdminAllocation,
+  })),
+);
+const AdminReseed = lazy(() =>
+  import("./features/admin/AdminReseed").then((m) => ({
+    default: m.AdminReseed,
+  })),
+);
+const AdminTieBreakers = lazy(() =>
+  import("./features/admin/AdminTieBreakers").then((m) => ({
+    default: m.AdminTieBreakers,
+  })),
+);
+const AdminWildcards = lazy(() =>
+  import("./features/admin/AdminWildcards").then((m) => ({
+    default: m.AdminWildcards,
+  })),
+);
+const AdminSources = lazy(() =>
+  import("./features/admin/AdminSources").then((m) => ({
+    default: m.AdminSources,
+  })),
+);
+const AdminPreview = lazy(() =>
+  import("./features/admin/AdminPreview").then((m) => ({
+    default: m.AdminPreview,
+  })),
+);
+const AdminHistory = lazy(() =>
+  import("./features/admin/AdminHistory").then((m) => ({
+    default: m.AdminHistory,
   })),
 );
 
@@ -554,6 +623,22 @@ function AppShell() {
               <FavoritesPage favorites={favorites} toggleFavorite={toggleFavorite} />
             }
           />
+          {/* Admin Panel Routes */}
+          <Route element={<AdminLayout />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/tournaments" element={<AdminTournamentsList />} />
+            <Route path="/admin/tournaments/new" element={<AdminTournamentForm />} />
+            <Route path="/admin/tournaments/:id/edit" element={<AdminTournamentForm />} />
+            <Route path="/admin/tournaments/:id/seeds" element={<AdminSeeds />} />
+            <Route path="/admin/tournaments/:id/progression" element={<AdminProgression />} />
+            <Route path="/admin/tournaments/:id/allocation" element={<AdminAllocation />} />
+            <Route path="/admin/tournaments/:id/reseed" element={<AdminReseed />} />
+            <Route path="/admin/tournaments/:id/tie-breakers" element={<AdminTieBreakers />} />
+            <Route path="/admin/tournaments/:id/wildcards" element={<AdminWildcards />} />
+            <Route path="/admin/tournaments/:id/sources" element={<AdminSources />} />
+            <Route path="/admin/tournaments/:id/preview" element={<AdminPreview />} />
+            <Route path="/admin/tournaments/:id/history" element={<AdminHistory />} />
+          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <footer className="app-footer">
@@ -711,6 +796,39 @@ function DataNotice() {
     <div className="data-notice">
       <Sparkles size={14} />
       <span>Season data reviewed {dataCheckedAt}</span>
+    </div>
+  );
+}
+function DataSyncNotice({
+  loading,
+  error,
+  onRetry,
+}: {
+  loading: boolean;
+  error: string | null;
+  onRetry: () => void;
+}) {
+  if (!loading && !error) return null;
+  return (
+    <div
+      className="data-notice"
+      role={error ? "alert" : "status"}
+      aria-live="polite"
+    >
+      <Activity size={14} />
+      {loading ? (
+        <span>Loading latest data…</span>
+      ) : (
+        <>
+          <span>
+            Could not reach live data
+            {error ? ` (${error})` : ""}. Showing saved snapshot.
+          </span>
+          <button type="button" className="text-link" onClick={onRetry}>
+            Retry
+          </button>
+        </>
+      )}
     </div>
   );
 }
@@ -1308,6 +1426,7 @@ function TournamentStageResults({
             </button>
           ))}
         </div>
+        {stage.views.length > 1 && (
         <div
           className="stage-results-tabs stage-results-tabs-secondary"
           role="tablist"
@@ -1326,9 +1445,10 @@ function TournamentStageResults({
             </button>
           ))}
         </div>
+        )}
       </div>
       <ResultSubsection
-        title={`${stage.title} · ${view.label}`}
+        title={view.label}
         id="stage-results-current"
         rows={view.rows}
         note={view.note}
@@ -1639,15 +1759,19 @@ function TournamentsPage({
   const [filter, setFilter] = useState("All events");
   const [series, setSeries] = useState("All series");
   const [year, setYear] = useState("All years");
+  const { data: tournamentList, loading, error, reload } = useApiResource(
+    fetchTournaments,
+    tournaments,
+  );
   const archiveYears = [
     ...new Set(
-      tournaments
+      tournamentList
         .filter((item) => item.isArchiveEdition)
         .map((item) => item.archiveYear)
         .filter((item): item is string => Boolean(item)),
     ),
   ].sort((a, b) => Number(b) - Number(a));
-  const items = tournaments.filter(
+  const items = tournamentList.filter(
     (item) =>
       (filter === "All events" || item.status === filter) &&
       (series === "All series" || item.archiveSeries === series) &&
@@ -1698,6 +1822,7 @@ function TournamentsPage({
         }
       />
       <DataNotice />
+      <DataSyncNotice loading={loading} error={error} onRetry={reload} />
       <div className="archive-controls">
         <div className="filter-tabs">
           {["All events", "Upcoming", "Live now", "Completed"].map((label) => (
@@ -1803,7 +1928,7 @@ function buildStageResultsFromSeed(tournamentId: string) {
       date: schedule?.dateLabel ?? "",
       views: [
         {
-          label: "Standings",
+          label: "Grand Finals",
           rows: standings,
           note: "",
         },
@@ -2600,24 +2725,6 @@ function TournamentDetail({
                   </div>
                 </div>
               )}
-              <ResultSubsection
-                title={
-                  item.status === "Completed"
-                    ? item.isArchiveEdition
-                      ? "Final podium"
-                      : "Grand Finals standings"
-                    : "Tournament standings"
-                }
-                id="result-finals"
-                rows={item.status === "Completed" ? standings : []}
-                note={
-                  item.status === "Completed"
-                    ? item.winner
-                      ? `Champion: ${item.winner}${item.runnerUp ? ` · Runner-up: ${item.runnerUp}` : ""}. Complete match standings were not available for this archive page.`
-                      : "Final standings are not available yet."
-                    : `Standings will appear as matches are completed. Tournament dates: ${item.date}.`
-                }
-              />
             </Card>
           )}
           <TournamentMatchResultsSection
@@ -2777,7 +2884,11 @@ function TournamentDetail({
 
 function TeamsPage() {
   const [search, setSearch] = useState("");
-  const shown = teams.filter((team) =>
+  const { data: teamList, loading, error, reload } = useApiResource(
+    fetchTeams,
+    teams,
+  );
+  const shown = teamList.filter((team) =>
     `${team.name} ${team.game} ${team.region}`
       .toLowerCase()
       .includes(search.toLowerCase()),
@@ -2790,6 +2901,7 @@ function TeamsPage() {
         description="Explore leading BGMI organizations, current standings and season highlights."
       />
       <DataNotice />
+      <DataSyncNotice loading={loading} error={error} onRetry={reload} />
       <div className="toolbar">
         <label className="inline-search">
           <Search size={16} />
@@ -2800,7 +2912,7 @@ function TeamsPage() {
           />
         </label>
         <span className="result-count">
-          Showing {shown.length} of {teams.length} ranked teams
+          Showing {shown.length} of {teamList.length} ranked teams
         </span>
         <Link to="/teams/compare" className="button button-secondary">
           <Users size={14} /> Compare Teams
@@ -3874,6 +3986,7 @@ function MatchDetail() {
                             .join("")
                             .slice(0, 2)}
                           size="small"
+                         
                         />
                         <b>{row.teamName}</b>
                       </Link>
@@ -3888,6 +4001,7 @@ function MatchDetail() {
                             .join("")
                             .slice(0, 2)}
                           size="small"
+                         
                         />
                         <b>{row.teamName}</b>
                       </span>
@@ -4120,6 +4234,7 @@ function RankingsPage() {
                           .join("")
                           .slice(0, 2)}
                         size="small"
+                       
                       />
                       <b>{row.name}</b>
                     </>
@@ -4241,7 +4356,11 @@ function RankingsPage() {
 function NewsPage() {
   const [category, setCategory] = useState("All stories");
   const filters = ["All stories", "BGMI", "Multi-game", "Results"];
-  const filtered = articles.filter(
+  const { data: articleList, loading, error, reload } = useApiResource(
+    fetchArticles,
+    articles,
+  );
+  const filtered = articleList.filter(
     (article) =>
       category === "All stories" ||
       (category === "BGMI"
@@ -4259,6 +4378,7 @@ function NewsPage() {
         description="Tournament results, industry updates and stories from across esports."
       />
       <DataNotice />
+      <DataSyncNotice loading={loading} error={error} onRetry={reload} />
       <div className="filter-tabs news-tabs">
         {filters.map((item) => (
           <button

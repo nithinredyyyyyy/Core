@@ -43,6 +43,7 @@ export type Tournament = {
   competitionMode?: string;
   eventType?: string;
   confirmedTeams?: number;
+  tabs?: TournamentTab[];
 };
 
 export type TournamentStanding = {
@@ -152,6 +153,14 @@ export type TournamentAward = {
   prize?: string;
 };
 
+export type TournamentTab = {
+  id: string;
+  tab_key: string;
+  tab_label: string;
+  display_order: number;
+  is_visible: boolean;
+};
+
 export type TournamentNewsReference = {
   title: string;
   url: string;
@@ -177,4 +186,44 @@ export type TournamentUpdate = {
   playerStats?: TournamentPlayerStat[];
   awards?: TournamentAward[];
   news?: TournamentNewsReference[];
+};
+
+export type ProgressionConditionType = "top_n" | "top_n_by_group" | "manual";
+
+export type TournamentSeed = {
+  id: string;
+  tournamentId: string;
+  stageId?: string;
+  groupId?: string;
+  teamId: string;
+  teamName?: string;
+  seedNumber: number;
+  createdAt?: number;
+  updatedAt?: number;
+};
+
+export type TournamentProgressionRule = {
+  id: string;
+  tournamentId: string;
+  fromStageId: string;
+  fromStage?: string;
+  toStageId: string;
+  toStage?: string;
+  advanceCount: number;
+  conditionType: ProgressionConditionType;
+  groupId?: string;
+  groupName?: string;
+  createdAt?: number;
+  updatedAt?: number;
+};
+
+export type TournamentAdvancement = {
+  id: string;
+  tournamentId: string;
+  teamId: string;
+  teamName?: string;
+  fromStageId: string;
+  toStageId: string;
+  matchId?: string;
+  advancedAt?: number;
 };
