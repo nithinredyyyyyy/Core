@@ -3,7 +3,7 @@ import type { Env } from "../../_utils";
 import { jsonResponse, errorResponse, requireAuth, logAudit, generateId } from "../../_utils";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
-  const { request, env, params } = context;
+  const { env, params } = context;
   const teamId = params.id as string;
 
   try {

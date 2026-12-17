@@ -55,11 +55,7 @@ export function AdminTournamentsList() {
 
   const ITEMS_PER_PAGE = 20;
 
-  useEffect(() => {
-    fetchTournaments();
-  }, [page, search, statusFilter, publishedFilter]);
-
-  const fetchTournaments = async () => {
+  async function fetchTournaments() {
     setLoading(true);
     setError("");
 
@@ -85,7 +81,12 @@ export function AdminTournamentsList() {
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/dependency change
+    fetchTournaments();
+  }, [page, search, statusFilter, publishedFilter]);
 
   const handleDelete = async (id: string) => {
     setDeleteConfirm(id);

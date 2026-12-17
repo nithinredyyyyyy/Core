@@ -1,7 +1,7 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../../../_utils";
 import { jsonResponse, errorResponse, requireAuth, logAudit, generateId } from "../../../../_utils";
-import { requireTournament, requireStage } from "../../../../validation";
+import { requireTournament } from "../../../../validation";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env, params } = context;

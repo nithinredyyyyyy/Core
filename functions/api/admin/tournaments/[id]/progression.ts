@@ -41,7 +41,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
   try {
     const body = await request.json();
-    const { from_stage_id, to_stage_id, advance_count, condition_type, group_id, wildcard_count, tie_breakers, sources } = body;
+    const { from_stage_id, to_stage_id, advance_count, condition_type, group_id, wildcard_count, tie_breakers } = body;
 
     if (!from_stage_id || !to_stage_id || !advance_count || !condition_type) {
       return errorResponse('from_stage_id, to_stage_id, advance_count and condition_type are required', 400);

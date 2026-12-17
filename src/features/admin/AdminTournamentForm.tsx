@@ -156,20 +156,7 @@ export function AdminTournamentForm() {
   const [newReferenceUrl, setNewReferenceUrl] = useState("");
   const [tabs, setTabs] = useState<TabFormData[]>([]);
 
-  useEffect(() => {
-    if (isEdit) {
-      fetchTournament();
-    } else {
-      // Initialize default placement points rows
-      const defaultPlacement = Object.entries(initialFormData.scoring_rules.placement_points_by_rank)
-        .map(([rank, points]) => ({ rank, points: points.toString() }));
-      setPlacementPointsRows(defaultPlacement);
-      // Initialize default tabs
-      setTabs(DEFAULT_TABS);
-    }
-  }, [id]);
-
-  const fetchTournament = async () => {
+  async function fetchTournament() {
     setLoading(true);
     try {
       const res = await fetch(`/api/admin/tournaments/${id}`, {
@@ -216,7 +203,21 @@ export function AdminTournamentForm() {
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  useEffect(() => {
+    if (isEdit) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID change
+      fetchTournament();
+    } else {
+      // Initialize default placement points rows
+      const defaultPlacement = Object.entries(initialFormData.scoring_rules.placement_points_by_rank)
+        .map(([rank, points]) => ({ rank, points: points.toString() }));
+      setPlacementPointsRows(defaultPlacement);
+      // Initialize default tabs
+      setTabs(DEFAULT_TABS);
+    }
+  }, [id]);
 
   const handleChange = (field: keyof TournamentFormData, value: any) => {
     setFormData(prev => ({

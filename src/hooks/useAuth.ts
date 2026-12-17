@@ -21,7 +21,9 @@ export function useAuth() {
   const logout = useCallback(async () => {
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
-    } catch {}
+    } catch {
+      // Intentionally ignore logout errors; user state is cleared regardless.
+    }
     setUser(null);
   }, []);
 

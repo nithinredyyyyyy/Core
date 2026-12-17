@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -48,7 +48,7 @@ export function AdminTieBreakers() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -78,11 +78,12 @@ export function AdminTieBreakers() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tournamentId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID change
     loadData();
-  }, [tournamentId]);
+  }, [tournamentId, loadData]);
 
   const selectedRule = rules.find(r => r.id === selectedRuleId);
   const ruleTieBreakers = selectedRule?.tie_breakers ?? [];

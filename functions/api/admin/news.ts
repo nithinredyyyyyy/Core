@@ -1,6 +1,6 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../_utils";
-import { jsonResponse, errorResponse, requireAuth, logAudit, generateId } from "../../_utils";
+import { jsonResponse, errorResponse, requireAuth, logAudit } from "../../_utils";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env, params } = context;
@@ -46,7 +46,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 };
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
-  const { request, env, params } = context;
+  const { request, env } = context;
 
   const authResult = await requireAuth(request, env);
   if (authResult instanceof Response) {

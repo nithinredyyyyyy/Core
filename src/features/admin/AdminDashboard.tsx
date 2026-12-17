@@ -38,11 +38,7 @@ export function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [, setError] = useState("");
 
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
-  const fetchDashboardData = async () => {
+  async function fetchDashboardData() {
     try {
       const res = await fetch("/api/admin/dashboard", {
         credentials: "include"
@@ -56,7 +52,12 @@ export function AdminDashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount
+    fetchDashboardData();
+  }, []);
 
   if (loading) {
     return (

@@ -16,8 +16,11 @@ export function useApiResource<T>(
   const [error, setError] = useState<string | null>(null);
   const fetcherRef = useRef(fetcher);
   const fallbackRef = useRef(fallback);
-  fetcherRef.current = fetcher;
-  fallbackRef.current = fallback;
+
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+    fallbackRef.current = fallback;
+  }, [fetcher, fallback]);
 
   const load = useCallback(() => {
     let active = true;
@@ -43,7 +46,10 @@ export function useApiResource<T>(
     };
   }, []);
 
-  useEffect(() => load(), [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/dependency change
+    load();
+  }, [load]);
 
   return { data, loading, error, reload: load };
 }
