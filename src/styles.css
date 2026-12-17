@@ -451,6 +451,11 @@ button {
 .dashboard-aside {
   min-width: 0;
 }
+.dashboard-aside {
+  position: sticky;
+  top: 78px;
+  align-self: start;
+}
 .card {
   background: var(--surface);
   border: 1px solid #eceef1;
@@ -1498,6 +1503,7 @@ tbody tr:last-child td {
 .detail-main,
 .detail-side {
   padding: 17px;
+  min-width: 0;
 }
 .detail-game-hero {
   height: 170px;
@@ -1752,6 +1758,9 @@ tbody tr:last-child td {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
+  .dashboard-aside > .card {
+    min-width: 0;
+  }
   .summary-card,
   .standings-card,
   .news-card {
@@ -1946,6 +1955,9 @@ tbody tr:last-child td {
   .dashboard-aside {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+  }
+  .dashboard-aside > .card {
+    min-width: 0;
   }
   .standings-card,
   .news-card {
@@ -5587,7 +5599,7 @@ body,
   }
   
   .tournament-grid-modern {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -5697,5 +5709,172 @@ body,
   
   .metric-item {
     padding: 10px;
+  }
+}
+
+/* ============================================================
+   HOME PAGE FRESH DESIGN - Additional Motion & Interaction
+   ============================================================ */
+
+/* Featured Tournament Hero Hover */
+.hero-card.featured-tournament {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+}
+.hero-card.featured-tournament:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(185, 64, 78, 0.12);
+  border-color: #e7cfd2;
+}
+.hero-card.featured-tournament:hover .hero-gradient {
+  opacity: 1.3;
+}
+.hero-card.featured-tournament .hero-cta {
+  transition: transform 0.15s ease-out;
+}
+.hero-card.featured-tournament:hover .hero-cta {
+  transform: scale(1.02);
+}
+.hero-card.featured-tournament .hero-cta:active {
+  transform: scale(0.98);
+}
+
+/* Pulse dot amber variant for "Upcoming" state */
+.live-indicator.upcoming .pulse-dot,
+.pulse-dot.amber {
+  background: #F59E0B;
+}
+
+/* Button press scale (global) */
+.button:active {
+  transform: scale(0.98);
+}
+.button-primary:active,
+.button-secondary:active,
+.button-sm:active {
+  transform: scale(0.98);
+}
+
+/* Fade-in animation classes (replace inline styles) */
+.fade-in {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.fade-in-delay-1 { transition-delay: 60ms; }
+.fade-in-delay-2 { transition-delay: 120ms; }
+.fade-in-delay-3 { transition-delay: 180ms; }
+.fade-in-delay-4 { transition-delay: 240ms; }
+.fade-in-delay-5 { transition-delay: 300ms; }
+
+/* Reduced motion support for fade-in */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in-delay-1,
+  .fade-in-delay-2,
+  .fade-in-delay-3,
+  .fade-in-delay-4,
+  .fade-in-delay-5 {
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Hero Command Bar - fix eyebrow color to accent red */
+.welcome-row .eyebrow {
+  color: #B9404E;
+}
+
+/* Focus visible refinement for buttons */
+.button:focus-visible {
+  outline: 3px solid #B9404E;
+  outline-offset: 2px;
+}
+
+/* Hero Command Bar - layout & sync indicator */
+.hero-command-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  min-height: 80px;
+  flex-wrap: wrap;
+}
+.hero-command-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-brand {
+  flex: 1;
+  min-width: 0;
+}
+.hero-command-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.hero-command-right.live {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.hero-command-right.stale {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+.hero-command-right .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.hero-command-right .pulse-dot:not(.amber) {
+  background: #10B981;
+}
+.hero-command-right .status-text {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.hero-command-right.live .status-text {
+  color: #10B981;
+}
+.hero-command-right.stale .status-text {
+  color: #F59E0B;
+}
+
+/* KPI Scroll Container */
+.kpi-scroll-container {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Sticky right rail */
+.dashboard-aside {
+  position: sticky;
+  top: 78px;
+  align-self: start;
+}
+
+/* Desktop tournament grid - 2 columns on desktop */
+@media (min-width: 1024px) {
+  .tournament-grid-modern {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

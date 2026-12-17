@@ -3,13 +3,14 @@ import type { Env } from "../../_utils";
 import { jsonResponse, errorResponse } from "../../_utils";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
-  const { request, env, params } = context;
+  const { env, params } = context;
   const tournamentId = params.id as string;
 
   try {
     // Get tournament
+    // Public endpoint: drafts are never exposed, regardless of request params.
     const tournament = await env.DB.prepare(
-      'SELECT * FROM tournaments WHERE id = ?'
+      'SELECT * FROM tournaments WHERE id = ? AND published = 1'
     ).bind(tournamentId).first();
 
     if (!tournament) {

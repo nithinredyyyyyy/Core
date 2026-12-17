@@ -9,7 +9,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   try {
     const status = url.searchParams.get('status');
     const game = url.searchParams.get('game');
-    const published = url.searchParams.get('published');
     const limit = parseInt(url.searchParams.get('limit') || '50');
     const offset = parseInt(url.searchParams.get('offset') || '0');
 
@@ -24,10 +23,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       query += ' AND game = ?';
       params.push(game);
     }
-    if (published !== null) {
-      query += ' AND published = ?';
-      params.push(published === 'true' ? 1 : 0);
-    }
+    // Public endpoint: drafts are never exposed, regardless of request params.
+    query += ' AND published = 1';
 
     query += ' ORDER BY date DESC LIMIT ? OFFSET ?';
     params.push(limit, offset);

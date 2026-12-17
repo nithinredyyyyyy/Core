@@ -9,6 +9,23 @@ vi.mock("../components/BGIS2026Detail", () => ({
   default: MockBgisDetail,
 }));
 
+// IntersectionObserver polyfill for jsdom (used by StatCounter animations)
+if (typeof globalThis.IntersectionObserver === "undefined") {
+  globalThis.IntersectionObserver = class IntersectionObserver {
+    root = null;
+    rootMargin = "";
+    thresholds = [];
+    constructor(
+      public callback: IntersectionObserverCallback,
+      public options?: IntersectionObserverInit,
+    ) {}
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() { return []; }
+  };
+}
+
 beforeEach(() => {
   window.localStorage.clear();
   window.history.replaceState({}, "", "/");

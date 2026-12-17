@@ -1,15 +1,16 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../_utils";
 import { 
-  generateId, 
   generateSessionId, 
   hashPassword, 
   verifyPassword, 
+  isLegacyHash,
+  isLoginBlocked,
+  registerLoginFailure,
+  clearLoginAttempts,
   createJWT, 
-  verifyJWT,
   jsonResponse, 
   errorResponse, 
-  requireAuth,
   logAudit,
   getClientIP
 } from "../../_utils";
@@ -25,21 +26,42 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return errorResponse('Email and password are required', 400);
     }
 
+    const throttleKey = `login:${getClientIP(request)}`;
+    if (await isLoginBlocked(env.DB, throttleKey)) {
+      return errorResponse('Too many failed login attempts. Please try again later.', 429);
+    }
+
     // Find admin user
     const user = await env.DB.prepare(
       'SELECT * FROM admin_users WHERE email = ?'
     ).bind(email.toLowerCase()).first();
 
     if (!user) {
+      await registerLoginFailure(env.DB, throttleKey);
       await logAudit(env.DB, 'auth', 'login', 'failed_login', null, { email }, null, request);
       return errorResponse('Invalid credentials', 401);
     }
 
     const valid = await verifyPassword(password, user.password_hash);
     if (!valid) {
+      await registerLoginFailure(env.DB, throttleKey);
       await logAudit(env.DB, 'auth', 'login', 'failed_login', null, { email }, null, request);
       return errorResponse('Invalid credentials', 401);
     }
+
+    // Transparently upgrade legacy unsalted hashes to PBKDF2 on successful login.
+    // A failure here must not block an otherwise valid login.
+    if (isLegacyHash(user.password_hash)) {
+      try {
+        const upgraded = await hashPassword(password);
+        await env.DB.prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?')
+          .bind(upgraded, user.id).run();
+      } catch (e) {
+        console.error('Password hash upgrade failed (login continues):', e);
+      }
+    }
+
+    await clearLoginAttempts(env.DB, throttleKey);
 
     // Create session
     const sessionId = generateSessionId();

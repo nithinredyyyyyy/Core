@@ -7,17 +7,14 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const url = new URL(request.url);
   
   try {
-    const published = url.searchParams.get('published');
     const limit = parseInt(url.searchParams.get('limit') || '20');
     const offset = parseInt(url.searchParams.get('offset') || '0');
 
     let query = 'SELECT * FROM news_articles WHERE 1=1';
     const params: (string | number)[] = [];
 
-    if (published !== null) {
-      query += ' AND published = ?';
-      params.push(published === 'true' ? 1 : 0);
-    }
+    // Public endpoint: drafts are never exposed, regardless of request params.
+    query += ' AND published = 1';
 
     query += ' ORDER BY date DESC LIMIT ? OFFSET ?';
     params.push(limit, offset);

@@ -1,15 +1,65 @@
 import { Link } from "react-router-dom";
-import { CalendarDays, Trophy, ArrowRight, Activity, ArrowUpRight, ChevronRight, TrendingUp, Target, Sparkles, Users, Zap } from "lucide-react";
+import { CalendarDays, Trophy, ArrowRight, ChevronRight, TrendingUp, Target, Sparkles, Users, Zap, WifiOff, X, RefreshCw } from "lucide-react";
 import { tournaments, teams, articles, events, rankingUpdatedAt } from "../../data";
 import { kieRankingsSnapshot } from "../../data/rankings";
-import { DataNotice, SectionHeading, Card, TournamentCard, EventList, Standings, TeamLogo, ArticleRow } from "../ui";
+import { DataNotice, SectionHeading, TournamentCard, EventList, Standings, TeamLogo, ArticleRow } from "../ui";
 import { calculateTeamEarnings, getTeamEarningsDisplay } from "../../utils/teamEarnings";
 import { fetchArticles, fetchTeams, fetchTournaments } from "../../utils/api";
 import { useApiResource } from "../../hooks/useApiResource";
+import { useState, useEffect, useRef } from "react";
 
 interface HomePageProps {
   favorites: string[];
   toggleFavorite: (id: string) => void;
+}
+
+function useIntersectionObserver(options = {}) {
+  const [isIntersecting, setIsIntersecting] = useState(false);
+  const elementRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = elementRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsIntersecting(true);
+        observer.unobserve(element);
+      }
+    }, { threshold: 0.1, ...options });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [options]);
+
+  return [elementRef, isIntersecting] as const;
+}
+
+function StatCounter({ value: endValue, suffix = "", duration = 1200, className = "", isVisible = true }) {
+  const [count, setCount] = useState(0);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    if (!isVisible || hasAnimated.current) return;
+    hasAnimated.current = true;
+
+    const startTime = performance.now();
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(easedProgress * endValue);
+      setCount(current);
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(endValue);
+      }
+    };
+    requestAnimationFrame(animate);
+  }, [isVisible, endValue, duration]);
+
+  return <b className={className}>{count.toLocaleString()}{suffix}</b>;
 }
 
 export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
@@ -31,8 +81,8 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     error: articlesError,
     reload: reloadArticles,
   } = useApiResource(fetchArticles, articles);
-  const syncing =
-    teamsLoading || tournamentsLoading || articlesLoading;
+
+  const syncing = teamsLoading || tournamentsLoading || articlesLoading;
   const syncError = teamsError ?? tournamentsError ?? articlesError;
   const reloadAll = () => {
     reloadTeams();
@@ -40,143 +90,198 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     reloadArticles();
   };
 
+  const [dismissSyncBanner, setDismissSyncBanner] = useState(false);
+  const isLive = tournamentList.some((t) => t.status === "Live now");
+
+  const [heroVisible, setHeroVisible] = useState(false);
+  const [sectionsVisible, setSectionsVisible] = useState(false);
+  const [railVisible, setRailVisible] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setHeroVisible(true);
+      setTimeout(() => setSectionsVisible(true), 60);
+      setTimeout(() => setRailVisible(true), 120);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
   const featuredTeams = teamList.slice(0, 6);
   const featuredTournaments = tournamentList
     .filter((item) => item.status !== "Completed")
     .slice(0, 4);
   const recentNews = articleList.slice(0, 3);
 
-  // Get live or featured tournament for hero
-  const liveTournament = tournamentList.find(t => t.status === "Live now")
-    || tournamentList.find(t => t.status === "Upcoming")
+  const liveTournament = tournamentList.find((t) => t.status === "Live now")
+    || tournamentList.find((t) => t.status === "Upcoming")
     || tournamentList[0];
-  const nextTournament = tournamentList.find(t => t.status === "Upcoming") || tournamentList[0];
+  const nextTournament = tournamentList.find((t) => t.status === "Upcoming") || tournamentList[0];
 
-  // Stats for hero section
   const totalTeams = teamList.length;
-  const liveEvents = tournamentList.filter(t => t.status === "Live now").length;
-  const upcomingEvents = tournamentList.filter(t => t.status === "Upcoming").length;
+  const liveEvents = tournamentList.filter((t) => t.status === "Live now").length;
+  const upcomingEvents = tournamentList.filter((t) => t.status === "Upcoming").length;
   const totalTournaments = tournamentList.length;
+
+  const [kpiRef, kpiIntersecting] = useIntersectionObserver();
 
   return (
     <div className="page-content dashboard-page">
-      {/* Welcome Section */}
-      <div className="welcome-row">
-        <div>
-          <div className="eyebrow">SEASON 2026 OVERVIEW</div>
-          <h1>Your esports command center</h1>
-          <p>Track live tournaments, follow your favorite teams, and never miss a match.</p>
+      {/* Hero Command Bar */}
+      <header className={`hero-command-bar fade-in ${heroVisible ? "visible" : ""}`} role="banner">
+        <div className="hero-command-left">
+          <div className="hero-brand">
+            <span className="eyebrow">SEASON 2026 OVERVIEW</span>
+            <h1 style={{ font: "800 clamp(24px, 4vw, 36px)/1.1 var(--serif)", color: "#0a0a0a", margin: "0 0 6px", letterSpacing: "-1px" }}>CORE ESPORTS</h1>
+          </div>
+          <Link className="button button-primary" to="/calendar" style={{ height: "40px", marginBottom: "6px" }}>
+            <CalendarDays size={16} />
+            Calendar
+            <ChevronRight size={15} />
+          </Link>
         </div>
-        <Link className="button button-secondary" to="/calendar">
-          <CalendarDays size={16} />
-          This week
-          <ChevronRight size={15} />
-        </Link>
-      </div>
-      <DataNotice />
-      {(syncing || syncError) && (
-        <div
-          className="data-notice"
-          role={syncError ? "alert" : "status"}
-          aria-live="polite"
-        >
-          <Activity size={14} />
-          {syncing ? (
-            <span>Loading latest data…</span>
-          ) : (
-            <>
-              <span>
-                Could not reach live data
-                {syncError ? ` (${syncError})` : ""}. Showing saved snapshot.
-              </span>
-              <button type="button" className="text-link" onClick={reloadAll}>
+        <div className={`hero-command-right ${isLive ? "live" : "stale"}`} aria-live="polite" aria-atomic="true">
+          <span className={`pulse-dot ${isLive ? "" : "amber"}`} />
+          <span className="status-text">{isLive ? "Live data" : "Stale data"}</span>
+        </div>
+      </header>
+
+      {/* Live Sync Banner (conditional) */}
+      {(syncError || syncing) && !dismissSyncBanner && (
+        <div className={`data-notice fade-in ${heroVisible ? "visible" : ""} fade-in-delay-1`} role="status" aria-live="polite">
+          <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "11px", color: "#7b6e52" }}>
+            {syncing ? (
+              <>
+                <RefreshCw size={14} style={{ animation: "spin 1s linear infinite" }} />
+                Loading latest data…
+              </>
+            ) : (
+              <>
+                <WifiOff size={14} />
+                Showing saved snapshot.
+              </>
+            )}
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            {syncError && (
+              <button
+                type="button"
+                className="button button-secondary button-sm"
+                onClick={reloadAll}
+              >
+                <RefreshCw size={13} />
                 Retry
               </button>
-            </>
-          )}
+            )}
+            <button
+              type="button"
+              style={{ padding: "4px", color: "#6c6f77", background: "none", border: "none", cursor: "pointer", borderRadius: "4px", display: "flex" }}
+              onClick={() => setDismissSyncBanner(true)}
+              aria-label="Dismiss"
+            >
+              <X size={14} />
+            </button>
+          </div>
         </div>
       )}
 
-      {/* Hero Stats Bar */}
-      <div className="hero-stats-bar">
-        <div className="hero-stat-item">
-          <span className="hero-stat-icon">
-            <Users size={18} />
-          </span>
-          <div>
-            <b className="hero-stat-value">{totalTeams}+</b>
-            <span className="hero-stat-label">Tracked Teams</span>
+      <DataNotice className={`fade-in ${heroVisible ? "visible" : ""} fade-in-delay-2`} />
+
+      {/* KPI Stat Ribbon - with horizontal scroll on mobile */}
+      <div className="hero-stats-bar" role="region" aria-label="Key metrics" ref={kpiRef}>
+        <div className="kpi-scroll-container">
+          <div className="hero-stat-item fade-in fade-in-delay-3" style={{ flex: "0 0 auto", scrollSnapAlign: "start", minWidth: "160px" }}>
+            <span className="hero-stat-icon">
+              <Users size={18} />
+            </span>
+            <div>
+              <StatCounter value={totalTeams} suffix="+" className="hero-stat-value" isVisible={kpiIntersecting} />
+              <span className="hero-stat-label">Tracked Teams</span>
+            </div>
           </div>
-        </div>
-        <div className="hero-stat-item">
-          <span className="hero-stat-icon live">
-            <Zap size={18} />
-          </span>
-          <div>
-            <b className="hero-stat-value">{liveEvents}</b>
-            <span className="hero-stat-label">Live Events</span>
+          <div className="hero-stat-item fade-in fade-in-delay-3" style={{ flex: "0 0 auto", scrollSnapAlign: "start", minWidth: "160px" }}>
+            <span className="hero-stat-icon live">
+              <Zap size={18} />
+            </span>
+            <div>
+              <StatCounter value={liveEvents} className="hero-stat-value" isVisible={kpiIntersecting} />
+              <span className="hero-stat-label">Live Events</span>
+            </div>
           </div>
-        </div>
-        <div className="hero-stat-item">
-          <span className="hero-stat-icon upcoming">
-            <Target size={18} />
-          </span>
-          <div>
-            <b className="hero-stat-value">{upcomingEvents}</b>
-            <span className="hero-stat-label">Upcoming</span>
+          <div className="hero-stat-item fade-in fade-in-delay-3" style={{ flex: "0 0 auto", scrollSnapAlign: "start", minWidth: "160px" }}>
+            <span className="hero-stat-icon upcoming">
+              <Target size={18} />
+            </span>
+            <div>
+              <StatCounter value={upcomingEvents} className="hero-stat-value" isVisible={kpiIntersecting} />
+              <span className="hero-stat-label">Upcoming</span>
+            </div>
           </div>
-        </div>
-        <div className="hero-stat-item">
-          <span className="hero-stat-icon prize">
-            <Trophy size={18} />
-          </span>
-          <div>
-            <b className="hero-stat-value">{totalTournaments}</b>
-            <span className="hero-stat-label">Tournaments</span>
+          <div className="hero-stat-item fade-in fade-in-delay-3" style={{ flex: "0 0 auto", scrollSnapAlign: "start", minWidth: "160px" }}>
+            <span className="hero-stat-icon prize">
+              <Trophy size={18} />
+            </span>
+            <div>
+              <StatCounter value={totalTournaments} className="hero-stat-value" isVisible={kpiIntersecting} />
+              <span className="hero-stat-label">Tournaments</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="dashboard-grid">
-        <div className="dashboard-primary">
-          {/* Featured Live Tournament Hero - using base hero-card structure */}
-          <Card className="hero-card featured-tournament">
-            <div className="hero-copy">
-              <div className="hero-kicker">
-                {liveTournament.status === "Live now" && <span className="live-dot" />}
-                {liveTournament.status === "Live now" ? "LIVE NOW" : liveTournament.status.toUpperCase()}
+      <div className={`dashboard-grid fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}>
+        <main className="dashboard-primary">
+          {/* Featured Live Tournament Hero */}
+          {liveTournament && (
+            <section className={`hero-card featured-tournament fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`} aria-labelledby="featured-tournament-title">
+              <div className="hero-background">
+                <div className="hero-gradient" />
               </div>
-              <h2>{liveTournament.name}</h2>
-              <p>{liveTournament.location} · {liveTournament.date}</p>
-              <div className="tournament-prize">
-                <span className="prize-label">Prize Pool</span>
-                <b className="prize-amount">{liveTournament.prize}</b>
+              <div className="hero-badge">
+                <span className={`live-indicator ${liveTournament.status === "Live now" ? "" : "upcoming"}`}>
+                  <span className={`pulse-dot ${liveTournament.status !== "Live now" ? "amber" : ""}`} />
+                  {liveTournament.status === "Live now" ? "LIVE NOW" : liveTournament.status.toUpperCase()}
+                </span>
+                <span className="tournament-tier">{liveTournament.tier}</span>
               </div>
-              <Link to={`/tournaments/${liveTournament.id}`} className="button button-primary hero-cta">
-                <Zap size={16} />
-                {liveTournament.status === "Live now" ? "Follow Live" : "View Tournament"}
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-            <div className="hero-art">
-              <div className="hero-stats">
-                <div className="hero-stat-mini">
-                  <span className="stat-value">{liveTournament.game}</span>
-                  <span className="stat-label">Title</span>
+              <div className="hero-content">
+                <div className="hero-left">
+                  <div className="tournament-meta">
+                    <div className="tournament-logo-wrapper">
+                      <TeamLogo team={liveTournament as any} size="large" teams={teamList} />
+                    </div>
+                    <div>
+                      <h2 id="featured-tournament-title">{liveTournament.name}</h2>
+                      <p>{liveTournament.location} · {liveTournament.date}</p>
+                    </div>
+                  </div>
+                  <div className="tournament-prize">
+                    <span className="prize-label">Prize Pool</span>
+                    <b className="prize-amount">{liveTournament.prize}</b>
+                  </div>
                 </div>
-                <div className="hero-stat-divider" />
-                <div className="hero-stat-mini">
-                  <span className="stat-value">{liveTournament.tier}</span>
-                  <span className="stat-label">Tier</span>
+                <div className="hero-right">
+                  <Link to={`/tournaments/${liveTournament.id}`} className="button button-primary hero-cta">
+                    <Zap size={16} />
+                    {liveTournament.status === "Live now" ? "Follow Live" : "View Tournament"}
+                    <ArrowRight size={15} />
+                  </Link>
+                  <div className="hero-stats">
+                    <div className="hero-stat-mini">
+                      <span className="stat-value">{liveTournament.game}</span>
+                      <span className="stat-label">Title</span>
+                    </div>
+                    <div className="hero-stat-divider" />
+                    <div className="hero-stat-mini">
+                      <span className="stat-value">{liveTournament.tier}</span>
+                      <span className="stat-label">Tier</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="hero-background">
-              <div className="hero-gradient" />
-            </div>
-          </Card>
+            </section>
+          )}
 
-          {/* Featured Teams */}
+          {/* Top Teams */}
           <SectionHeading title="Top Teams" action={
             <Link className="text-link" to="/teams">
               View all <ArrowRight size={14} />
@@ -248,75 +353,95 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             </Link>
           } />
           <EventList items={events.slice(0, 3)} />
-        </div>
+        </main>
 
-        <aside className="dashboard-aside">
-          {/* KIE Rankings Snapshot - using base summary-card structure */}
-          <Card className="summary-card">
-            <div className="card-topline">
-              <span className="card-overline">BGMI DATA SNAPSHOT</span>
-              <div className="summary-icon">
-                <Activity size={16} />
+        <aside className="dashboard-aside event-info-card">
+          <div className={`fade-in ${railVisible ? "visible" : ""} fade-in-delay-5`}>
+            {/* KIE Rankings Snapshot - using modern card classes */}
+            <section className="card" style={{ padding: "20px" }}>
+              <div className="card-header-modern">
+                <div className="card-icon-wrapper">
+                  <Zap size={16} />
+                </div>
+                <div>
+                  <span className="card-overline">BGMI DATA SNAPSHOT</span>
+                  <h3 className="card-title">KIE Rankings</h3>
+                </div>
               </div>
-            </div>
-            <b className="snapshot-number">{kieRankingsSnapshot.teamsTotal} <span>Ranked Teams</span></b>
-            <div className="snapshot-metrics">
+              <div className="snapshot-main">
+                <StatCounter value={kieRankingsSnapshot.teamsTotal} className="snapshot-number" isVisible={kpiIntersecting} />
+                <span className="snapshot-unit">Ranked Teams</span>
+              </div>
+              <div className="snapshot-metrics-modern">
+                <div className="metric-item">
+                  <div className="metric-icon">
+                    <CalendarDays size={16} />
+                  </div>
+                  <div>
+                    <span className="metric-label">Last Updated</span>
+                    <b className="metric-value">{kieRankingsSnapshot.teamDate}</b>
+                  </div>
+                </div>
+                <div className="metric-item">
+                  <div className="metric-icon">
+                    <Trophy size={16} />
+                  </div>
+                  <div>
+                    <span className="metric-label">Next Event</span>
+                    <b className="metric-value">{nextTournament?.name ?? "TBA"}</b>
+                  </div>
+                </div>
+              </div>
+              <Link to="/rankings" className="card-footer-link">
+                View Full Rankings <ArrowRight size={13} />
+              </Link>
+            </section>
+
+            {/* Top Standings - using modern card classes */}
+            <section className="card" style={{ padding: "20px" }}>
+              <div className="standings-tabs-modern">
+                <span className="tab-active">BGMI · KIE POINTS</span>
+                <span className="result-count">Updated {rankingUpdatedAt}</span>
+              </div>
+              <Standings rows={teamList.slice(0, 5)} />
+              <Link to="/rankings" className="card-footer-link">
+                View Full Standings <ArrowRight size={13} />
+              </Link>
+            </section>
+
+            {/* Latest News - using modern card classes */}
+            <section className="card" style={{ padding: "20px" }}>
+              <div className="card-header-modern">
+                <div className="card-icon-wrapper">
+                  <Sparkles size={16} />
+                </div>
+                <div>
+                  <span className="card-overline">LATEST NEWS</span>
+                  <h3 className="card-title">Latest News</h3>
+                </div>
+              </div>
+              {recentNews.map((article) => (
+                <ArticleRow key={article.id} article={article} />
+              ))}
+              <Link to="/news" className="card-footer-link">
+                All Articles <ArrowRight size={13} />
+              </Link>
+            </section>
+
+            {/* CTA / Onboarding */}
+            <section className="tip-card-modern">
+              <div className="tip-icon-wrapper">
+                <Sparkles size={20} />
+              </div>
               <div>
-                <span>Last Updated</span>
-                <b>{kieRankingsSnapshot.teamDate}</b>
+                <h4>New to CORE ESPORTS?</h4>
+                <p>Discover teams, track tournaments, and build your esports profile.</p>
+                <Link to="/teams" className="button button-primary button-sm">
+                  Explore Teams <ArrowRight size={13} />
+                </Link>
               </div>
-              <div>
-                <span>Next Event</span>
-                <b>{nextTournament?.name ?? "TBA"}</b>
-              </div>
-            </div>
-            <Link to="/rankings" className="card-footer-link">
-              View Full Rankings <ArrowRight size={13} />
-            </Link>
-          </Card>
-
-          {/* Top Standings - using base standings-card structure */}
-          <Card className="standings-card">
-            <SectionHeading title="Top KIE Standings" action={
-              <Link className="icon-link" to="/rankings" aria-label="View rankings">
-                <ArrowUpRight size={17} />
-              </Link>
-            } />
-            <div className="standings-tabs-modern">
-              <span className="tab-active">BGMI · KIE POINTS</span>
-              <span className="result-count">Updated {rankingUpdatedAt}</span>
-            </div>
-            <Standings rows={teamList.slice(0, 5)} />
-          </Card>
-
-          {/* Latest News - using base news-card structure */}
-          <Card className="news-card">
-            <SectionHeading title="Latest News" action={
-              <Link className="icon-link" to="/news" aria-label="View news">
-                <ArrowUpRight size={17} />
-              </Link>
-            } />
-            {recentNews.map((article) => (
-              <ArticleRow key={article.id} article={article} />
-            ))}
-            <Link to="/news" className="card-footer-link">
-              All Articles <ArrowRight size={13} />
-            </Link>
-          </Card>
-
-          {/* CTA Card - using base tip-card structure */}
-          <Card className="tip-card">
-            <div className="tip-icon-wrapper">
-              <Sparkles size={20} />
-            </div>
-            <div>
-              <h4>New to CORE ESPORTS?</h4>
-              <p>Discover teams, track tournaments, and build your esports profile.</p>
-              <Link to="/teams" className="button button-primary button-sm">
-                Explore Teams <ArrowRight size={13} />
-              </Link>
-            </div>
-          </Card>
+            </section>
+          </div>
         </aside>
       </div>
     </div>

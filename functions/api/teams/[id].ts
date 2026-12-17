@@ -3,12 +3,13 @@ import type { Env } from "../../_utils";
 import { jsonResponse, errorResponse } from "../../_utils";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
-  const { request, env, params } = context;
+  const { env, params } = context;
   const teamId = params.id as string;
 
   try {
+    // Public endpoint: drafts are never exposed, regardless of request params.
     const team = await env.DB.prepare(
-      'SELECT * FROM teams WHERE id = ?'
+      'SELECT * FROM teams WHERE id = ? AND published = 1'
     ).bind(teamId).first();
 
     if (!team) {
@@ -43,8 +44,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     `).bind(teamId).first();
 
     // Get players
+    // Public endpoint: draft players are never exposed.
     const players = await env.DB.prepare(`
-      SELECT * FROM players WHERE current_team_id = ? ORDER BY role
+      SELECT * FROM players WHERE current_team_id = ? AND published = 1 ORDER BY role
     `).bind(teamId).all();
 
     // Calculate career earnings from prizes

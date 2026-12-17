@@ -51,17 +51,169 @@ export function generateSessionId(): string {
   return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export async function hashPassword(password: string): Promise<string> {
-  const encoder = new TextEncoder();
-  const data = encoder.encode(password);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map(byte => byte.toString(16).padStart(2, '0')).join('');
+const PBKDF2_ALGORITHM = "PBKDF2";
+const PBKDF2_ITERATIONS = 120000;
+const PBKDF2_HASH_BYTES = 256;
+
+function hexToBytes(hex: string): Uint8Array {
+  const clean = hex.replace(/-/g, "");
+  const bytes = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return bytes;
 }
 
-export async function verifyPassword(password: string, hash: string): Promise<boolean> {
-  const hashedInput = await hashPassword(password);
-  return hashedInput === hash;
+function bytesToHex(bytes: Uint8Array): string {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function timingSafeEqualHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+async function derivePbkdf2(
+  password: string,
+  salt: Uint8Array,
+  iterations: number,
+): Promise<Uint8Array> {
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    { name: "PBKDF2" },
+    false,
+    ["deriveKey"],
+  );
+  const key = await crypto.subtle.deriveKey(
+    {
+      name: PBKDF2_ALGORITHM,
+      hash: { name: "SHA-256" },
+      salt,
+      iterations,
+      length: PBKDF2_HASH_BYTES,
+    },
+    baseKey,
+    { name: "AES-GCM", length: PBKDF2_HASH_BYTES },
+    true,
+    ["encrypt"],
+  );
+  const raw = await crypto.subtle.exportKey("raw", key);
+  return new Uint8Array(raw);
+}
+
+// Legacy unsalted SHA-256 (previous hashing scheme). Kept only to verify and
+// transparently upgrade existing hashes; never used to create new hashes.
+async function sha256Hex(password: string): Promise<string> {
+  const hashBuffer = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(password),
+  );
+  return bytesToHex(new Uint8Array(hashBuffer));
+}
+
+export function isLegacyHash(stored: string): boolean {
+  return /^[0-9a-f]{64}$/.test(stored);
+}
+
+export async function hashPassword(password: string): Promise<string> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const derived = await derivePbkdf2(
+    password,
+    salt,
+    PBKDF2_ITERATIONS,
+  );
+  return `pbkdf2_sha256$${PBKDF2_ITERATIONS}$${bytesToHex(salt)}$${bytesToHex(derived)}`;
+}
+
+export async function verifyPassword(
+  password: string,
+  stored: string,
+): Promise<boolean> {
+  if (isLegacyHash(stored)) {
+    return timingSafeEqualHex(await sha256Hex(password), stored);
+  }
+  const parts = stored.split("$");
+  if (parts.length === 4 && parts[0] === "pbkdf2_sha256") {
+    const iterations = Number.parseInt(parts[1], 10);
+    const salt = hexToBytes(parts[2]);
+    const expected = parts[3];
+    if (!Number.isFinite(iterations) || iterations <= 0) return false;
+    const derived = await derivePbkdf2(password, salt, iterations);
+    return timingSafeEqualHex(bytesToHex(derived), expected);
+  }
+  return false;
+}
+
+// --- Login rate limiting (per-IP, D1-backed) ---
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_LOCKOUT_SECONDS = 15 * 60;
+
+async function ensureLoginThrottleTable(db: D1Database): Promise<void> {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS login_throttle (
+        key TEXT PRIMARY KEY,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        window_start INTEGER NOT NULL,
+        blocked_until INTEGER NOT NULL DEFAULT 0
+      )`,
+    )
+    .run();
+}
+
+export async function isLoginBlocked(db: D1Database, key: string): Promise<boolean> {
+  await ensureLoginThrottleTable(db);
+  const row = (await db
+    .prepare("SELECT * FROM login_throttle WHERE key = ?")
+    .bind(key)
+    .first()) as
+    | { attempts: number; window_start: number; blocked_until: number }
+    | null;
+  if (!row) return false;
+  const now = Math.floor(Date.now() / 1000);
+  if (row.blocked_until > now) return true;
+  if (now - row.window_start > LOGIN_LOCKOUT_SECONDS) return false;
+  return row.attempts >= LOGIN_MAX_ATTEMPTS;
+}
+
+export async function registerLoginFailure(db: D1Database, key: string): Promise<void> {
+  await ensureLoginThrottleTable(db);
+  const now = Math.floor(Date.now() / 1000);
+  const row = (await db
+    .prepare("SELECT * FROM login_throttle WHERE key = ?")
+    .bind(key)
+    .first()) as
+    | { attempts: number; window_start: number; blocked_until: number }
+    | null;
+  if (!row) {
+    await db
+      .prepare(
+        "INSERT INTO login_throttle (key, attempts, window_start, blocked_until) VALUES (?, 1, ?, 0)",
+      )
+      .bind(key, now)
+      .run();
+    return;
+  }
+  const expired = now - row.window_start > LOGIN_LOCKOUT_SECONDS;
+  const attempts = expired || row.attempts === 0 ? 1 : row.attempts + 1;
+  const windowStart = expired || row.attempts === 0 ? now : row.window_start;
+  const blockedUntil =
+    attempts >= LOGIN_MAX_ATTEMPTS ? now + LOGIN_LOCKOUT_SECONDS : 0;
+  await db
+    .prepare(
+      "UPDATE login_throttle SET attempts = ?, window_start = ?, blocked_until = ? WHERE key = ?",
+    )
+    .bind(attempts, windowStart, blockedUntil, key)
+    .run();
+}
+
+export async function clearLoginAttempts(db: D1Database, key: string): Promise<void> {
+  await db.prepare("DELETE FROM login_throttle WHERE key = ?").bind(key).run();
 }
 
 export async function createJWT(payload: Record<string, unknown>, secret: string): Promise<string> {

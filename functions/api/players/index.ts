@@ -8,7 +8,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   
   try {
     const teamId = url.searchParams.get('team_id');
-    const published = url.searchParams.get('published');
     const limit = parseInt(url.searchParams.get('limit') || '100');
     const offset = parseInt(url.searchParams.get('offset') || '0');
 
@@ -19,10 +18,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       query += ' AND current_team_id = ?';
       params.push(teamId);
     }
-    if (published !== null) {
-      query += ' AND published = ?';
-      params.push(published === 'true' ? 1 : 0);
-    }
+    // Public endpoint: drafts are never exposed, regardless of request params.
+    query += ' AND published = 1';
 
     query += ' ORDER BY name LIMIT ? OFFSET ?';
     params.push(limit, offset);
