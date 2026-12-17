@@ -50,7 +50,6 @@ export function generateSessionId(): string {
   return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-const PBKDF2_ALGORITHM = "PBKDF2";
 const PBKDF2_ITERATIONS = 120000;
 
 function hexToBytes(hex: string): Uint8Array {
@@ -80,7 +79,7 @@ async function derivePbkdf2(
   salt: Uint8Array,
   iterations: number,
 ): Promise<Uint8Array> {
-  const baseKey = await crypto.subtle.importKey(
+const baseKey = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
     { name: "PBKDF2" },
@@ -89,12 +88,12 @@ async function derivePbkdf2(
   );
   const key = await crypto.subtle.deriveKey(
     {
-      name: PBKDF2_ALGORITHM,
-      hash: { name: "SHA-256" },
+      name: "PBKDF2",
+      hash: "SHA-256",
       salt,
       iterations,
       length: 256,
-    },
+    } as const,
     baseKey,
     { name: "AES-GCM", length: 256 },
     true,

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -7,7 +7,6 @@ import {
   RefreshCw,
   Plus,
   Trash2,
-  Database,
   GitBranch,
   Users,
   Hash,
@@ -52,7 +51,6 @@ export function AdminSources() {
   const [stages, setStages] = useState<Stage[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
   const [rules, setRules] = useState<ProgressionRule[]>([]);
-  const [teams, setTeams] = useState<{ id: string; name: string }[]>([]);
   const [selectedRuleId, setSelectedRuleId] = useState<string | null>(null);
   const [newSource, setNewSource] = useState<Partial<StageSource>>({ type: "advancement" });
   const [explicitTeamIds, setExplicitTeamIds] = useState<string>("");
@@ -61,25 +59,23 @@ export function AdminSources() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const [stagesRes, groupsRes, rulesRes, teamsRes] = await Promise.all([
+      const [stagesRes, groupsRes, rulesRes] = await Promise.all([
         fetch(`/api/admin/tournaments/${tournamentId}/stages`, { credentials: "include" }),
         fetch(`/api/admin/tournaments/${tournamentId}/groups`, { credentials: "include" }),
         fetch(`/api/admin/tournaments/${tournamentId}/progression`, { credentials: "include" }),
-        fetch(`/api/teams?limit=200`),
       ]);
 
-      if (!stagesRes.ok || !groupsRes.ok || !rulesRes.ok || !teamsRes.ok) {
+      if (!stagesRes.ok || !groupsRes.ok || !rulesRes.ok) {
         throw new Error("Failed to load sources data");
       }
 
       const stagesData = await stagesRes.json();
       const groupsData = await groupsRes.json();
       const rulesData = await rulesRes.json();
-      const teamsData = await teamsRes.json();
 
       setStages((stagesData.stages ?? []).sort((a: Stage, b: Stage) => (a.display_order ?? 0) - (b.display_order ?? 0)));
       setGroups((groupsData.groups ?? []).sort((a: Group, b: Group) => (a.display_order ?? 0) - (b.display_order ?? 0)));
@@ -87,27 +83,20 @@ export function AdminSources() {
         ...r,
         sources: r.sources ? JSON.parse(r.sources) : [],
       })));
-      setTeams((teamsData.teams ?? []).map((t: any) => ({ id: t.id, name: t.name })));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load sources data");
     } finally {
       setLoading(false);
     }
-  };
+  }, [tournamentId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID change
     loadData();
-  }, [tournamentId]);
+  }, [tournamentId, loadData]);
 
   const selectedRule = rules.find(r => r.id === selectedRuleId);
   const sources = selectedRule?.sources ?? [];
-
-  const updateSource = (index: number, field: string, value: any) => {
-    if (!selectedRule) return;
-    const newSources = [...sources];
-    newSources[index] = { ...newSources[index], [field]: value };
-    setRules(prev => prev.map(r => r.id === selectedRuleId ? { ...r, sources: newSources } : r));
-  };
 
   const addSource = () => {
     if (!selectedRule) return;
@@ -231,7 +220,6 @@ export function AdminSources() {
                 <tbody>
                   {rules.map((r) => {
                     const to = stages.find(s => s.id === r.to_stage_id);
-                    const from = stages.find(s => s.id === r.from_stage_id);
                     const group = groups.find(g => g.id === r.group_id);
                     return (
                       <tr key={r.id} style={{ cursor: "pointer" }} onClick={() => setSelectedRuleId(r.id)} className={selectedRuleId === r.id ? "admin-table-row-selected" : ""}>

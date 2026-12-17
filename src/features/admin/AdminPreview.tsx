@@ -194,11 +194,6 @@ export function AdminPreview() {
           <span>{error}</span>
         </div>
       )}
-      {success && (
-        <div className="admin-alert admin-alert-success">
-          <span>{success}</span>
-        </div>
-      )}
 
       <div className="admin-card">
         <div className="admin-card-header">

@@ -14,7 +14,6 @@ import {
 
 interface Team { id: string; name: string; logo_url?: string; accent?: string; seed_number?: number }
 interface Stage { id: string; stage_name: string; display_order?: number }
-interface Group { id: string; group_name: string; stage_id?: string; display_order?: number }
 interface TeamStageStat {
   team_id: string;
   team_name: string;
@@ -40,11 +39,10 @@ export function AdminReseed() {
 
   const [teams, setTeams] = useState<Team[]>([]);
   const [stages, setStages] = useState<Stage[]>([]);
-  const [groups, setGroups] = useState<Group[]>([]);
   const [seeds, setSeeds] = useState<{ team_id: string; stage_id: string | null; group_id: string | null; seed_number: number }[]>([]);
   const [matchResults, setMatchResults] = useState<any[]>([]);
   const [selectedStage, setSelectedStage] = useState<string>("");
-  const [selectedMethod, setSelectedMethod] = useState<RESEED_METHODS[0]["value"]>("by_rank");
+  const [selectedMethod, setSelectedMethod] = useState<"by_rank" | "by_seed" | "randomized" | "keep">("by_rank");
   const [randomSeed, setRandomSeed] = useState("default");
   const [preview, setPreview] = useState<{ assignments: { team_id: string; seed_number: number }[] } | null>(null);
   const [stats, setStats] = useState<TeamStageStat[]>([]);
@@ -53,31 +51,28 @@ export function AdminReseed() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const [teamsRes, stagesRes, groupsRes, seedsRes, resultsRes] = await Promise.all([
+      const [teamsRes, stagesRes, seedsRes, resultsRes] = await Promise.all([
         fetch(`/api/teams?limit=200`),
         fetch(`/api/admin/tournaments/${tournamentId}/stages`, { credentials: "include" }),
-        fetch(`/api/admin/tournaments/${tournamentId}/groups`, { credentials: "include" }),
         fetch(`/api/admin/tournaments/${tournamentId}/seeds`, { credentials: "include" }),
         fetch(`/api/admin/tournaments/${tournamentId}/match-results?status=published`, { credentials: "include" }),
       ]);
 
-      if (!teamsRes.ok || !stagesRes.ok || !groupsRes.ok || !seedsRes.ok) {
+      if (!teamsRes.ok || !stagesRes.ok || !seedsRes.ok) {
         throw new Error("Failed to load reseeding data");
       }
 
       const teamsData = await teamsRes.json();
       const stagesData = await stagesRes.json();
-      const groupsData = await groupsRes.json();
       const seedsData = await seedsRes.json();
       const resultsData = await resultsRes.json().catch(() => ({ results: [] }));
 
       setTeams((teamsData.teams ?? []).map((t: any) => ({ id: t.id, name: t.name, logo_url: t.logo_url, accent: t.accent, seed_number: t.seed_number })));
       setStages((stagesData.stages ?? []).sort((a: Stage, b: Stage) => (a.display_order ?? 0) - (b.display_order ?? 0)));
-      setGroups((groupsData.groups ?? []).sort((a: Group, b: Group) => (a.display_order ?? 0) - (b.display_order ?? 0)));
       setSeeds(seedsData.seeds ? (seedsData.seeds as any[]).map((s: any) => ({
         team_id: s.team_id,
         stage_id: s.stage_id ?? null,
@@ -90,11 +85,12 @@ export function AdminReseed() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tournamentId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID change
     loadData();
-  }, [tournamentId]);
+  }, [tournamentId, loadData]);
 
   const stageSeeds = seeds.filter(s => s.stage_id === selectedStage);
   const stageTeams = teams.filter(t => stageSeeds.some(s => s.team_id === t.id));
@@ -239,7 +235,7 @@ export function AdminReseed() {
             </div>
             <div className="admin-form-group">
               <label className="admin-label">Method *</label>
-              <select className="admin-select" value={selectedMethod} onChange={(e) => { setSelectedMethod(e.target.value as RESEED_METHODS[0]["value"]); setPreview(null); }}>
+              <select className="admin-select" value={selectedMethod} onChange={(e) => { setSelectedMethod(e.target.value as "by_rank" | "by_seed" | "randomized" | "keep"); setPreview(null); }}>
                 {RESEED_METHODS.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
               </select>
             </div>
@@ -328,7 +324,7 @@ export function AdminReseed() {
                   </tr>
                 </thead>
                 <tbody>
-                  {preview.assignments.map((a, index) => {
+                  {preview.assignments.map((a) => {
                     const team = teams.find(t => t.id === a.team_id);
                     const oldSeed = stageSeeds.find(s => s.team_id === a.team_id)?.seed_number;
                     const change = oldSeed ? a.seed_number - oldSeed : 0;
