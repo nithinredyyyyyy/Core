@@ -15,7 +15,7 @@ interface HomePageProps {
 
 function useIntersectionObserver(options = {}) {
   const [isIntersecting, setIsIntersecting] = useState(false);
-  const elementRef = useRef<HTMLElement>(null);
+  const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = elementRef.current;
@@ -35,7 +35,7 @@ function useIntersectionObserver(options = {}) {
   return [elementRef, isIntersecting] as const;
 }
 
-function StatCounter({ value: endValue, suffix = "", duration = 1200, className = "", isVisible = true }) {
+function StatCounter({ value: endValue, suffix = "", duration = 1200, className = "", isVisible = true }: { value: number; suffix?: string; duration?: number; className?: string; isVisible?: boolean }) {
   const [count, setCount] = useState(0);
   const hasAnimated = useRef(false);
 
@@ -184,7 +184,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         </div>
       )}
 
-      <DataNotice className={`fade-in ${heroVisible ? "visible" : ""} fade-in-delay-2`} />
+      <DataNotice />
 
       {/* KPI Stat Ribbon - with horizontal scroll on mobile */}
       <div className="hero-stats-bar" role="region" aria-label="Key metrics" ref={kpiRef}>

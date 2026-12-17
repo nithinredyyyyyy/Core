@@ -89,7 +89,7 @@ const baseKey = await crypto.subtle.importKey(
   const key = await crypto.subtle.deriveKey(
     {
       name: "PBKDF2",
-      hash: "SHA-256",
+      hash: { name: "SHA-256" },
       salt,
       iterations,
       length: 256,

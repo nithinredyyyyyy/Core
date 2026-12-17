@@ -1,12 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
   Loader2,
   Save,
   RefreshCw,
-  Plus,
-  Trash2,
   Star,
   Zap,
 } from "lucide-react";
@@ -37,7 +35,7 @@ export function AdminWildcards() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -66,11 +64,12 @@ export function AdminWildcards() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tournamentId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID change
     loadData();
-  }, [tournamentId]);
+  }, [tournamentId, loadData]);
 
   const updateWildcardCount = (ruleId: string, count: number) => {
     setRules(prev => prev.map(r => r.id === ruleId ? { ...r, wildcard_count: Math.max(0, count) } : r));

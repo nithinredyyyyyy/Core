@@ -13,6 +13,7 @@ import {
   ChevronUp,
   ChevronDown,
   GripVertical,
+  Database,
 } from "lucide-react";
 
 interface Stage { id: string; stage_name: string; display_order?: number }
