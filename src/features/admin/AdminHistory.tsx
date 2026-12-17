@@ -1,15 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
   Loader2,
   RefreshCw,
   History,
-  Clock,
-  User,
-  Trash2,
   Eye,
-  Download,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -46,7 +42,7 @@ export function AdminHistory() {
 
   const ITEMS_PER_PAGE = 25;
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -71,11 +67,12 @@ export function AdminHistory() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tournamentId, page]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID/page change
     loadData();
-  }, [tournamentId, page]);
+  }, [tournamentId, page, loadData]);
 
   const loadRunDetails = async (run: ProgressionRun) => {
     setSelectedRun(run);
@@ -350,8 +347,8 @@ export function AdminHistory() {
                           <th>Points</th>
                         </tr>
                       </thead>
-                      <tbody>
-                        {runDetails.pool.map((p: any, i: number) => (
+                       <tbody>
+                         {runDetails.pool.map((p: any) => (
                           <tr key={p.team_id} style={{ background: p.advanced ? "var(--green-light)" : "" }}>
                             <td>{p.rank}</td>
                             <td>{p.team_name}</td>

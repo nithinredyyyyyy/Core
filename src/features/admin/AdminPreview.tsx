@@ -1,16 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
   Loader2,
   RefreshCw,
   Eye,
-  Zap,
-  GitBranch,
   Star,
-  Database,
-  Hash,
-  Download,
 } from "lucide-react";
 
 interface Stage { id: string; stage_name: string; display_order?: number }
@@ -52,9 +47,8 @@ export function AdminPreview() {
   const [loading, setLoading] = useState(true);
   const [previewing, setPreviewing] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -90,11 +84,12 @@ export function AdminPreview() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tournamentId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID change
     loadData();
-  }, [tournamentId]);
+  }, [tournamentId, loadData]);
 
   const computeStatsForStage = (stageId: string) => {
     const stageResults = matchResults.filter(r => r.stage_id === stageId && r.status === "published");
@@ -289,7 +284,7 @@ export function AdminPreview() {
             <h2 className="admin-card-title">Preview Results</h2>
           </div>
           <div className="admin-card-body">
-            {previewResults.map((result, ruleIndex) => {
+            {previewResults.map((result) => {
               const rule = rules.find(r => r.id === result.rule_id);
               const fromStage = stages.find(s => s.id === result.from_stage);
               const toStage = stages.find(s => s.id === result.to_stage);
@@ -318,8 +313,8 @@ export function AdminPreview() {
                           <th>Points</th>
                         </tr>
                       </thead>
-                      <tbody>
-                        {result.pool.map((p, i) => (
+                       <tbody>
+                         {result.pool.map((p) => (
                           <tr key={p.team_id} style={{ background: p.advanced ? "var(--green-light)" : "" }}>
                             <td>{p.rank}</td>
                             <td>{p.team_name} {p.advanced && <Star size={14} className="admin-text-amber" />}</td>

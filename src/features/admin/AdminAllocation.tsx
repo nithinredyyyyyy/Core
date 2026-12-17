@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -7,7 +7,6 @@ import {
   RefreshCw,
   Shuffle,
   GitBranch,
-  Zap,
 } from "lucide-react";
 
 interface Team { id: string; name: string; logo_url?: string; accent?: string; seed_number?: number }
@@ -39,7 +38,7 @@ export function AdminAllocation() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -73,22 +72,18 @@ export function AdminAllocation() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tournamentId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/ID change
     loadData();
-  }, [tournamentId]);
+  }, [tournamentId, loadData]);
 
   const stageGroups = groups.filter(g => g.stage_id === selectedStage);
   const stageSeeds = seeds.filter(s => s.stage_id === selectedStage);
 
   const generatePreview = async () => {
     if (!selectedStage || stageGroups.length === 0) return;
-    const stageTeams = teams.filter(t => {
-      const teamSeed = stageSeeds.find(s => s.team_id === t.id);
-      return teamSeed != null;
-    });
-    const method = ALLOCATION_METHODS.find(m => m.value === selectedMethod)!;
     try {
       const response = await fetch(`/api/admin/tournaments/${tournamentId}/allocate`, {
         method: "POST",

@@ -30,13 +30,12 @@ declare global {
   interface D1Database {
     prepare(sql: string): D1DatabaseStatement;
   }
-  interface Fetcher {}
-
-  namespace App {
-    interface Locals {
-      user?: AdminUser;
-      session?: SessionData;
-    }
+  interface Fetcher {
+    fetch: (input: RequestInfo, init?: RequestInit) => Promise<Response>;
+  }
+  interface AppLocals {
+    user?: AdminUser;
+    session?: SessionData;
   }
 }
 
@@ -53,7 +52,6 @@ export function generateSessionId(): string {
 
 const PBKDF2_ALGORITHM = "PBKDF2";
 const PBKDF2_ITERATIONS = 120000;
-const PBKDF2_HASH_BYTES = 256;
 
 function hexToBytes(hex: string): Uint8Array {
   const clean = hex.replace(/-/g, "");
@@ -95,10 +93,10 @@ async function derivePbkdf2(
       hash: { name: "SHA-256" },
       salt,
       iterations,
-      length: PBKDF2_HASH_BYTES,
+      length: 256,
     },
     baseKey,
-    { name: "AES-GCM", length: PBKDF2_HASH_BYTES },
+    { name: "AES-GCM", length: 256 },
     true,
     ["encrypt"],
   );
@@ -347,7 +345,8 @@ export async function logAudit(
   request: Request
 ): Promise<void> {
   await db.prepare(`
-    INSERT INTO audit_logs (id, entity_type, entity_id, action, old_values, new_values, user_id, ip_address, user_agent)
+    INSERT INTO audit_logs (id, entity_type, entity_id, action, old_values, new_values, user_id, ip_address, 
+user_agent)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).bind(
     generateId(),
