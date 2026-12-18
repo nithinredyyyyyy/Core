@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CalendarDays, Trophy, ArrowRight, ChevronRight, TrendingUp, Target, Sparkles, Users, Zap, WifiOff, X, RefreshCw } from "lucide-react";
+import { CalendarDays, Trophy, ArrowRight, ChevronRight, TrendingUp, Target, Sparkles, Users, Zap } from "lucide-react";
 import { tournaments, teams, articles, events, rankingUpdatedAt } from "../../data";
 import { kieRankingsSnapshot } from "../../data/rankings";
 import { DataNotice, SectionHeading, TournamentCard, EventList, Standings, TeamLogo, ArticleRow } from "../ui";
@@ -63,35 +63,9 @@ function StatCounter({ value: endValue, suffix = "", duration = 1200, className 
 }
 
 export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
-  const {
-    data: teamList,
-    loading: teamsLoading,
-    error: teamsError,
-    reload: reloadTeams,
-  } = useApiResource(fetchTeams, teams);
-  const {
-    data: tournamentList,
-    loading: tournamentsLoading,
-    error: tournamentsError,
-    reload: reloadTournaments,
-  } = useApiResource(fetchTournaments, tournaments);
-  const {
-    data: articleList,
-    loading: articlesLoading,
-    error: articlesError,
-    reload: reloadArticles,
-  } = useApiResource(fetchArticles, articles);
-
-  const syncing = teamsLoading || tournamentsLoading || articlesLoading;
-  const syncError = teamsError ?? tournamentsError ?? articlesError;
-  const reloadAll = () => {
-    reloadTeams();
-    reloadTournaments();
-    reloadArticles();
-  };
-
-  const [dismissSyncBanner, setDismissSyncBanner] = useState(false);
-  const isLive = tournamentList.some((t) => t.status === "Live now");
+  const { data: teamList } = useApiResource(fetchTeams, teams);
+  const { data: tournamentList } = useApiResource(fetchTournaments, tournaments);
+  const { data: articleList } = useApiResource(fetchArticles, articles);
 
   const [heroVisible, setHeroVisible] = useState(false);
   const [sectionsVisible, setSectionsVisible] = useState(false);
