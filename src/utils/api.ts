@@ -3,6 +3,8 @@ import type { TournamentStatus } from "../data/tournament-types";
 
 type Row = Record<string, unknown>;
 
+const PAGES_API_BASE = "https://ludex-cmn.pages.dev";
+
 export class ApiError extends Error {
   constructor(message: string) {
     super(message);
@@ -10,10 +12,20 @@ export class ApiError extends Error {
   }
 }
 
+function apiUrl(path: string): string {
+  // On Cloudflare Workers preview domains, /api/* is not routed to Pages
+  // Functions, so fall back to the Pages deployment which serves the
+  // Functions bindings (DB, assets, etc.).
+  if (typeof window !== "undefined" && window.location.hostname.endsWith(".workers.dev")) {
+    return `${PAGES_API_BASE}${path}`;
+  }
+  return path;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, {
+    response = await fetch(apiUrl(path), {
       credentials: "include",
       ...init,
       headers: {
