@@ -5855,14 +5855,12 @@ body,
   color: #F59E0B;
 }
 
-/* KPI Scroll Container */
+/* KPI Stat Ribbon */
 .kpi-scroll-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 8px;
-  -webkit-overflow-scrolling: touch;
+  padding: 0;
 }
 
 /* Sticky right rail */
