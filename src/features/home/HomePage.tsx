@@ -89,6 +89,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
   const liveTournament = tournamentList.find((t) => t.status === "Live now")
     || tournamentList.find((t) => t.status === "Upcoming")
     || tournamentList[0];
+  const isLive = tournamentList.some((t) => t.status === "Live now");
   const nextTournament = tournamentList.find((t) => t.status === "Upcoming") || tournamentList[0];
 
   const totalTeams = teamList.length;
