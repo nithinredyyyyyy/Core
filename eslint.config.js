@@ -11,6 +11,7 @@ export default tseslint.config(
       "ios/**",
       "playwright-report/**",
       "test-results/**",
+      ".wrangler/**",
     ],
   },
   js.configs.recommended,

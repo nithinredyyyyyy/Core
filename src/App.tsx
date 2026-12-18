@@ -802,11 +802,9 @@ function DataNotice() {
 function DataSyncNotice({
   loading,
   error,
-  onRetry,
 }: {
   loading: boolean;
   error: string | null;
-  onRetry: () => void;
 }) {
   if (!loading && !error) return null;
   return (
@@ -819,15 +817,7 @@ function DataSyncNotice({
       {loading ? (
         <span>Loading latest data…</span>
       ) : (
-        <>
-          <span>
-            Could not reach live data
-            {error ? ` (${error})` : ""}. Showing saved snapshot.
-          </span>
-          <button type="button" className="text-link" onClick={onRetry}>
-            Retry
-          </button>
-        </>
+        <span>Could not reach live data ({error}).</span>
       )}
     </div>
   );
@@ -1759,7 +1749,7 @@ function TournamentsPage({
   const [filter, setFilter] = useState("All events");
   const [series, setSeries] = useState("All series");
   const [year, setYear] = useState("All years");
-  const { data: tournamentList, loading, error, reload } = useApiResource(
+  const { data: tournamentList, loading, error } = useApiResource(
     fetchTournaments,
     tournaments,
   );
@@ -1822,7 +1812,7 @@ function TournamentsPage({
         }
       />
       <DataNotice />
-      <DataSyncNotice loading={loading} error={error} onRetry={reload} />
+      <DataSyncNotice loading={loading} error={error} />
       <div className="archive-controls">
         <div className="filter-tabs">
           {["All events", "Upcoming", "Live now", "Completed"].map((label) => (
@@ -2884,7 +2874,7 @@ function TournamentDetail({
 
 function TeamsPage() {
   const [search, setSearch] = useState("");
-  const { data: teamList, loading, error, reload } = useApiResource(
+  const { data: teamList, loading, error } = useApiResource(
     fetchTeams,
     teams,
   );
@@ -2901,7 +2891,7 @@ function TeamsPage() {
         description="Explore leading BGMI organizations, current standings and season highlights."
       />
       <DataNotice />
-      <DataSyncNotice loading={loading} error={error} onRetry={reload} />
+      <DataSyncNotice loading={loading} error={error} />
       <div className="toolbar">
         <label className="inline-search">
           <Search size={16} />
@@ -4356,7 +4346,7 @@ function RankingsPage() {
 function NewsPage() {
   const [category, setCategory] = useState("All stories");
   const filters = ["All stories", "BGMI", "Multi-game", "Results"];
-  const { data: articleList, loading, error, reload } = useApiResource(
+  const { data: articleList, loading, error } = useApiResource(
     fetchArticles,
     articles,
   );
@@ -4378,7 +4368,7 @@ function NewsPage() {
         description="Tournament results, industry updates and stories from across esports."
       />
       <DataNotice />
-      <DataSyncNotice loading={loading} error={error} onRetry={reload} />
+      <DataSyncNotice loading={loading} error={error} />
       <div className="filter-tabs news-tabs">
         {filters.map((item) => (
           <button
