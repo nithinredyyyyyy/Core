@@ -145,45 +145,6 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         </div>
       </header>
 
-      {/* Live Sync Banner (conditional) */}
-      {(syncError || syncing) && !dismissSyncBanner && (
-        <div className={`data-notice fade-in ${heroVisible ? "visible" : ""} fade-in-delay-1`} role="status" aria-live="polite">
-          <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "11px", color: "#7b6e52" }}>
-            {syncing ? (
-              <>
-                <RefreshCw size={14} style={{ animation: "spin 1s linear infinite" }} />
-                Loading latest data…
-              </>
-            ) : (
-              <>
-                <WifiOff size={14} />
-                Showing saved snapshot.
-              </>
-            )}
-          </span>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            {syncError && (
-              <button
-                type="button"
-                className="button button-secondary button-sm"
-                onClick={reloadAll}
-              >
-                <RefreshCw size={13} />
-                Retry
-              </button>
-            )}
-            <button
-              type="button"
-              style={{ padding: "4px", color: "#6c6f77", background: "none", border: "none", cursor: "pointer", borderRadius: "4px", display: "flex" }}
-              onClick={() => setDismissSyncBanner(true)}
-              aria-label="Dismiss"
-            >
-              <X size={14} />
-            </button>
-          </div>
-        </div>
-      )}
-
       <DataNotice />
 
       {/* KPI Stat Ribbon - with horizontal scroll on mobile */}
