@@ -1,4 +1,5 @@
 import tournamentUpdateFile from "./data/tournament-updates.json" with { type: "json" };
+import currentKieTeamRankings from "./data/kie-team-rankings.json" with { type: "json" };
 import { aggregateTournamentStandings } from "./data/tournament-statistics.ts";
 import type {
   Tournament,
@@ -20,6 +21,7 @@ import type {
 import {
   currentArticles,
   currentEvents,
+  getTeamCountry,
   currentTeams,
   currentTournaments,
   currentTournamentAwards,
@@ -61,8 +63,10 @@ export type Team = {
   name: string;
   game: string;
   region: string;
+  country?: string;
   points: number;
   rank: number;
+  kieRanked?: boolean;
   trend: string;
   initials: string;
   accent: string;
@@ -77,6 +81,7 @@ export type Article = {
   date: string;
   readTime: string;
   summary: string;
+  content?: string;
   sourceUrl: string;
   sourceLabel: string;
 };
@@ -93,7 +98,7 @@ export type {
   TournamentRoster,
 } from "./data/tournament-types.ts";
 
-export const dataCheckedAt = "Nov 29, 2026";
+export const dataCheckedAt = "Dec 19, 2026";
 export const rankingUpdatedAt = "Oct 18, 2026";
 
 const amaze = "https://esportsamaze.com";
@@ -124,7 +129,7 @@ const zipTournaments: Tournament[] = [
     status: "Completed",
     color: "rose",
     mark: "CEGC",
-    logoUrl: "/assets/tournaments/cegc-2026.webp",
+    logoUrl: "/images/CEGC.png",
     editionLabel: "CEGC 2025",
     archiveSeries: "CEGC",
     archiveYear: "2025",
@@ -188,92 +193,126 @@ const zipTournaments: Tournament[] = [
     name: "Battlin Open Season 1 – Track 1",
     game: "BGMI",
     date: "Nov 15, 2026",
-    location: "Venue pending confirmation",
-    prize: "$5,267",
+    location: "Online, India",
+    prize: "₹5,00,000",
+    teams: 16,
+    stages: 1,
+    matches: 6,
+    winner: "Legions Officials",
+    runnerUp: "Gods Omen",
+    thirdPlace: "Team Elixmos",
+    tier: "C-Tier",
+    eventType: "Online",
     status: "Completed",
     color: "blue",
     mark: "BO",
     logoUrl: "/assets/tournaments/battlin.png",
     organizer: "Battlin",
-    format: "Open tournament track",
+    format: "16-team single-matchday finale",
     formatDetail:
-      "Track 1 of Battlin Open Season 1. Match schedule and qualification format to be announced.",
-    broadcast: "Broadcast details to be announced",
+      "Six-match finale. The champion earned a direct BGIS 2027 qualification slot; the top three and fifth-place team advanced to Track 2. Fourth-place Sky Official was disqualified.",
+    broadcast: "Upthrust Esports live broadcast",
     sourceUrl: charts,
     sourceLabel: "Esports Charts",
     description:
-      "A standalone BGMI competition on the Battlin Open calendar. Venue and participating team details have not yet been announced.",
+      "Legions Officials won the 16-team Track 1 finale with 96 points. Gods Omen finished second on 65 and Team Elixmos third on 63. The event carried a ₹5 lakh prize pool and a direct BGIS 2027 slot for the champion.",
   },
   {
     id: "jioblast-gully-wars",
     name: "JioBLAST Gully Wars",
     game: "BGMI",
     date: "Nov 27–29, 2026",
-    location: "Venue pending confirmation",
-    prize: "$10,386",
+    location: "Online, India",
+    prize: "₹10,00,000",
+    teams: 16,
+    stages: 5,
+    matches: 18,
+    winner: "VSN Esports",
+    runnerUp: "OSH Reborn",
+    thirdPlace: "Rider Provider",
+    tier: "B-Tier",
+    eventType: "Online",
     status: "Completed",
     color: "sand",
     mark: "GW",
     logoUrl: "/assets/tournaments/jio-blast.png",
     organizer: "Jio · BLAST",
-    format: "BGMI tournament",
+    format: "Open qualifiers · 16-team Grand Finals",
     formatDetail:
-      "Competition format, participating teams and match schedule to be announced.",
-    broadcast: "Broadcast details to be announced",
+      "A 1,024-team open competition progressed through five stages. The 16-team Grand Finals played 18 matches across three days.",
+    broadcast: "JioBLAST Hindi YouTube broadcast",
     sourceUrl: charts,
     sourceLabel: "Esports Charts",
     description:
-      "A BGMI competition hosted under JioBLAST Gully Wars. Venue and participating team details have not yet been announced.",
+      "VSN Esports won the JioBLAST Gully Wars Grand Finals with 201 points across 18 matches. OSH Reborn placed second with 179 and Rider Provider third with 149. The event was an online grassroots BGMI competition with a ₹10 lakh prize pool.",
   },
   {
     id: "battlin-open-track-2",
     name: "Battlin Open Season 1 – Track 2",
     game: "BGMI",
     date: "Nov 27–29, 2026",
-    location: "Venue pending confirmation",
-    prize: "$15,800",
+    location: "Online, India",
+    prize: "₹15,00,000",
+    teams: 32,
+    stages: 4,
+    matches: 18,
+    winner: "Team Tamilas",
+    runnerUp: "Myth Official",
+    thirdPlace: "Revenant XSpark",
+    tier: "B-Tier",
+    eventType: "Online",
     status: "Completed",
     color: "lavender",
     mark: "BO",
     logoUrl: "/assets/tournaments/battlin.png",
     organizer: "Battlin",
-    format: "Open tournament track",
+    format: "32-team qualification path · 16-team Grand Finale",
     formatDetail:
-      "Track 2 of Battlin Open Season 1. Match schedule and qualification format to be announced.",
-    broadcast: "Broadcast details to be announced",
+      "The 32-team field progressed through Stage, Play-ins and Last Chance Qualifier into an 18-match Grand Finale. Team Tamilas won by one point over Myth Official.",
+    broadcast: "Battlin YouTube live broadcast",
     sourceUrl: charts,
     sourceLabel: "Esports Charts",
     description:
-      "The second track of Battlin Open Season 1 gives BGMI teams another opportunity to compete. Venue and team details have not yet been announced.",
+      "Team Tamilas won the 16-team Track 2 Grand Finale with 161 points, one ahead of Myth Official. Revenant XSpark finished third with 149. The ₹15 lakh prize pool included ₹4.5 lakh for the champion and a separate MVP award for Detrox.",
   },
   {
     id: "google-play-arena-2026",
     name: "Google Play Arena BGMI",
     game: "BGMI",
-    date: "Dec 14–20, 2026",
-    location: "Hybrid · venue pending confirmation",
+    date: "Dec 15–20, 2026",
+    startDate: "2026-12-15",
+    endDate: "2026-12-20",
+    location: "Online · Mukesh Mills, Colaba, Mumbai (LAN finale)",
     prize: "₹28,00,000",
-    status: "Upcoming",
+    status: "Completed",
+    asOf: "18 of 18 matches complete · Dec 20, 2026",
+    lastVerifiedAt: "2026-12-20T00:00:00Z",
+    dataStatus: "verified",
+    dataNotes:
+      "Grand Finals completed after 18 matches. Orangutan won the title with 172 points.",
+    winner: "Orangutan",
+    runnerUp: "Team SouL",
+    thirdPlace: "Revenant XSpark",
     color: "rose",
     mark: "GPA",
     logoUrl: "/assets/tournaments/google-play-arena.avif",
     organizer: "Google India · NODWIN Gaming",
     format: "16-team Grand Finals",
     formatDetail:
-      "One listed stage. Six of 16 team slots are filled; the remaining slots are pending.",
-    broadcast: "Broadcast details to be announced",
-    sourceUrl: `${amaze}/bgmi/tournaments/google-play-arena-bgmi`,
+      "Sixteen teams play 18 matches across three days: six online matches each on Dec 15 and 16, followed by six LAN matches at Mukesh Mills, Mumbai, on Dec 20.",
+    broadcast: "NODWIN Gaming · YouTube and Facebook",
+    sourceUrl: `${amaze}/bgmi/tournaments/google-play-arena-bgmi/standings`,
     sourceLabel: "eSportsAmaze",
     teams: 16,
-    confirmedTeams: 6,
+    confirmedTeams: 16,
     tier: "B-Tier",
     stages: 1,
-    matches: 0,
+    matches: 18,
     season: "2026",
     competitionMode: "Squads TPP",
     eventType: "Hybrid",
     description:
-      "A BGMI competition within Google Play Arena, organized by Google India and NODWIN Gaming. The hybrid event is scheduled for December, with venue details and remaining team slots pending.",
+      "Google Play Arena’s BGMI Pro Grand Finals feature 16 teams. The Grand Finals concluded after 18 matches on Dec 20, 2026, with Orangutan winning the title with 172 points.",
   },
   {
     id: "bmic-2026",
@@ -456,32 +495,6 @@ const zipTournaments: Tournament[] = [
       "Team SouL won the 2026 series, with Genesis Esports finishing as runner-up across the championship’s 24-team field.",
   },
 ];
-
-const currentTournamentCorrections: Array<
-  Partial<Tournament> & { id: string }
-> = [
-  {
-    id: "pmgc-2026",
-    date: "Nov 26 - Dec 13, 2026",
-    status: "Live now",
-    asOf: "Group Stage begins - Nov 29, 2026",
-    lastVerifiedAt: "2026-11-29T00:00:00.000Z",
-    dataStatus: "partially_verified",
-    dataNotes:
-      "The Gauntlet ran Nov 26-27. The Group Stage is scheduled for Nov 29-30 and Dec 2-3, followed by Last Chance Dec 5-6 and Grand Finals Dec 11-13. Current stage results are not fully represented in this app.",
-    format: "39-team global championship - 4 stages",
-    stages: 4,
-    formatDetail:
-      "The 2026 championship is underway in Istanbul with The Gauntlet, Group Stage, Last Chance and Grand Finals. The Group Stage runs Nov 29-30 and Dec 2-3; the event concludes Dec 13.",
-    description:
-      "The premier global PUBG Mobile championship brings 39 teams together in Istanbul to compete for a $3 million prize pool across the final stages of the 2026 season.",
-  },
-];
-
-for (const correction of currentTournamentCorrections) {
-  const tournament = zipTournaments.find((item) => item.id === correction.id);
-  if (tournament) Object.assign(tournament, correction);
-}
 
 // Historical editions use the supplied local series artwork. Edition-specific results are listed where verified;
 // fields not published here stay clearly marked as unavailable on the detail page.
@@ -2049,10 +2062,6 @@ const tournamentReferenceMap: Record<string, string[]> = {
     `${amaze}/bgmi/tournaments`,
     `${liquipedia}/Battlegrounds_Mobile_India`,
   ],
-  "google-play-arena-2026": [
-    `${amaze}/bgmi/tournaments/google-play-arena-bgmi`,
-    `${liquipedia}/Battlegrounds_Mobile_India`,
-  ],
   "bmic-2026": [
     `${amaze}/bgmi/tournaments/battlegrounds-mobile-india-international-cup-2026`,
     `${liquipedia}/Battlegrounds_Mobile_India_International_Cup/2026`,
@@ -2072,6 +2081,16 @@ const tournamentReferenceMap: Record<string, string[]> = {
   "bgis-2026": [
     `${amaze}/bgmi/tournaments/battlegrounds-mobile-india-series-2026`,
     `${liquipedia}/Battlegrounds_Mobile_India_Series/2026`,
+  ],
+  "google-play-arena-2026": [
+    `${amaze}/bgmi/tournaments/google-play-arena-bgmi`,
+    `${amaze}/bgmi/tournaments/google-play-arena-bgmi/standings`,
+    `${liquipedia}/Battlegrounds_Mobile_India`,
+    "https://www.youtube.com/@NODWINGaming",
+  ],
+  "iesf-wec-2026": [
+    "https://iesf.gg/public/event/284/sub/290?tab=stages",
+    "https://iesf.gg/",
   ],
 };
 tournaments.forEach((tournament) => {
@@ -2203,14 +2222,24 @@ export const tournamentParticipants: Record<string, TournamentParticipant[]> = {
   ),
   "google-play-arena-2026": makeParticipants(
     [
-      "Team SouL",
-      "GodLike Esports",
-      "Team Apex Gaming",
-      "Revenant XSpark",
       "Orangutan",
+      "Team SouL",
+      "Revenant XSpark",
+      "Nebula Esports",
+      "4TR Official",
+      "GodLike Esports",
+      "Genesis Esports",
+      "Thunder Hawks",
+      "Team Outrage",
+      "Vasista Esports",
+      "Epigrotive Gaming",
+      "Team 8BIT",
       "Mahi Clutchers",
+      "Team AX",
+      "Team OK",
+      "Team Apex Gaming",
     ],
-    "Partner clubs · event lineup pending",
+    "Grand Finals",
   ),
   "bmic-2026": makeParticipants(
     [
@@ -4038,10 +4067,50 @@ const normalizeTeamName = (value: string) =>
   value
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "")
-    .replace(/^(team|iqoo|kiwoom)/, "")
-    .replace(/(esports|esport|gaming)$/, "");
+    .replace(/^(?:(?:team|iqoo|kiwoom))+/g, "")
+    .replace(/(?:(?:esports|esport|gaming|official))+$/g, "");
 
-export const teams: Team[] = [
+const kieTeamRankingByName = new Map(
+  (currentKieTeamRankings as {
+    rank: number;
+    name: string;
+    points: number;
+    change: string;
+  }[]).map((ranking) => [normalizeTeamName(ranking.name), ranking]),
+);
+
+export function applyKieTeamRankings(teamList: Team[]): Team[] {
+  const uniqueTeams = new Map<string, Team>();
+  for (const team of teamList) {
+    const key = normalizeTeamName(team.name);
+    const existing = uniqueTeams.get(key);
+    uniqueTeams.set(key, existing ? { ...existing, ...team } : team);
+  }
+
+  return [...uniqueTeams.values()]
+    .map((team) => {
+      const ranking = kieTeamRankingByName.get(normalizeTeamName(team.name));
+      const isIndianTeam = team.country?.trim().toLowerCase() === "india";
+      const kieRanking = isIndianTeam ? ranking : undefined;
+      return {
+        ...team,
+        ...(kieRanking
+          ? {
+              rank: kieRanking.rank,
+              points: kieRanking.points,
+              trend: kieRanking.change,
+            }
+          : {}),
+        kieRanked: Boolean(kieRanking),
+      };
+    })
+    .sort((left, right) => {
+      if (left.kieRanked !== right.kieRanked) return left.kieRanked ? -1 : 1;
+      return left.rank - right.rank;
+    });
+}
+
+export const teams: Team[] = applyKieTeamRankings([
   ...zipTeams,
   ...currentTeams.filter(
     (item) =>
@@ -4051,9 +4120,24 @@ export const teams: Team[] = [
           normalizeTeamName(existing.name) === normalizeTeamName(item.name),
       ),
   ),
-];
+].map((team) => ({
+  ...team,
+  country: getTeamCountry(team.name, team.country) ?? team.country,
+})));
 
 const zipArticles: Article[] = [
+  {
+    id: "google-play-arena-bgmi-lan-final-dec-20-2026",
+    title: "Google Play Arena BGMI Grand Finals Conclude: Orangutan Wins Title",
+    category: "BGMI · FINALS",
+    date: "Dec 20, 2026",
+    readTime: "2 min read",
+    summary:
+      "The Google Play Arena BGMI Pro Grand Finals concluded after 18 matches in Mumbai. Orangutan won the title with 172 points, followed by Team SouL on 144 and Revenant XSpark on 141, with the ₹28 lakh prize decided.",
+    sourceUrl:
+      "https://www.talkesport.com/news/esports/bgmi-google-play-arena-2026-lan-dates-teams-venue-where-to-watch-and-more/",
+    sourceLabel: "TalkEsport",
+  },
   {
     id: "google-play-arena-launch",
     title:
@@ -4134,11 +4218,12 @@ const zipEvents: Event[] = [
   },
   {
     id: "pmgc-2026",
-    day: "23–13",
+    day: "26–13",
     month: "NOV–DEC",
     title: "PUBG Mobile Global Championship",
     meta: "PUBG Mobile · Turkey · $3M",
-    sourceUrl: `${esportStats}/tournaments`,
+    sourceUrl:
+      "https://www.mynewsdesk.com/uk/swipe-right/pressreleases/dplus-kia-become-double-champions-at-the-2026-pubg-mobile-global-championship-grand-finals-3487992",
   },
   {
     id: "jioblast-gully-wars",
@@ -4161,16 +4246,25 @@ const zipEvents: Event[] = [
     day: "9–13",
     month: "DEC",
     title: "CEGC 2026 · Grand Finals",
-    meta: "BGMI · Chennai · ₹80 lakh purse",
-    sourceUrl: charts,
+    meta: "BGMI · online Grand Finals · ₹80 lakh purse",
+    sourceUrl:
+      "https://www.talkesport.com/mobile-gaming/bgmi/cegc-2026-grand-finals-points-table/",
   },
   {
     id: "google-play-arena-2026",
-    day: "14–20",
+    day: "15–20",
     month: "DEC",
     title: "Google Play Arena BGMI",
-    meta: "BGMI · 16 teams · ₹28 lakh purse",
-    sourceUrl: `${amaze}/bgmi/tournaments/google-play-arena-bgmi`,
+    meta: "BGMI · 12/18 matches played · ₹28 lakh purse",
+    sourceUrl: `${amaze}/bgmi/tournaments/google-play-arena-bgmi/standings`,
+  },
+  {
+    id: "iesf-wec-2026",
+    day: "17–19",
+    month: "DEC",
+    title: "IESF World Esports Championship · PUBG MOBILE",
+    meta: "PUBG MOBILE · Banten, Indonesia · $120,000",
+    sourceUrl: "https://iesf.gg/public/event/284/sub/290?tab=stages",
   },
 ];
 
@@ -4288,7 +4382,8 @@ for (const update of tournamentUpdateFile as TournamentUpdate[]) {
   if (update.standings)
     tournamentStandings[update.tournament.id] = update.standings;
   if (update.prizes) tournamentPrizes[update.tournament.id] = update.prizes;
-  if (update.stageStandings) tournamentStageStandings[update.tournament.id] = update.stageStandings;
+  if (update.stageStandings)
+    tournamentStageStandings[update.tournament.id] = update.stageStandings;
   if (update.participants)
     tournamentParticipants[update.tournament.id] = update.participants;
   if (update.rosters)
@@ -4329,4 +4424,176 @@ for (const update of tournamentUpdateFile as TournamentUpdate[]) {
 // Never imply a record is verified solely because it has a source link.
 for (const tournament of tournaments) {
   tournament.dataStatus ??= "pending_verification";
+}
+
+// Completed BGMI events whose structured blocks were missing from the legacy
+// catalogue. Keep unknown scores blank instead of inferring them from rank.
+tournamentSchedules["battlin-open-track-1"] = [
+  { stage: "Track 1 Finale", startDate: "2026-11-15", dateLabel: "Nov 15, 2026 · 6 matches", detail: "Six-match, 16-team final. The top three and fifth-place team advanced to Track 2; the champion earned a BGIS 2027 slot." },
+];
+tournamentSchedules["battlin-open-track-2"] = [
+  { stage: "Track 2", startDate: "2026-11-17", endDate: "2026-11-19", dateLabel: "Nov 17–19, 2026", detail: "32 teams; the top 24 advanced." },
+  { stage: "Play-ins", startDate: "2026-11-20", endDate: "2026-11-23", dateLabel: "Nov 20–23, 2026", detail: "Four matchdays; eight teams qualified directly and 16 moved to the Last Chance stage." },
+  { stage: "Last Chance Qualifier", startDate: "2026-11-24", endDate: "2026-11-25", dateLabel: "Nov 24–25, 2026", detail: "Eight teams qualified for the Grand Finale." },
+  { stage: "Grand Finale", startDate: "2026-11-27", endDate: "2026-11-29", dateLabel: "Nov 27–29, 2026 · 18 matches", detail: "Six matches per day decided the 16-team final standings." },
+];
+tournamentSchedules["jioblast-gully-wars"] = [
+  { stage: "Round 1", startDate: "2026-10-27", endDate: "2026-11-02", dateLabel: "Oct 27–Nov 2, 2026", detail: "1,024 teams entered; 256 advanced." },
+  { stage: "Round 2", startDate: "2026-11-06", endDate: "2026-11-09", dateLabel: "Nov 6–9, 2026", detail: "256 teams competed; 64 advanced." },
+  { stage: "Quarter-finals", startDate: "2026-11-13", endDate: "2026-11-16", dateLabel: "Nov 13–16, 2026", detail: "64 teams competed; 32 advanced." },
+  { stage: "Semi-finals", startDate: "2026-11-20", endDate: "2026-11-23", dateLabel: "Nov 20–23, 2026", detail: "32 teams competed; the top 16 reached the Grand Finals." },
+  { stage: "Grand Finals", startDate: "2026-11-27", endDate: "2026-11-29", dateLabel: "Nov 27–29, 2026 · 18 matches", detail: "Sixteen teams played three matchdays for the title." },
+];
+tournamentSchedules["bmps-2022"] = [
+  { stage: "League Stage", startDate: "2022-05-19", endDate: "2022-06-05", dateLabel: "May 19–Jun 5, 2022", detail: "A 24-team league phase led into the finals." },
+  { stage: "Grand Finals", startDate: "2022-06-09", endDate: "2022-06-12", dateLabel: "Jun 9–12, 2022", detail: "The 16-team finals ran across four days." },
+];
+tournamentSchedules["bgms-s1"] = [
+  { stage: "League Stage", startDate: "2022-06-24", endDate: "2022-07-10", dateLabel: "Jun 24–Jul 10, 2022", detail: "Twenty-four teams played the televised league stage." },
+  { stage: "Grand Finals", startDate: "2022-07-13", endDate: "2022-07-17", dateLabel: "Jul 13–17, 2022 · 20 matches", detail: "Sixteen teams played four matches per day across five days." },
+];
+tournamentSchedules["bgms-s2"] = [
+  { stage: "Launch Week", startDate: "2023-08-04", endDate: "2023-08-06", dateLabel: "Aug 4–6, 2023" },
+  { stage: "League Week 1", startDate: "2023-08-07", endDate: "2023-08-10", dateLabel: "Aug 7–10, 2023" },
+  { stage: "Super Weekend 1", startDate: "2023-08-11", endDate: "2023-08-13", dateLabel: "Aug 11–13, 2023" },
+  { stage: "League Week 2", startDate: "2023-08-14", endDate: "2023-08-17", dateLabel: "Aug 14–17, 2023" },
+  { stage: "Super Weekend 2", startDate: "2023-08-18", endDate: "2023-08-20", dateLabel: "Aug 18–20, 2023" },
+  { stage: "Playoffs", startDate: "2023-08-21", endDate: "2023-08-24", dateLabel: "Aug 21–24, 2023" },
+  { stage: "Grand Finals", startDate: "2023-08-25", endDate: "2023-08-27", dateLabel: "Aug 25–27, 2023 · 12 matches", detail: "Sixteen teams played the three-day final." },
+];
+tournamentSchedules["bgms-s4"] = [
+  { stage: "League Stage", startDate: "2025-08-18", endDate: "2025-09-07", dateLabel: "Aug 18–Sep 7, 2025", detail: "Twenty-four invited teams played 84 matches." },
+  { stage: "Playoffs", startDate: "2025-09-09", dateLabel: "Sep 9, 2025 · 4 matches", detail: "The top eight advanced to Semi-finals." },
+  { stage: "Semi-finals", startDate: "2025-09-10", endDate: "2025-09-11", dateLabel: "Sep 10–11, 2025 · 8 matches", detail: "The top 12 advanced to Grand Finals." },
+  { stage: "Grand Finals", startDate: "2025-09-12", endDate: "2025-09-14", dateLabel: "Sep 12–14, 2025 · 12 matches", detail: "Sixteen teams played four matches per day." },
+];
+
+const teamParticipants = (names: string[]) => names.map((name) => ({ name, region: "India" }));
+tournamentParticipants["battlin-open-track-1"] = teamParticipants([
+  "Legions Officials", "Gods Omen", "Team Elixmos", "Sky Official", "Godsent Assassins", "Team Goku", "DeadlineX Esports", "Ninjas in Pyjamas", "Whizz Esports", "Silver Fangs", "Team Tayzoo", "Prominence Esports", "Redline Esports", "Galaxy Retribution", "Megatron Esports NE", "R4G X MW",
+]);
+tournamentParticipants["battlin-open-track-2"] = teamParticipants([
+  "Team Tamilas", "Myth Official", "Revenant XSpark", "Genesis Esports", "Vasista Esports", "Higgboson Esports", "Unsigned Esports", "GodLike Esports", "Nebula Esports", "Team Outrage", "Team Apex Gaming", "Epigrotive Gaming", "Gladiators Esports", "Rapid Chaos Esports", "Team Aryan", "K9 Esports",
+]);
+tournamentParticipants["jioblast-gully-wars"] = teamParticipants([
+  "VSN Esports", "OSH Reborn", "Rider Provider", "Shadow Garden", "LastHope Esports", "Goat of Goats Esports", "Veltrix FTW", "Godsent Assassins", "Only Reign", "Original Gangstars", "Bodelar", "ASLAAA Esportsss", "Team SMR", "Team Ascend", "Lucifer Esports", "Carpediem",
+]);
+tournamentParticipants["bmps-2022"] = teamParticipants([
+  "Team SouL", "OR Esports", "Enigma Gaming", "Global Esports", "FS Esports", "Nigma Galaxy", "Big Brother Esports", "Team XO", "Team INS", "7Sea Esports", "Hydra Official", "Autobotz Esports", "Hyderabad Hydras", "R Esports", "Team Kinetic", "EsportsWala X WSF",
+]);
+tournamentParticipants["bgms-s1"] = teamParticipants([
+  "Global Esports", "GodLike Esports", "Orangutan", "Team Enigma Forever", "Skylightz Gaming", "Team SouL", "Chemin Esports", "Team Insane Esports", "Enigma Gaming", "Team XO", "OR Esports", "Team 8Bit", "Blind Esports", "Nigma Galaxy", "FS Esports", "Revenant Esports",
+]);
+tournamentParticipants["bgms-s2"] = teamParticipants([
+  "Gladiators Esports", "Orangutan", "Velocity Gaming", "Global Esports", "Team iNSANE", "Medal Esports", "Team XSpark", "Gods Reign", "Blind Esports", "8Bit", "WSB Gaming", "Marcos Gaming", "OR Esports", "Lucknow Giants", "Enigma Gaming", "Team OneBlade",
+]);
+tournamentParticipants["bgms-s4"] = teamParticipants([
+  "K9 Esports", "Sinewy Esports", "Team SouL", "True Rippers", "Revenant XSpark", "Gods Reign", "Orangutan", "Medal Esports", "Nebula Esports", "GodLike Esports", "Genesis Esports", "Los Hermanos", "Team Versatile", "Global Esports", "NoNx Esports", "Phoenix Esports",
+]);
+
+tournamentStandings["battlin-open-track-1"] = [
+  ["Legions Officials", 96], ["Gods Omen", 65], ["Team Elixmos", 63], ["Sky Official", 61], ["Godsent Assassins", 48], ["Team Goku", 44], ["DeadlineX Esports", 39], ["Ninjas in Pyjamas", 38], ["Whizz Esports", 33], ["Silver Fangs", 29], ["Team Tayzoo", 26], ["Prominence Esports", 17], ["Redline Esports", 16], ["Galaxy Retribution", 9], ["Megatron Esports NE", 8], ["R4G X MW", 6],
+].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 6 }));
+tournamentStandings["battlin-open-track-2"] = [
+  ["Team Tamilas", 161], ["Myth Official", 160], ["Revenant XSpark", 149], ["Genesis Esports", 124], ["Vasista Esports", 115], ["Higgboson Esports", 114], ["Unsigned Esports", 112], ["GodLike Esports", 110], ["Nebula Esports", 107], ["Team Outrage", 102], ["Team Apex Gaming", 101], ["Epigrotive Gaming", undefined], ["Gladiators Esports", undefined], ["Rapid Chaos Esports", undefined], ["Team Aryan", undefined], ["K9 Esports", undefined],
+].map(([name, points], i) => ({ rank: i + 1, name: String(name), ...(typeof points === "number" ? { points } : {}), matchesPlayed: 18 }));
+tournamentStandings["jioblast-gully-wars"] = [
+  ["VSN Esports", 201], ["OSH Reborn", 179], ["Rider Provider", 149], ["Shadow Garden", 141], ["LastHope Esports", 139], ["Goat of Goats Esports", 138], ["Veltrix FTW", 120], ["Godsent Assassins", 117], ["Only Reign", 97], ["Original Gangstars", 96], ["Bodelar", 81], ["ASLAAA Esportsss", 80], ["Team SMR", 69], ["Team Ascend", 67], ["Lucifer Esports", 46], ["Carpediem", 42],
+].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 18 }));
+tournamentStandings["bmps-2022"] = [
+  ["Team SouL", 335], ["OR Esports", 250], ["Enigma Gaming", 228], ["Global Esports", 227], ["FS Esports", 223], ["Nigma Galaxy", 205], ["Big Brother Esports", 188], ["Team XO", 188], ["Team INS", 178], ["7Sea Esports", 145], ["Hydra Official", 142], ["Autobotz Esports", 141], ["Hyderabad Hydras", 140], ["R Esports", 119], ["Team Kinetic", 91], ["EsportsWala X WSF", 77],
+].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 24 }));
+tournamentStandings["bgms-s1"] = [
+  ["Global Esports", 201], ["GodLike Esports", 197], ["Orangutan", 192], ["Team Enigma Forever", 191], ["Skylightz Gaming", 169], ["Team SouL", 164], ["Chemin Esports", 161], ["Team Insane Esports", 152], ["Enigma Gaming", 144], ["Team XO", 140], ["OR Esports", 130], ["Team 8Bit", 129], ["Blind Esports", 122], ["Nigma Galaxy", 106], ["FS Esports", 97], ["Revenant Esports", 78],
+].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 20 }));
+tournamentStandings["bgms-s2"] = [
+  ["Gladiators Esports", 150], ["Orangutan", 149], ["Velocity Gaming", 137], ["Global Esports", 128], ["Team iNSANE", 126], ["Medal Esports", 111], ["Team XSpark", 107], ["Gods Reign", 94], ["Blind Esports", 90], ["8Bit", 89], ["WSB Gaming", 78], ["Marcos Gaming", 75], ["OR Esports", 71], ["Lucknow Giants", 68], ["Enigma Gaming", 52], ["OneBlade Esports", 48],
+].map(([name, points], i) => ({ rank: i + 1, name: String(name), ...(typeof points === "number" ? { points } : {}) }));
+tournamentStandings["bgms-s4"] = [
+  ["K9 Esports", 107], ["Sinewy Esports", 96], ["Team SouL", 96], ["True Rippers", 93], ["Revenant XSpark", 89], ["Gods Reign", 80], ["Orangutan", 80], ["Medal Esports", 79], ["Nebula Esports", 73], ["GodLike Esports", 71], ["Genesis Esports", 69], ["Los Hermanos", 66], ["Team Versatile", 65], ["Global Esports", 60], ["NoNx Esports", 49], ["Phoenix Esports", 35],
+].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 12 }));
+
+tournamentPrizes["battlin-open-track-1"] = [
+  ["Legions Officials", "₹1,50,000"], ["Gods Omen", "₹1,00,000"], ["Team Elixmos", "₹60,000"], ["Sky Official", "₹40,000"], ["Godsent Assassins", "₹30,000"], ["Team Goku", "₹20,000"], ["DeadlineX Esports", "₹16,000"], ["Ninjas in Pyjamas", "₹14,000"], ["Whizz Esports", "₹10,000"], ["Silver Fangs", "₹8,000"], ["Team Tayzoo", "₹7,000"], ["Prominence Esports", "₹6,000"], ["Redline Esports", "₹5,000"], ["Galaxy Retribution", "₹4,000"], ["Megatron Esports NE", "₹3,000"], ["R4G X MW", "₹2,000"],
+].map(([name, amount], i) => ({ place: `${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} · ${name}`, amount }));
+tournamentPrizes["battlin-open-track-2"] = [
+  ["Team Tamilas", "₹4,50,000"], ["Myth Official", "₹3,00,000"], ["Revenant XSpark", "₹1,80,000"], ["Genesis Esports", "₹1,20,000"], ["Vasista Esports", "₹90,000"], ["Higgboson Esports", "₹60,000"], ["Unsigned Esports", "₹48,000"], ["GodLike Esports", "₹42,000"], ["Nebula Esports", "₹30,000"], ["Team Outrage", "₹24,000"], ["Team Apex Gaming", "₹21,000"], ["Epigrotive Gaming", "₹18,000"], ["Gladiators Esports", "₹15,000"], ["Rapid Chaos Esports", "₹12,000"], ["Team Aryan", "₹9,000"], ["K9 Esports", "₹6,000"],
+].map(([name, amount], i) => ({ place: `${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} · ${name}`, amount }));
+tournamentPrizes["jioblast-gully-wars"] = [
+  ["VSN Esports", "₹3,00,000"], ["OSH Reborn", "₹1,50,000"], ["Rider Provider", "₹1,25,000"], ["Shadow Garden", "₹75,000"], ["LastHope Esports", "₹50,000"], ["Goat of Goats Esports", "₹50,000"], ["Veltrix FTW", "₹40,000"], ["Godsent Assassins", "₹40,000"], ["Only Reign", "₹20,000"], ["Original Gangstars", "₹20,000"], ["Bodelar", "₹20,000"], ["ASLAAA Esportsss", "₹20,000"], ["Team SMR", "₹10,000"], ["Team Ascend", "₹10,000"], ["Lucifer Esports", "₹10,000"], ["Carpediem", "₹10,000"],
+].map(([name, amount], i) => ({ place: `${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} · ${name}`, amount }));
+tournamentPrizes["bmps-2022"] = [
+  ["Team SouL", "₹75,00,000"], ["OR Esports", "₹35,00,000"], ["Enigma Gaming", "₹20,00,000"], ["Global Esports", "₹10,00,000"], ["FS Esports", "₹9,00,000"], ["Nigma Galaxy", "₹7,50,000"], ["Big Brother Esports", "₹5,00,000"], ["Team XO", "₹4,00,000"], ["Team INS", "₹3,00,000"], ["7Sea Esports", "₹2,50,000"], ["Hydra Official", "₹2,25,000"], ["Autobotz Esports", "₹2,00,000"], ["Hyderabad Hydras", "₹1,75,000"], ["R Esports", "₹1,50,000"], ["Team Kinetic", "₹1,25,000"], ["EsportsWala X WSF", "₹1,00,000"],
+].map(([name, amount], i) => ({ place: `${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} · ${name}`, amount }));
+tournamentPrizes["bgms-s1"] = [
+  ["Global Esports", "₹25,00,000"], ["GodLike Esports", "₹12,00,000"], ["Orangutan", "₹7,00,000"], ["Team Enigma Forever", "₹5,00,000"], ["Skylightz Gaming", "₹4,00,000"], ["Team SouL", "₹3,00,000"], ["Chemin Esports", "₹2,50,000"], ["Team Insane Esports", "₹2,50,000"], ["Enigma Gaming", "₹2,00,000"], ["Team XO", "₹2,00,000"], ["OR Esports", "₹1,75,000"], ["Team 8Bit", "₹1,75,000"], ["Blind Esports", "₹1,50,000"], ["Nigma Galaxy", "₹1,50,000"], ["FS Esports", "₹1,25,000"], ["Revenant Esports", "₹1,25,000"],
+].map(([name, amount], i) => ({ place: `${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} · ${name}`, amount }));
+tournamentPrizes["bgms-s2"] = [
+  ["Gladiators Esports", "₹1,00,00,000"], ["Orangutan", "₹35,00,000"], ["Velocity Gaming", "₹12,50,000"], ["Global Esports", "₹7,50,000"], ["Team iNSANE", "₹4,50,000"], ["Medal Esports", "₹4,50,000"], ["Team XSpark", "₹4,00,000"], ["Gods Reign", "₹4,00,000"], ["Blind Esports", "₹3,50,000"], ["8Bit", "₹3,50,000"], ["WSB Gaming", "₹3,00,000"], ["Marcos Gaming", "₹3,00,000"], ["OR Esports", "₹2,50,000"], ["Lucknow Giants", "₹2,50,000"], ["Enigma Gaming", "₹2,00,000"], ["Team OneBlade", "₹2,00,000"],
+].map(([name, amount], i) => ({ place: `${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} · ${name}`, amount }));
+tournamentPrizes["bgms-s4"] = [
+  ["K9 Esports", "₹60,00,000"], ["Sinewy Esports", "₹20,00,000"], ["Team SouL", "₹12,50,000"], ["True Rippers", "₹7,50,000"], ["Revenant XSpark", "₹5,50,000"], ["Gods Reign", "₹4,50,000"], ["Orangutan", "₹4,00,000"], ["Medal Esports", "₹3,50,000"], ["Nebula Esports", "₹3,00,000"], ["GodLike Esports", "₹2,50,000"], ["Genesis Esports", "₹2,25,000"], ["Los Hermanos", "₹2,00,000"], ["Team Versatile", "₹1,75,000"], ["Global Esports", "₹1,50,000"], ["NoNx Esports", "₹1,25,000"], ["Phoenix Esports", "₹1,00,000"],
+].map(([name, amount], i) => ({ place: `${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} · ${name}`, amount }));
+
+tournamentAwards["battlin-open-track-1"] = [{ award: "Track 1 MVP", player: "IndiaBeast1", team: "Team Elixmos", prize: "₹25,000" }];
+tournamentAwards["battlin-open-track-2"] = [{ award: "Grand Finale MVP", player: "Detrox", team: "Myth Official", prize: "₹75,000" }];
+tournamentAwards["jioblast-gully-wars"] = [{ award: "Grand Finals MVP", player: "OSRBX HARSHU", team: "OSH Reborn", prize: "₹50,000" }];
+tournamentAwards["bmps-2022"] = [
+  { award: "MVP", player: "Goblin", team: "Team SouL", prize: "₹2,50,000" },
+  { award: "Most Finishes", player: "Goblin", team: "Team SouL", prize: "₹1,50,000" },
+  { award: "Lone Survivor", player: "AkshaT", team: "Team SouL", prize: "₹1,00,000" },
+  { award: "Rampage Freak", player: "Goblin", team: "Team SouL", prize: "₹1,00,000" },
+];
+tournamentAwards["bgms-s1"] = [
+  { award: "MVP", player: "Jonathan", team: "GodLike Esports", prize: "₹50,000" },
+  { award: "Eliminator", player: "Goblin", team: "Team SouL", prize: "₹25,000" },
+  { award: "Cruiser", player: "Robinu", prize: "₹25,000" },
+  { award: "Damager", player: "Jonathan", team: "GodLike Esports", prize: "₹25,000" },
+  { award: "Dost Award", player: "Nakul", team: "Global Esports", prize: "₹25,000" },
+  { award: "Saviour", player: "Hector", team: "Team SouL", prize: "₹25,000" },
+  { award: "Survivor", player: "Drigger", prize: "₹25,000" },
+  { award: "TapaTap", player: "Goblin", team: "Team SouL", prize: "₹25,000" },
+  { award: "Motor Head", player: "Ash", team: "Orangutan", prize: "₹25,000" },
+  { award: "Doctor", player: "Destro", team: "Chemin Esports", prize: "₹25,000" },
+];
+tournamentAwards["bgms-s2"] = [{ award: "MVP", player: "Justin", team: "Gladiators Esports" }];
+tournamentAwards["bgms-s4"] = [{ award: "Finals MVP", player: "Hydro", team: "True Rippers" }];
+
+tournamentStandings["google-play-arena-2026"] = [
+  { rank: 1, name: "Orangutan", points: 172, wins: 2, placementPoints: 113, eliminations: 59, matchesPlayed: 18 },
+  { rank: 2, name: "Team SouL", points: 144, wins: 1, placementPoints: 91, eliminations: 53, matchesPlayed: 18 },
+  { rank: 3, name: "Revenant XSpark", points: 141, wins: 4, placementPoints: 84, eliminations: 57, matchesPlayed: 18 },
+  { rank: 4, name: "Nebula Esports", points: 140, wins: 3, placementPoints: 88, eliminations: 52, matchesPlayed: 18 },
+  { rank: 5, name: "4TR Official", points: 121, wins: 1, placementPoints: 87, eliminations: 34, matchesPlayed: 18 },
+  { rank: 6, name: "GodLike Esports", points: 116, wins: 0, placementPoints: 84, eliminations: 32, matchesPlayed: 18 },
+  { rank: 7, name: "Genesis Esports", points: 113, wins: 0, placementPoints: 80, eliminations: 33, matchesPlayed: 18 },
+  { rank: 8, name: "Thunder Hawks", points: 112, wins: 3, placementPoints: 66, eliminations: 46, matchesPlayed: 18 },
+  { rank: 9, name: "Team Outrage", points: 106, wins: 1, placementPoints: 78, eliminations: 28, matchesPlayed: 18 },
+  { rank: 10, name: "Vasista Esports", points: 98, wins: 0, placementPoints: 61, eliminations: 37, matchesPlayed: 18 },
+  { rank: 11, name: "Epigrotive Gaming", points: 94, wins: 0, placementPoints: 70, eliminations: 24, matchesPlayed: 18 },
+  { rank: 12, name: "Team 8BIT", points: 92, wins: 1, placementPoints: 69, eliminations: 23, matchesPlayed: 18 },
+  { rank: 13, name: "Mahi Clutchers", points: 86, wins: 1, placementPoints: 57, eliminations: 29, matchesPlayed: 18 },
+  { rank: 14, name: "Team AX", points: 84, wins: 1, placementPoints: 60, eliminations: 24, matchesPlayed: 18 },
+  { rank: 15, name: "Team OK", points: 84, wins: 0, placementPoints: 58, eliminations: 26, matchesPlayed: 18 },
+  { rank: 16, name: "Team Apex Gaming", points: 65, wins: 0, placementPoints: 46, eliminations: 19, matchesPlayed: 18 },
+];
+
+for (const id of ["battlin-open-track-1", "battlin-open-track-2", "jioblast-gully-wars", "bmps-2022", "bgms-s1", "bgms-s2", "bgms-s4", "google-play-arena-2026"]) {
+  const rows = tournamentStandings[id] ?? [];
+  if (rows.length) {
+    const finale = tournamentSchedules[id]?.at(-1)?.stage ?? "Final standings";
+    tournamentStageStandings[id] = [{ stage: finale, standings: rows }];
+  }
+}
+
+// Corrections to catalogue totals displayed alongside the extracted detail blocks.
+const tournamentFactCorrections: Record<string, Partial<Tournament>> = {
+  "bmps-2022": { prize: "₹2,00,00,000", winner: "Team SouL", runnerUp: "OR Esports", thirdPlace: "Enigma Gaming", teams: 24, matches: 24, formatDetail: "Twenty-four teams competed in three league groups; the top 16 advanced to a 24-match Grand Finals. Team SouL won with 335 points." },
+  "bgms-s1": { prize: "₹1,52,50,000", winner: "Global Esports", runnerUp: "GodLike Esports", thirdPlace: "Orangutan", teams: 24, matches: 20, formatDetail: "Twenty-four teams contested the league stage before a 16-team, 20-match Grand Finals." },
+  "bgms-s2": { prize: "₹2,10,00,000", winner: "Gladiators Esports", runnerUp: "Orangutan", thirdPlace: "Velocity Gaming", teams: 24, matches: 12, formatDetail: "Twenty-four teams played Launch Week, two League Weeks, two Super Weekends and Playoffs before a 16-team Grand Finals." },
+  "bgms-s4": { prize: "₹1,50,00,000", winner: "K9 Esports", runnerUp: "Sinewy Esports", thirdPlace: "Team SouL", teams: 28, matches: 12, formatDetail: "The season progressed through League Stage, Playoffs and Semi-finals to a 16-team, 12-match Grand Finals." },
+};
+for (const tournament of tournaments) {
+  const correction = tournamentFactCorrections[tournament.id];
+  if (correction) Object.assign(tournament, correction);
 }
