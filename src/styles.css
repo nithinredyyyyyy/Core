@@ -646,14 +646,16 @@ button {
   pointer-events: none;
 }
 .game-banner::after {
-  content: "";
+  content: attr(data-watermark);
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 5px;
-  background: currentColor;
-  opacity: 0.9;
+  right: 14px;
+  bottom: -10px;
+  font: 900 44px/0.9 var(--serif);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  user-select: none;
+  text-transform: uppercase;
 }
 .tournament-winner-line {
   color: #111827;

@@ -981,7 +981,14 @@ function TournamentCard({
       : undefined;
   return (
     <Card className="tournament-card">
-      <div className={`game-banner ${item.color} ${getTournamentSeriesTheme(item)}`}>
+      <div
+        className={`game-banner ${item.color} ${getTournamentSeriesTheme(item)}`}
+        data-watermark={
+          item.mark ||
+          item.archiveSeries ||
+          item.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase()
+        }
+      >
         <TournamentLogo item={item} size="normal" />
         <span>{item.game}</span>
         <button
