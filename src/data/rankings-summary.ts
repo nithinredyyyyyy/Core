@@ -1,7 +1,7 @@
-// Small home-screen snapshot metadata; full ranking rows load on the Rankings route.
+// Snapshot metadata for the KIE team board and player rankings.
 export const kieRankingsSnapshot = {
-  teamDate: "Nov 6, 2026",
+  teamDate: "Dec 19, 2026",
   playerDate: "Oct 18, 2026",
-  teamsTotal: 162,
+  teamsTotal: 176,
   playersTotal: 234,
 };

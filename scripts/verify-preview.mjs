@@ -24,7 +24,7 @@ if (!index.includes('id="root"'))
   throw new Error("Preview did not serve the SPA index.");
 if (index.includes("%CANONICAL_BASE_URL%"))
   throw new Error("Canonical base placeholder was not replaced.");
-if (!index.includes("https://ludex-cmn.pages.dev/"))
+if (!index.includes("https://core.nithinsurkanti.workers.dev/"))
   throw new Error("Expected canonical metadata is missing.");
 if (!index.includes('rel="canonical"'))
   throw new Error("Static canonical link is missing from index.html.");
@@ -36,8 +36,8 @@ if (!jsPath || !cssPath)
 for (const [asset, type] of [
   [jsPath, "javascript"],
   [cssPath, "text/css"],
-  ["/favicon.svg", "image/svg+xml"],
-  ["/og-ludex.svg", "image/svg+xml"],
+  ["/favicon.png", "image/png"],
+  ["/og-core-esports.png", "image/png"],
   ["/robots.txt", "text/plain"],
 ]) {
   const { response } = await get(asset);
@@ -56,14 +56,14 @@ if (!sitemap.includes("<urlset") || sitemap.includes('<div id="root"')) {
   throw new Error("/sitemap.xml is not valid sitemap XML.");
 }
 const routes = [
-  ...sitemap.matchAll(/<loc>https:\/\/ludex-cmn\.pages\.dev([^<]+)<\/loc>/g),
+  ...sitemap.matchAll(/<loc>https:\/\/core\.nithinsurkanti\.workers\.dev([^<]+)<\/loc>/g),
 ].map((match) => match[1]);
 if (routes.length !== 112)
   throw new Error(`Sitemap contains ${routes.length} routes; expected 112.`);
 if (new Set(routes).size !== routes.length)
   throw new Error("Sitemap contains duplicate routes.");
 const { body: robots } = await get("/robots.txt");
-if (!robots.includes("https://ludex-cmn.pages.dev/sitemap.xml")) {
+if (!robots.includes("https://core.nithinsurkanti.workers.dev/sitemap.xml")) {
   throw new Error("robots.txt does not reference the production sitemap.");
 }
 for (const route of routes) {

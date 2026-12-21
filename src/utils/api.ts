@@ -1,9 +1,17 @@
-import type { Article, Team, Tournament } from "../data";
+import {
+  applyKieTeamRankings,
+  articles as seedArticles,
+  teams as seedTeams,
+  tournaments as seedTournaments,
+  type Article,
+  type Team,
+  type Tournament,
+  type TournamentStanding,
+} from "../data";
+import { getTeamCountry } from "../data/current.ts";
 import type { TournamentStatus } from "../data/tournament-types";
 
 type Row = Record<string, unknown>;
-
-const PAGES_API_BASE = "https://ludex-cmn.pages.dev";
 
 export class ApiError extends Error {
   constructor(message: string) {
@@ -13,12 +21,8 @@ export class ApiError extends Error {
 }
 
 function apiUrl(path: string): string {
-  // On Cloudflare Workers preview domains, /api/* is not routed to Pages
-  // Functions, so fall back to the Pages deployment which serves the
-  // Functions bindings (DB, assets, etc.).
-  if (typeof window !== "undefined" && window.location.hostname.endsWith(".workers.dev")) {
-    return `${PAGES_API_BASE}${path}`;
-  }
+  // The Workers frontend proxies /api/* to the Pages Functions backend.
+  // Keeping requests same-origin avoids cross-domain cookies and CORS issues.
   return path;
 }
 
@@ -74,10 +78,43 @@ const jsonArray = (value: unknown): unknown[] => {
   return [];
 };
 
+export function mergeCatalog<
+  T extends { id: string; name?: string; title?: string },
+>(seed: T[], live: T[]): T[] {
+  const merged = [...seed];
+  const indexById = new Map(seed.map((item, index) => [item.id, index]));
+  const indexByLabel = new Map<string, number>();
+  const getLabel = (item: T) =>
+    (item.name ?? item.title ?? "").toLowerCase().trim();
+
+  seed.forEach((item, index) => {
+    const label = getLabel(item);
+    if (label && !indexByLabel.has(label)) indexByLabel.set(label, index);
+  });
+
+  for (const item of live) {
+    const label = getLabel(item);
+    const existingIndex =
+      indexById.get(item.id) ?? (label ? indexByLabel.get(label) : undefined);
+    if (existingIndex !== undefined) {
+      const previous = merged[existingIndex];
+      merged[existingIndex] = { ...previous, ...item };
+      indexById.set(item.id, existingIndex);
+      const updatedLabel = getLabel(merged[existingIndex]);
+      if (updatedLabel) indexByLabel.set(updatedLabel, existingIndex);
+      continue;
+    }
+
+    const newIndex = merged.push(item) - 1;
+    indexById.set(item.id, newIndex);
+    if (label) indexByLabel.set(label, newIndex);
+  }
+
+  return merged;
+}
+
 const label = (value: string): string =>
-  value
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+  value.replace(/[-_]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 
 const mark = (name: string): string =>
   name
@@ -115,6 +152,10 @@ export function mapTeamRow(row: Row, index = 0): Team {
     name,
     game: text(row.game, "BGMI"),
     region: text(row.region, "India"),
+    country:
+      getTeamCountry(name, text(row.country) || undefined) ||
+      text(row.country) ||
+      undefined,
     points: number(row.points ?? row.total_points),
     rank: number(row.rank, index + 1),
     trend: text(row.trend, "—"),
@@ -152,17 +193,31 @@ export function mapTournamentRow(row: Row, index = 0): Tournament {
     startDate: startDate || undefined,
     endDate: endDate || undefined,
     location: text(row.location, "India"),
-    prize: text(row.prize_pool ?? row.prize, "TBA"),
+    prize: text(row.prize_pool ?? row.prize, "Not announced"),
     status: toStatus(row.status),
     color: text(row.color, "rose"),
     mark: text(row.mark) || mark(name),
     logoUrl: text(row.logo_url ?? row.logoUrl) || undefined,
     organizer: text(row.organizer, "CORE Esports"),
     format: text(row.format_overview ?? row.format, "Tournament"),
-    formatDetail: text(row.format_overview ?? row.format_detail, text(row.description)),
+    formatDetail: text(
+      row.format_overview ?? row.format_detail,
+      text(row.description),
+    ),
     broadcast: text(row.broadcast, "Details to be announced"),
-    sourceUrl: text(row.source_url, "#"),
+    sourceUrl: text(row.source_url),
     sourceLabel: text(row.source_name, "CORE Esports archive"),
+    lastVerifiedAt: text(row.last_verified_at ?? row.updated_date) || undefined,
+    dataStatus: (() => {
+      const status = text(row.data_status).toLowerCase();
+      return status === "verified" ||
+        status === "partially_verified" ||
+        status === "pending_verification"
+        ? status
+        : undefined;
+    })(),
+    dataNotes: text(row.data_notes ?? row.dataNotes) || undefined,
+    asOf: text(row.as_of ?? row.asOf) || undefined,
     description: text(row.description, name),
     referenceUrls,
     teams: row.max_teams != null ? number(row.max_teams) : undefined,
@@ -177,7 +232,8 @@ export function mapTournamentRow(row: Row, index = 0): Tournament {
     archiveSeries: text(row.archive_series) || undefined,
     editionLabel: text(row.edition_label) || undefined,
     archiveYear: text(row.archive_year) || undefined,
-    isArchiveEdition: row.is_archive_edition === 1 || row.is_archive_edition === true,
+    isArchiveEdition:
+      row.is_archive_edition === 1 || row.is_archive_edition === true,
   };
 }
 
@@ -191,28 +247,58 @@ export function mapArticleRow(row: Row, index = 0): Article {
     date: text(row.date ?? row.created_date).slice(0, 10),
     readTime: text(row.read_time, "3 min read"),
     summary: text(row.summary) || content.slice(0, 180),
-    sourceUrl: text(row.source_url, "#"),
+    content: content || undefined,
+    sourceUrl: text(row.source_url),
     sourceLabel: text(row.source_name, "CORE Esports"),
   };
 }
 
 export async function fetchTeams(): Promise<Team[]> {
   const data = await request<{ teams?: Row[] }>("/api/teams?limit=200");
-  return (data.teams ?? []).map((row, index) => mapTeamRow(row, index));
+  const liveTeams = (data.teams ?? []).map((row, index) =>
+    mapTeamRow(row, index),
+  );
+  return applyKieTeamRankings(mergeCatalog(seedTeams, liveTeams));
 }
 
 export async function fetchTournaments(): Promise<Tournament[]> {
   const data = await request<{ tournaments?: Row[] }>(
     "/api/tournaments?limit=200",
   );
-  return (data.tournaments ?? []).map((row, index) =>
+  const liveTournaments = (data.tournaments ?? []).map((row, index) =>
     mapTournamentRow(row, index),
   );
+  return mergeCatalog(seedTournaments, liveTournaments);
+}
+
+export async function fetchTournamentStandings(
+  tournamentId: string,
+): Promise<TournamentStanding[]> {
+  const data = await request<{ standings?: Row[] }>(
+    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200`,
+  );
+  return (data.standings ?? []).map((row, index) => ({
+    rank: number(row.rank, index + 1),
+    name: text(row.team_name, "Unknown team"),
+    logoUrl: text(row.logo_url) || undefined,
+    points: number(row.total_points),
+    wins: number(row.wwcd_count),
+    placementPoints: number(row.placement_points_total),
+    eliminations: number(row.elimination_points_total),
+    matchesPlayed: number(row.matches_played),
+  }));
 }
 
 export async function fetchArticles(): Promise<Article[]> {
   const data = await request<{ articles?: Row[] }>(
     "/api/news?published=true&limit=100",
   );
-  return (data.articles ?? []).map((row, index) => mapArticleRow(row, index));
+  const liveArticles = (data.articles ?? []).map((row, index) =>
+    mapArticleRow(row, index),
+  );
+  return mergeCatalog(seedArticles, liveArticles).sort((left, right) => {
+    const leftDate = Date.parse(left.date);
+    const rightDate = Date.parse(right.date);
+    return (Number.isFinite(rightDate) ? rightDate : 0) - (Number.isFinite(leftDate) ? leftDate : 0);
+  });
 }

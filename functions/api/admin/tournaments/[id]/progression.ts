@@ -55,7 +55,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(id, tournamentId, from_stage_id, to_stage_id, advance_count, condition_type, group_id || null, wildcard_count || 0, tie_breakers ? JSON.stringify(tie_breakers) : null, now, now, user.id, user.id).run();
 
-    await logAudit(env.DB, 'tournament_progression_rule', id, 'create', null, body, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament_progression_rule', id, 'create', null, body, user.id, request);
     return jsonResponse({ success: true, id });
   } catch (e) {
     console.error('Create progression rule error:', e);

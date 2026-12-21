@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import {
@@ -84,7 +84,7 @@ const initialFormData: TournamentFormData = {
   location: "",
   prize: "",
   status: "Upcoming",
-  color: "#b9404e",
+  color: "#c8102e",
   source_url: "",
   source_label: "",
   last_verified_at: "",
@@ -150,13 +150,14 @@ export function AdminTournamentForm() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [activeTab, setActiveTab] = useState<"basic" | "scoring" | "tabs" | "advanced">("basic");
   const [placementPointsRows, setPlacementPointsRows] = useState<
     { rank: string; points: string }[]
   >([]);
   const [newReferenceUrl, setNewReferenceUrl] = useState("");
   const [tabs, setTabs] = useState<TabFormData[]>([]);
 
-  async function fetchTournament() {
+  const fetchTournament = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/admin/tournaments/${id}`, {
@@ -203,7 +204,7 @@ export function AdminTournamentForm() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [id]);
 
   useEffect(() => {
     if (isEdit) {
@@ -217,7 +218,7 @@ export function AdminTournamentForm() {
       // Initialize default tabs
       setTabs(DEFAULT_TABS);
     }
-  }, [id]);
+  }, [fetchTournament, id, isEdit]);
 
   const handleChange = (field: keyof TournamentFormData, value: any) => {
     setFormData(prev => ({
@@ -384,14 +385,14 @@ export function AdminTournamentForm() {
 
       <form onSubmit={(e) => handleSubmit(e, "draft")} className="admin-form">
         <div className="admin-form-tabs">
-          <button type="button" className="admin-tab active">Basic Info</button>
-          <button type="button" className="admin-tab">Scoring Rules</button>
-          <button type="button" className="admin-tab">Detail Page Tabs</button>
-          <button type="button" className="admin-tab">Advanced</button>
+          <button type="button" className={`admin-tab${activeTab === "basic" ? " active" : ""}`} onClick={() => setActiveTab("basic")}>Basic Info</button>
+          <button type="button" className={`admin-tab${activeTab === "scoring" ? " active" : ""}`} onClick={() => setActiveTab("scoring")}>Scoring Rules</button>
+          <button type="button" className={`admin-tab${activeTab === "tabs" ? " active" : ""}`} onClick={() => setActiveTab("tabs")}>Detail Page Tabs</button>
+          <button type="button" className={`admin-tab${activeTab === "advanced" ? " active" : ""}`} onClick={() => setActiveTab("advanced")}>Advanced</button>
         </div>
 
         {/* Basic Info Tab */}
-        <div className="admin-tab-panel active">
+        <div className={`admin-tab-panel${activeTab === "basic" ? " active" : ""}`}>
           <div className="admin-card">
             <div className="admin-card-header">
               <h2 className="admin-card-title">Tournament Details</h2>
@@ -752,7 +753,7 @@ export function AdminTournamentForm() {
     </div>
 
     {/* Detail Page Tabs Tab */}
-    <div className="admin-tab-panel">
+    <div className={`admin-tab-panel${activeTab === "tabs" ? " active" : ""}`}>
       <div className="admin-card">
         <div className="admin-card-header">
           <h2 className="admin-card-title">Detail Page Tabs Configuration</h2>
@@ -821,7 +822,7 @@ export function AdminTournamentForm() {
     </div>
 
     {/* Scoring Rules Tab */}
-        <div className="admin-tab-panel">
+        <div className={`admin-tab-panel${activeTab === "scoring" ? " active" : ""}`}>
           <div className="admin-card">
             <div className="admin-card-header">
               <h2 className="admin-card-title">Scoring Configuration</h2>
@@ -944,7 +945,7 @@ export function AdminTournamentForm() {
         </div>
 
         {/* Advanced Tab */}
-        <div className="admin-tab-panel">
+        <div className={`admin-tab-panel${activeTab === "advanced" ? " active" : ""}`}>
           <div className="admin-card">
             <div className="admin-card-header">
               <h2 className="admin-card-title">Advanced Settings</h2>

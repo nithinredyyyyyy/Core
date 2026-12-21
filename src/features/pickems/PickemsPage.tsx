@@ -214,6 +214,7 @@ export function PickemsPage() {
                               name={option.name}
                               logoUrl={option.logoUrl ?? matchedTeam?.logoUrl}
                               initials={initials}
+                              country={matchedTeam?.country}
                               size="small"
                               teams={teams}
                             />

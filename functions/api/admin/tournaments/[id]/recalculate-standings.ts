@@ -59,7 +59,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       updated++;
     }
 
-    await logAudit(env.DB, 'overall_standings', tournamentId, 'recalculate', null, { count: updated, force }, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'overall_standings', tournamentId, 'recalculate', null, { count: updated, force }, user.id, request);
     return jsonResponse({ success: true, updated });
   } catch (e) {
     console.error('Recalculate standings error:', e);

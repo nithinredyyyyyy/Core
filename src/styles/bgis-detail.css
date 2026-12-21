@@ -1039,7 +1039,7 @@
 .bgis-data-dropdown > summary:focus-visible,
 .bgis-stage > summary:focus-visible,
 .bgis-result-block > summary:focus-visible {
-  outline: 2px solid #cf4e5b;
+  outline: 2px solid #c8102e;
   outline-offset: 2px;
 }
 @media (max-width: 720px) {

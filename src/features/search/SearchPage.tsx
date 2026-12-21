@@ -1,10 +1,11 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { tournaments, teams, articles } from "../../data";
 import { PageHeader, Card, SectionHeading, TournamentCard, ArticleRow, EmptyPage, PageLoading } from "../ui";
 import { TeamCard } from "../../features/teams";
 import { usePlayerProfiles } from "../../hooks/usePlayerProfiles";
+import { PlayerAvatar } from "../../components/PlayerAvatar";
 
 interface SearchPageProps {
   query: string;
@@ -168,9 +169,7 @@ export function SearchPage({
                     to={`/players/${player.id}`}
                     key={player.id}
                   >
-                    <span className="profile-player-initials">
-                      {player.name.slice(0, 2)}
-                    </span>
+                    <PlayerAvatar name={player.name} size="medium" />
                     <span>
                       <b>{player.name}</b>
                       <small>

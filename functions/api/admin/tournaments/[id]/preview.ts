@@ -39,7 +39,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       VALUES (?, ?, ?, ?, ?, ?, 0, ?)
     `).bind(runId, tournamentId, stage_id, null, now, 0, user.id).run();
 
-    await logAudit(env.DB, 'tournament_progression_preview', runId, 'preview', null, { stage_id }, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament_progression_preview', runId, 'preview', null, { stage_id }, user.id, request);
     return jsonResponse({ success: true, run_id: runId, preview: false });
   } catch (e) {
     console.error('Preview error:', e);

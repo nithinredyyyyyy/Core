@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Calculator, Download, CheckCircle2, CircleHelp } from "lucide-react";
 import { tournaments, tournamentScoringRules } from "../../data";
 import { PageHeader, Card } from "../ui";

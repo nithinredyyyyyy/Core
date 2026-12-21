@@ -44,7 +44,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       VALUES (?, ?, ?, ?, ?, ?, 0, ?)
     `).bind(runId, tournamentId, to_stage_id, null, now, advance_count, user.id).run();
 
-    await logAudit(env.DB, 'tournament_progression', runId, 'advance', null, { from_stage_id, to_stage_id, advance_count, condition_type, group_id }, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament_progression', runId, 'advance', null, { from_stage_id, to_stage_id, advance_count, condition_type, group_id }, user.id, request);
 
     return jsonResponse({ success: true, run_id: runId, advanced_count: advance_count });
   } catch (e) {

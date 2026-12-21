@@ -27,7 +27,7 @@ test("every sitemap route renders without console errors or unintended horizonta
   expect(sitemapResponse.ok()).toBe(true);
   const sitemap = await sitemapResponse.text();
   const routes = [
-    ...sitemap.matchAll(/<loc>https:\/\/ludex-cmn\.pages\.dev([^<]+)<\/loc>/g),
+    ...sitemap.matchAll(/<loc>https:\/\/core\.nithinsurkanti\.workers\.dev([^<]+)<\/loc>/g),
   ].map((match) => match[1]);
   expect(routes.length).toBeGreaterThan(100);
   expect(new Set(routes).size).toBe(routes.length);

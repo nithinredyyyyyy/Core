@@ -7,7 +7,7 @@ test("SEO files are emitted as valid static content with all intended routes", a
   expect(robots.ok()).toBe(true);
   expect(robots.headers()["content-type"]).toContain("text/plain");
   expect(await robots.text()).toContain(
-    "https://ludex-cmn.pages.dev/sitemap.xml",
+    "https://core.nithinsurkanti.workers.dev/sitemap.xml",
   );
 
   const sitemap = await request.get("/sitemap.xml");
@@ -19,7 +19,7 @@ test("SEO files are emitted as valid static content with all intended routes", a
   expect(xml).toContain("<urlset");
   expect(xml).not.toContain('<div id="root"');
   const routes = [
-    ...xml.matchAll(/<loc>https:\/\/ludex-cmn\.pages\.dev([^<]+)<\/loc>/g),
+    ...xml.matchAll(/<loc>https:\/\/core\.nithinsurkanti\.workers\.dev([^<]+)<\/loc>/g),
   ].map((match) => match[1]);
   expect(routes).toHaveLength(112);
   expect(new Set(routes).size).toBe(routes.length);
@@ -72,7 +72,7 @@ test("article metadata includes the canonical and NewsArticle JSON-LD", async ({
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://ludex-cmn.pages.dev/news/google-play-arena-launch",
+    "https://core.nithinsurkanti.workers.dev/news/google-play-arena-launch",
   );
   const jsonLd = await page
     .locator('script[type="application/ld+json"]')

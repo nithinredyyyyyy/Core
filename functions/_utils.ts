@@ -50,7 +50,7 @@ export function generateSessionId(): string {
   return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-const PBKDF2_ITERATIONS = 120000;
+const PBKDF2_ITERATIONS = 100000;
 
 function hexToBytes(hex: string): Uint8Array {
   const clean = hex.replace(/-/g, "");
@@ -79,28 +79,24 @@ async function derivePbkdf2(
   salt: Uint8Array,
   iterations: number,
 ): Promise<Uint8Array> {
-const baseKey = await crypto.subtle.importKey(
+  const baseKey = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
     { name: "PBKDF2" },
     false,
-    ["deriveKey"],
+    ["deriveBits"],
   );
-  const key = await crypto.subtle.deriveKey(
+  const bits = await crypto.subtle.deriveBits(
     {
       name: "PBKDF2",
       hash: { name: "SHA-256" },
       salt,
       iterations,
-      length: 256,
-    } as const,
+    },
     baseKey,
-    { name: "AES-GCM", length: 256 },
-    true,
-    ["encrypt"],
+    256,
   );
-  const raw = await crypto.subtle.exportKey("raw", key);
-  return new Uint8Array(raw);
+  return new Uint8Array(bits);
 }
 
 // Legacy unsalted SHA-256 (previous hashing scheme). Kept only to verify and
@@ -280,15 +276,35 @@ export function getClientIP(request: Request): string {
          'unknown';
 }
 
-export function jsonResponse(data: unknown, status = 200): Response {
+export function jsonResponse(
+  data: unknown,
+  status = 200,
+  headers: HeadersInit = {},
+): Response {
+  const responseHeaders = new Headers(headers);
+  if (!responseHeaders.has("Content-Type")) {
+    responseHeaders.set("Content-Type", "application/json");
+  }
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: responseHeaders,
   });
 }
 
 export function errorResponse(message: string, status = 400): Response {
   return jsonResponse({ error: message }, status);
+}
+
+export function boundedInteger(
+  value: string | null,
+  fallback: number,
+  maximum: number,
+  minimum = 0,
+): number {
+  if (value == null || !/^-?\d+$/.test(value.trim())) return fallback;
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed)) return fallback;
+  return Math.max(minimum, Math.min(maximum, parsed));
 }
 
 export async function requireAuth(request: Request, env: Env): Promise<AdminUser | Response> {

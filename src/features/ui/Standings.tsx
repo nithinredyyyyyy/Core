@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { type Team } from "../../data";
-import { TeamLogo } from "./TeamLogo";
+import { findKnownTeam, TeamLogo, TeamLogoBadge } from "./TeamLogo";
 
 interface StandingsProps {
   rows: Team[];
@@ -32,11 +32,13 @@ export function Standings({ rows }: StandingsProps) {
 interface TournamentStandingsProps {
   rows: {
     name: string;
+    logoUrl?: string;
     placement?: number;
     matches?: number;
     wwcd?: number;
     placementPoints?: number;
     eliminations?: number;
+    bonusPoints?: number;
     points?: number;
   }[];
   matchesPlayed?: number;
@@ -50,7 +52,9 @@ export function TournamentStandings({
 }: TournamentStandingsProps) {
   const detailed = rows.some(
     (row) =>
-      row.placementPoints !== undefined || row.eliminations !== undefined,
+      row.placementPoints !== undefined ||
+      row.eliminations !== undefined ||
+      row.bonusPoints !== undefined,
   );
   return (
     <div
@@ -82,6 +86,9 @@ export function TournamentStandings({
                 <th scope="col" className="standing-elims-col">
                   Elims
                 </th>
+                {rows.some((row) => row.bonusPoints !== undefined) && (
+                  <th scope="col" className="standing-place-col">Bonus</th>
+                )}
               </>
             )}
             <th scope="col" className="standing-points-col">
@@ -101,8 +108,9 @@ export function TournamentStandings({
               <>
                 <TeamLogoBadge
                   name={row.name}
-                  logoUrl={team?.logoUrl}
+                  logoUrl={team?.logoUrl ?? row.logoUrl}
                   initials={initials}
+                  country={team?.country}
                   size="small"
                   teams={teams}
                 />
@@ -131,6 +139,11 @@ export function TournamentStandings({
                     <td className="standing-elims-col">
                       {row.eliminations ?? "—"}
                     </td>
+                    {rows.some((entry) => entry.bonusPoints !== undefined) && (
+                      <td className="standing-place-col">
+                        {row.bonusPoints ?? "—"}
+                      </td>
+                    )}
                   </>
                 )}
                 <td className="standing-points-col">

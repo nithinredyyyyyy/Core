@@ -234,6 +234,7 @@ describe("CORE ESPORTS navigation and workflows", () => {
       expect(
         await screen.findByRole("heading", { name: tournament.name, level: 1 }),
       ).toBeInTheDocument();
+      expect(document.querySelector(".tournament-data-notice")).not.toBeNull();
       unmount();
     }
   }, 180000);
@@ -243,12 +244,12 @@ describe("mock data integrity", () => {
   it("keeps the verified CEGC snapshot timestamp and standings data explicit", () => {
     const cegc = tournaments.find((item) => item.id === "cegc-2026");
     expect(cegc?.asOf).toContain("Dec 13, 2026");
-    expect(cegc?.matches).toBe(164);
-    expect(cegc?.dataNotes).toContain("esportsverse.live");
-    expect(cegc?.dataNotes).toContain("All 6 stages");
-    expect(cegc?.status).toBe("Live now");
+    expect(cegc?.matches).toBe(166);
+    expect(cegc?.dataNotes).toContain("official broadcast results");
+    expect(cegc?.dataNotes).toContain("Bonus points from Grand Finals 1");
+    expect(cegc?.status).toBe("Completed");
     expect(cegc?.tier).toBe("A-Tier");
-    expect(cegc?.stages).toBe(6);
+    expect(cegc?.stages).toBe(7);
   });
 
   it("includes only routes backed by app data in the sitemap input", () => {

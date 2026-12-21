@@ -62,14 +62,57 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       source_url, source_label, image_url, published 
     } = body;
 
-    if (!id || !title || !category || !date || !summary || !source_url || !source_label) {
+    const clean = (value: unknown, limit: number) =>
+      typeof value === "string" ? value.replace(/\0/g, "").trim().slice(0, limit) : "";
+    const articleId = clean(id, 160);
+    const titleText = clean(title, 240);
+    const categoryText = clean(category, 80);
+    const dateText = clean(date, 32);
+    const summaryText = clean(summary, 1200);
+    const reportText = clean(content, 12000);
+    const sourceUrlText = clean(source_url, 2000);
+    const sourceLabelText = clean(source_label, 120);
+    const imageUrlText = clean(image_url, 2000);
+    const shouldPublish = published === true || published === 1;
+
+    if (!articleId || !titleText || !categoryText || !dateText || !summaryText || !sourceUrlText || !sourceLabelText) {
       return errorResponse('Missing required fields', 400);
     }
 
-    const existing = await env.DB.prepare('SELECT * FROM news_articles WHERE id = ?').bind(id).first();
+    let parsedSource: URL;
+    try {
+      parsedSource = new URL(sourceUrlText);
+    } catch {
+      return errorResponse('Source URL must be a valid HTTPS URL', 400);
+    }
+    if (parsedSource.protocol !== 'https:') {
+      return errorResponse('Source URL must use HTTPS', 400);
+    }
+    if (shouldPublish && reportText.length < 300) {
+      return errorResponse('Add a detailed report of at least 300 characters before publishing', 400);
+    }
+    if (shouldPublish && !['admin', 'publisher'].includes(user.role.toLowerCase())) {
+      return errorResponse('Publisher or admin access is required to publish news', 403);
+    }
+    if (!shouldPublish && !['admin', 'publisher', 'editor'].includes(user.role.toLowerCase())) {
+      return errorResponse('Editor access is required to manage news drafts', 403);
+    }
+
+    const existing = await env.DB.prepare('SELECT * FROM news_articles WHERE id = ?').bind(articleId).first();
     const isUpdate = !!existing;
     const now = Math.floor(Date.now() / 1000);
-    const publishedInt = published ? 1 : 0;
+    const publishedInt = shouldPublish ? 1 : 0;
+    const values = [
+      titleText,
+      categoryText,
+      dateText,
+      clean(read_time, 40) || '3 min read',
+      summaryText,
+      reportText,
+      sourceUrlText,
+      sourceLabelText,
+      imageUrlText || null,
+    ];
 
     if (isUpdate) {
       await env.DB.prepare(`
@@ -79,12 +122,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           published = ?, updated_at = ?, updated_by = ?
         WHERE id = ?
       `).bind(
-        title, category, date, read_time, summary,
-        content, source_url, source_label, image_url,
-        publishedInt, now, user.id, id
+        ...values,
+        publishedInt, now, user.id, articleId
       ).run();
 
-      await logAudit(env.DB, 'news', id, 'update', existing, body, user.id, request);
+      const action = publishedInt && Number((existing as { published?: number }).published) !== 1
+        ? 'publish'
+        : 'update';
+      await logAudit(env.DB, 'news', articleId, action, existing, { ...body, content: reportText }, user.id, request);
     } else {
       await env.DB.prepare(`
         INSERT INTO news_articles (
@@ -92,14 +137,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           source_url, source_label, image_url, published, created_at, updated_at, created_by, updated_by
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).bind(
-        id, title, category, date, read_time, summary, content,
-        source_url, source_label, image_url, publishedInt, now, now, user.id, user.id
+        articleId, ...values, publishedInt, now, now, user.id, user.id
       ).run();
 
-      await logAudit(env.DB, 'news', id, 'create', null, body, user.id, request);
+      await logAudit(env.DB, 'news', articleId, publishedInt ? 'publish' : 'create', null, { ...body, content: reportText }, user.id, request);
     }
 
-    return jsonResponse({ success: true, id });
+    return jsonResponse({ success: true, id: articleId, published: Boolean(publishedInt) });
   } catch (e) {
     console.error('Save news error:', e);
     return errorResponse('Failed to save news', 500);
@@ -116,6 +160,9 @@ export const onRequestDelete: PagesFunction<Env> = async (context) => {
   }
 
   const user = authResult;
+  if (user.role.toLowerCase() !== 'admin') {
+    return errorResponse('Admin access is required to delete news', 403);
+  }
 
   try {
     const existing = await env.DB.prepare('SELECT * FROM news_articles WHERE id = ?').bind(articleId).first();

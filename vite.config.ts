@@ -4,6 +4,10 @@ import { buildSitemapXml } from "./src/sitemap.ts";
 import { canonicalBaseUrl } from "./src/seo-config.ts";
 import type { Plugin } from "vite";
 
+// Release-tag bundle paths so browsers cannot reuse a cached SPA fallback page
+// from an earlier Workers deployment for a previously missing hashed asset.
+const releaseTag = Date.now().toString(36);
+
 const sitemapPlugin: Plugin = {
   name: "generate-sitemap-from-app-data",
   configureServer(server) {
@@ -43,6 +47,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        entryFileNames: `assets/[name]-[hash]-${releaseTag}.js`,
+        chunkFileNames: `assets/[name]-[hash]-${releaseTag}.js`,
+        assetFileNames: `assets/[name]-[hash]-${releaseTag}[extname]`,
         manualChunks(id) {
           if (id.includes("src/data/current.ts")) {
             return "tournament-seed";

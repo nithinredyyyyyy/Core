@@ -1,0 +1,6 @@
+PUBG MOBILE esports player and team assets
+
+Source: https://esports.pubgmobile.com/#/player
+Retrieved: 2026-12-18
+
+Player portraits and team logos in this directory are sourced from the official PUBG MOBILE Esports player directory. All rights remain with their respective rights holders, including KRAFTON, PUBG MOBILE, the players, and teams. These files are included as player/team identifiers in the CORE Esports application. This notice does not grant a separate license.

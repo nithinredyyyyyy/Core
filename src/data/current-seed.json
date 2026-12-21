@@ -32,7 +32,8 @@
       "country": "India",
       "event_type": "LAN",
       "matches": null,
-      "teams": "[\"IQOO SOUL\",\"GENESIS ESPORTS\",\"IQOO ORANGUTAN\",\"VICTOREUS SUMUS\",\"GODLIKE ESPORTS\",\"K9 ESPORTS\",\"IQOO REVENANT XSPARK\",\"WYLD FANGS\",\"VASISTA ESPORTS\",\"NEBULA ESPORTS\",\"LEARN FROM PAST\",\"META NINZA\",\"MYTH OFFICIAL\",\"IQOO RECKONING ESPORTS\",\"IQOO TEAM TAMILAS\",\"WELT ESPORTS\"]"
+      "teams": "[\"IQOO SOUL\",\"GENESIS ESPORTS\",\"IQOO ORANGUTAN\",\"VICTOREUS SUMUS\",\"GODLIKE ESPORTS\",\"K9 ESPORTS\",\"IQOO REVENANT XSPARK\",\"WYLD FANGS\",\"VASISTA ESPORTS\",\"NEBULA ESPORTS\",\"LEARN FROM PAST\",\"META NINZA\",\"MYTH OFFICIAL\",\"IQOO RECKONING ESPORTS\",\"IQOO TEAM TAMILAS\",\"WELT ESPORTS\"]",
+      "logo_url": "/assets/tournaments/bgis-2026.png"
     },
     {
       "id": "4e951ac1-a8ef-4396-86aa-ad0ec03d4f81",
@@ -322,7 +323,8 @@
       "source_url": "https://esportsamaze.com/bgmi/tournaments/bgmi-pro-series-2026",
       "source_name": "eSportsAmaze",
       "location": "NODWIN Gaming Arena, Delhi",
-      "format": "Squads TPP · Grand Finals"
+      "format": "Squads TPP · Grand Finals",
+      "logo_url": "/assets/tournaments/bmps-2026.avif"
     },
     {
       "id": "933853d1-d07a-4919-91a1-9a70f0c8ec84",
@@ -348,7 +350,8 @@
       "rankings": "[{\"title\":\"Grand Finals Elimination Rankings\",\"entries\":[{\"placement\":1,\"player\":\"ReijiOcO\",\"team\":\"REJECT\",\"country\":\"\",\"finishes\":33,\"damage\":7182,\"kd\":1.83,\"assists\":13,\"headshots\":6,\"maxRange\":339},{\"placement\":2,\"player\":\"Qzz\",\"team\":\"Tianba\",\"country\":\"\",\"finishes\":32,\"damage\":6930,\"kd\":1.78,\"assists\":18,\"headshots\":3,\"maxRange\":272},{\"placement\":3,\"player\":\"MAFIOSO\",\"team\":\"Alpha7 Esports\",\"country\":\"\",\"finishes\":28,\"damage\":6235,\"kd\":1.56,\"assists\":16,\"headshots\":10,\"maxRange\":380},{\"placement\":4,\"player\":\"REVO77K\",\"team\":\"Alpha7 Esports\",\"country\":\"\",\"finishes\":27,\"damage\":6036,\"kd\":1.5,\"assists\":13,\"headshots\":3,\"maxRange\":229},{\"placement\":5,\"player\":\"MYTHIC\",\"team\":\"Team Liquid\",\"country\":\"\",\"finishes\":26,\"damage\":4792,\"kd\":1.44,\"assists\":10,\"headshots\":8,\"maxRange\":217},{\"placement\":6,\"player\":\"Long\",\"team\":\"Tianba\",\"country\":\"\",\"finishes\":25,\"damage\":5299,\"kd\":1.39,\"assists\":20,\"headshots\":1,\"maxRange\":322},{\"placement\":7,\"player\":\"DOK\",\"team\":\"4Merical Vibes\",\"country\":\"\",\"finishes\":24,\"damage\":6820,\"kd\":1.33,\"assists\":11,\"headshots\":6,\"maxRange\":362},{\"placement\":8,\"player\":\"Miseryy\",\"team\":\"Talon Esports\",\"country\":\"\",\"finishes\":24,\"damage\":4454,\"kd\":1.33,\"assists\":7,\"headshots\":4,\"maxRange\":327},{\"placement\":9,\"player\":\"Cyxae\",\"team\":\"DRX\",\"country\":\"\",\"finishes\":23,\"damage\":5849,\"kd\":1.28,\"assists\":9,\"headshots\":5,\"maxRange\":315},{\"placement\":10,\"player\":\"YummyMEI\",\"team\":\"BOOM Esports\",\"country\":\"\",\"finishes\":23,\"damage\":5599,\"kd\":1.28,\"assists\":17,\"headshots\":9,\"maxRange\":340},{\"placement\":11,\"player\":\"FROZENNX\",\"team\":\"IW NRX\",\"country\":\"\",\"finishes\":23,\"damage\":5379,\"kd\":1.28,\"assists\":9,\"headshots\":1,\"maxRange\":282},{\"placement\":12,\"player\":\"TonyK\",\"team\":\"Vampire Esports\",\"country\":\"\",\"finishes\":23,\"damage\":5122,\"kd\":1.28,\"assists\":10,\"headshots\":4,\"maxRange\":190},{\"placement\":13,\"player\":\"Lyu\",\"team\":\"Tianba\",\"country\":\"\",\"finishes\":20,\"damage\":4566,\"kd\":1.11,\"assists\":16,\"headshots\":5,\"maxRange\":388},{\"placement\":14,\"player\":\"Yoruu\",\"team\":\"Talon Esports\",\"country\":\"\",\"finishes\":20,\"damage\":4096,\"kd\":1.11,\"assists\":8,\"headshots\":5,\"maxRange\":285},{\"placement\":15,\"player\":\"GGbond\",\"team\":\"Tianba\",\"country\":\"\",\"finishes\":20,\"damage\":3989,\"kd\":1.11,\"assists\":19,\"headshots\":5,\"maxRange\":241},{\"placement\":16,\"player\":\"Reizyyy\",\"team\":\"BOOM Esports\",\"country\":\"\",\"finishes\":20,\"damage\":3779,\"kd\":1.11,\"assists\":7,\"headshots\":4,\"maxRange\":244},{\"placement\":17,\"player\":\"SaRa\",\"team\":\"REJECT\",\"country\":\"\",\"finishes\":20,\"damage\":3585,\"kd\":1.11,\"assists\":10,\"headshots\":3,\"maxRange\":358},{\"placement\":18,\"player\":\"Flowerh\",\"team\":\"Tong Jia Bao Esports\",\"country\":\"\",\"finishes\":19,\"damage\":5483,\"kd\":1.06,\"assists\":8,\"headshots\":4,\"maxRange\":179},{\"placement\":19,\"player\":\"Zyol\",\"team\":\"Al Ula x IHC\",\"country\":\"\",\"finishes\":19,\"damage\":4565,\"kd\":1.06,\"assists\":9,\"headshots\":3,\"maxRange\":386},{\"placement\":20,\"player\":\"ShaDows\",\"team\":\"D'Xavier\",\"country\":\"\",\"finishes\":19,\"damage\":3535,\"kd\":1.06,\"assists\":7,\"headshots\":3,\"maxRange\":292},{\"placement\":21,\"player\":\"Lamborghini\",\"team\":\"D'Xavier\",\"country\":\"\",\"finishes\":18,\"damage\":5383,\"kd\":1,\"assists\":11,\"headshots\":4,\"maxRange\":380},{\"placement\":22,\"player\":\"Devine\",\"team\":\"REJECT\",\"country\":\"\",\"finishes\":18,\"damage\":4639,\"kd\":1,\"assists\":17,\"headshots\":5,\"maxRange\":355},{\"placement\":23,\"player\":\"Guizao\",\"team\":\"Twisted Minds\",\"country\":\"\",\"finishes\":18,\"damage\":3717,\"kd\":1,\"assists\":11,\"headshots\":1,\"maxRange\":365},{\"placement\":24,\"player\":\"Qx\",\"team\":\"DRX\",\"country\":\"\",\"finishes\":17,\"damage\":4714,\"kd\":0.94,\"assists\":13,\"headshots\":8,\"maxRange\":320},{\"placement\":25,\"player\":\"Godless\",\"team\":\"Al Ula x IHC\",\"country\":\"\",\"finishes\":16,\"damage\":5319,\"kd\":0.89,\"assists\":8,\"headshots\":1,\"maxRange\":321},{\"placement\":26,\"player\":\"ALHAJE\",\"team\":\"POWR eSports\",\"country\":\"\",\"finishes\":16,\"damage\":5167,\"kd\":0.89,\"assists\":9,\"headshots\":2,\"maxRange\":196},{\"placement\":27,\"player\":\"KLuq\",\"team\":\"Yoodo Alliance\",\"country\":\"\",\"finishes\":16,\"damage\":5159,\"kd\":0.89,\"assists\":5,\"headshots\":4,\"maxRange\":352},{\"placement\":28,\"player\":\"KEIN\",\"team\":\"IW NRX\",\"country\":\"\",\"finishes\":16,\"damage\":4524,\"kd\":0.89,\"assists\":10,\"headshots\":4,\"maxRange\":244},{\"placement\":29,\"player\":\"ParaJin\",\"team\":\"D'Xavier\",\"country\":\"\",\"finishes\":16,\"damage\":3896,\"kd\":0.89,\"assists\":7,\"headshots\":6,\"maxRange\":335},{\"placement\":30,\"player\":\"FHIDAN\",\"team\":\"POWR eSports\",\"country\":\"\",\"finishes\":16,\"damage\":3342,\"kd\":0.89,\"assists\":5,\"headshots\":1,\"maxRange\":274},{\"placement\":31,\"player\":\"Obscure\",\"team\":\"Twisted Minds\",\"country\":\"\",\"finishes\":16,\"damage\":3307,\"kd\":0.89,\"assists\":5,\"headshots\":3,\"maxRange\":388},{\"placement\":32,\"player\":\"ZWOLF\",\"team\":\"IW NRX\",\"country\":\"\",\"finishes\":15,\"damage\":4454,\"kd\":0.83,\"assists\":12,\"headshots\":4,\"maxRange\":383},{\"placement\":33,\"player\":\"Schwepds39\",\"team\":\"Vampire Esports\",\"country\":\"\",\"finishes\":15,\"damage\":4020,\"kd\":0.83,\"assists\":10,\"headshots\":2,\"maxRange\":288},{\"placement\":34,\"player\":\"LeonDZ\",\"team\":\"Yoodo Alliance\",\"country\":\"\",\"finishes\":15,\"damage\":3743,\"kd\":0.83,\"assists\":10,\"headshots\":4,\"maxRange\":260},{\"placement\":35,\"player\":\"CH1EFF\",\"team\":\"Team Liquid\",\"country\":\"\",\"finishes\":15,\"damage\":3548,\"kd\":0.83,\"assists\":13,\"headshots\":4,\"maxRange\":132},{\"placement\":36,\"player\":\"AYALAu\",\"team\":\"Team Liquid\",\"country\":\"\",\"finishes\":15,\"damage\":3427,\"kd\":0.83,\"assists\":11,\"headshots\":6,\"maxRange\":265},{\"placement\":37,\"player\":\"REFUS\",\"team\":\"4Merical Vibes\",\"country\":\"\",\"finishes\":15,\"damage\":3096,\"kd\":0.94,\"assists\":9,\"headshots\":4,\"maxRange\":420},{\"placement\":38,\"player\":\"Ponbit56\",\"team\":\"BOOM Esports\",\"country\":\"\",\"finishes\":15,\"damage\":3016,\"kd\":0.83,\"assists\":5,\"headshots\":5,\"maxRange\":354},{\"placement\":39,\"player\":\"AXEL\",\"team\":\"Talon Esports\",\"country\":\"\",\"finishes\":15,\"damage\":2653,\"kd\":0.83,\"assists\":10,\"headshots\":3,\"maxRange\":244},{\"placement\":40,\"player\":\"Ratoboy777\",\"team\":\"Twisted Minds\",\"country\":\"\",\"finishes\":14,\"damage\":4442,\"kd\":0.78,\"assists\":14,\"headshots\":1,\"maxRange\":346},{\"placement\":41,\"player\":\"APEX\",\"team\":\"4Merical Vibes\",\"country\":\"\",\"finishes\":14,\"damage\":3371,\"kd\":0.78,\"assists\":14,\"headshots\":1,\"maxRange\":91},{\"placement\":42,\"player\":\"MAGRELIN\",\"team\":\"Alpha7 Esports\",\"country\":\"\",\"finishes\":14,\"damage\":2954,\"kd\":0.78,\"assists\":11,\"headshots\":2,\"maxRange\":219},{\"placement\":43,\"player\":\"Loongz\",\"team\":\"Tong Jia Bao Esports\",\"country\":\"\",\"finishes\":13,\"damage\":4205,\"kd\":0.72,\"assists\":12,\"headshots\":3,\"maxRange\":352},{\"placement\":44,\"player\":\"CARRILHO\",\"team\":\"Alpha7 Esports\",\"country\":\"\",\"finishes\":13,\"damage\":4107,\"kd\":0.72,\"assists\":14,\"headshots\":1,\"maxRange\":226},{\"placement\":45,\"player\":\"Duelo\",\"team\":\"REJECT\",\"country\":\"\",\"finishes\":13,\"damage\":3966,\"kd\":0.72,\"assists\":18,\"headshots\":3,\"maxRange\":351},{\"placement\":46,\"player\":\"Jimmy99\",\"team\":\"Yoodo Alliance\",\"country\":\"\",\"finishes\":13,\"damage\":3486,\"kd\":0.72,\"assists\":7,\"headshots\":5,\"maxRange\":313},{\"placement\":47,\"player\":\"Linixx\",\"team\":\"Talon Esports\",\"country\":\"\",\"finishes\":12,\"damage\":3397,\"kd\":0.75,\"assists\":6,\"headshots\":3,\"maxRange\":272},{\"placement\":48,\"player\":\"Higorzd\",\"team\":\"Twisted Minds\",\"country\":\"\",\"finishes\":12,\"damage\":3071,\"kd\":0.67,\"assists\":8,\"headshots\":3,\"maxRange\":88},{\"placement\":49,\"player\":\"FrenTzy\",\"team\":\"BOOM Esports\",\"country\":\"\",\"finishes\":12,\"damage\":2838,\"kd\":0.67,\"assists\":9,\"headshots\":0,\"maxRange\":197},{\"placement\":50,\"player\":\"SOEZ\",\"team\":\"DRX\",\"country\":\"\",\"finishes\":12,\"damage\":2808,\"kd\":0.67,\"assists\":9,\"headshots\":2,\"maxRange\":167},{\"placement\":51,\"player\":\"SWAIN\",\"team\":\"IW NRX\",\"country\":\"\",\"finishes\":11,\"damage\":4307,\"kd\":0.61,\"assists\":12,\"headshots\":4,\"maxRange\":261},{\"placement\":52,\"player\":\"DEMO\",\"team\":\"Al Ula x IHC\",\"country\":\"\",\"finishes\":11,\"damage\":3448,\"kd\":0.61,\"assists\":9,\"headshots\":3,\"maxRange\":327},{\"placement\":53,\"player\":\"HYUNBIN\",\"team\":\"DRX\",\"country\":\"\",\"finishes\":11,\"damage\":3442,\"kd\":0.61,\"assists\":8,\"headshots\":2,\"maxRange\":171},{\"placement\":54,\"player\":\"Onlys\",\"team\":\"Tong Jia Bao Esports\",\"country\":\"\",\"finishes\":11,\"damage\":3136,\"kd\":0.61,\"assists\":5,\"headshots\":1,\"maxRange\":396},{\"placement\":55,\"player\":\"Stoned66\",\"team\":\"Vampire Esports\",\"country\":\"\",\"finishes\":11,\"damage\":2632,\"kd\":0.61,\"assists\":9,\"headshots\":2,\"maxRange\":172},{\"placement\":56,\"player\":\"Gk1st\",\"team\":\"Tong Jia Bao Esports\",\"country\":\"\",\"finishes\":10,\"damage\":3327,\"kd\":0.56,\"assists\":9,\"headshots\":2,\"maxRange\":195},{\"placement\":57,\"player\":\"BARON\",\"team\":\"4Merical Vibes\",\"country\":\"\",\"finishes\":10,\"damage\":3265,\"kd\":0.56,\"assists\":11,\"headshots\":2,\"maxRange\":154},{\"placement\":58,\"player\":\"Noozy639\",\"team\":\"Vampire Esports\",\"country\":\"\",\"finishes\":10,\"damage\":2768,\"kd\":0.56,\"assists\":6,\"headshots\":4,\"maxRange\":118},{\"placement\":59,\"player\":\"CARDOZIN\",\"team\":\"Team Liquid\",\"country\":\"\",\"finishes\":10,\"damage\":2093,\"kd\":0.56,\"assists\":7,\"headshots\":1,\"maxRange\":192},{\"placement\":60,\"player\":\"KANTE\",\"team\":\"POWR eSports\",\"country\":\"\",\"finishes\":9,\"damage\":1654,\"kd\":0.5,\"assists\":5,\"headshots\":2,\"maxRange\":302},{\"placement\":61,\"player\":\"ROGUE\",\"team\":\"Al Ula x IHC\",\"country\":\"\",\"finishes\":7,\"damage\":1660,\"kd\":1.17,\"assists\":3,\"headshots\":1,\"maxRange\":166},{\"placement\":62,\"player\":\"EASY\",\"team\":\"POWR eSports\",\"country\":\"\",\"finishes\":6,\"damage\":2344,\"kd\":0.33,\"assists\":6,\"headshots\":1,\"maxRange\":267},{\"placement\":63,\"player\":\"NadeTii\",\"team\":\"D'Xavier\",\"country\":\"\",\"finishes\":6,\"damage\":1718,\"kd\":0.33,\"assists\":2,\"headshots\":0,\"maxRange\":357},{\"placement\":64,\"player\":\"Oliyo\",\"team\":\"Yoodo Alliance\",\"country\":\"\",\"finishes\":5,\"damage\":2538,\"kd\":0.31,\"assists\":9,\"headshots\":1,\"maxRange\":281},{\"placement\":65,\"player\":\"ALEX\",\"team\":\"Al Ula x IHC\",\"country\":\"\",\"finishes\":5,\"damage\":1968,\"kd\":0.42,\"assists\":3,\"headshots\":0,\"maxRange\":99},{\"placement\":66,\"player\":\"Redface\",\"team\":\"Talon Esports\",\"country\":\"\",\"finishes\":2,\"damage\":440,\"kd\":1,\"assists\":1,\"headshots\":1,\"maxRange\":100},{\"placement\":67,\"player\":\"Flax\",\"team\":\"Yoodo Alliance\",\"country\":\"\",\"finishes\":1,\"damage\":342,\"kd\":0.5,\"assists\":0,\"headshots\":0,\"maxRange\":5},{\"placement\":68,\"player\":\"AERO\",\"team\":\"4Merical Vibes\",\"country\":\"\",\"finishes\":0,\"damage\":308,\"kd\":0,\"assists\":1,\"headshots\":0,\"maxRange\":0}]},{\"title\":\"Dream Squad\",\"entries\":[{\"placement\":1,\"player\":\"Reiji\",\"team\":\"REJECT\",\"country\":\"Japan\"},{\"placement\":2,\"player\":\"Qzz\",\"team\":\"Tianba\",\"country\":\"China\"},{\"placement\":3,\"player\":\"Mafioso\",\"team\":\"Alpha7 Esports\",\"country\":\"Brazil\"},{\"placement\":4,\"player\":\"Revo\",\"team\":\"Alpha7 Esports\",\"country\":\"Brazil\"}]}]",
       "tier": "S-Tier",
       "source_url": "https://liquipedia.net/pubgmobile/PUBG_Mobile_World_Cup/2024",
-      "source_name": "Liquipedia"
+      "source_name": "Liquipedia",
+      "logo_url": "/assets/tournaments/pmwc.png"
     },
     {
       "id": "93cd738d-32cd-4722-a775-a8c5452c6e14",
@@ -374,7 +377,8 @@
       "rankings": "[{\"title\":\"Grand Finals Elimination Rankings\",\"entries\":[{\"placement\":1,\"player\":\"DOK\",\"team\":\"Alpha Gaming\",\"country\":\"Mongolia\",\"finishes\":31,\"damage\":7237,\"avgSurvival\":21840,\"knocks\":33,\"kd\":1.72,\"assists\":19,\"headshots\":4},{\"placement\":2,\"player\":\"Smile\",\"team\":\"Yangon Galacticos\",\"country\":\"Myanmar\",\"finishes\":29,\"damage\":5745,\"avgSurvival\":21386,\"knocks\":27,\"kd\":1.61,\"assists\":11,\"headshots\":5},{\"placement\":3,\"player\":\"SleepY\",\"team\":\"Horaa Esports\",\"country\":\"Nepal\",\"finishes\":28,\"damage\":6975,\"avgSurvival\":18732,\"knocks\":24,\"kd\":1.56,\"assists\":12,\"headshots\":6},{\"placement\":4,\"player\":\"Zyol\",\"team\":\"Alpha Gaming\",\"country\":\"Mongolia\",\"finishes\":27,\"damage\":6367,\"avgSurvival\":22054,\"knocks\":33,\"kd\":1.5,\"assists\":18,\"headshots\":5},{\"placement\":5,\"player\":\"Rosemary\",\"team\":\"Alter Ego Ares\",\"country\":\"Indonesia\",\"finishes\":26,\"damage\":8418,\"avgSurvival\":16795,\"knocks\":32,\"kd\":1.44,\"assists\":11,\"headshots\":7},{\"placement\":6,\"player\":\"Marnett\",\"team\":\"Yangon Galacticos\",\"country\":\"Myanmar\",\"finishes\":26,\"damage\":5448,\"avgSurvival\":21656,\"knocks\":19,\"kd\":1.44,\"assists\":12,\"headshots\":6},{\"placement\":7,\"player\":\"33z\",\"team\":\"Weibo Gaming\",\"country\":\"China\",\"finishes\":26,\"damage\":4262,\"avgSurvival\":20955,\"knocks\":19,\"kd\":1.44,\"assists\":11,\"headshots\":2},{\"placement\":8,\"player\":\"Narvalow\",\"team\":\"Team Falcons\",\"country\":\"France\",\"finishes\":26,\"damage\":3673,\"avgSurvival\":18264,\"knocks\":21,\"kd\":1.44,\"assists\":7,\"headshots\":3},{\"placement\":9,\"player\":\"REFUS\",\"team\":\"Alpha Gaming\",\"country\":\"Mongolia\",\"finishes\":24,\"damage\":4764,\"avgSurvival\":20325,\"knocks\":26,\"kd\":1.33,\"assists\":6,\"headshots\":6},{\"placement\":10,\"player\":\"Kecth\",\"team\":\"Fire Flux Esports\",\"country\":\"Turkey\",\"finishes\":24,\"damage\":4580,\"avgSurvival\":18072,\"knocks\":29,\"kd\":1.33,\"assists\":6,\"headshots\":4},{\"placement\":11,\"player\":\"FALAK\",\"team\":\"4Thrives Esports\",\"country\":\"Pakistan\",\"finishes\":23,\"damage\":7084,\"avgSurvival\":18345,\"knocks\":27,\"kd\":1.28,\"assists\":21,\"headshots\":1},{\"placement\":12,\"player\":\"SAYCLOUD\",\"team\":\"Yangon Galacticos\",\"country\":\"Myanmar\",\"finishes\":23,\"damage\":6078,\"avgSurvival\":22295,\"knocks\":25,\"kd\":1.28,\"assists\":18,\"headshots\":4},{\"placement\":13,\"player\":\"Order\",\"team\":\"Weibo Gaming\",\"country\":\"China\",\"finishes\":23,\"damage\":4866,\"avgSurvival\":20967,\"knocks\":20,\"kd\":1.28,\"assists\":11,\"headshots\":3},{\"placement\":14,\"player\":\"Cyxae\",\"team\":\"DRX\",\"country\":\"South Korea\",\"finishes\":22,\"damage\":5210,\"avgSurvival\":20672,\"knocks\":20,\"kd\":1.22,\"assists\":10,\"headshots\":6},{\"placement\":15,\"player\":\"Nocki\",\"team\":\"4Thrives Esports\",\"country\":\"Pakistan\",\"finishes\":22,\"damage\":4429,\"avgSurvival\":19019,\"knocks\":21,\"kd\":1.22,\"assists\":9,\"headshots\":5},{\"placement\":16,\"player\":\"NoFear\",\"team\":\"Horaa Esports\",\"country\":\"Nepal\",\"finishes\":21,\"damage\":4854,\"avgSurvival\":19311,\"knocks\":22,\"kd\":1.17,\"assists\":9,\"headshots\":6},{\"placement\":17,\"player\":\"Wild\",\"team\":\"Regnum Carya Esports\",\"country\":\"Turkey\",\"finishes\":21,\"damage\":4577,\"avgSurvival\":21165,\"knocks\":18,\"kd\":1.17,\"assists\":6,\"headshots\":4},{\"placement\":18,\"player\":\"DokC\",\"team\":\"Nongshim RedForce\",\"country\":\"South Korea\",\"finishes\":21,\"damage\":4296,\"avgSurvival\":18915,\"knocks\":22,\"kd\":1.17,\"assists\":13,\"headshots\":3},{\"placement\":19,\"player\":\"Scarface\",\"team\":\"Fire Flux Esports\",\"country\":\"Turkey\",\"finishes\":20,\"damage\":5374,\"avgSurvival\":18419,\"knocks\":21,\"kd\":1.11,\"assists\":9,\"headshots\":6},{\"placement\":20,\"player\":\"TIZ1\",\"team\":\"Nongshim RedForce\",\"country\":\"South Korea\",\"finishes\":20,\"damage\":3583,\"avgSurvival\":20763,\"knocks\":15,\"kd\":1.11,\"assists\":8,\"headshots\":3},{\"placement\":21,\"player\":\"Suk\",\"team\":\"Weibo Gaming\",\"country\":\"China\",\"finishes\":19,\"damage\":5382,\"avgSurvival\":20864,\"knocks\":21,\"kd\":1.06,\"assists\":11,\"headshots\":4},{\"placement\":22,\"player\":\"Krypton\",\"team\":\"Alter Ego Ares\",\"country\":\"Indonesia\",\"finishes\":19,\"damage\":4524,\"avgSurvival\":16575,\"knocks\":15,\"kd\":1.06,\"assists\":12,\"headshots\":2},{\"placement\":23,\"player\":\"Jikey\",\"team\":\"Team Secret\",\"country\":\"Vietnam\",\"finishes\":19,\"damage\":3992,\"avgSurvival\":19345,\"knocks\":19,\"kd\":1.06,\"assists\":4,\"headshots\":7},{\"placement\":24,\"player\":\"SOEZ\",\"team\":\"DRX\",\"country\":\"South Korea\",\"finishes\":19,\"damage\":3671,\"avgSurvival\":22201,\"knocks\":11,\"kd\":1.06,\"assists\":13,\"headshots\":3},{\"placement\":25,\"player\":\"HYUNBIN\",\"team\":\"DRX\",\"country\":\"South Korea\",\"finishes\":18,\"damage\":5781,\"avgSurvival\":21413,\"knocks\":25,\"kd\":1,\"assists\":18,\"headshots\":4},{\"placement\":26,\"player\":\"Fhidan\",\"team\":\"POWR eSports\",\"country\":\"Saudi Arabia\",\"finishes\":18,\"damage\":5042,\"avgSurvival\":19123,\"knocks\":16,\"kd\":1,\"assists\":16,\"headshots\":3},{\"placement\":27,\"player\":\"T24OP\",\"team\":\"4Thrives Esports\",\"country\":\"Pakistan\",\"finishes\":18,\"damage\":4100,\"avgSurvival\":19702,\"knocks\":20,\"kd\":1,\"assists\":11,\"headshots\":1},{\"placement\":28,\"player\":\"ALHAJE\",\"team\":\"POWR eSports\",\"country\":\"Iraq\",\"finishes\":17,\"damage\":5652,\"avgSurvival\":16183,\"knocks\":24,\"kd\":0.94,\"assists\":10,\"headshots\":4},{\"placement\":29,\"player\":\"Coa77\",\"team\":\"Team Falcons\",\"country\":\"Serbia\",\"finishes\":17,\"damage\":4729,\"avgSurvival\":19263,\"knocks\":19,\"kd\":0.94,\"assists\":10,\"headshots\":7},{\"placement\":30,\"player\":\"Romeo\",\"team\":\"Yangon Galacticos\",\"country\":\"Myanmar\",\"finishes\":17,\"damage\":4253,\"avgSurvival\":21980,\"knocks\":20,\"kd\":0.94,\"assists\":10,\"headshots\":2},{\"placement\":31,\"player\":\"BINI\",\"team\":\"Nongshim RedForce\",\"country\":\"South Korea\",\"finishes\":17,\"damage\":3665,\"avgSurvival\":20765,\"knocks\":18,\"kd\":0.94,\"assists\":10,\"headshots\":5},{\"placement\":32,\"player\":\"Alva\",\"team\":\"Alter Ego Ares\",\"country\":\"Indonesia\",\"finishes\":17,\"damage\":3437,\"avgSurvival\":20032,\"knocks\":17,\"kd\":0.94,\"assists\":5,\"headshots\":4},{\"placement\":33,\"player\":\"Eren7\",\"team\":\"IDA Esports\",\"country\":\"Turkey\",\"finishes\":16,\"damage\":6163,\"avgSurvival\":21578,\"knocks\":23,\"kd\":0.89,\"assists\":9,\"headshots\":1},{\"placement\":34,\"player\":\"XZY\",\"team\":\"Nongshim RedForce\",\"country\":\"South Korea\",\"finishes\":16,\"damage\":4408,\"avgSurvival\":19630,\"knocks\":21,\"kd\":0.89,\"assists\":13,\"headshots\":4},{\"placement\":35,\"player\":\"HECC\",\"team\":\"Weibo Gaming\",\"country\":\"China\",\"finishes\":16,\"damage\":3423,\"avgSurvival\":21579,\"knocks\":18,\"kd\":0.89,\"assists\":7,\"headshots\":5},{\"placement\":36,\"player\":\"Matkap\",\"team\":\"Fire Flux Esports\",\"country\":\"Turkey\",\"finishes\":16,\"damage\":3139,\"avgSurvival\":16512,\"knocks\":21,\"kd\":0.89,\"assists\":10,\"headshots\":4},{\"placement\":37,\"player\":\"TOP\",\"team\":\"Alpha Gaming\",\"country\":\"Mongolia\",\"finishes\":15,\"damage\":6038,\"avgSurvival\":19696,\"knocks\":18,\"kd\":0.83,\"assists\":25,\"headshots\":5},{\"placement\":38,\"player\":\"SkY\",\"team\":\"Horaa Esports\",\"country\":\"Nepal\",\"finishes\":15,\"damage\":5380,\"avgSurvival\":18253,\"knocks\":24,\"kd\":0.83,\"assists\":9,\"headshots\":4},{\"placement\":39,\"player\":\"Darkin\",\"team\":\"IDA Esports\",\"country\":\"Turkey\",\"finishes\":15,\"damage\":4380,\"avgSurvival\":20877,\"knocks\":20,\"kd\":0.83,\"assists\":8,\"headshots\":2},{\"placement\":40,\"player\":\"IQQ\",\"team\":\"4Thrives Esports\",\"country\":\"Pakistan\",\"finishes\":15,\"damage\":3868,\"avgSurvival\":18016,\"knocks\":16,\"kd\":0.83,\"assists\":13,\"headshots\":4},{\"placement\":41,\"player\":\"Loxy\",\"team\":\"Regnum Carya Esports\",\"country\":\"Turkey\",\"finishes\":15,\"damage\":3560,\"avgSurvival\":20200,\"knocks\":21,\"kd\":0.83,\"assists\":10,\"headshots\":4},{\"placement\":42,\"player\":\"Sylas\",\"team\":\"Regnum Carya Esports\",\"country\":\"Turkey\",\"finishes\":15,\"damage\":3456,\"avgSurvival\":18410,\"knocks\":15,\"kd\":0.83,\"assists\":6,\"headshots\":2},{\"placement\":43,\"player\":\"Xing\",\"team\":\"ThunderTalk Gaming\",\"country\":\"China\",\"finishes\":14,\"damage\":4199,\"avgSurvival\":18283,\"knocks\":19,\"kd\":0.78,\"assists\":7,\"headshots\":2},{\"placement\":44,\"player\":\"RAGNAR\",\"team\":\"POWR eSports\",\"country\":\"Kuwait\",\"finishes\":14,\"damage\":4137,\"avgSurvival\":19458,\"knocks\":14,\"kd\":0.78,\"assists\":6,\"headshots\":3},{\"placement\":45,\"player\":\"Easy\",\"team\":\"POWR eSports\",\"country\":\"Saudi Arabia\",\"finishes\":12,\"damage\":3508,\"avgSurvival\":18310,\"knocks\":12,\"kd\":0.67,\"assists\":8,\"headshots\":3},{\"placement\":46,\"player\":\"TernyK\",\"team\":\"eArena\",\"country\":\"Thailand\",\"finishes\":12,\"damage\":3084,\"avgSurvival\":18151,\"knocks\":9,\"kd\":0.67,\"assists\":2,\"headshots\":3},{\"placement\":47,\"player\":\"Emre7\",\"team\":\"IDA Esports\",\"country\":\"Turkey\",\"finishes\":12,\"damage\":2567,\"avgSurvival\":18669,\"knocks\":14,\"kd\":0.67,\"assists\":5,\"headshots\":3},{\"placement\":48,\"player\":\"Moana\",\"team\":\"Alter Ego Ares\",\"country\":\"Indonesia\",\"finishes\":12,\"damage\":2506,\"avgSurvival\":15408,\"knocks\":12,\"kd\":0.75,\"assists\":11,\"headshots\":1},{\"placement\":49,\"player\":\"MORMAN\",\"team\":\"eArena\",\"country\":\"Thailand\",\"finishes\":12,\"damage\":2375,\"avgSurvival\":16669,\"knocks\":15,\"kd\":0.67,\"assists\":3,\"headshots\":2},{\"placement\":50,\"player\":\"Tospik\",\"team\":\"Regnum Carya Esports\",\"country\":\"Turkey\",\"finishes\":11,\"damage\":3932,\"avgSurvival\":19288,\"knocks\":15,\"kd\":0.61,\"assists\":8,\"headshots\":0},{\"placement\":51,\"player\":\"TrangXIX\",\"team\":\"Team Secret\",\"country\":\"Vietnam\",\"finishes\":11,\"damage\":3870,\"avgSurvival\":19529,\"knocks\":13,\"kd\":0.61,\"assists\":9,\"headshots\":3},{\"placement\":52,\"player\":\"RAOUF\",\"team\":\"Team Falcons\",\"country\":\"Algeria\",\"finishes\":11,\"damage\":2097,\"avgSurvival\":18801,\"knocks\":10,\"kd\":0.61,\"assists\":11,\"headshots\":2},{\"placement\":53,\"player\":\"REDOX\",\"team\":\"Team Falcons\",\"country\":\"Romania\",\"finishes\":10,\"damage\":3962,\"avgSurvival\":19614,\"knocks\":15,\"kd\":0.56,\"assists\":11,\"headshots\":2},{\"placement\":54,\"player\":\"Franky\",\"team\":\"Team Secret\",\"country\":\"Vietnam\",\"finishes\":10,\"damage\":3566,\"avgSurvival\":18697,\"knocks\":10,\"kd\":0.56,\"assists\":6,\"headshots\":3},{\"placement\":55,\"player\":\"Ajay\",\"team\":\"ThunderTalk Gaming\",\"country\":\"China\",\"finishes\":10,\"damage\":2932,\"avgSurvival\":17382,\"knocks\":9,\"kd\":0.56,\"assists\":2,\"headshots\":2},{\"placement\":56,\"player\":\"Zerus\",\"team\":\"Team Secret\",\"country\":\"Vietnam\",\"finishes\":9,\"damage\":2641,\"avgSurvival\":19073,\"knocks\":7,\"kd\":0.5,\"assists\":11,\"headshots\":1},{\"placement\":57,\"player\":\"King\",\"team\":\"ThunderTalk Gaming\",\"country\":\"Taiwan\",\"finishes\":9,\"damage\":2004,\"avgSurvival\":10623,\"knocks\":8,\"kd\":0.64,\"assists\":3,\"headshots\":2},{\"placement\":58,\"player\":\"Qx\",\"team\":\"DRX\",\"country\":\"South Korea\",\"finishes\":8,\"damage\":3315,\"avgSurvival\":19893,\"knocks\":8,\"kd\":0.44,\"assists\":8,\"headshots\":2},{\"placement\":59,\"player\":\"Rita\",\"team\":\"IDA Esports\",\"country\":\"Turkey\",\"finishes\":8,\"damage\":2791,\"avgSurvival\":20463,\"knocks\":9,\"kd\":0.44,\"assists\":4,\"headshots\":1},{\"placement\":60,\"player\":\"Soulless\",\"team\":\"Fire Flux Esports\",\"country\":\"Turkey\",\"finishes\":7,\"damage\":3919,\"avgSurvival\":16981,\"knocks\":12,\"kd\":0.39,\"assists\":14,\"headshots\":3},{\"placement\":61,\"player\":\"SiTing\",\"team\":\"ThunderTalk Gaming\",\"country\":\"China\",\"finishes\":7,\"damage\":1808,\"avgSurvival\":17660,\"knocks\":7,\"kd\":0.39,\"assists\":6,\"headshots\":1},{\"placement\":62,\"player\":\"Jowker\",\"team\":\"eArena\",\"country\":\"Thailand\",\"finishes\":6,\"damage\":2894,\"avgSurvival\":17434,\"knocks\":10,\"kd\":0.33,\"assists\":8,\"headshots\":0},{\"placement\":63,\"player\":\"JiGGL3\",\"team\":\"Horaa Esports\",\"country\":\"Nepal\",\"finishes\":5,\"damage\":1786,\"avgSurvival\":17043,\"knocks\":7,\"kd\":0.28,\"assists\":9,\"headshots\":1},{\"placement\":64,\"player\":\"SAKURA\",\"team\":\"eArena\",\"country\":\"Thailand\",\"finishes\":4,\"damage\":2540,\"avgSurvival\":16492,\"knocks\":11,\"kd\":0.25,\"assists\":1,\"headshots\":0},{\"placement\":65,\"player\":\"DayboT\",\"team\":\"Alter Ego Ares\",\"country\":\"Indonesia\",\"finishes\":2,\"damage\":235,\"avgSurvival\":2091,\"knocks\":0,\"kd\":1,\"assists\":1,\"headshots\":1},{\"placement\":66,\"player\":\"TianYu\",\"team\":\"ThunderTalk Gaming\",\"country\":\"China\",\"finishes\":0,\"damage\":527,\"avgSurvival\":4820,\"knocks\":1,\"kd\":0,\"assists\":2,\"headshots\":0},{\"placement\":67,\"player\":\"Nc2\",\"team\":\"eArena\",\"country\":\"Thailand\",\"finishes\":0,\"damage\":16,\"avgSurvival\":1274,\"knocks\":0,\"kd\":0,\"assists\":0,\"headshots\":0}]},{\"title\":\"Awards\",\"entries\":[{\"placement\":1,\"player\":\"DOK\",\"team\":\"Alpha Gaming\",\"country\":\"\",\"award\":\"Grand Finals MVP\"},{\"placement\":1,\"player\":\"Smile\",\"team\":\"Yangon Galacticos\",\"country\":\"\",\"award\":\"FMVP\"}]}]",
       "tier": "S-Tier",
       "source_url": "https://liquipedia.net/pubgmobile/PUBG_Mobile_World_Cup/2025",
-      "source_name": "Liquipedia"
+      "source_name": "Liquipedia",
+      "logo_url": "/assets/tournaments/pmwc.png"
     },
     {
       "id": "95318a17-df53-4b87-ab35-26a0465ccebe",
@@ -408,7 +412,8 @@
       "country": "Saudi Arabia",
       "event_type": "LAN",
       "matches": null,
-      "teams": "[\"Yangon Galacticos\",\"Weibo Gaming\",\"Alpha Gaming\",\"DRX\",\"Regnum Carya Esports\",\"Nongshim RedForce\",\"4thrives Esports\",\"Alter Ego Ares\",\"Horaa Esports\",\"Team Falcons\",\"IDA Esports\",\"POWR eSports\",\"Team Secret\",\"Fire Flux Esports\",\"eArena\",\"ThunderTalk Gaming\"]"
+      "teams": "[\"Yangon Galacticos\",\"Weibo Gaming\",\"Alpha Gaming\",\"DRX\",\"Regnum Carya Esports\",\"Nongshim RedForce\",\"4thrives Esports\",\"Alter Ego Ares\",\"Horaa Esports\",\"Team Falcons\",\"IDA Esports\",\"POWR eSports\",\"Team Secret\",\"Fire Flux Esports\",\"eArena\",\"ThunderTalk Gaming\"]",
+      "logo_url": "/assets/tournaments/pmwc.png"
     },
     {
       "id": "44959a08-f2ab-47ce-b4de-1fde8d1f14e6",
@@ -436,7 +441,8 @@
       "source_url": "https://esportsamaze.com/bgmi/tournaments/bgmi-showdown-2026",
       "source_name": "eSportsAmaze",
       "location": "Savaaya Convention, Hyderabad",
-      "format": "Squads TPP · Grand Finals"
+      "format": "Squads TPP · Grand Finals",
+      "logo_url": "/assets/tournaments/bmsd-2026.avif"
     },
     {
       "id": "fe210eb8-69c4-46fa-bd1e-8d08ae88391c",
@@ -464,23 +470,24 @@
       "source_url": "https://esportsamaze.com/bgmi/tournaments/bgmi-international-cup-2026",
       "source_name": "eSportsAmaze",
       "location": "Dome SVP Indoor Stadium, Mumbai",
-      "format": "Squads TPP · Grand Finals"
+      "format": "Squads TPP · Grand Finals",
+      "logo_url": "/assets/tournaments/bmic-2026.avif"
     },
     {
       "id": "3dd658ed-1ef3-48dc-a9a8-2a07fb79a70a",
       "name": "Peacekeeper Elite League 2026 Summer",
       "game": "GAME FOR PEACE",
-      "status": "ongoing",
+      "status": "completed",
       "prize_pool": "¥16,400,000 CNY",
       "start_date": "2026-05-28",
       "end_date": "2026-08-30",
-      "stages": "[{\"name\":\"Regular Season\",\"order\":1,\"status\":\"completed\",\"teamCount\":22,\"summary\":\"7 weeks (May 28 – Jun 21 & Jul 9 – 26, 2026). Breakout (Day 1) + Weekly Finals (Day 2–4) each week. Top 6 teams qualify directly for Grand Finals; bottom 16 proceed to Playoffs.\",\"standings\":[{\"placement\":1,\"team\":\"Weibo Gaming\",\"points\":969,\"week1\":132,\"week2\":138,\"week3\":112,\"week4\":228,\"week5\":94,\"week6\":160,\"week7\":105},{\"placement\":2,\"team\":\"ThunderTalk Gaming\",\"points\":968,\"week1\":79,\"week2\":152,\"week3\":156,\"week4\":190,\"week5\":150,\"week6\":97,\"week7\":144},{\"placement\":3,\"team\":\"Tianba\",\"points\":960,\"week1\":121,\"week2\":150,\"week3\":146,\"week4\":116,\"week5\":158,\"week6\":158,\"week7\":111},{\"placement\":4,\"team\":\"All Gamers\",\"points\":870,\"week1\":164,\"week2\":170,\"week3\":164,\"week4\":148,\"week5\":83,\"week6\":63,\"week7\":78},{\"placement\":5,\"team\":\"Hao Han Gaming\",\"points\":869,\"week1\":115,\"week2\":141,\"week3\":108,\"week4\":92,\"week5\":153,\"week6\":133,\"week7\":127},{\"placement\":6,\"team\":\"LGD Gaming\",\"points\":774,\"week1\":101,\"week2\":154,\"week3\":166,\"week4\":93,\"week5\":151,\"week6\":109,\"week7\":null},{\"placement\":7,\"team\":\"Four Angry Men\",\"points\":758,\"week1\":135,\"week2\":103,\"week3\":null,\"week4\":113,\"week5\":115,\"week6\":137,\"week7\":155},{\"placement\":8,\"team\":\"Regans Gaming\",\"points\":749,\"week1\":128,\"week2\":83,\"week3\":111,\"week4\":135,\"week5\":111,\"week6\":78,\"week7\":103},{\"placement\":9,\"team\":\"The Chosen\",\"points\":735,\"week1\":120,\"week2\":null,\"week3\":149,\"week4\":100,\"week5\":109,\"week6\":112,\"week7\":145},{\"placement\":10,\"team\":\"Crab Esports\",\"points\":619,\"week1\":null,\"week2\":69,\"week3\":93,\"week4\":54,\"week5\":132,\"week6\":128,\"week7\":143},{\"placement\":11,\"team\":\"JD Gaming\",\"points\":567,\"week1\":126,\"week2\":121,\"week3\":130,\"week4\":101,\"week5\":89,\"week6\":null,\"week7\":null},{\"placement\":12,\"team\":\"Six Two Eight\",\"points\":557,\"week1\":null,\"week2\":93,\"week3\":96,\"week4\":null,\"week5\":159,\"week6\":109,\"week7\":100},{\"placement\":13,\"team\":\"Tong Jia Bao Esports\",\"points\":528,\"week1\":null,\"week2\":97,\"week3\":112,\"week4\":66,\"week5\":73,\"week6\":75,\"week7\":105},{\"placement\":14,\"team\":\"Nova Esports\",\"points\":515,\"week1\":117,\"week2\":null,\"week3\":null,\"week4\":74,\"week5\":136,\"week6\":76,\"week7\":112},{\"placement\":15,\"team\":\"LT Gaming\",\"points\":457,\"week1\":86,\"week2\":null,\"week3\":89,\"week4\":76,\"week5\":102,\"week6\":null,\"week7\":104},{\"placement\":16,\"team\":\"KONE ESPORT\",\"points\":432,\"week1\":116,\"week2\":103,\"week3\":78,\"week4\":null,\"week5\":null,\"week6\":70,\"week7\":65},{\"placement\":17,\"team\":\"Titan Esports Club\",\"points\":396,\"week1\":null,\"week2\":93,\"week3\":null,\"week4\":94,\"week5\":null,\"week6\":98,\"week7\":111},{\"placement\":18,\"team\":\"Rogue Warriors\",\"points\":341,\"week1\":60,\"week2\":41,\"week3\":96,\"week4\":null,\"week5\":null,\"week6\":75,\"week7\":69},{\"placement\":19,\"team\":\"KuaiShou Gaming\",\"points\":240,\"week1\":61,\"week2\":null,\"week3\":76,\"week4\":null,\"week5\":103,\"week6\":null,\"week7\":null},{\"placement\":20,\"team\":\"Vision Esports\",\"points\":169,\"week1\":108,\"week2\":61,\"week3\":null,\"week4\":null,\"week5\":null,\"week6\":null,\"week7\":null},{\"placement\":21,\"team\":\"Etk E-sports\",\"points\":55,\"week1\":null,\"week2\":null,\"week3\":null,\"week4\":55,\"week5\":null,\"week6\":null,\"week7\":null},{\"placement\":22,\"team\":\"Action Culture Tech.\",\"points\":0,\"week1\":null,\"week2\":null,\"week3\":null,\"week4\":null,\"week5\":null,\"week6\":null,\"week7\":null}]},{\"name\":\"Playoffs\",\"order\":2,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Jul 30 – Aug 2, 2026 at Quantum Hero E-sports Center, Chengdu. 16 teams (ranks 7–22 from Regular Season) competed with Headstart Points seeding. Top 10 qualified for Grand Finals; bottom 6 eliminated.\",\"headstartPoints\":[{\"team\":\"Four Angry Men\",\"points\":10},{\"team\":\"Regans Gaming\",\"points\":8},{\"team\":\"The Chosen\",\"points\":7},{\"team\":\"Crab Esports\",\"points\":6},{\"team\":\"JD Gaming\",\"points\":5},{\"team\":\"Six Two Eight\",\"points\":4},{\"team\":\"Tong Jia Bao Esports\",\"points\":3},{\"team\":\"Nova Esports\",\"points\":3},{\"team\":\"LT Gaming\",\"points\":2},{\"team\":\"KONE ESPORT\",\"points\":2},{\"team\":\"Titan Esports Club\",\"points\":1},{\"team\":\"Rogue Warriors\",\"points\":1},{\"team\":\"KuaiShou Gaming\",\"points\":0},{\"team\":\"Vision Esports\",\"points\":0},{\"team\":\"Etk E-sports\",\"points\":0},{\"team\":\"Action Culture Tech.\",\"points\":0}],\"standings\":[{\"placement\":1,\"team\":\"Regans Gaming\",\"points\":238,\"matches\":24,\"wwcd\":2,\"headstart\":8,\"pos\":66,\"elimins\":164},{\"placement\":2,\"team\":\"LT Gaming\",\"points\":208,\"matches\":24,\"wwcd\":4,\"headstart\":2,\"pos\":71,\"elimins\":135},{\"placement\":3,\"team\":\"Tong Jia Bao Esports\",\"points\":198,\"matches\":24,\"wwcd\":2,\"headstart\":3,\"pos\":60,\"elimins\":135},{\"placement\":4,\"team\":\"Four Angry Men\",\"points\":183,\"matches\":24,\"wwcd\":1,\"headstart\":10,\"pos\":56,\"elimins\":117},{\"placement\":5,\"team\":\"Nova Esports\",\"points\":168,\"matches\":24,\"wwcd\":4,\"headstart\":3,\"pos\":52,\"elimins\":113},{\"placement\":6,\"team\":\"The Chosen\",\"points\":163,\"matches\":24,\"wwcd\":3,\"headstart\":7,\"pos\":59,\"elimins\":97},{\"placement\":7,\"team\":\"JD Gaming\",\"points\":159,\"matches\":24,\"wwcd\":1,\"headstart\":5,\"pos\":56,\"elimins\":98},{\"placement\":8,\"team\":\"Crab Esports\",\"points\":155,\"matches\":24,\"wwcd\":2,\"headstart\":6,\"pos\":46,\"elimins\":103},{\"placement\":9,\"team\":\"Titan Esports Club\",\"points\":146,\"matches\":24,\"wwcd\":3,\"headstart\":1,\"pos\":51,\"elimins\":94},{\"placement\":10,\"team\":\"Six Two Eight\",\"points\":133,\"matches\":24,\"wwcd\":1,\"headstart\":4,\"pos\":42,\"elimins\":87},{\"placement\":11,\"team\":\"KONE ESPORT\",\"points\":127,\"matches\":24,\"wwcd\":0,\"headstart\":2,\"pos\":43,\"elimins\":82},{\"placement\":12,\"team\":\"Action Culture Tech.\",\"points\":122,\"matches\":24,\"wwcd\":1,\"headstart\":0,\"pos\":52,\"elimins\":70},{\"placement\":13,\"team\":\"Rogue Warriors\",\"points\":120,\"matches\":24,\"wwcd\":0,\"headstart\":1,\"pos\":31,\"elimins\":88},{\"placement\":14,\"team\":\"KuaiShou Gaming\",\"points\":110,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":18,\"elimins\":92},{\"placement\":15,\"team\":\"Vision Esports\",\"points\":110,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":42,\"elimins\":68},{\"placement\":16,\"team\":\"Etk E-sports\",\"points\":81,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":23,\"elimins\":58}]},{\"name\":\"Grand Finals\",\"order\":3,\"status\":\"ongoing\",\"teamCount\":16,\"summary\":\"Aug 28–30, 2026 at Qingdao Citizen Fitness Center Gymnasium. 16 teams compete over 3 matchdays. Smash Rule applied. All 19 games completed.\",\"headstartPoints\":[{\"team\":\"Weibo Gaming\",\"points\":10},{\"team\":\"ThunderTalk Gaming\",\"points\":8},{\"team\":\"Tianba\",\"points\":7},{\"team\":\"All Gamers\",\"points\":6},{\"team\":\"Hao Han Gaming\",\"points\":5},{\"team\":\"LGD Gaming\",\"points\":4},{\"team\":\"Regans Gaming\",\"points\":3},{\"team\":\"LT Gaming\",\"points\":3},{\"team\":\"Tong Jia Bao Esports\",\"points\":2},{\"team\":\"Four Angry Men\",\"points\":2},{\"team\":\"Nova Esports\",\"points\":1},{\"team\":\"The Chosen\",\"points\":1},{\"team\":\"JD Gaming\",\"points\":0},{\"team\":\"Crab Esports\",\"points\":0},{\"team\":\"Titan Esports Club\",\"points\":0},{\"team\":\"Six Two Eight\",\"points\":0}],\"standings\":[{\"placement\":1,\"team\":\"LGD Gaming\",\"points\":172,\"matches\":19,\"wwcd\":5,\"pos\":70,\"elimins\":98},{\"placement\":2,\"team\":\"Weibo Gaming\",\"points\":170,\"matches\":19,\"wwcd\":1,\"pos\":41,\"elimins\":119},{\"placement\":3,\"team\":\"Four Angry Men\",\"points\":148,\"matches\":19,\"wwcd\":3,\"pos\":53,\"elimins\":93},{\"placement\":4,\"team\":\"Tianba\",\"points\":140,\"matches\":19,\"wwcd\":2,\"pos\":49,\"elimins\":84},{\"placement\":5,\"team\":\"JD Gaming\",\"points\":134,\"matches\":19,\"wwcd\":1,\"pos\":54,\"elimins\":80},{\"placement\":6,\"team\":\"All Gamers\",\"points\":128,\"matches\":19,\"wwcd\":0,\"pos\":40,\"elimins\":82},{\"placement\":7,\"team\":\"Regans Gaming\",\"points\":126,\"matches\":19,\"wwcd\":1,\"pos\":37,\"elimins\":86},{\"placement\":8,\"team\":\"Hao Han Gaming\",\"points\":125,\"matches\":19,\"wwcd\":1,\"pos\":38,\"elimins\":82},{\"placement\":9,\"team\":\"The Chosen\",\"points\":124,\"matches\":19,\"wwcd\":3,\"pos\":54,\"elimins\":69},{\"placement\":10,\"team\":\"Nova Esports\",\"points\":114,\"matches\":19,\"wwcd\":1,\"pos\":29,\"elimins\":84},{\"placement\":11,\"team\":\"Tong Jia Bao Esports\",\"points\":110,\"matches\":19,\"wwcd\":0,\"pos\":33,\"elimins\":75},{\"placement\":12,\"team\":\"Crab Esports\",\"points\":107,\"matches\":19,\"wwcd\":1,\"pos\":30,\"elimins\":77},{\"placement\":13,\"team\":\"ThunderTalk Gaming\",\"points\":95,\"matches\":19,\"wwcd\":0,\"pos\":19,\"elimins\":68},{\"placement\":14,\"team\":\"Titan Esports Club\",\"points\":92,\"matches\":19,\"wwcd\":0,\"pos\":24,\"elimins\":68},{\"placement\":15,\"team\":\"Six Two Eight\",\"points\":89,\"matches\":19,\"wwcd\":0,\"pos\":22,\"elimins\":67},{\"placement\":16,\"team\":\"LT Gaming\",\"points\":83,\"matches\":19,\"wwcd\":0,\"pos\":15,\"elimins\":65}]}]",
-      "description": "Peacekeeper Elite League (PEL) Summer 2026 is China's highest level professional league for Peacekeeper Elite (the Chinese rebranded version of PUBG Mobile / \"Game for Peace\"). Organized by Tencent Games and Hero Esports, the tournament features 22 top Chinese organizations competing for ¥16,400,000 CNY (≈ $2,438,027 USD). Defending champion: All Gamers (Spring 2026). Regular Season and Playoffs were held at Quantum Hero E-sports Center, Chengdu; the Grand Finals at Qingdao Citizen Fitness Center Gymnasium, Qingdao.",
+      "stages": "[{\"name\":\"Regular Season\",\"order\":1,\"status\":\"completed\",\"teamCount\":22,\"summary\":\"7 weeks (May 28 – Jun 21 & Jul 9 – 26, 2026). Breakout (Day 1) + Weekly Finals (Day 2–4) each week. Top 6 teams qualify directly for Grand Finals; bottom 16 proceed to Playoffs.\",\"standings\":[{\"placement\":1,\"team\":\"Weibo Gaming\",\"points\":969,\"week1\":132,\"week2\":138,\"week3\":112,\"week4\":228,\"week5\":94,\"week6\":160,\"week7\":105},{\"placement\":2,\"team\":\"ThunderTalk Gaming\",\"points\":968,\"week1\":79,\"week2\":152,\"week3\":156,\"week4\":190,\"week5\":150,\"week6\":97,\"week7\":144},{\"placement\":3,\"team\":\"Tianba\",\"points\":960,\"week1\":121,\"week2\":150,\"week3\":146,\"week4\":116,\"week5\":158,\"week6\":158,\"week7\":111},{\"placement\":4,\"team\":\"All Gamers\",\"points\":870,\"week1\":164,\"week2\":170,\"week3\":164,\"week4\":148,\"week5\":83,\"week6\":63,\"week7\":78},{\"placement\":5,\"team\":\"Hao Han Gaming\",\"points\":869,\"week1\":115,\"week2\":141,\"week3\":108,\"week4\":92,\"week5\":153,\"week6\":133,\"week7\":127},{\"placement\":6,\"team\":\"LGD Gaming\",\"points\":774,\"week1\":101,\"week2\":154,\"week3\":166,\"week4\":93,\"week5\":151,\"week6\":109,\"week7\":null},{\"placement\":7,\"team\":\"Four Angry Men\",\"points\":758,\"week1\":135,\"week2\":103,\"week3\":null,\"week4\":113,\"week5\":115,\"week6\":137,\"week7\":155},{\"placement\":8,\"team\":\"Regans Gaming\",\"points\":749,\"week1\":128,\"week2\":83,\"week3\":111,\"week4\":135,\"week5\":111,\"week6\":78,\"week7\":103},{\"placement\":9,\"team\":\"The Chosen\",\"points\":735,\"week1\":120,\"week2\":null,\"week3\":149,\"week4\":100,\"week5\":109,\"week6\":112,\"week7\":145},{\"placement\":10,\"team\":\"Crab Esports\",\"points\":619,\"week1\":null,\"week2\":69,\"week3\":93,\"week4\":54,\"week5\":132,\"week6\":128,\"week7\":143},{\"placement\":11,\"team\":\"JD Gaming\",\"points\":567,\"week1\":126,\"week2\":121,\"week3\":130,\"week4\":101,\"week5\":89,\"week6\":null,\"week7\":null},{\"placement\":12,\"team\":\"Six Two Eight\",\"points\":557,\"week1\":null,\"week2\":93,\"week3\":96,\"week4\":null,\"week5\":159,\"week6\":109,\"week7\":100},{\"placement\":13,\"team\":\"Tong Jia Bao Esports\",\"points\":528,\"week1\":null,\"week2\":97,\"week3\":112,\"week4\":66,\"week5\":73,\"week6\":75,\"week7\":105},{\"placement\":14,\"team\":\"Nova Esports\",\"points\":515,\"week1\":117,\"week2\":null,\"week3\":null,\"week4\":74,\"week5\":136,\"week6\":76,\"week7\":112},{\"placement\":15,\"team\":\"LT Gaming\",\"points\":457,\"week1\":86,\"week2\":null,\"week3\":89,\"week4\":76,\"week5\":102,\"week6\":null,\"week7\":104},{\"placement\":16,\"team\":\"KONE ESPORT\",\"points\":432,\"week1\":116,\"week2\":103,\"week3\":78,\"week4\":null,\"week5\":null,\"week6\":70,\"week7\":65},{\"placement\":17,\"team\":\"Titan Esports Club\",\"points\":396,\"week1\":null,\"week2\":93,\"week3\":null,\"week4\":94,\"week5\":null,\"week6\":98,\"week7\":111},{\"placement\":18,\"team\":\"Rogue Warriors\",\"points\":341,\"week1\":60,\"week2\":41,\"week3\":96,\"week4\":null,\"week5\":null,\"week6\":75,\"week7\":69},{\"placement\":19,\"team\":\"KuaiShou Gaming\",\"points\":240,\"week1\":61,\"week2\":null,\"week3\":76,\"week4\":null,\"week5\":103,\"week6\":null,\"week7\":null},{\"placement\":20,\"team\":\"Vision Esports\",\"points\":169,\"week1\":108,\"week2\":61,\"week3\":null,\"week4\":null,\"week5\":null,\"week6\":null,\"week7\":null},{\"placement\":21,\"team\":\"Etk E-sports\",\"points\":55,\"week1\":null,\"week2\":null,\"week3\":null,\"week4\":55,\"week5\":null,\"week6\":null,\"week7\":null},{\"placement\":22,\"team\":\"Action Culture Tech.\",\"points\":0,\"week1\":null,\"week2\":null,\"week3\":null,\"week4\":null,\"week5\":null,\"week6\":null,\"week7\":null}]},{\"name\":\"Playoffs\",\"order\":2,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Jul 30 – Aug 2, 2026 at Quantum Hero E-sports Center, Chengdu. 16 teams (ranks 7–22 from Regular Season) competed with Headstart Points seeding. Top 10 qualified for Grand Finals; bottom 6 eliminated.\",\"headstartPoints\":[{\"team\":\"Four Angry Men\",\"points\":10},{\"team\":\"Regans Gaming\",\"points\":8},{\"team\":\"The Chosen\",\"points\":7},{\"team\":\"Crab Esports\",\"points\":6},{\"team\":\"JD Gaming\",\"points\":5},{\"team\":\"Six Two Eight\",\"points\":4},{\"team\":\"Tong Jia Bao Esports\",\"points\":3},{\"team\":\"Nova Esports\",\"points\":3},{\"team\":\"LT Gaming\",\"points\":2},{\"team\":\"KONE ESPORT\",\"points\":2},{\"team\":\"Titan Esports Club\",\"points\":1},{\"team\":\"Rogue Warriors\",\"points\":1},{\"team\":\"KuaiShou Gaming\",\"points\":0},{\"team\":\"Vision Esports\",\"points\":0},{\"team\":\"Etk E-sports\",\"points\":0},{\"team\":\"Action Culture Tech.\",\"points\":0}],\"standings\":[{\"placement\":1,\"team\":\"Regans Gaming\",\"points\":238,\"matches\":24,\"wwcd\":2,\"headstart\":8,\"pos\":66,\"elimins\":164},{\"placement\":2,\"team\":\"LT Gaming\",\"points\":208,\"matches\":24,\"wwcd\":4,\"headstart\":2,\"pos\":71,\"elimins\":135},{\"placement\":3,\"team\":\"Tong Jia Bao Esports\",\"points\":198,\"matches\":24,\"wwcd\":2,\"headstart\":3,\"pos\":60,\"elimins\":135},{\"placement\":4,\"team\":\"Four Angry Men\",\"points\":183,\"matches\":24,\"wwcd\":1,\"headstart\":10,\"pos\":56,\"elimins\":117},{\"placement\":5,\"team\":\"Nova Esports\",\"points\":168,\"matches\":24,\"wwcd\":4,\"headstart\":3,\"pos\":52,\"elimins\":113},{\"placement\":6,\"team\":\"The Chosen\",\"points\":163,\"matches\":24,\"wwcd\":3,\"headstart\":7,\"pos\":59,\"elimins\":97},{\"placement\":7,\"team\":\"JD Gaming\",\"points\":159,\"matches\":24,\"wwcd\":1,\"headstart\":5,\"pos\":56,\"elimins\":98},{\"placement\":8,\"team\":\"Crab Esports\",\"points\":155,\"matches\":24,\"wwcd\":2,\"headstart\":6,\"pos\":46,\"elimins\":103},{\"placement\":9,\"team\":\"Titan Esports Club\",\"points\":146,\"matches\":24,\"wwcd\":3,\"headstart\":1,\"pos\":51,\"elimins\":94},{\"placement\":10,\"team\":\"Six Two Eight\",\"points\":133,\"matches\":24,\"wwcd\":1,\"headstart\":4,\"pos\":42,\"elimins\":87},{\"placement\":11,\"team\":\"KONE ESPORT\",\"points\":127,\"matches\":24,\"wwcd\":0,\"headstart\":2,\"pos\":43,\"elimins\":82},{\"placement\":12,\"team\":\"Action Culture Tech.\",\"points\":122,\"matches\":24,\"wwcd\":1,\"headstart\":0,\"pos\":52,\"elimins\":70},{\"placement\":13,\"team\":\"Rogue Warriors\",\"points\":120,\"matches\":24,\"wwcd\":0,\"headstart\":1,\"pos\":31,\"elimins\":88},{\"placement\":14,\"team\":\"KuaiShou Gaming\",\"points\":110,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":18,\"elimins\":92},{\"placement\":15,\"team\":\"Vision Esports\",\"points\":110,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":42,\"elimins\":68},{\"placement\":16,\"team\":\"Etk E-sports\",\"points\":81,\"matches\":24,\"wwcd\":0,\"headstart\":0,\"pos\":23,\"elimins\":58}]},{\"name\":\"Grand Finals\",\"order\":3,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Grand Finals completed Aug 30, 2026 after 19 matches. LGD Gaming won the title.\",\"headstartPoints\":[{\"team\":\"Weibo Gaming\",\"points\":10},{\"team\":\"ThunderTalk Gaming\",\"points\":8},{\"team\":\"Tianba\",\"points\":7},{\"team\":\"All Gamers\",\"points\":6},{\"team\":\"Hao Han Gaming\",\"points\":5},{\"team\":\"LGD Gaming\",\"points\":4},{\"team\":\"Regans Gaming\",\"points\":3},{\"team\":\"LT Gaming\",\"points\":3},{\"team\":\"Tong Jia Bao Esports\",\"points\":2},{\"team\":\"Four Angry Men\",\"points\":2},{\"team\":\"Nova Esports\",\"points\":1},{\"team\":\"The Chosen\",\"points\":1},{\"team\":\"JD Gaming\",\"points\":0},{\"team\":\"Crab Esports\",\"points\":0},{\"team\":\"Titan Esports Club\",\"points\":0},{\"team\":\"Six Two Eight\",\"points\":0}],\"standings\":[{\"placement\":1,\"team\":\"LGD Gaming\",\"points\":172,\"matches\":19,\"wwcd\":5,\"pos\":70,\"elimins\":98},{\"placement\":2,\"team\":\"Weibo Gaming\",\"points\":170,\"matches\":19,\"wwcd\":1,\"pos\":41,\"elimins\":119},{\"placement\":3,\"team\":\"Four Angry Men\",\"points\":148,\"matches\":19,\"wwcd\":3,\"pos\":53,\"elimins\":93},{\"placement\":4,\"team\":\"Tianba\",\"points\":140,\"matches\":19,\"wwcd\":2,\"pos\":49,\"elimins\":84},{\"placement\":5,\"team\":\"JD Gaming\",\"points\":134,\"matches\":19,\"wwcd\":1,\"pos\":54,\"elimins\":80},{\"placement\":6,\"team\":\"All Gamers\",\"points\":128,\"matches\":19,\"wwcd\":0,\"pos\":40,\"elimins\":82},{\"placement\":7,\"team\":\"Regans Gaming\",\"points\":126,\"matches\":19,\"wwcd\":1,\"pos\":37,\"elimins\":86},{\"placement\":8,\"team\":\"Hao Han Gaming\",\"points\":125,\"matches\":19,\"wwcd\":1,\"pos\":38,\"elimins\":82},{\"placement\":9,\"team\":\"The Chosen\",\"points\":124,\"matches\":19,\"wwcd\":3,\"pos\":54,\"elimins\":69},{\"placement\":10,\"team\":\"Nova Esports\",\"points\":114,\"matches\":19,\"wwcd\":1,\"pos\":29,\"elimins\":84},{\"placement\":11,\"team\":\"Tong Jia Bao Esports\",\"points\":110,\"matches\":19,\"wwcd\":0,\"pos\":33,\"elimins\":75},{\"placement\":12,\"team\":\"Crab Esports\",\"points\":107,\"matches\":19,\"wwcd\":1,\"pos\":30,\"elimins\":77},{\"placement\":13,\"team\":\"ThunderTalk Gaming\",\"points\":95,\"matches\":19,\"wwcd\":0,\"pos\":19,\"elimins\":68},{\"placement\":14,\"team\":\"Titan Esports Club\",\"points\":92,\"matches\":19,\"wwcd\":0,\"pos\":24,\"elimins\":68},{\"placement\":15,\"team\":\"Six Two Eight\",\"points\":89,\"matches\":19,\"wwcd\":0,\"pos\":22,\"elimins\":67},{\"placement\":16,\"team\":\"LT Gaming\",\"points\":83,\"matches\":19,\"wwcd\":0,\"pos\":15,\"elimins\":65}]}]",
+      "description": "LGD Gaming won the Peacekeeper Elite League Summer 2026 Grand Finals in Qingdao. Weibo Gaming finished second and Four Angry Men placed third; the 16-team final concluded on Aug 30 after 19 matches.",
       "banner_url": null,
       "rules": "Match scoring points distribution: 1st 12, 2nd 9, 3rd 7, 4th 6, 5th 5, 6th 4, 7th-8th 3, 9th-12th 2, 13th-16th 1. Elimination points: 1 point per elimination. Tiebreaker order: total placement points, total elimination points, best placement in most recent match.",
       "max_teams": 22,
       "created_date": "2026-08-29T11:07:57.678Z",
-      "updated_date": "2026-08-29T11:07:57.691Z",
+      "updated_date": "2026-12-19T04:22:03.000Z",
       "created_by": "admin@stagecore.local",
       "format_overview": "- Tournament: Peacekeeper Elite League Summer 2026\n- Game: Peacekeeper Elite (Chinese rebranded version of PUBG Mobile / \"Game for Peace\")\n- Organizers: Tencent Games, Hero Esports\n- Tier: S-Tier (offline)\n- Teams: 22 (all China-based orgs)\n- Dates: May 28, 2026 - Aug 30, 2026\n- Prize Pool: ¥16,400,000 CNY (≈ $2,438,027 USD)\n- Sponsors: OnePlus, Eastroc, Snapdragon, Taobao, Tongcheng Travel, AndaSeat\n- Venues: Quantum Hero E-sports Center, Chengdu (Regular Season & Playoffs); Qingdao Citizen Fitness Center Gymnasium, Qingdao (Grand Finals)\n- Defending Champion (Spring 2026): All Gamers\n- Game Mode: Squads TPP, 6 matches per day",
       "calendar": "[{\"week\":\"Week 1\",\"label\":\"Regular Season – May 28–31, 2026\"},{\"week\":\"Week 2\",\"label\":\"Regular Season – Jun 4–7, 2026\"},{\"week\":\"Week 3\",\"label\":\"Regular Season – Jun 11–14, 2026\"},{\"week\":\"Week 4\",\"label\":\"Regular Season – Jun 18–21, 2026\"},{\"week\":\"Week 5\",\"label\":\"Regular Season – Jul 9–12, 2026\"},{\"week\":\"Week 6\",\"label\":\"Regular Season – Jul 16–19, 2026\"},{\"week\":\"Week 7\",\"label\":\"Regular Season – Jul 23–26, 2026\"},{\"week\":\"Playoffs\",\"label\":\"Playoffs – Jul 30 – Aug 2, 2026 (Chengdu)\"},{\"week\":\"Grand Finals\",\"label\":\"Grand Finals – Aug 28–30, 2026 (Qingdao)\"}]",
@@ -561,23 +568,24 @@
       "country": "India",
       "event_type": "LAN",
       "matches": null,
-      "teams": "[\"Nebula Esports\",\"Gladiators Esports\",\"IQOO Orangutan\",\"GOSOLO RAPID CHAOS ESPORTS\",\"Team Apex Gaming\",\"IQOO Reckoning Esports\",\"iQOO Team Tamilas\",\"iQOO Team SouL\",\"Genesis Esports\",\"IQOO Revenant Xspark\",\"iQOO 8Bit\",\"Elite Nova Esports\",\"7GODS ESPORTS\",\"Team Outrage\",\"Wyld Fangs\",\"IRIS MYTH\",\"Vasista Esports\",\"K9 Esports\",\"Godlike Esports\",\"GOSOLO QUANTUM SPARKS\",\"Epigrotive Gaming\",\"ZERO ARK OFFICIAL\",\"WHITE WALKERS\",\"HyperCatz\",\"SANTA ESP\",\"AURA X ESPORTS\"]"
+      "teams": "[\"Nebula Esports\",\"Gladiators Esports\",\"IQOO Orangutan\",\"GOSOLO RAPID CHAOS ESPORTS\",\"Team Apex Gaming\",\"IQOO Reckoning Esports\",\"iQOO Team Tamilas\",\"iQOO Team SouL\",\"Genesis Esports\",\"IQOO Revenant Xspark\",\"iQOO 8Bit\",\"Elite Nova Esports\",\"7GODS ESPORTS\",\"Team Outrage\",\"Wyld Fangs\",\"IRIS MYTH\",\"Vasista Esports\",\"K9 Esports\",\"Godlike Esports\",\"GOSOLO QUANTUM SPARKS\",\"Epigrotive Gaming\",\"ZERO ARK OFFICIAL\",\"WHITE WALKERS\",\"HyperCatz\",\"SANTA ESP\",\"AURA X ESPORTS\"]",
+      "logo_url": "/assets/tournaments/bgms-2026.avif"
     },
     {
       "id": "cegc-2026",
       "name": "Chennai Esports Global Championship 2026",
       "game": "BGMI",
-      "status": "live",
-      "prize_pool": "₹75,00,000",
+      "status": "completed",
+      "prize_pool": "₹80,00,000",
       "start_date": "2026-11-03",
       "end_date": "2026-12-13",
-      "stages": "[{\"name\":\"Group Stage 1\",\"order\":1,\"status\":\"completed\",\"teamCount\":32,\"summary\":\"Nov 3-13, 2026. 32 teams compete across Phase 1 (Groups A & B) and Phase 2.\",\"standings\":[{\"placement\":1,\"team\":\"Team Tamilas\",\"points\":133,\"matches\":16,\"elimins\":86,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":47},{\"placement\":2,\"team\":\"MYTH OFFICIAL\",\"points\":121,\"matches\":16,\"elimins\":79,\"wwcd\":2,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":42},{\"placement\":3,\"team\":\"Unsigned Esports\",\"points\":120,\"matches\":16,\"elimins\":82,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":38},{\"placement\":4,\"team\":\"Raven Esports\",\"points\":119,\"matches\":16,\"elimins\":67,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":52},{\"placement\":5,\"team\":\"Epigrotive Gaming\",\"points\":113,\"matches\":16,\"elimins\":67,\"wwcd\":2,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":46},{\"placement\":6,\"team\":\"Team Apex Gaming\",\"points\":110,\"matches\":16,\"elimins\":71,\"wwcd\":2,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":39},{\"placement\":7,\"team\":\"Raspator Esports\",\"points\":104,\"matches\":16,\"elimins\":52,\"wwcd\":3,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":52},{\"placement\":8,\"team\":\"HIGGBOSON ESPORTS\",\"points\":93,\"matches\":16,\"elimins\":55,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":38},{\"placement\":9,\"team\":\"K9 Esports\",\"points\":92,\"matches\":16,\"elimins\":66,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":26},{\"placement\":10,\"team\":\"Gladiators Esports\",\"points\":91,\"matches\":16,\"elimins\":64,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":27},{\"placement\":11,\"team\":\"Team 8Bit\",\"points\":86,\"matches\":16,\"elimins\":65,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":21},{\"placement\":12,\"team\":\"VR1 Esports\",\"points\":79,\"matches\":16,\"elimins\":59,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":20},{\"placement\":13,\"team\":\"Vasista Esports\",\"points\":78,\"matches\":16,\"elimins\":58,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":20},{\"placement\":14,\"team\":\"4TR Official\",\"points\":69,\"matches\":16,\"elimins\":46,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":23},{\"placement\":15,\"team\":\"LASTADE ESPORTS\",\"points\":64,\"matches\":16,\"elimins\":45,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":19},{\"placement\":16,\"team\":\"Madkings Esports\",\"points\":28,\"matches\":16,\"elimins\":26,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":2},{\"placement\":17,\"team\":\"Godlike Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":18,\"team\":\"Rapid Chaos\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":19,\"team\":\"iQOO Revenant Xspark\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":20,\"team\":\"MYSTERIOUS 4\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":21,\"team\":\"Nebula Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":22,\"team\":\"Team Outrage\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":23,\"team\":\"Thunder Hawks\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":24,\"team\":\"Wyld Fangs\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":25,\"team\":\"Blitz Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":26,\"team\":\"Blue Army\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":27,\"team\":\"Genesis Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":28,\"team\":\"Orangutan\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":29,\"team\":\"META NINZA\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":30,\"team\":\"Raven Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":31,\"team\":\"Santa Esports Titans\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":32,\"team\":\"TEAM AX\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0}]},{\"name\":\"Group Stage 2\",\"order\":2,\"status\":\"completed\",\"teamCount\":24,\"summary\":\"Nov 14-16, 2026. 24 teams compete. Top 8 advance to Upper Bracket; bottom 16 to Lower Bracket.\",\"standings\":[{\"placement\":1,\"team\":\"Gladiators Esports\",\"points\":122,\"matches\":18,\"elimins\":83,\"wwcd\":3,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":39},{\"placement\":2,\"team\":\"4TR Official\",\"points\":115,\"matches\":18,\"elimins\":75,\"wwcd\":2,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":40},{\"placement\":3,\"team\":\"iQOO Revenant Xspark\",\"points\":107,\"matches\":18,\"elimins\":74,\"wwcd\":0,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":33},{\"placement\":4,\"team\":\"Orangutan\",\"points\":101,\"matches\":18,\"elimins\":59,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":42},{\"placement\":5,\"team\":\"Thunder Hawks\",\"points\":90,\"matches\":18,\"elimins\":58,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":32},{\"placement\":6,\"team\":\"MYTH OFFICIAL\",\"points\":87,\"matches\":18,\"elimins\":51,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":36},{\"placement\":7,\"team\":\"Nebula Esports\",\"points\":83,\"matches\":18,\"elimins\":61,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":22},{\"placement\":8,\"team\":\"Vasista Esports\",\"points\":75,\"matches\":18,\"elimins\":50,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":25},{\"placement\":9,\"team\":\"Wyld Fangs\",\"points\":75,\"matches\":18,\"elimins\":51,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":24},{\"placement\":10,\"team\":\"LASTADE ESPORTS\",\"points\":73,\"matches\":18,\"elimins\":48,\"wwcd\":2,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":25},{\"placement\":11,\"team\":\"Genesis Esports\",\"points\":71,\"matches\":18,\"elimins\":45,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":26},{\"placement\":12,\"team\":\"Madkings Esports\",\"points\":70,\"matches\":18,\"elimins\":45,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":25},{\"placement\":13,\"team\":\"META NINZA\",\"points\":70,\"matches\":18,\"elimins\":50,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":20},{\"placement\":14,\"team\":\"Team Apex Gaming\",\"points\":68,\"matches\":18,\"elimins\":49,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":19},{\"placement\":15,\"team\":\"Santa Esports Titans\",\"points\":67,\"matches\":18,\"elimins\":36,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":31},{\"placement\":16,\"team\":\"Team 8Bit\",\"points\":65,\"matches\":18,\"elimins\":40,\"wwcd\":2,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":25},{\"placement\":17,\"team\":\"Blue Army\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":18,\"team\":\"Blitz Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":19,\"team\":\"HIGGBOSON ESPORTS\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":20,\"team\":\"K9 Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":21,\"team\":\"Raspator Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":22,\"team\":\"Raven Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":23,\"team\":\"Team Tamilas\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":24,\"team\":\"Unsigned Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0}]},{\"name\":\"Upper Bracket\",\"order\":3,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 17-19, 2026. 16 teams compete. Top 8 qualify for Grand Finals; bottom 8 move to Last Chance.\",\"standings\":[{\"placement\":1,\"team\":\"Unsigned Esports\",\"points\":170,\"matches\":18,\"elimins\":103,\"wwcd\":3,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":67},{\"placement\":2,\"team\":\"MYSTERIOUS 4\",\"points\":147,\"matches\":18,\"elimins\":105,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":42},{\"placement\":3,\"team\":\"Thunder Hawks\",\"points\":146,\"matches\":18,\"elimins\":95,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":51},{\"placement\":4,\"team\":\"Epigrotive Gaming\",\"points\":138,\"matches\":18,\"elimins\":90,\"wwcd\":2,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":48},{\"placement\":5,\"team\":\"iQOO Revenant Xspark\",\"points\":133,\"matches\":18,\"elimins\":88,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":45},{\"placement\":6,\"team\":\"Team Tamilas\",\"points\":130,\"matches\":18,\"elimins\":78,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":52},{\"placement\":7,\"team\":\"Gladiators Esports\",\"points\":122,\"matches\":18,\"elimins\":91,\"wwcd\":2,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":31},{\"placement\":8,\"team\":\"Rapid Chaos\",\"points\":115,\"matches\":18,\"elimins\":71,\"wwcd\":2,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":44},{\"placement\":9,\"team\":\"Orangutan\",\"points\":115,\"matches\":18,\"elimins\":81,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":34},{\"placement\":10,\"team\":\"Raven Esports\",\"points\":106,\"matches\":18,\"elimins\":62,\"wwcd\":2,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":44},{\"placement\":11,\"team\":\"MYTH OFFICIAL\",\"points\":96,\"matches\":18,\"elimins\":54,\"wwcd\":2,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":42},{\"placement\":12,\"team\":\"Vasista Esports\",\"points\":89,\"matches\":18,\"elimins\":69,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":20},{\"placement\":13,\"team\":\"Godlike Esports\",\"points\":78,\"matches\":18,\"elimins\":64,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":14},{\"placement\":14,\"team\":\"Nebula Esports\",\"points\":75,\"matches\":18,\"elimins\":56,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":19},{\"placement\":15,\"team\":\"Team Outrage\",\"points\":70,\"matches\":18,\"elimins\":57,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":13},{\"placement\":16,\"team\":\"4TR Official\",\"points\":58,\"matches\":18,\"elimins\":48,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":10}]},{\"name\":\"Lower Bracket\",\"order\":4,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 20-22, 2026. 16 teams compete. Top 8 advance to Last Chance; bottom 8 eliminated.\",\"standings\":[{\"placement\":1,\"team\":\"K9 Esports\",\"points\":147,\"matches\":18,\"elimins\":118,\"wwcd\":0,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":29},{\"placement\":2,\"team\":\"Wyld Fangs\",\"points\":146,\"matches\":18,\"elimins\":111,\"wwcd\":2,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":35},{\"placement\":3,\"team\":\"Santa Esports Titans\",\"points\":133,\"matches\":18,\"elimins\":69,\"wwcd\":4,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":64},{\"placement\":4,\"team\":\"Genesis Esports\",\"points\":127,\"matches\":18,\"elimins\":90,\"wwcd\":0,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":37},{\"placement\":5,\"team\":\"Blue Army\",\"points\":125,\"matches\":18,\"elimins\":69,\"wwcd\":2,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":56},{\"placement\":6,\"team\":\"TEAM AX\",\"points\":124,\"matches\":18,\"elimins\":85,\"wwcd\":1,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":39},{\"placement\":7,\"team\":\"WELT ESPORTS\",\"points\":123,\"matches\":18,\"elimins\":72,\"wwcd\":3,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":51},{\"placement\":8,\"team\":\"Team 8Bit\",\"points\":120,\"matches\":18,\"elimins\":79,\"wwcd\":1,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":41},{\"placement\":9,\"team\":\"Blitz Esports\",\"points\":112,\"matches\":18,\"elimins\":83,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":29},{\"placement\":10,\"team\":\"HIGGBOSON ESPORTS\",\"points\":110,\"matches\":18,\"elimins\":74,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":36},{\"placement\":11,\"team\":\"Team Apex Gaming\",\"points\":97,\"matches\":18,\"elimins\":70,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":27},{\"placement\":12,\"team\":\"Raspator Esports\",\"points\":95,\"matches\":18,\"elimins\":51,\"wwcd\":3,\"qualification\":\"Eliminated\",\"placementPoints\":44},{\"placement\":13,\"team\":\"META NINZA\",\"points\":94,\"matches\":18,\"elimins\":79,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":15},{\"placement\":14,\"team\":\"LASTADE ESPORTS\",\"points\":90,\"matches\":18,\"elimins\":48,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":42},{\"placement\":15,\"team\":\"Madkings Esports\",\"points\":73,\"matches\":18,\"elimins\":58,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":15},{\"placement\":16,\"team\":\"VR1 Esports\",\"points\":69,\"matches\":18,\"elimins\":53,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":16}]},{\"name\":\"Last Chance\",\"order\":5,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 28-30, 2026. 16 teams compete. Top 8 qualify for Grand Finals; bottom 8 eliminated.\",\"standings\":[{\"placement\":1,\"team\":\"Nebula Esports\",\"points\":158,\"matches\":18,\"elimins\":108,\"wwcd\":3,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":50},{\"placement\":2,\"team\":\"Wyld Fangs\",\"points\":139,\"matches\":18,\"elimins\":93,\"wwcd\":3,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":46},{\"placement\":3,\"team\":\"MYTH OFFICIAL\",\"points\":123,\"matches\":18,\"elimins\":85,\"wwcd\":0,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":38},{\"placement\":4,\"team\":\"Team Outrage\",\"points\":122,\"matches\":18,\"elimins\":88,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":34},{\"placement\":5,\"team\":\"Vasista Esports\",\"points\":118,\"matches\":18,\"elimins\":71,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":47},{\"placement\":6,\"team\":\"K9 Esports\",\"points\":118,\"matches\":18,\"elimins\":84,\"wwcd\":0,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":34},{\"placement\":7,\"team\":\"Godlike Esports\",\"points\":116,\"matches\":18,\"elimins\":78,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":38},{\"placement\":8,\"team\":\"4TR Official\",\"points\":112,\"matches\":18,\"elimins\":72,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":40},{\"placement\":9,\"team\":\"Team 8Bit\",\"points\":111,\"matches\":18,\"elimins\":75,\"wwcd\":2,\"qualification\":\"Eliminated\",\"placementPoints\":36},{\"placement\":10,\"team\":\"Orangutan\",\"points\":110,\"matches\":18,\"elimins\":77,\"wwcd\":2,\"qualification\":\"Eliminated\",\"placementPoints\":33},{\"placement\":11,\"team\":\"Genesis Esports\",\"points\":110,\"matches\":18,\"elimins\":79,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":31},{\"placement\":12,\"team\":\"Raven Esports\",\"points\":110,\"matches\":18,\"elimins\":85,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":25},{\"placement\":13,\"team\":\"Santa Esports Titans\",\"points\":104,\"matches\":18,\"elimins\":63,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":41},{\"placement\":14,\"team\":\"TEAM AX\",\"points\":87,\"matches\":18,\"elimins\":56,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":31},{\"placement\":15,\"team\":\"WELT ESPORTS\",\"points\":82,\"matches\":18,\"elimins\":59,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":23},{\"placement\":16,\"team\":\"Blue Army\",\"points\":77,\"matches\":18,\"elimins\":48,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":29}]},{\"name\":\"Grand Finals\",\"order\":6,\"status\":\"upcoming\",\"teamCount\":16,\"summary\":\"Dec 11-13, 2026. 16 teams compete. Tournament champion decided.\",\"standings\":[]}]",
-      "description": "Chennai Esports Global Championship (CEGC) 2026 is an ongoing BGMI tournament featuring 32 teams competing across 8 stages including Group Stage Phase 1 & 2, Group Stage 2, Upper/Lower Brackets, Last Chance Qualifiers, and Grand Finals in Chennai. Prize pool is ₹75,00,000.",
+      "stages": "[{\"name\":\"Group Stage 1\",\"order\":1,\"status\":\"completed\",\"teamCount\":32,\"summary\":\"Nov 3-13, 2026. 32 teams compete across Phase 1 (Groups A & B) and Phase 2.\",\"standings\":[{\"placement\":1,\"team\":\"Team Tamilas\",\"points\":133,\"matches\":16,\"elimins\":86,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":47},{\"placement\":2,\"team\":\"MYTH OFFICIAL\",\"points\":121,\"matches\":16,\"elimins\":79,\"wwcd\":2,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":42},{\"placement\":3,\"team\":\"Unsigned Esports\",\"points\":120,\"matches\":16,\"elimins\":82,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":38},{\"placement\":4,\"team\":\"Raven Esports\",\"points\":119,\"matches\":16,\"elimins\":67,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":52},{\"placement\":5,\"team\":\"Epigrotive Gaming\",\"points\":113,\"matches\":16,\"elimins\":67,\"wwcd\":2,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":46},{\"placement\":6,\"team\":\"Team Apex Gaming\",\"points\":110,\"matches\":16,\"elimins\":71,\"wwcd\":2,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":39},{\"placement\":7,\"team\":\"Raspator Esports\",\"points\":104,\"matches\":16,\"elimins\":52,\"wwcd\":3,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":52},{\"placement\":8,\"team\":\"HIGGBOSON ESPORTS\",\"points\":93,\"matches\":16,\"elimins\":55,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":38},{\"placement\":9,\"team\":\"K9 Esports\",\"points\":92,\"matches\":16,\"elimins\":66,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":26},{\"placement\":10,\"team\":\"Gladiators Esports\",\"points\":91,\"matches\":16,\"elimins\":64,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":27},{\"placement\":11,\"team\":\"Team 8Bit\",\"points\":86,\"matches\":16,\"elimins\":65,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":21},{\"placement\":12,\"team\":\"VR1 Esports\",\"points\":79,\"matches\":16,\"elimins\":59,\"wwcd\":1,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":20},{\"placement\":13,\"team\":\"Vasista Esports\",\"points\":78,\"matches\":16,\"elimins\":58,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":20},{\"placement\":14,\"team\":\"4TR Official\",\"points\":69,\"matches\":16,\"elimins\":46,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":23},{\"placement\":15,\"team\":\"LASTADE ESPORTS\",\"points\":64,\"matches\":16,\"elimins\":45,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":19},{\"placement\":16,\"team\":\"Madkings Esports\",\"points\":28,\"matches\":16,\"elimins\":26,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":2},{\"placement\":17,\"team\":\"Godlike Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":18,\"team\":\"Rapid Chaos\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":19,\"team\":\"iQOO Revenant Xspark\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":20,\"team\":\"MYSTERIOUS 4\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":21,\"team\":\"Nebula Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":22,\"team\":\"Team Outrage\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":23,\"team\":\"Thunder Hawks\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":24,\"team\":\"Wyld Fangs\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group A\",\"placementPoints\":0},{\"placement\":25,\"team\":\"Blitz Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":26,\"team\":\"Blue Army\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":27,\"team\":\"Genesis Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":28,\"team\":\"Orangutan\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":29,\"team\":\"META NINZA\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":30,\"team\":\"Raven Esports\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":31,\"team\":\"Santa Esports Titans\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0},{\"placement\":32,\"team\":\"TEAM AX\",\"points\":0,\"matches\":16,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Qualified to Phase 2 Group B\",\"placementPoints\":0}]},{\"name\":\"Group Stage 2\",\"order\":2,\"status\":\"completed\",\"teamCount\":24,\"summary\":\"Nov 14-16, 2026. 24 teams compete. Top 8 advance to Upper Bracket; bottom 16 to Lower Bracket.\",\"standings\":[{\"placement\":1,\"team\":\"Gladiators Esports\",\"points\":122,\"matches\":18,\"elimins\":83,\"wwcd\":3,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":39},{\"placement\":2,\"team\":\"4TR Official\",\"points\":115,\"matches\":18,\"elimins\":75,\"wwcd\":2,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":40},{\"placement\":3,\"team\":\"iQOO Revenant Xspark\",\"points\":107,\"matches\":18,\"elimins\":74,\"wwcd\":0,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":33},{\"placement\":4,\"team\":\"Orangutan\",\"points\":101,\"matches\":18,\"elimins\":59,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":42},{\"placement\":5,\"team\":\"Thunder Hawks\",\"points\":90,\"matches\":18,\"elimins\":58,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":32},{\"placement\":6,\"team\":\"MYTH OFFICIAL\",\"points\":87,\"matches\":18,\"elimins\":51,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":36},{\"placement\":7,\"team\":\"Nebula Esports\",\"points\":83,\"matches\":18,\"elimins\":61,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":22},{\"placement\":8,\"team\":\"Vasista Esports\",\"points\":75,\"matches\":18,\"elimins\":50,\"wwcd\":1,\"qualification\":\"Qualified for Upper Bracket\",\"placementPoints\":25},{\"placement\":9,\"team\":\"Wyld Fangs\",\"points\":75,\"matches\":18,\"elimins\":51,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":24},{\"placement\":10,\"team\":\"LASTADE ESPORTS\",\"points\":73,\"matches\":18,\"elimins\":48,\"wwcd\":2,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":25},{\"placement\":11,\"team\":\"Genesis Esports\",\"points\":71,\"matches\":18,\"elimins\":45,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":26},{\"placement\":12,\"team\":\"Madkings Esports\",\"points\":70,\"matches\":18,\"elimins\":45,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":25},{\"placement\":13,\"team\":\"META NINZA\",\"points\":70,\"matches\":18,\"elimins\":50,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":20},{\"placement\":14,\"team\":\"Team Apex Gaming\",\"points\":68,\"matches\":18,\"elimins\":49,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":19},{\"placement\":15,\"team\":\"Santa Esports Titans\",\"points\":67,\"matches\":18,\"elimins\":36,\"wwcd\":1,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":31},{\"placement\":16,\"team\":\"Team 8Bit\",\"points\":65,\"matches\":18,\"elimins\":40,\"wwcd\":2,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":25},{\"placement\":17,\"team\":\"Blue Army\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":18,\"team\":\"Blitz Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":19,\"team\":\"HIGGBOSON ESPORTS\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":20,\"team\":\"K9 Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":21,\"team\":\"Raspator Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":22,\"team\":\"Raven Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":23,\"team\":\"Team Tamilas\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0},{\"placement\":24,\"team\":\"Unsigned Esports\",\"points\":0,\"matches\":18,\"elimins\":0,\"wwcd\":0,\"qualification\":\"Moved to Lower Bracket\",\"placementPoints\":0}]},{\"name\":\"Upper Bracket\",\"order\":3,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 17-19, 2026. 16 teams compete. Top 8 qualify for Grand Finals; bottom 8 move to Last Chance.\",\"standings\":[{\"placement\":1,\"team\":\"Unsigned Esports\",\"points\":170,\"matches\":18,\"elimins\":103,\"wwcd\":3,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":67},{\"placement\":2,\"team\":\"MYSTERIOUS 4\",\"points\":147,\"matches\":18,\"elimins\":105,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":42},{\"placement\":3,\"team\":\"Thunder Hawks\",\"points\":146,\"matches\":18,\"elimins\":95,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":51},{\"placement\":4,\"team\":\"Epigrotive Gaming\",\"points\":138,\"matches\":18,\"elimins\":90,\"wwcd\":2,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":48},{\"placement\":5,\"team\":\"iQOO Revenant Xspark\",\"points\":133,\"matches\":18,\"elimins\":88,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":45},{\"placement\":6,\"team\":\"Team Tamilas\",\"points\":130,\"matches\":18,\"elimins\":78,\"wwcd\":1,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":52},{\"placement\":7,\"team\":\"Gladiators Esports\",\"points\":122,\"matches\":18,\"elimins\":91,\"wwcd\":2,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":31},{\"placement\":8,\"team\":\"Rapid Chaos\",\"points\":115,\"matches\":18,\"elimins\":71,\"wwcd\":2,\"qualification\":\"Qualified for Grand Finals\",\"placementPoints\":44},{\"placement\":9,\"team\":\"Orangutan\",\"points\":115,\"matches\":18,\"elimins\":81,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":34},{\"placement\":10,\"team\":\"Raven Esports\",\"points\":106,\"matches\":18,\"elimins\":62,\"wwcd\":2,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":44},{\"placement\":11,\"team\":\"MYTH OFFICIAL\",\"points\":96,\"matches\":18,\"elimins\":54,\"wwcd\":2,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":42},{\"placement\":12,\"team\":\"Vasista Esports\",\"points\":89,\"matches\":18,\"elimins\":69,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":20},{\"placement\":13,\"team\":\"Godlike Esports\",\"points\":78,\"matches\":18,\"elimins\":64,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":14},{\"placement\":14,\"team\":\"Nebula Esports\",\"points\":75,\"matches\":18,\"elimins\":56,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":19},{\"placement\":15,\"team\":\"Team Outrage\",\"points\":70,\"matches\":18,\"elimins\":57,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":13},{\"placement\":16,\"team\":\"4TR Official\",\"points\":58,\"matches\":18,\"elimins\":48,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":10}]},{\"name\":\"Lower Bracket\",\"order\":4,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 20-22, 2026. 16 teams compete. Top 8 advance to Last Chance; bottom 8 eliminated.\",\"standings\":[{\"placement\":1,\"team\":\"K9 Esports\",\"points\":147,\"matches\":18,\"elimins\":118,\"wwcd\":0,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":29},{\"placement\":2,\"team\":\"Wyld Fangs\",\"points\":146,\"matches\":18,\"elimins\":111,\"wwcd\":2,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":35},{\"placement\":3,\"team\":\"Santa Esports Titans\",\"points\":133,\"matches\":18,\"elimins\":69,\"wwcd\":4,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":64},{\"placement\":4,\"team\":\"Genesis Esports\",\"points\":127,\"matches\":18,\"elimins\":90,\"wwcd\":0,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":37},{\"placement\":5,\"team\":\"Blue Army\",\"points\":125,\"matches\":18,\"elimins\":69,\"wwcd\":2,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":56},{\"placement\":6,\"team\":\"TEAM AX\",\"points\":124,\"matches\":18,\"elimins\":85,\"wwcd\":1,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":39},{\"placement\":7,\"team\":\"WELT ESPORTS\",\"points\":123,\"matches\":18,\"elimins\":72,\"wwcd\":3,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":51},{\"placement\":8,\"team\":\"Team 8Bit\",\"points\":120,\"matches\":18,\"elimins\":79,\"wwcd\":1,\"qualification\":\"Qualified for Last Chance\",\"placementPoints\":41},{\"placement\":9,\"team\":\"Blitz Esports\",\"points\":112,\"matches\":18,\"elimins\":83,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":29},{\"placement\":10,\"team\":\"HIGGBOSON ESPORTS\",\"points\":110,\"matches\":18,\"elimins\":74,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":36},{\"placement\":11,\"team\":\"Team Apex Gaming\",\"points\":97,\"matches\":18,\"elimins\":70,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":27},{\"placement\":12,\"team\":\"Raspator Esports\",\"points\":95,\"matches\":18,\"elimins\":51,\"wwcd\":3,\"qualification\":\"Eliminated\",\"placementPoints\":44},{\"placement\":13,\"team\":\"META NINZA\",\"points\":94,\"matches\":18,\"elimins\":79,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":15},{\"placement\":14,\"team\":\"LASTADE ESPORTS\",\"points\":90,\"matches\":18,\"elimins\":48,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":42},{\"placement\":15,\"team\":\"Madkings Esports\",\"points\":73,\"matches\":18,\"elimins\":58,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":15},{\"placement\":16,\"team\":\"VR1 Esports\",\"points\":69,\"matches\":18,\"elimins\":53,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":16}]},{\"name\":\"Last Chance\",\"order\":5,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 28-30, 2026. 16 teams compete. Top 8 qualify for Grand Finals; bottom 8 eliminated.\",\"standings\":[{\"placement\":1,\"team\":\"Nebula Esports\",\"points\":158,\"matches\":18,\"elimins\":108,\"wwcd\":3,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":50},{\"placement\":2,\"team\":\"Wyld Fangs\",\"points\":139,\"matches\":18,\"elimins\":93,\"wwcd\":3,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":46},{\"placement\":3,\"team\":\"MYTH OFFICIAL\",\"points\":123,\"matches\":18,\"elimins\":85,\"wwcd\":0,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":38},{\"placement\":4,\"team\":\"Team Outrage\",\"points\":122,\"matches\":18,\"elimins\":88,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":34},{\"placement\":5,\"team\":\"Vasista Esports\",\"points\":118,\"matches\":18,\"elimins\":71,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":47},{\"placement\":6,\"team\":\"K9 Esports\",\"points\":118,\"matches\":18,\"elimins\":84,\"wwcd\":0,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":34},{\"placement\":7,\"team\":\"Godlike Esports\",\"points\":116,\"matches\":18,\"elimins\":78,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":38},{\"placement\":8,\"team\":\"4TR Official\",\"points\":112,\"matches\":18,\"elimins\":72,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":40},{\"placement\":9,\"team\":\"Team 8Bit\",\"points\":111,\"matches\":18,\"elimins\":75,\"wwcd\":2,\"qualification\":\"Eliminated\",\"placementPoints\":36},{\"placement\":10,\"team\":\"Orangutan\",\"points\":110,\"matches\":18,\"elimins\":77,\"wwcd\":2,\"qualification\":\"Eliminated\",\"placementPoints\":33},{\"placement\":11,\"team\":\"Genesis Esports\",\"points\":110,\"matches\":18,\"elimins\":79,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":31},{\"placement\":12,\"team\":\"Raven Esports\",\"points\":110,\"matches\":18,\"elimins\":85,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":25},{\"placement\":13,\"team\":\"Santa Esports Titans\",\"points\":104,\"matches\":18,\"elimins\":63,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":41},{\"placement\":14,\"team\":\"TEAM AX\",\"points\":87,\"matches\":18,\"elimins\":56,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":31},{\"placement\":15,\"team\":\"WELT ESPORTS\",\"points\":82,\"matches\":18,\"elimins\":59,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":23},{\"placement\":16,\"team\":\"Blue Army\",\"points\":77,\"matches\":18,\"elimins\":48,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":29}]},{\"name\":\"Grand Finals 2 · The Smashdown\",\"order\":6,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Dec 11–13, 2026. Completed after 18 matches; GodLike Esports won the title under the Smash Rule.\",\"standings\":[{\"placement\":1,\"team\":\"GodLike Esports\",\"points\":170,\"matches\":18,\"elimins\":94,\"wwcd\":4,\"placementPoints\":71,\"bonusPoints\":5},{\"placement\":2,\"team\":\"Team Outrage\",\"points\":165,\"matches\":18,\"elimins\":108,\"wwcd\":2,\"placementPoints\":57,\"bonusPoints\":0},{\"placement\":3,\"team\":\"Nebula Esports\",\"points\":141,\"matches\":18,\"elimins\":98,\"wwcd\":2,\"placementPoints\":42,\"bonusPoints\":1},{\"placement\":4,\"team\":\"Mysterious 4\",\"points\":141,\"matches\":18,\"elimins\":93,\"wwcd\":1,\"placementPoints\":48,\"bonusPoints\":0},{\"placement\":5,\"team\":\"RNTX\",\"points\":132,\"matches\":18,\"elimins\":104,\"wwcd\":1,\"placementPoints\":25,\"bonusPoints\":3},{\"placement\":6,\"team\":\"Team Tamilas\",\"points\":115,\"matches\":18,\"elimins\":75,\"wwcd\":1,\"placementPoints\":40,\"bonusPoints\":0},{\"placement\":7,\"team\":\"4TR Official\",\"points\":111,\"matches\":18,\"elimins\":70,\"wwcd\":2,\"placementPoints\":41,\"bonusPoints\":0},{\"placement\":8,\"team\":\"Wyld Fangs\",\"points\":107,\"matches\":18,\"elimins\":62,\"wwcd\":2,\"placementPoints\":45,\"bonusPoints\":0},{\"placement\":9,\"team\":\"Unsigned Esports\",\"points\":105,\"matches\":18,\"elimins\":71,\"wwcd\":1,\"placementPoints\":34,\"bonusPoints\":0},{\"placement\":10,\"team\":\"Vasista Gaming\",\"points\":104,\"matches\":18,\"elimins\":75,\"wwcd\":0,\"placementPoints\":29,\"bonusPoints\":0},{\"placement\":11,\"team\":\"Myth Esports\",\"points\":99,\"matches\":18,\"elimins\":73,\"wwcd\":1,\"placementPoints\":26,\"bonusPoints\":0},{\"placement\":12,\"team\":\"Gladiators Esports\",\"points\":92,\"matches\":18,\"elimins\":57,\"wwcd\":1,\"placementPoints\":33,\"bonusPoints\":2},{\"placement\":13,\"team\":\"Epigrotive Gaming\",\"points\":89,\"matches\":18,\"elimins\":54,\"wwcd\":0,\"placementPoints\":28,\"bonusPoints\":7},{\"placement\":14,\"team\":\"K9\",\"points\":81,\"matches\":18,\"elimins\":58,\"wwcd\":0,\"placementPoints\":23,\"bonusPoints\":0},{\"placement\":15,\"team\":\"Thunder Hawks\",\"points\":80,\"matches\":18,\"elimins\":54,\"wwcd\":0,\"placementPoints\":16,\"bonusPoints\":10},{\"placement\":16,\"team\":\"Rapid Chaos Esports\",\"points\":74,\"matches\":18,\"elimins\":56,\"wwcd\":0,\"placementPoints\":18,\"bonusPoints\":0}]}]",
+      "description": "GodLike Esports won CEGC 2026 after a 170-point Grand Finals 2, finishing five points ahead of Team Outrage. The championship ran Nov 3–Dec 13 with an ₹80 lakh prize pool.",
       "banner_url": "/images/cegc-2026.png",
       "rules": "Points system: 1st 10 pts, 2nd 6 pts, 3rd 5 pts, 4th 4 pts, 5th 3 pts, 6th 2 pts, 7th–8th 1 pt, 9th–16th 0 pts. Each elimination gives 1 point. Tiebreakers: total WWCDs → total placement points → total elimination points → best placement in most recent match.",
       "max_teams": 32,
       "created_date": "2026-11-02T06:44:49.671Z",
-      "updated_date": "2026-12-04T15:53:26.013Z",
+      "updated_date": "2026-12-19T04:22:03.000Z",
       "created_by": "admin@stagecore.local",
       "format_overview": "32 qualified squads play across 8 stages including Group Stage Phase 1 & 2, Group Stage 2, Upper/Lower Brackets, Last Chance Qualifiers, and Grand Finals in Chennai.",
       "calendar": "[{\"week\":\"Nov 3 – Nov 8\",\"label\":\"Group Stage – Phase 1\"},{\"week\":\"Nov 10 – Nov 15\",\"label\":\"Group Stage – Phase 2\"},{\"week\":\"Nov 17 – Nov 20\",\"label\":\"Group Stage 2\"},{\"week\":\"Nov 22 – Nov 24\",\"label\":\"Upper / Lower Brackets\"},{\"week\":\"Nov 26 – Nov 28\",\"label\":\"Last Chance Qualifiers\"},{\"week\":\"Nov 29 – Nov 30\",\"label\":\"Grand Finals\"}]",
@@ -611,30 +619,32 @@
       "eventType": "LAN",
       "season": "2026",
       "archiveSeries": "CEGC",
-      "editionLabel": "CEGC 2026"
+      "editionLabel": "CEGC 2026",
+      "logo_url": "/assets/tournaments/cegc-2026.webp"
     },
     {
       "id": "pmgc-2026",
       "name": "PUBG Mobile Global Championship 2026",
       "game": "PUBG Mobile",
-      "status": "ongoing",
+      "status": "completed",
       "prize_pool": "$3,000,000",
       "start_date": "2026-11-26",
       "end_date": "2026-12-13",
       "stages": "[{\"name\":\"Gauntlet Stage\",\"order\":1,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 26-28, 2026. 16 teams compete in Gauntlet Stage. Top 6 advance to Grand Finals, remaining move to Group Stage.\",\"standings\":[{\"placement\":1,\"team\":\"AK Gold Esports\",\"points\":108,\"matches\":12,\"elimins\":63,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":45},{\"placement\":2,\"team\":\"All Gamers\",\"points\":105,\"matches\":12,\"elimins\":73,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":32},{\"placement\":3,\"team\":\"4thrives Esports\",\"points\":102,\"matches\":12,\"elimins\":61,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":41},{\"placement\":4,\"team\":\"S2G Esports\",\"points\":94,\"matches\":12,\"elimins\":55,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":39},{\"placement\":5,\"team\":\"Sharper Esports\",\"points\":93,\"matches\":12,\"elimins\":49,\"wwcd\":3,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":44},{\"placement\":6,\"team\":\"Team SouL\",\"points\":91,\"matches\":12,\"elimins\":71,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":20},{\"placement\":7,\"team\":\"NS RedForce\",\"points\":82,\"matches\":12,\"elimins\":54,\"wwcd\":1,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":28},{\"placement\":8,\"team\":\"TheMongolz\",\"points\":78,\"matches\":12,\"elimins\":60,\"wwcd\":0,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":18},{\"placement\":9,\"team\":\"Gaming Stars Esports\",\"points\":71,\"matches\":12,\"elimins\":51,\"wwcd\":0,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":20},{\"placement\":10,\"team\":\"4K Esports\",\"points\":58,\"matches\":12,\"elimins\":33,\"wwcd\":0,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":25},{\"placement\":11,\"team\":\"Hustler Crew\",\"points\":54,\"matches\":12,\"elimins\":36,\"wwcd\":1,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":18},{\"placement\":12,\"team\":\"Aurora Gaming\",\"points\":54,\"matches\":12,\"elimins\":40,\"wwcd\":1,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":14},{\"placement\":13,\"team\":\"Ikurd Esports\",\"points\":54,\"matches\":12,\"elimins\":47,\"wwcd\":0,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":7},{\"placement\":14,\"team\":\"XForce Rejects\",\"points\":50,\"matches\":12,\"elimins\":36,\"wwcd\":0,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":14},{\"placement\":15,\"team\":\"Wolves Esports\",\"points\":49,\"matches\":12,\"elimins\":38,\"wwcd\":0,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":11},{\"placement\":16,\"team\":\"RoW Esports\",\"points\":43,\"matches\":12,\"elimins\":35,\"wwcd\":0,\"qualification\":\"Moved to Group Stage\",\"placementPoints\":8}]},{\"name\":\"Group Green\",\"order\":2,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 29 - Dec 1, 2026. 16 teams compete in Group Green. Top 3 advance to Grand Finals, some move to Last Chance, rest eliminated.\",\"standings\":[{\"placement\":1,\"team\":\"Team Flash\",\"points\":119,\"matches\":12,\"elimins\":78,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":41},{\"placement\":2,\"team\":\"Old Not\",\"points\":99,\"matches\":12,\"elimins\":60,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":39},{\"placement\":3,\"team\":\"eArena\",\"points\":91,\"matches\":12,\"elimins\":59,\"wwcd\":1,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":32},{\"placement\":4,\"team\":\"NS RedForce\",\"points\":89,\"matches\":12,\"elimins\":71,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":18},{\"placement\":5,\"team\":\"FURIA Esports\",\"points\":79,\"matches\":12,\"elimins\":48,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":31},{\"placement\":6,\"team\":\"Nigma Galaxy\",\"points\":77,\"matches\":12,\"elimins\":55,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":22},{\"placement\":7,\"team\":\"Wolves Esports\",\"points\":77,\"matches\":12,\"elimins\":45,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":32},{\"placement\":8,\"team\":\"4K Esports\",\"points\":71,\"matches\":12,\"elimins\":51,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":20},{\"placement\":9,\"team\":\"XForce Rejects\",\"points\":70,\"matches\":12,\"elimins\":49,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":21},{\"placement\":10,\"team\":\"Brx Msm Esports\",\"points\":70,\"matches\":12,\"elimins\":50,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":20},{\"placement\":11,\"team\":\"AlUla Club Esports\",\"points\":70,\"matches\":12,\"elimins\":46,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":24},{\"placement\":12,\"team\":\"Horaa Esports\",\"points\":65,\"matches\":12,\"elimins\":43,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":22},{\"placement\":13,\"team\":\"Hustler Crew\",\"points\":63,\"matches\":12,\"elimins\":34,\"wwcd\":1,\"qualification\":\"Eliminated\",\"placementPoints\":29},{\"placement\":14,\"team\":\"DRX\",\"points\":53,\"matches\":12,\"elimins\":40,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":13},{\"placement\":15,\"team\":\"Weibo Gaming\",\"points\":51,\"matches\":12,\"elimins\":37,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":14},{\"placement\":16,\"team\":\"Boars Gaming\",\"points\":44,\"matches\":12,\"elimins\":38,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":6}]},{\"name\":\"Group Red\",\"order\":3,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 29 - Dec 3, 2026. 16 teams compete in Group Red. Top 3 advance to Grand Finals, 4th-11th move to Last Chance, rest eliminated.\",\"standings\":[{\"placement\":1,\"team\":\"Alpha7 Esports\",\"points\":127,\"matches\":12,\"elimins\":89,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":38},{\"placement\":2,\"team\":\"Dplus\",\"points\":113,\"matches\":12,\"elimins\":66,\"wwcd\":3,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":47},{\"placement\":3,\"team\":\"Gaming Stars Esports\",\"points\":96,\"matches\":12,\"elimins\":60,\"wwcd\":2,\"qualification\":\"Qualified to Grand Finals\",\"placementPoints\":36},{\"placement\":4,\"team\":\"Selibon Esports\",\"points\":90,\"matches\":12,\"elimins\":55,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":35},{\"placement\":5,\"team\":\"LGD Gaming\",\"points\":90,\"matches\":12,\"elimins\":55,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":35},{\"placement\":6,\"team\":\"Aurora Gaming\",\"points\":81,\"matches\":12,\"elimins\":63,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":18},{\"placement\":7,\"team\":\"RoW Esports\",\"points\":77,\"matches\":12,\"elimins\":58,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":19},{\"placement\":8,\"team\":\"Bigetron by Vitality\",\"points\":75,\"matches\":12,\"elimins\":50,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":25},{\"placement\":9,\"team\":\"Trained to Kill\",\"points\":68,\"matches\":12,\"elimins\":46,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":22},{\"placement\":10,\"team\":\"TheMongolz\",\"points\":66,\"matches\":12,\"elimins\":44,\"wwcd\":1,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":22},{\"placement\":11,\"team\":\"VARREL\",\"points\":56,\"matches\":12,\"elimins\":33,\"wwcd\":0,\"qualification\":\"Moved to Last Chance\",\"placementPoints\":23},{\"placement\":12,\"team\":\"GOAT Team\",\"points\":55,\"matches\":12,\"elimins\":40,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":15},{\"placement\":13,\"team\":\"Geekay Esports\",\"points\":51,\"matches\":12,\"elimins\":28,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":23},{\"placement\":14,\"team\":\"R8 Esports\",\"points\":50,\"matches\":12,\"elimins\":38,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":12},{\"placement\":15,\"team\":\"Buf Esports\",\"points\":49,\"matches\":12,\"elimins\":38,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":11},{\"placement\":16,\"team\":\"Ikurd Esports\",\"points\":29,\"matches\":12,\"elimins\":26,\"wwcd\":0,\"qualification\":\"Eliminated\",\"placementPoints\":3}]},{\"name\":\"Group Stage\",\"order\":4,\"status\":\"completed\",\"teamCount\":39,\"summary\":\"Nov 26-28, 2026. 39 teams compete across groups. Top teams advance.\"},{\"name\":\"Group Stage 2\",\"order\":5,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Nov 29 - Dec 1, 2026. Top 16 teams from Group Stage.\"},{\"name\":\"Semi Finals\",\"order\":6,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Dec 2-4, 2026. Top teams advance to Grand Finals.\"},{\"name\":\"Grand Finals\",\"order\":7,\"status\":\"completed\",\"teamCount\":16,\"summary\":\"Dec 9-13, 2026. 16 teams compete for $3,000,000 prize pool.\"}]",
-      "description": "PUBG Mobile Global Championship 2026 is an ongoing PUBG Mobile tournament featuring 39 teams competing across 4 stages for a $3,000,000 prize pool in Istanbul, Turkey.",
+      "description": "PUBG Mobile Global Championship 2026 concluded in Istanbul on Dec 13. Dplus KIA won the title after the Smash Rule Grand Finals; Gaming Stars Esports placed second and Alpha7 Esports third.",
       "banner_url": "/images/pmgc2026-banner-1920.webp",
       "rules": "Placement: 1st=10, 2nd=6, 3rd=5, 4th=4, 5th=3, 6th=2, 7th-8th=1, 9th-16th=0. Eliminations: 1pt each. Tiebreaker: total WWCDs > total placement points > total elimination points > last match rank head-to-head.",
       "max_teams": 39,
       "created_date": "2026-11-26T00:00:00.000Z",
-      "updated_date": "2026-12-03T00:00:00.000Z",
+      "updated_date": "2026-12-19T04:22:03.000Z",
       "created_by": "admin@stagecore.local",
       "format_overview": "PUBG Mobile Global Championship 2026. LAN event with prize pool of $3,000,000.",
       "prize_breakdown": "[{\"placement\":\"1st\",\"usd\":\"700,000\"},{\"placement\":\"2nd\",\"usd\":\"350,000\"},{\"placement\":\"3rd\",\"usd\":\"175,000\"}]",
       "tier": "S-Tier",
       "source_url": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-championship-2026",
       "source_name": "eSportsAmaze",
-      "format": "Squads TPP · Grand Finals"
+      "format": "Squads TPP · Grand Finals",
+      "logo_url": "/assets/tournaments/pmgc-2026.webp"
     }
   ],
   "teams": [
@@ -837,7 +847,7 @@
       "id": "be9eaa3a-6e59-4487-a5df-1f8b13b18eba",
       "name": "Revenant XSpark",
       "tag": "RVS",
-      "logo_url": "/images/team-logos/revenant-xspark.png",
+      "logo_url": "/images/team-logos/revenant-xspark.webp",
       "game": "BGMI",
       "region": "India",
       "total_kills": 665,
@@ -1227,7 +1237,7 @@
       "id": "eb1a012c-fc63-4726-b26a-db2620b2835d",
       "name": "Hydra",
       "tag": "HYDRA",
-      "logo_url": "/images/team-logos/hydra.png",
+      "logo_url": "/images/team-logos/Hydra Esports.png",
       "game": "BGMI",
       "region": "India",
       "total_kills": 55,
@@ -1782,7 +1792,7 @@
       "id": "677476b6-bc8c-4f43-97de-1054d37ad285",
       "name": "Cincinnati Kids",
       "tag": "CK",
-      "logo_url": "/images/team-logos/cincinnati-kids.webp",
+      "logo_url": "/images/team-logos/cincinati kids.png",
       "game": "BGMI",
       "region": "India",
       "total_kills": 114,
@@ -2226,7 +2236,7 @@
       "created_date": "2026-04-29T10:09:38.204Z",
       "updated_date": "2026-08-16T15:35:11.924Z",
       "created_by": "admin@stagecore.local",
-      "logo_url": "/images/team-logos/drx.png"
+      "logo_url": "/images/team-logos/KIWOOM DRX.png"
     },
     {
       "id": "30914e42-e06d-4d1c-9106-60fd6bf9e765",
@@ -2487,7 +2497,7 @@
       "id": "04780409-05d9-4c6b-a8e2-a10e6fa5e12c",
       "name": "RiotNations",
       "tag": "RN",
-      "logo_url": "/images/team-logos/riotnationz.webp",
+      "logo_url": "/images/team-logos/riotnationz.png",
       "game": "BGMI",
       "region": "India",
       "total_kills": 65,
@@ -2562,7 +2572,7 @@
       "id": "42ab1785-e17e-4828-b8ba-2308f7257f1b",
       "name": "Ares Esport",
       "tag": "ARES",
-      "logo_url": "/images/team-logos/ares-esport.png",
+      "logo_url": "/images/team-logos/Ares Esports.png",
       "game": "BGMI",
       "region": "India",
       "total_kills": 61,
@@ -2697,7 +2707,7 @@
       "id": "889f10a9-9162-4e95-91c3-f75b8cab4565",
       "name": "Zero Ark Official",
       "tag": "ZAO",
-      "logo_url": "/images/team-logos/zero-ark-official.png",
+      "logo_url": "/images/team-logos/Zero Ark Esports.png",
       "game": "BGMI",
       "region": "India",
       "total_kills": 99,
@@ -2712,7 +2722,7 @@
       "id": "57be23c6-2cb2-4bee-8560-202d24cea8db",
       "name": "7AcesXTRB Esports",
       "tag": "7AX",
-      "logo_url": "/images/team-logos/7aces.webp",
+      "logo_url": "/images/team-logos/7aces esports.png",
       "game": "BGMI",
       "region": "India",
       "total_kills": 51,
@@ -2981,7 +2991,7 @@
     {
       "id": "1d52f73b-71dd-4f8c-a4a5-ea6312a4d425",
       "name": "Tianba",
-      "tag": "TBA",
+      "tag": "",
       "logo_url": "/images/team-logos/Tianba.png",
       "game": "PUBG Mobile",
       "region": "China",
@@ -2997,7 +3007,7 @@
       "id": "9f9b504f-cbe7-44a9-bacb-4b78d8b12866",
       "name": "Alpha7 Esports",
       "tag": "A7",
-      "logo_url": "/images/team-logos/alpha 7.png",
+      "logo_url": "/images/team-logos/alpha 7.webp",
       "game": "PUBG Mobile",
       "region": "Americas",
       "total_kills": 94,
@@ -3745,7 +3755,7 @@
       "id": "b85e6222-2a06-46e3-80b6-a5fb895dc763",
       "name": "KINOTROPE gaming",
       "tag": "KINOTR",
-      "logo_url": "https://cdn.jsdelivr.net/gh/esportstatsdata/media-storage@main/images/shivam/teamlogos/1791734940773-Kinotrope-Gaming.webp",
+      "logo_url": "/images/team-logos/KINOTROPE%20gaming.webp",
       "game": "PUBG Mobile",
       "region": "Middle East",
       "total_kills": 0,
@@ -3925,7 +3935,7 @@
       "id": "d138afb4-6bd5-46ff-aa45-3b2139e91fdf",
       "name": "All Gamers",
       "tag": "AG",
-      "logo_url": "/images/team-logos/All Gamers.png",
+      "logo_url": "/images/team-logos/All Gamers Global.png",
       "game": "PUBG Mobile",
       "region": "China",
       "total_kills": 0,
@@ -4159,7 +4169,7 @@
       "created_date": "2026-08-29T11:09:22.533Z",
       "updated_date": "2026-08-29T11:09:22.533Z",
       "created_by": "admin@stagecore.local",
-      "logo_url": "/images/team-logos/Everyone Take Dreams Esports.png"
+      "logo_url": "/images/team-logos/Everyone Take Dreams E-sports.png"
     },
     {
       "id": "d685c70b-3b14-468b-a1bf-8b3256fd8926",
@@ -4441,7 +4451,7 @@
       "id": "ed360c09-056f-44eb-b77f-296a3f7e0a02",
       "name": "KINOTROPE",
       "tag": "KNT",
-      "logo_url": "https://cdn.jsdelivr.net/gh/esportstatsdata/media-storage@main/images/shivam/teamlogos/1791734940773-Kinotrope-Gaming.webp",
+      "logo_url": "/images/team-logos/KINOTROPE%20gaming.webp",
       "game": "BGMI",
       "region": "India",
       "total_kills": 0,
@@ -4605,13 +4615,13 @@
     {
       "name": "IQOO SOUL",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Team Soul.png",
       "country": "India"
     },
     {
       "name": "GENESIS ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/genesis.webp",
       "country": "India"
     },
     {
@@ -4629,79 +4639,79 @@
     {
       "name": "GODLIKE ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Godlike Esports.png",
       "country": "India"
     },
     {
       "name": "K9 ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/K9 Esports.png",
       "country": "India"
     },
     {
       "name": "IQOO REVENANT XSPARK",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/revenant-xspark.webp",
       "country": "India"
     },
     {
       "name": "WYLD FANGS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Wyld Fangs.png",
       "country": "India"
     },
     {
       "name": "VASISTA ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/vasista.png",
       "country": "India"
     },
     {
       "name": "NEBULA ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Nebula Esports.webp",
       "country": "India"
     },
     {
       "name": "LEARN FROM PAST",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/learn-from-past.png",
       "country": "India"
     },
     {
       "name": "META NINZA",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/meta-ninza.png",
       "country": "India"
     },
     {
       "name": "MYTH OFFICIAL",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Myth Official.webp",
       "country": "India"
     },
     {
       "name": "IQOO RECKONING ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/reckoning esports.webp",
       "country": "India"
     },
     {
       "name": "IQOO TEAM TAMILAS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Team Tamilas.png",
       "country": "India"
     },
     {
       "name": "WELT ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Welt Esports.png",
       "country": "India"
     },
     {
       "name": "Godlike Esports",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Godlike Esports.png",
       "country": "India"
     },
     {
@@ -4719,13 +4729,13 @@
     {
       "name": "iQOO Revenant Xspark",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/revenant-xspark.webp",
       "country": "India"
     },
     {
       "name": "MYSTERIOUS 4",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/mysterious-4.png",
       "country": "India"
     },
     {
@@ -4755,13 +4765,13 @@
     {
       "name": "HIGGBOSON ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/higg-boson.png",
       "country": "India"
     },
     {
       "name": "iQOO Orangutan",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/orangutan.png",
       "country": "India"
     },
     {
@@ -4773,7 +4783,7 @@
     {
       "name": "LASTADE ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/lastade-esports.png",
       "country": "India"
     },
     {
@@ -4785,7 +4795,7 @@
     {
       "name": "TEAM AX",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Team AX.webp",
       "country": "India"
     },
     {
@@ -4797,7 +4807,7 @@
     {
       "name": "4thrives Esports",
       "region": "PK",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/4Thrives.png",
       "country": "Pakistan"
     },
     {
@@ -4809,19 +4819,19 @@
     {
       "name": "WHITE WALKERS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/White Walkers.png",
       "country": "India"
     },
     {
       "name": "AUTOBOTZ ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/autobotz-esports.png",
       "country": "India"
     },
     {
       "name": "Revenant Xspark",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/revenant-xspark.webp",
       "country": "India"
     },
     {
@@ -4833,13 +4843,13 @@
     {
       "name": "Evox Esports",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/evox.png",
       "country": "India"
     },
     {
       "name": "GENXFM ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/genxfm-esports.png",
       "country": "India"
     },
     {
@@ -4857,25 +4867,25 @@
     {
       "name": "Team XSpark",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Team XSpark.png",
       "country": "India"
     },
     {
       "name": "Nongshim Redforce",
       "region": "KR",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/nongshim-redforce.png",
       "country": "South Korea"
     },
     {
       "name": "Duksan Esports",
       "region": "KR",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/duksan-esports.png",
       "country": "South Korea"
     },
     {
       "name": "IQOO Orangutan",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/orangutan.png",
       "country": "India"
     },
     {
@@ -4887,37 +4897,37 @@
     {
       "name": "IQOO Reckoning Esports",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/reckoning esports.webp",
       "country": "India"
     },
     {
       "name": "iQOO Team Tamilas",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Team Tamilas.png",
       "country": "India"
     },
     {
       "name": "iQOO Team SouL",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Team Soul.png",
       "country": "India"
     },
     {
       "name": "IQOO Revenant Xspark",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/revenant-xspark.webp",
       "country": "India"
     },
     {
       "name": "iQOO 8Bit",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Team 8Bit.png",
       "country": "India"
     },
     {
       "name": "7GODS ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/7gods-esports.png",
       "country": "India"
     },
     {
@@ -4935,7 +4945,7 @@
     {
       "name": "ZERO ARK OFFICIAL",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Zero Ark Esports.png",
       "country": "India"
     },
     {
@@ -4947,7 +4957,7 @@
     {
       "name": "AURA X ESPORTS",
       "region": "IN",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Aura X Esports.png",
       "country": "India"
     },
     {
@@ -4983,7 +4993,7 @@
     {
       "name": "Virtus.Pro",
       "region": "RU",
-      "logo_url": null,
+      "logo_url": "/images/team-logos/Virtus pro.png",
       "country": "Russia"
     },
     {
@@ -5161,7 +5171,7 @@
       "id": "game-pt",
       "name": "GAME PT",
       "tag": "GAME",
-      "logo_url": "https://media.esportsverse.live/teams/GAME_PT_n51jac.webp",
+      "logo_url": "/images/team-logos/GAME%20PT.webp",
       "game": "BGMI",
       "region": "KR",
       "total_kills": 0,
@@ -5176,7 +5186,7 @@
       "id": "focus",
       "name": "FOCUS",
       "tag": "FOCU",
-      "logo_url": "https://media.esportsverse.live/teams/focus-df7e29a5.webp",
+      "logo_url": "/images/team-logos/FOCUS.webp",
       "game": "BGMI",
       "region": "KR",
       "total_kills": 0,
@@ -5191,7 +5201,7 @@
       "id": "valor",
       "name": "Valor",
       "tag": "VALO",
-      "logo_url": "https://media.esportsverse.live/teams/valor-221aefb7.webp",
+      "logo_url": "/images/team-logos/Valor.webp",
       "game": "BGMI",
       "region": "JP",
       "total_kills": 0,
@@ -5206,7 +5216,7 @@
       "id": "versus",
       "name": "Versus",
       "tag": "VERS",
-      "logo_url": "https://media.esportsverse.live/teams/Versus_mswwis.webp",
+      "logo_url": "/images/team-logos/Versus.webp",
       "game": "BGMI",
       "region": "JP",
       "total_kills": 0,
@@ -199269,15 +199279,6 @@
       "alias": "Tianba",
       "normalized_alias": "tianba",
       "alias_type": "canonical_name",
-      "created_date": "2026-08-06T04:24:23.809Z",
-      "updated_date": "2026-08-16T15:35:11.924Z"
-    },
-    {
-      "id": "4b6bb8e7-0ea2-4be9-8b88-332ce4edf9ca",
-      "team_id": "1d52f73b-71dd-4f8c-a4a5-ea6312a4d425",
-      "alias": "TBA",
-      "normalized_alias": "tba",
-      "alias_type": "canonical_tag",
       "created_date": "2026-08-06T04:24:23.809Z",
       "updated_date": "2026-08-16T15:35:11.924Z"
     },

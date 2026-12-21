@@ -125,7 +125,7 @@ export const onRequestPut: PagesFunction<Env> = async (context) => {
       `).bind(tournamentId, elimination_points_per_finish ?? 1, JSON.stringify(placement_points_by_rank ?? {}), tie_breakers ? JSON.stringify(tie_breakers) : null, notes, now, user.id).run();
     }
 
-    await logAudit(env.DB, 'tournament', tournamentId, 'update', t.tournament, body, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament', tournamentId, 'update', t.tournament, body, user.id, request);
     return jsonResponse({ success: true, id: tournamentId });
   } catch (e) {
     console.error('Update tournament error:', e);
@@ -146,7 +146,7 @@ export const onRequestDelete: PagesFunction<Env> = async (context) => {
 
   try {
     await env.DB.prepare('DELETE FROM tournaments WHERE id = ?').bind(tournamentId).run();
-    await logAudit(env.DB, 'tournament', tournamentId, 'delete', t.tournament, null, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament', tournamentId, 'delete', t.tournament, null, user.id, request);
     return jsonResponse({ success: true });
   } catch (e) {
     console.error('Delete tournament error:', e);

@@ -1,15 +1,21 @@
 import { forwardRef, useEffect, useState } from "react";
 import { teams } from "../data";
-import { Trophy, Target, XCircle, TrendingUp, TrendingDown } from "lucide-react";
+import {
+  findKnownTeam,
+  getCountryFlag,
+  localTeamLogo,
+  resolveTeamCountry,
+} from "../features/ui/TeamLogo";
+import { Trophy } from "lucide-react";
 
 type Standing = {
   rank: number;
   name: string;
   points?: number;
   wins?: number;
+  matchesPlayed?: number;
   placementPoints?: number;
   eliminations?: number;
-  matchesPlayed?: number;
   trend?: "up" | "down" | "same";
 };
 
@@ -19,7 +25,6 @@ type Props = {
   groupTitle: string;
   stageLabel: string;
   logoUrl?: string;
-  previousStandings?: Standing[];
 };
 
 export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
@@ -30,7 +35,6 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
       groupTitle,
       stageLabel,
       logoUrl,
-      previousStandings,
     },
     ref,
   ) {
@@ -73,52 +77,9 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
     });
 
     const getLogo = (name: string): string | undefined => {
-      return teamLogoMap.get(name);
+      return localTeamLogo(name, teams) ?? teamLogoMap.get(name);
     };
 
-    const prevMap = new Map<string, number>();
-    if (previousStandings) {
-      previousStandings.forEach((s) => {
-        prevMap.set(s.name, s.rank);
-      });
-    }
-
-    const getTrend = (name: string, currentRank: number) => {
-      const prevRank = prevMap.get(name);
-      if (!prevRank) return "same";
-      if (prevRank > currentRank) return "up";
-      if (prevRank < currentRank) return "down";
-      return "same";
-    };
-
-    const getStatus = (rank: number): { label: string; color: string; bg: string; icon: React.ReactNode } => {
-      if (rank <= 8) return { 
-        label: "GRAND FINALS", 
-        color: "#10B981", 
-        bg: "rgba(16, 185, 129, 0.12)",
-        icon: <Trophy className="status-icon" size={12} />
-      };
-      if (rank <= 16) return { 
-        label: "LAST CHANCE", 
-        color: "#F59E0B", 
-        bg: "rgba(245, 158, 11, 0.12)",
-        icon: <Target className="status-icon" size={12} />
-      };
-      return { 
-        label: "ELIMINATED", 
-        color: "#EF4444", 
-        bg: "rgba(239, 68, 68, 0.12)",
-        icon: <XCircle className="status-icon" size={12} />
-      };
-    };
-
-    const getTrendIcon = (trend: string) => {
-      switch (trend) {
-        case "up": return <TrendingUp className="trend-icon trend-up" size={12} />;
-        case "down": return <TrendingDown className="trend-icon trend-down" size={12} />;
-        default: return null;
-      }
-    };
 
     return (
       <div
@@ -129,8 +90,13 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
         {/* Animated background */}
         <div className="story-card-bg" />
         <div className="story-card-glow" />
-        
+
         <div className="story-card-header">
+          <img
+            src="/images/core-symbol-red.png"
+            alt="CORE"
+            className="story-core-mark"
+          />
           {logoUrl ? (
             <img
               src={logoUrl}
@@ -144,7 +110,11 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
             </div>
           )}
           <div className="story-card-title-block">
-            <span className="story-pill">LIVE STANDINGS</span>
+            <span className="story-pill">
+              {stageLabel === "Final standings"
+                ? "FINAL STANDINGS"
+                : "LIVE STANDINGS"}
+            </span>
             <h1 className="story-event-name">{tournamentName}</h1>
             <h2 className="story-group-title">{groupTitle}</h2>
             <span className="story-stage-label">{stageLabel}</span>
@@ -156,43 +126,48 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
             <thead>
               <tr>
                 <th className="col-rank">#</th>
-                <th className="col-trend" />
                 <th className="col-squad">TEAM</th>
                 <th className="col-num">MP</th>
                 <th className="col-num">WWCD</th>
-                <th className="col-num">ELIMS</th>
                 <th className="col-num">PLACE</th>
+                <th className="col-num">ELIMS</th>
                 <th className="col-total">TOTAL</th>
-                <th className="col-status">STATUS</th>
               </tr>
             </thead>
             <tbody>
               {standings.map((row) => {
                 const logo = getLogo(row.name);
+                const country = resolveTeamCountry(
+                  row.name,
+                  findKnownTeam(row.name, teams)?.country,
+                );
+                const flag = getCountryFlag(country);
                 const initials = row.name
                   .split(/\s+/)
                   .map((p) => p[0])
                   .join("")
                   .slice(0, 2)
                   .toUpperCase();
-                const status = getStatus(row.rank);
-                const trend = getTrend(row.name, row.rank);
-
                 return (
-                  <tr 
+                  <tr
                     key={`${row.rank}-${row.name}`}
-                    className={`rank-row rank-${row.rank <= 8 ? 'gf' : row.rank <= 16 ? 'lc' : 'elim'}`}
-                    style={{ backgroundColor: status.bg }}
+                    className={`rank-row rank-${row.rank <= 8 ? "gf" : row.rank <= 16 ? "lc" : "elim"}${row.rank <= 3 ? ` podium-${row.rank}` : ""}`}
                   >
                     <td className="col-rank-cell">
                       <span className="rank-number">{row.rank}</span>
                       <span className="rank-indicator" />
                     </td>
-                    <td className="col-trend-cell">
-                      {getTrendIcon(trend)}
-                    </td>
                     <td className="col-squad-cell">
                       <div className="squad-row">
+                        {flag && (
+                          <span
+                            className="story-team-flag"
+                            title={country}
+                            aria-label={country}
+                          >
+                            {flag}
+                          </span>
+                        )}
                         {logo ? (
                           <img
                             src={logo}
@@ -208,15 +183,11 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
                     </td>
                     <td className="col-num-cell">{row.matchesPlayed ?? "—"}</td>
                     <td className="col-num-cell">{row.wins ?? "—"}</td>
-                    <td className="col-num-cell">{row.eliminations ?? "—"}</td>
-                    <td className="col-num-cell">{row.placementPoints ?? "—"}</td>
-                    <td className="col-total-cell">{row.points ?? "—"}</td>
-                    <td className="col-status-cell">
-                      <span className="status-pill" style={{ backgroundColor: status.color }}>
-                        {status.icon}
-                        {status.label}
-                      </span>
+                    <td className="col-num-cell">
+                      {row.placementPoints ?? "—"}
                     </td>
+                    <td className="col-num-cell">{row.eliminations ?? "—"}</td>
+                    <td className="col-total-cell">{row.points ?? "—"}</td>
                   </tr>
                 );
               })}
@@ -227,14 +198,11 @@ export const StandingsStoryCard = forwardRef<HTMLDivElement, Props>(
         <div className="story-card-footer">
           <div className="footer-left">
             <img
-              src="/images/core-logo.svg"
+              src="/images/core-wordmark-red.png"
               alt="Core Esports"
               className="story-core-logo"
             />
             <span className="story-follow">FOLLOW LIVE AT COREESPORTS.GG</span>
-          </div>
-          <div className="footer-right">
-            <span className="story-date">Generated {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
           </div>
         </div>
       </div>

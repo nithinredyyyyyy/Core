@@ -4,6 +4,7 @@ import { Search, Users, ArrowUpRight, Trophy } from "lucide-react";
 import { teams, type Team } from "../../data";
 import { PageHeader, DataNotice, Card, TeamLogo } from "../ui";
 import { sanitizeInput } from "../../utils/sanitize";
+import { teamLocationLabel } from "../../utils/teamLocation";
 
 export function TeamsPage() {
   const [search, setSearch] = useState("");
@@ -30,7 +31,7 @@ export function TeamsPage() {
           />
         </label>
         <span className="result-count">
-          Showing {shown.length} of {teams.length} ranked teams
+        Showing {shown.length} of {teams.length} teams
         </span>
         <Link to="/teams/compare" className="button button-secondary">
           <Users size={14} /> Compare Teams
@@ -63,7 +64,9 @@ export function TeamCard({ team, rank }: TeamCardProps) {
       <div className="team-card-head">
         <TeamLogo team={team} size="large" teams={teams} />
         <span className="team-card-rank">
-          #{String(rank ?? team.rank).padStart(2, "0")} <small>KIE</small>
+          {team.kieRanked
+            ? `#${String(rank ?? team.rank).padStart(2, "0")}`
+            : "—"} <small>{team.kieRanked ? "KIE" : "NO KIE RANK"}</small>
         </span>
       </div>
       <Link to={`/teams/${team.id}`} className="team-card-title">
@@ -71,14 +74,18 @@ export function TeamCard({ team, rank }: TeamCardProps) {
         <ArrowUpRight size={15} />
       </Link>
       <p>
-        {team.game} <i /> {team.region}
+        {team.game} <i /> {teamLocationLabel(team)}
       </p>
       <div className="team-card-footer">
         <span>
           <Trophy size={14} />
-          {team.points.toLocaleString()} pts
+          {team.kieRanked
+            ? `${team.points.toLocaleString()} KIE pts`
+            : "Not on KIE leaderboard"}
         </span>
-        <span className="roster-status">{team.trend} ranking trend</span>
+        {team.kieRanked && (
+          <span className="roster-status">{team.trend} ranking trend</span>
+        )}
       </div>
     </Card>
   );

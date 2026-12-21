@@ -38,7 +38,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       FROM match_teams mt
       JOIN teams t ON mt.team_id = t.id
       JOIN matches m ON mt.match_id = m.id
-      WHERE m.tournament_id = ?
+      WHERE m.tournament_id = ? AND t.published = 1
       GROUP BY mt.team_id
     `).bind(tournamentId).all();
 

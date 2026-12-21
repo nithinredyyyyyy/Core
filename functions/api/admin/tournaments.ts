@@ -1,6 +1,70 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../_utils";
-import { jsonResponse, errorResponse, requireAuth, logAudit } from "../../_utils";
+import {
+  boundedInteger,
+  jsonResponse,
+  errorResponse,
+  requireAuth,
+  logAudit,
+} from "../../_utils";
+
+export const onRequestGet: PagesFunction<Env> = async (context) => {
+  const { request, env } = context;
+  const authResult = await requireAuth(request, env);
+  if (authResult instanceof Response) return authResult;
+
+  const url = new URL(request.url);
+  const search = (url.searchParams.get("search") ?? "").trim().slice(0, 100);
+  const status = url.searchParams.get("status");
+  const published = url.searchParams.get("published");
+  const limit = boundedInteger(url.searchParams.get("limit"), 20, 200, 1);
+  const offset = boundedInteger(url.searchParams.get("offset"), 0, 100_000);
+  const conditions = ["1 = 1"];
+  const values: unknown[] = [];
+
+  if (search) {
+    conditions.push("(name LIKE ? OR edition_label LIKE ? OR id LIKE ?)");
+    const term = `%${search}%`;
+    values.push(term, term, term);
+  }
+  if (["Live now", "Upcoming", "Completed"].includes(status ?? "")) {
+    conditions.push("status = ?");
+    values.push(status);
+  }
+  if (["0", "1", "true", "false"].includes(published ?? "")) {
+    conditions.push("published = ?");
+    values.push(published === "1" || published === "true" ? 1 : 0);
+  }
+
+  const where = conditions.join(" AND ");
+  try {
+    const [{ results }, total] = await Promise.all([
+      env.DB.prepare(`
+        SELECT id, name, edition_label, game, date, location, prize,
+               status, published, tier, created_at, updated_at
+        FROM tournaments
+        WHERE ${where}
+        ORDER BY updated_at DESC, name ASC
+        LIMIT ? OFFSET ?
+      `)
+        .bind(...values, limit, offset)
+        .all(),
+      env.DB.prepare(`SELECT COUNT(*) AS total FROM tournaments WHERE ${where}`)
+        .bind(...values)
+        .first(),
+    ]);
+
+    return jsonResponse({
+      tournaments: results,
+      total: Number(total?.total ?? 0),
+      limit,
+      offset,
+    });
+  } catch (error) {
+    console.error("Get admin tournaments error:", error);
+    return errorResponse("Failed to fetch tournaments", 500);
+  }
+};
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;

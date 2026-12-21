@@ -49,18 +49,24 @@ export type Tournament = {
 export type TournamentStanding = {
   rank: number;
   name: string;
+  logoUrl?: string;
   points?: number;
   wins?: number;
   placementPoints?: number;
   eliminations?: number;
+  bonusPoints?: number;
   matchesPlayed?: number;
 };
 
 export type TournamentPrize = { place: string; amount: string };
 export type TournamentParticipant = {
+  id?: string;
   name: string;
   route?: string;
   logoUrl?: string;
+  country?: string;
+  region?: string;
+  qualifier?: string;
   group?: string;
   seed?: number;
 };

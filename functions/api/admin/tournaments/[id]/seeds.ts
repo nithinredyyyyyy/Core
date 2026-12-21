@@ -89,7 +89,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       `).bind(generateId(), tournamentId, seed.stage_id || null, seed.group_id || null, seed.team_id, seed.seed_number, now, now, user.id, user.id).run();
     }
 
-    await logAudit(env.DB, 'tournament_seeds', tournamentId, 'update', null, { stage_id, seed_count: seeds.length }, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament_seeds', tournamentId, 'update', null, { stage_id, seed_count: seeds.length }, user.id, request);
     return jsonResponse({ success: true, seed_count: seeds.length });
   } catch (e) {
     console.error('Save seeds error:', e);

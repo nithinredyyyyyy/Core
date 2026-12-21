@@ -5,15 +5,29 @@ import { teams } from "../../data";
 import { kieRankingsSnapshot } from "../../data/rankings";
 import { PageHeader, PageLoading, Card, TeamLogoBadge } from "../ui";
 import { usePlayerProfiles } from "../../hooks/usePlayerProfiles";
-import { normalizedName, playerSlug, playerLineups } from "../../utils/teamLookup";
+import { PlayerAvatar } from "../../components/PlayerAvatar";
+import { normalizedName, playerSlug } from "../../utils/teamLookup";
 
 export function RankingsPage() {
   const [rankingsLoaded, setRankingsLoaded] = useState(false);
   const [teamRankingRows, setTeamRankingRows] = useState<
-    { rank: number; name: string; points: number; events: number; change: string }[]
+    {
+      rank: number;
+      name: string;
+      points: number;
+      events?: number;
+      change: string;
+    }[]
   >([]);
   const [playerRankingRows, setPlayerRankingRows] = useState<
-    { rank: number; name: string; team: string; eliminations: number; change: string; points: number }[]
+    {
+      rank: number;
+      name: string;
+      team: string;
+      eliminations: number;
+      change: string;
+      points: number;
+    }[]
   >([]);
   useEffect(() => {
     let active = true;
@@ -30,19 +44,12 @@ export function RankingsPage() {
   const [board, setBoard] = useState<"teams" | "players">("teams");
   const [limit, setLimit] = useState<10 | 25 | 50>(50);
   const [query, setQuery] = useState("");
-  const [regionFilter, setRegionFilter] = useState("");
   const isTeams = board === "teams";
   const term = query.trim().toLowerCase();
   const { profiles: playerProfiles } = usePlayerProfiles();
   const teamRows = teamRankingRows
     .filter((row) => {
       if (term && !row.name.toLowerCase().includes(term)) return false;
-      if (regionFilter) {
-        const team = teams.find(
-          (entry) => normalizedName(entry.name) === normalizedName(row.name),
-        );
-        return team?.region === regionFilter;
-      }
       return true;
     })
     .slice(0, limit);
@@ -89,7 +96,7 @@ export function RankingsPage() {
           </span>
           <small>SELECTED BOARD UPDATED</small>
           <b>{updated}</b>
-          <span>Rolling points snapshot</span>
+          <span>Current points board</span>
         </Card>
       </div>
       <div className="rankings-toolbar">
@@ -102,7 +109,6 @@ export function RankingsPage() {
             onClick={() => {
               setBoard("teams");
               setQuery("");
-              setRegionFilter("");
             }}
           >
             KIE team leaderboard
@@ -140,7 +146,7 @@ export function RankingsPage() {
         <div className="ranking-table-header">
           <div>
             <h2>{isTeams ? "KIE team leaderboard" : "KIE player rankings"}</h2>
-            <p>Decay-adjusted standings · snapshot {updated}</p>
+            <p>Decay-adjusted standings · updated {updated}</p>
           </div>
           <span className="source-tag">
             {isTeams ? "TEAM POINTS" : "PLAYER POINTS"}
@@ -160,33 +166,6 @@ export function RankingsPage() {
             </button>
           ))}
         </div>
-        {isTeams && (
-          <div className="ranking-range-tabs" aria-label="Filter by region">
-            {[
-              "All regions",
-              "India",
-              "South Korea",
-              "Japan",
-              "Middle East",
-              "Brazil",
-              "Mongolia",
-            ].map((region) => (
-              <button
-                key={region}
-                onClick={() =>
-                  setRegionFilter(region === "All regions" ? "" : region)
-                }
-                className={
-                  regionFilter === (region === "All regions" ? "" : region)
-                    ? "active"
-                    : ""
-                }
-              >
-                {region}
-              </button>
-            ))}
-          </div>
-        )}
         {isTeams ? (
           <div className="table-scroll" data-horizontal-scroll>
             <table className="kie-ranking-table kie-team-table">
@@ -217,6 +196,7 @@ export function RankingsPage() {
                           .map((word) => word[0])
                           .join("")
                           .slice(0, 2)}
+                        country={team?.country}
                         size="small"
                         teams={teams}
                       />
@@ -243,7 +223,7 @@ export function RankingsPage() {
                       </td>
                       <td>
                         <span className="ranking-region-tag">
-                          {team?.region || "—"}
+                          {team?.country || team?.region || "—"}
                         </span>
                       </td>
                       <td>{row.events ?? "—"}</td>
@@ -285,12 +265,17 @@ export function RankingsPage() {
                         normalizedName(alias) === normalizedName(row.name),
                     ),
                   );
-                  const hasLineup = playerLineups(row.name).length > 0;
+                  const hasLineup = Boolean(profile);
                   const name = (
-                    <>
-                      <b>{row.name}</b>
-                      <small className="ranking-mobile-team">{row.team}</small>
-                    </>
+                    <span className="player-ranking-cell">
+                      <PlayerAvatar name={row.name} size="small" />
+                      <span className="player-row-copy">
+                        <b>{row.name}</b>
+                        <small className="ranking-mobile-team">
+                          {row.team}
+                        </small>
+                      </span>
+                    </span>
                   );
                   return (
                     <tr key={row.rank}>
@@ -330,7 +315,7 @@ export function RankingsPage() {
         )}
         <div className="table-footer">
           Showing {shownCount} of {total} ranked {isTeams ? "teams" : "players"}{" "}
-          · displayed rows are the available top 50 snapshot
+          · displayed rows are the available top 50
         </div>
       </Card>
     </div>

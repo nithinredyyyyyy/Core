@@ -1,9 +1,25 @@
 import { useParams, Link } from "react-router-dom";
-import { ChevronLeft, ArrowUpRight, Trophy, Users } from "lucide-react";
-import { tournaments, teams } from "../../data";
-import { PageHeader, Card, SectionHeading, EmptyPage, PageLoading } from "../ui";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
+  Trophy,
+  Users,
+  MapPin,
+  Crosshair,
+  CalendarDays,
+} from "lucide-react";
+import {
+  tournaments,
+  teams,
+  tournamentRosters,
+  type Tournament,
+} from "../../data";
+import { Card, SectionHeading, EmptyPage, PageLoading } from "../ui";
 import { usePlayerProfiles } from "../../hooks/usePlayerProfiles";
-import { normalizedName, playerSlug } from "../../utils/teamLookup";
+import { findKnownTeam, normalizedName, playerSlug } from "../../utils/teamLookup";
+import { PlayerAvatar } from "../../components/PlayerAvatar";
+import { TeamLogo } from "../ui";
 
 function playerLineups(
   playerName: string,
@@ -22,32 +38,27 @@ function playerLineups(
     roster: { players: string[]; captain?: string };
   }> = [];
   for (const event of tournaments) {
-    for (const stage of event.stages ?? []) {
-      for (const team of stage.teams ?? []) {
-        for (const starter of team.starters ?? []) {
-          if (names.includes(normalizedName(starter))) {
-            res.push({
-              event,
-              teamName: team.name,
-              position: "Starter",
-              roster: { players: team.starters ?? [], captain: team.captain },
-            });
-          }
-        }
-        for (const sub of team.substitutes ?? []) {
-          if (names.includes(normalizedName(sub))) {
-            res.push({
-              event,
-              teamName: team.name,
-              position: "Substitute",
-              roster: { players: team.starters ?? [], captain: team.captain },
-            });
-          }
-        }
+    for (const [teamName, roster] of Object.entries(
+      tournamentRosters[event.id] ?? {},
+    )) {
+      if (
+        roster.players.some((player) => names.includes(normalizedName(player)))
+      ) {
+        res.push({ event, teamName, position: "Starter", roster });
+      }
+      if (
+        (roster.substitutes ?? []).some((player) =>
+          names.includes(normalizedName(player)),
+        )
+      ) {
+        res.push({ event, teamName, position: "Substitute", roster });
       }
     }
   }
-  return res.sort((a, b) => new Date(b.event.date).getTime() - new Date(a.event.date).getTime());
+  return res.sort(
+    (a, b) =>
+      new Date(b.event.date).getTime() - new Date(a.event.date).getTime(),
+  );
 }
 
 export function PlayerProfilePage() {
@@ -62,15 +73,14 @@ export function PlayerProfilePage() {
     profile?.name ?? id.replaceAll("-", " "),
     profile?.aliases,
   );
-  const playerName =
-    profile?.name ??
-    lineups[0]?.listedName ??
-    id.replaceAll("-", " ").toUpperCase();
+  const playerName = profile?.name ?? id.replaceAll("-", " ").toUpperCase();
   const currentTeam = profile?.currentTeam ?? lineups[0]?.teamName;
-  const team = teams.find(
-    (entry) =>
-      currentTeam && normalizedName(entry.name) === normalizedName(currentTeam),
-  );
+  const team =
+    (currentTeam ? findKnownTeam(currentTeam) : undefined) ??
+    teams.find(
+      (entry) =>
+        currentTeam && normalizedName(entry.name) === normalizedName(currentTeam),
+    );
   if (!loaded) return <PageLoading />;
   if (!profile && !lineups.length)
     return (
@@ -85,38 +95,87 @@ export function PlayerProfilePage() {
         <ChevronLeft size={16} />
         {team ? `Back to ${team.name}` : "All teams"}
       </Link>
-      <PageHeader
-        eyebrow={`${profile?.nationality ?? "PLAYER"} · ${profile?.role ?? lineups[0]?.position ?? "COMPETITIVE PLAYER"}`}
-        title={playerName}
-        description={`${currentTeam ?? lineups[0]?.teamName ?? "Registered esports player"} · individual player profile`}
-      />
-      <div className="player-hero card">
-        <div className="player-avatar">
-          {playerName.slice(0, 2).toUpperCase()}
+      <header className="player-profile-hero">
+        <div className="player-profile-identity">
+          <div className="player-profile-portrait-wrap">
+            <PlayerAvatar name={playerName} size="large" />
+            <span className="player-profile-live-mark" aria-hidden="true" />
+          </div>
+          <div className="player-profile-copy">
+            <span className="player-profile-kicker">CORE PLAYER FILE</span>
+            <h1>{playerName}</h1>
+            <div className="player-profile-meta">
+              <span>
+                <MapPin size={13} />
+                {profile?.nationality ?? "Nationality not listed"}
+              </span>
+              <span>
+                <Crosshair size={13} />
+                {profile?.role ?? lineups[0]?.position ?? "Competitive player"}
+              </span>
+              {profile?.born && (
+                <span>
+                  <CalendarDays size={13} />
+                  Born {profile.born}
+                </span>
+              )}
+            </div>
+            <div className="player-profile-teamline">
+              {team && <TeamLogo team={team} size="small" teams={teams} />}
+              <span>
+                <small>REPRESENTING</small>
+                <b>
+                  {currentTeam ?? lineups[0]?.teamName ?? "Team not listed"}
+                </b>
+              </span>
+              {team && (
+                <Link
+                  className="player-profile-team-link"
+                  to={`/teams/${team.id}`}
+                >
+                  Team profile <ArrowUpRight size={14} />
+                </Link>
+              )}
+            </div>
+          </div>
         </div>
-        <div>
-          <small>PLAYER PROFILE</small>
-          <h2>{playerName}</h2>
-          <p>
-            {profile?.nationality ?? "India"} ·{" "}
-            {profile?.role ?? "Roster player"} ·{" "}
-            {currentTeam ?? lineups[0]?.teamName}
-            {profile?.born ? ` · Born ${profile.born}` : ""}
-          </p>
-        </div>
-        {team && (
-          <Link className="button button-secondary" to={`/teams/${team.id}`}>
-            Team profile <ArrowUpRight size={14} />
-          </Link>
-        )}
-      </div>
+        <aside
+          className="player-profile-highlight"
+          aria-label="Player highlights"
+        >
+          <small>PLAYER SNAPSHOT</small>
+          {profile?.kieRanking ? (
+            <div className="player-profile-highlight-stat">
+              <span>KIE RANK</span>
+              <b>#{profile.kieRanking.rank}</b>
+              <small>{profile.kieRanking.points.toLocaleString()} points</small>
+            </div>
+          ) : profile?.stats ? (
+            <div className="player-profile-highlight-stat">
+              <span>CAREER FINISHES</span>
+              <b>{profile.stats.totalFinishes.toLocaleString()}</b>
+              <small>
+                Across {profile.stats.matches.toLocaleString()} matches
+              </small>
+            </div>
+          ) : (
+            <div className="player-profile-highlight-empty">
+              Ranking and career highlights appear when verified records are
+              available.
+            </div>
+          )}
+          {team && (
+            <Link to={`/teams/${team.id}`} className="player-profile-cta">
+              View team <ArrowUpRight size={14} />
+            </Link>
+          )}
+        </aside>
+      </header>
       {profile?.kieRanking && (
         <>
           <SectionHeading
             title="KIE player ranking"
-            action={
-              <span className="result-count">Latest listed snapshot</span>
-            }
+            action={<span className="result-count">Latest listed ranking</span>}
           />
           <div className="player-stat-grid kie-player-stat-grid">
             <Card>
@@ -137,7 +196,7 @@ export function PlayerProfilePage() {
             <Card>
               <small>RANK MOVEMENT</small>
               <b>{profile.kieRanking.change}</b>
-              <span>Since prior snapshot</span>
+              <span>Since the prior ranking</span>
             </Card>
           </div>
         </>

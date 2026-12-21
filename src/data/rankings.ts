@@ -1,3 +1,5 @@
+import currentKieTeamRankings from "./kie-team-rankings.json" with { type: "json" };
+
 export type KieTeamRanking = {
   rank: number;
   name: string;
@@ -14,108 +16,9 @@ export type KiePlayerRanking = {
   change: string;
 };
 
-// KIE team board values supplied for the Nov 6, 2026 snapshot; player board remains the latest verified Oct 18 snapshot.
-// The source exposes 50 rows per page; totals reflect the complete board counts.
-export const kieTeamRankings: KieTeamRanking[] = [
-  { rank: 1, name: "Team SouL", points: 2250, change: "▲1", events: 8 },
-  { rank: 2, name: "GodLike Esports", points: 1895, change: "▼1", events: 8 },
-  { rank: 3, name: "Team Outrage", points: 1640, change: "—", events: 7 },
-  {
-    rank: 4,
-    name: "Gladiators Esports",
-    points: 1520,
-    change: "▲8",
-    events: 6,
-  },
-  {
-    rank: 5,
-    name: "Elite Nova Esports",
-    points: 1480,
-    change: "▼1",
-    events: 4,
-  },
-  { rank: 6, name: "Orangutan", points: 1365, change: "▼1", events: 7 },
-  { rank: 7, name: "Genesis Esports", points: 1290, change: "▼1", events: 6 },
-  { rank: 8, name: "Team 8BIT", points: 1180, change: "▲10", events: 7 },
-  { rank: 9, name: "Team Apex Gaming", points: 1180, change: "▲1", events: 6 },
-  { rank: 10, name: "Revenant XSpark", points: 1140, change: "▼2", events: 7 },
-  { rank: 11, name: "Vasista Esports", points: 1100, change: "▲1", events: 7 },
-  { rank: 12, name: "Nebula Esports", points: 1050, change: "▼1", events: 4 },
-  {
-    rank: 13,
-    name: "Reckoning Esports",
-    points: 1045,
-    change: "▼6",
-    events: 8,
-  },
-  { rank: 14, name: "K9 Esports", points: 1025, change: "▲8", events: 6 },
-  { rank: 15, name: "Team Tamilas", points: 1005, change: "▼2", events: 7 },
-  {
-    rank: 16,
-    name: "Epigrotive Gaming",
-    points: 850,
-    change: "▲10",
-    events: 5,
-  },
-  { rank: 17, name: "Meta Ninza", points: 845, change: "▲2", events: 4 },
-  { rank: 18, name: "Wyld Fangs", points: 840, change: "▼2", events: 5 },
-  { rank: 19, name: "Myth Official", points: 825, change: "▼2", events: 3 },
-  { rank: 20, name: "Welt Esports", points: 825, change: "▼7", events: 3 },
-  { rank: 21, name: "4TR Official", points: 745, change: "▼7", events: 6 },
-  { rank: 22, name: "7Gods Esports", points: 745, change: "▼3", events: 4 },
-  { rank: 23, name: "Zero Ark Official", points: 645, change: "▲5", events: 6 },
-  { rank: 24, name: "Team AX", points: 630, change: "▲13", events: 4 },
-  { rank: 25, name: "Blue Army", points: 600, change: "▼1", events: 2 },
-  {
-    rank: 26,
-    name: "Rapid Chaos Esports",
-    points: 575,
-    change: "▲1",
-    events: 3,
-  },
-  { rank: 27, name: "Learn from past", points: 545, change: "▼1", events: 4 },
-  {
-    rank: 28,
-    name: "Mysterious4 Esports",
-    points: 545,
-    change: "▼8",
-    events: 6,
-  },
-  { rank: 29, name: "Lastade Esports", points: 535, change: "▼6", events: 4 },
-  { rank: 30, name: "Windgod Esports", points: 515, change: "—", events: 5 },
-  { rank: 31, name: "MadKings", points: 490, change: "▼2", events: 4 },
-  { rank: 32, name: "RSPT Official", points: 400, change: "▼1", events: 6 },
-  { rank: 33, name: "White Walkers", points: 380, change: "▼1", events: 4 },
-  {
-    rank: 34,
-    name: "Higg Boson Esports",
-    points: 375,
-    change: "▼1",
-    events: 3,
-  },
-  { rank: 35, name: "Rising Esports", points: 375, change: "▲1", events: 3 },
-  { rank: 36, name: "H4K Esports", points: 315, change: "▲2", events: 5 },
-  { rank: 37, name: "GENxFM Esports", points: 295, change: "▲2", events: 5 },
-  { rank: 38, name: "The Knightmobs", points: 280, change: "▲2", events: 5 },
-  { rank: 39, name: "4Ends Esports", points: 275, change: "▲2", events: 3 },
-  { rank: 40, name: "Santa ESP", points: 275, change: "▼6", events: 3 },
-  { rank: 41, name: "NonX Esports", points: 250, change: "▼6", events: 2 },
-  { rank: 42, name: "Team Versatile", points: 250, change: "▲11", events: 4 },
-  { rank: 43, name: "IRIS Esports", points: 210, change: "NEW", events: 3 },
-  { rank: 44, name: "Hyper-Catz", points: 200, change: "NEW", events: 1 },
-  { rank: 45, name: "Naqsh Esports", points: 200, change: "▲13", events: 2 },
-  { rank: 46, name: "Quantum Sparks", points: 200, change: "▲13", events: 2 },
-  {
-    rank: 47,
-    name: "T7 x Orion Esports",
-    points: 175,
-    change: "▼4",
-    events: 2,
-  },
-  { rank: 48, name: "Kalinga Esports", points: 160, change: "▼4", events: 2 },
-  { rank: 49, name: "Frostrex Esports", points: 150, change: "▼4", events: 1 },
-  { rank: 50, name: "Inimicals Esports", points: 150, change: "—", events: 1 },
-];
+// Current KIE team leaderboard snapshot captured on Dec 19, 2026.
+export const kieTeamRankings: KieTeamRanking[] =
+  currentKieTeamRankings as KieTeamRanking[];
 
 export const kiePlayerRankings: KiePlayerRanking[] = [
   {

@@ -33,15 +33,34 @@ export function StoryExportModal({
   stages,
   logoUrl,
 }: Props) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(() =>
+    Math.max(0, stages.length - 1),
+  );
   const [layout, setLayout] = useState<LayoutType>("9:16");
   const [isExporting, setIsExporting] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied">("idle");
+  const [exportError, setExportError] = useState<string | null>(null);
   const card916Ref = useRef<HTMLDivElement>(null);
   const card4x5Ref = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [previewScale, setPreviewScale] = useState(0.1);
 
   const latestIndex = stages.length - 1;
   const cardRef = layout === "9:16" ? card916Ref : card4x5Ref;
+
+  useEffect(() => {
+    if (!isOpen || !previewRef.current) return;
+    const node = previewRef.current;
+    const measure = () => {
+      const width = layout === "9:16" ? 1080 : 1080;
+      const height = layout === "9:16" ? 1920 : 1350;
+      setPreviewScale(Math.min(node.clientWidth / width, node.clientHeight / height));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    measure();
+    return () => observer.disconnect();
+  }, [isOpen, layout]);
 
   const handleEsc = useCallback(
     (e: KeyboardEvent) => {
@@ -66,19 +85,59 @@ export function StoryExportModal({
   };
 
   const handleExport = async (type: "share" | "download" | "copy") => {
-    if (!cardRef.current || isExporting) return;
+    const card = cardRef.current;
+    if (!card || isExporting) return;
     setIsExporting(true);
+    setExportError(null);
 
     try {
+      if ("fonts" in document) await document.fonts.ready;
+      await Promise.all(
+        Array.from(card.querySelectorAll("img")).map(
+          (image) =>
+            new Promise<void>((resolve) => {
+              if (image.complete) {
+                resolve();
+                return;
+              }
+              const finish = () => {
+                window.clearTimeout(timeoutId);
+                image.removeEventListener("load", finish);
+                image.removeEventListener("error", finish);
+                resolve();
+              };
+              const timeoutId = window.setTimeout(finish, 10000);
+              image.addEventListener("load", finish, { once: true });
+              image.addEventListener("error", finish, { once: true });
+            }).then(async () => {
+              if (image instanceof HTMLImageElement && image.naturalWidth > 0) {
+                await image.decode().catch(() => undefined);
+              }
+            }),
+        ),
+      );
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
       const width = layout === "9:16" ? 1080 : 1080;
       const height = layout === "9:16" ? 1920 : 1350;
-      const dataUrl = await toPng(cardRef.current, {
-        quality: 1,
-        pixelRatio: 2,
-        cacheBust: true,
-        width,
-        height,
-      });
+      const originalTransform = card.style.transform;
+      const originalOpacity = card.style.opacity;
+      card.style.transform = "none";
+      card.style.opacity = "1";
+      let dataUrl: string;
+      try {
+        dataUrl = await toPng(card, {
+          cacheBust: true,
+          width,
+          height,
+          pixelRatio: 1,
+          style: { transform: "none", transformOrigin: "top left", opacity: "1" },
+        });
+      } finally {
+        card.style.transform = originalTransform;
+        card.style.opacity = originalOpacity;
+      }
 
       if (type === "copy") {
         const blob = await (await fetch(dataUrl)).blob();
@@ -101,7 +160,10 @@ export function StoryExportModal({
           `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`,
           { type: blob.type },
         );
-        if (navigator.share) {
+        if (
+          navigator.share &&
+          (!navigator.canShare || navigator.canShare({ files: [file] }))
+        ) {
           await navigator.share({
             title: `${tournamentName} – Standings`,
             text: `Check out the ${tournamentName} standings story.`,
@@ -116,6 +178,11 @@ export function StoryExportModal({
       }
     } catch (err) {
       console.error("Export failed:", err);
+      if (!(err instanceof DOMException && err.name === "AbortError")) {
+        setExportError(
+          "The image could not be exported. Try Download again or switch layouts.",
+        );
+      }
     } finally {
       setIsExporting(false);
     }
@@ -123,8 +190,8 @@ export function StoryExportModal({
 
   if (!isOpen) return null;
 
-  const currentStage = stages[selectedIndex];
-  const prevStage = selectedIndex > 0 ? stages[selectedIndex - 1] : undefined;
+  const activeIndex = Math.max(0, Math.min(selectedIndex, latestIndex));
+  const currentStage = stages[activeIndex];
 
   if (stages.length === 0) {
     return (
@@ -229,8 +296,8 @@ export function StoryExportModal({
           </div>
 
           <div className="story-preview-wrap">
-            <div className="story-preview-backdrop">
-              <div className="story-preview-card-container">
+            <div className={`story-preview-backdrop ${layout === "9:16" ? "preview-story" : "preview-post"}`}>
+              <div ref={previewRef} className="story-preview-card-container" style={{ "--story-preview-scale": previewScale } as React.CSSProperties}>
                 {layout === "9:16" ? (
                   <StandingsStoryCard
                     ref={card916Ref}
@@ -238,12 +305,11 @@ export function StoryExportModal({
                     tournamentName={tournamentName}
                     groupTitle={currentStage.label}
                     stageLabel={
-                      selectedIndex === latestIndex
+                      activeIndex === latestIndex
                         ? "Final standings"
                         : `Match ${selectedIndex + 1}`
                     }
                     logoUrl={logoUrl}
-                    previousStandings={prevStage?.standings}
                   />
                 ) : (
                   <StandingsStoryCard4x5
@@ -252,12 +318,11 @@ export function StoryExportModal({
                     tournamentName={tournamentName}
                     groupTitle={currentStage.label}
                     stageLabel={
-                      selectedIndex === latestIndex
+                      activeIndex === latestIndex
                         ? "Final standings"
                         : `Match ${selectedIndex + 1}`
                     }
                     logoUrl={logoUrl}
-                    previousStandings={prevStage?.standings}
                   />
                 )}
               </div>
@@ -294,6 +359,11 @@ export function StoryExportModal({
             {copyStatus === "copied" ? "Copied" : <span>Copy</span>}
           </button>
         </div>
+        {exportError && (
+          <p className="story-export-error" role="alert">
+            {exportError}
+          </p>
+        )}
       </div>
     </div>
   );

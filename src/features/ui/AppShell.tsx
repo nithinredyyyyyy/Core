@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Heart, Search, Sparkles, X, CheckCircle2 } from "lucide-react";
+import { Heart, Search, Sparkles, X, CheckCircle2, Users } from "lucide-react";
 import { nav } from "../../config/nav";
 import { Brand } from "./Brand";
 import { sanitizeInput } from "../../utils/sanitize";
 import { canonicalBaseUrl } from "../../seo-config";
-import { tournaments, teams, articles } from "../../data";
-import { playerSlug } from "../../utils/teamLookup";
+import { tournaments, articles } from "../../data";
+import { findTeamByRoute, playerSlug } from "../../utils/teamLookup";
 
 interface Toast {
   message: string;
@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ? tournaments.find((entry) => entry.id === detailId)
       : undefined;
     const teamPage = path.startsWith("/teams/")
-      ? teams.find((entry) => entry.id === detailId)
+      ? findTeamByRoute(detailId)
       : undefined;
     const articlePage = path.startsWith("/news/")
       ? articles.find((entry) => entry.id === detailId)
@@ -62,11 +62,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       "/tournaments": "Tournaments",
       "/teams": "Teams",
       "/rankings": "Rankings",
-      "/points": "Points extractor",
       "/news": "News",
       "/calendar": "Event Calendar",
       "/search": "Search",
       "/favorites": "Favorites",
+      "/profile": "Your profile",
       "/pickems": "Pick'ems",
     };
     const section =
@@ -92,13 +92,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         "Explore BGMI esports teams, active rosters, rankings and achievements.",
       "/rankings":
         "Review KIE team and player rankings, points, movement and event activity.",
-      "/points":
-        "Extract tournament points from pasted match rows with a local calculator.",
       "/news": "Read esports tournament news and coverage on CORE ESPORTS.",
       "/calendar":
         "See the CORE ESPORTS tournament calendar and scheduled match events.",
       "/search": "Search CORE ESPORTS tournaments, teams, players and news.",
       "/favorites": "Your saved CORE ESPORTS tournaments, teams and stories.",
+      "/profile":
+        "Manage your local CORE ESPORTS profile and saved esports on this device.",
       "/pickems": "Make picks for currently live CORE ESPORTS tournaments.",
     };
     const pageDescription =
@@ -267,10 +267,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <kbd>⌘ K</kbd>
           </label>
           <div className="top-actions">
-            <div className="profile-avatar" aria-hidden="true">
-              LX
-            </div>
-            <span className="profile-name">CORE</span>
+            <Link
+              to="/profile"
+              className="profile-account-link"
+              aria-label="Open your profile"
+            >
+              <span className="profile-avatar" aria-hidden="true">
+                CE
+              </span>
+              <span className="profile-name">Profile</span>
+            </Link>
           </div>
         </header>
         {children}
@@ -284,10 +290,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
             <Link to="/favorites">Favorites</Link>
           </nav>
-          <span>
-            © {new Date().getFullYear()} CORE ESPORTS · Sample data for
-            demonstration
-          </span>
+          <span>© {new Date().getFullYear()} CORE ESPORTS</span>
         </footer>
         <nav className="mobile-nav" aria-label="Mobile navigation">
           {nav.slice(0, 4).map(({ label, to, icon: Icon }) => (
@@ -329,11 +332,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="mobile-more-menu" id="mobile-more-menu">
                 {[
                   { label: "Pick'ems", to: "/pickems", icon: Heart },
-                  { label: "Points", to: "/points", icon: Search },
                   { label: "News", to: "/news", icon: Sparkles },
                   { label: "Calendar", to: "/calendar", icon: X },
                   { label: "Search", to: "/search", icon: Search },
                   { label: "Favorites", to: "/favorites", icon: Heart },
+                  { label: "My profile", to: "/profile", icon: Users },
                 ].map(({ label, to, icon: Icon }) => (
                   <NavLink key={to} to={to} onClick={() => setMoreOpen(false)}>
                     <Icon size={18} />

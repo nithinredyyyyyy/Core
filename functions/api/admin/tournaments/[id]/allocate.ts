@@ -48,7 +48,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(id, tournamentId, stage_id, method, seed || null, JSON.stringify(allocations), now, user.id).run();
 
-    await logAudit(env.DB, 'tournament_group_allocation', id, 'create', null, { stage_id, method, seed, allocations }, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament_group_allocation', id, 'create', null, { stage_id, method, seed, allocations }, user.id, request);
     return jsonResponse({ success: true, id, method, allocation_count: allocations.length });
   } catch (e) {
     console.error('Create allocation error:', e);
@@ -87,7 +87,7 @@ export const onRequestPut: PagesFunction<Env> = async (context) => {
     values.push(now, allocation_id);
 
     await env.DB.prepare(`UPDATE tournament_group_allocations SET ${sets.join(', ')} WHERE id = ?`).bind(...values).run();
-    await logAudit(env.DB, 'tournament_group_allocation', allocation_id, 'update', null, body, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament_group_allocation', allocation_id, 'update', null, body, user.id, request);
     return jsonResponse({ success: true, id: allocation_id });
   } catch (e) {
     console.error('Update allocation error:', e);

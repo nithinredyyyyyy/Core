@@ -1,1 +1,1 @@
-export const canonicalBaseUrl = "https://ludex-cmn.pages.dev";
+export const canonicalBaseUrl = "https://core.nithinsurkanti.workers.dev";

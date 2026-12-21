@@ -3,67 +3,35 @@
     "tournament": {
       "id": "pmgc-2026",
       "name": "PUBG Mobile Global Championship 2026",
-      "status": "Live now",
-      "asOf": "Gauntlet and Group Green completed · Group Red playing today · Nov 30, 2026"
+      "logoUrl": "/assets/tournaments/pmgc-2026.webp",
+      "status": "Completed",
+      "asOf": "Completed · Dec 13, 2026",
+      "date": "Nov 26 – Dec 13, 2026",
+      "startDate": "2026-11-26",
+      "endDate": "2026-12-13",
+      "location": "Istanbul, Türkiye",
+      "lastVerifiedAt": "2026-12-18T07:09:47Z",
+      "dataStatus": "verified",
+      "dataNotes": "Grand Finals standings and champion confirmed by PUBG MOBILE Esports; stage tables cross-checked against published final tables. The Smash Rule required Match 19. Individual final-stage statistics beyond published awards are not included.",
+      "sourceUrl": "https://www.mynewsdesk.com/uk/swipe-right/pressreleases/dplus-kia-become-double-champions-at-the-2026-pubg-mobile-global-championship-grand-finals-3487992",
+      "sourceLabel": "PUBG MOBILE Esports",
+      "referenceUrls": [
+        "https://www.mynewsdesk.com/uk/swipe-right/pressreleases/dplus-kia-become-double-champions-at-the-2026-pubg-mobile-global-championship-grand-finals-3487992",
+        "https://www.talkesport.com/news/pubgm/pmgc-2026-grand-finals-points-table/",
+        "https://www.16score.com/pubg-mobile/pmgc-2026-last-chance-result-grand-finals-field-set"
+      ],
+      "winner": "Dplus KIA",
+      "runnerUp": "Gaming Stars Esports",
+      "thirdPlace": "Alpha7 Esports",
+      "points": 172,
+      "stages": 5,
+      "matches": 67,
+      "format": "39-team global championship · 5 stages",
+      "formatDetail": "The event ran through The Gauntlet, Group Stage Green and Red, Last Chance, and Grand Finals. The final used the Smash Rule and ended after Match 19.",
+      "description": "Dplus KIA won the PUBG Mobile Global Championship 2026 in Istanbul with 172 points after 19 Grand Finals matches. Gaming Stars Esports finished second and Alpha7 Esports third.",
+      "prize": "$3,000,000"
     },
-    "playerStats": [
-      {
-        "playerName": "ADMINO",
-        "teamName": "GodLike Esports",
-        "matches": 12,
-        "finishes": 173,
-        "knocks": 340
-      },
-      {
-        "playerName": "Manya",
-        "teamName": "GodLike Esports",
-        "matches": 12,
-        "finishes": 158,
-        "knocks": 295
-      },
-      {
-        "playerName": "DOK",
-        "teamName": "Alpha7 Esports",
-        "matches": 12,
-        "finishes": 169,
-        "knocks": 330
-      },
-      {
-        "playerName": "REVO77K",
-        "teamName": "Alpha7 Esports",
-        "matches": 12,
-        "finishes": 152,
-        "knocks": 310
-      },
-      {
-        "playerName": "Smile",
-        "teamName": "Yangon Galacticos",
-        "matches": 12,
-        "finishes": 145,
-        "knocks": 280
-      },
-      {
-        "playerName": "Marnett",
-        "teamName": "Yangon Galacticos",
-        "matches": 12,
-        "finishes": 138,
-        "knocks": 265
-      },
-      {
-        "playerName": "Zyol",
-        "teamName": "Alpha Gaming",
-        "matches": 12,
-        "finishes": 142,
-        "knocks": 275
-      },
-      {
-        "playerName": "REFUS",
-        "teamName": "Alpha Gaming",
-        "matches": 12,
-        "finishes": 135,
-        "knocks": 255
-      }
-    ],
+    "playerStats": [],
     "stageStandings": [
       {
         "stage": "The Gauntlet",
@@ -211,277 +179,6 @@
             "placementPoints": 8,
             "eliminations": 35,
             "matchesPlayed": 12
-          }
-        ]
-      },
-      {
-        "stage": "Last Chance",
-        "standings": [
-          {
-            "rank": 1,
-            "name": "4K Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 2,
-            "name": "Wolves Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 3,
-            "name": "XForce Rejects",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 4,
-            "name": "AlUla Club Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 5,
-            "name": "FURIA Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 6,
-            "name": "Brx Msm Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 7,
-            "name": "Nigma Galaxy",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 8,
-            "name": "NS RedForce",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 9,
-            "name": "Aurora Gaming",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 10,
-            "name": "Bigetron by Vitality",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 11,
-            "name": "LGD Gaming",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 12,
-            "name": "Selibon Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 13,
-            "name": "VARREL",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 14,
-            "name": "TheMongolz",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 15,
-            "name": "Trained to Kill",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 16,
-            "name": "RoW Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          }
-        ]
-      },
-      {
-        "stage": "Grand Finals",
-        "standings": [
-          {
-            "rank": 1,
-            "name": "ULF Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 2,
-            "name": "All Gamers",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 3,
-            "name": "Sharper Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 4,
-            "name": "Team SouL",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 5,
-            "name": "4thrives Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 6,
-            "name": "AK Gold Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 7,
-            "name": "S2G Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 8,
-            "name": "Team Flash",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 9,
-            "name": "eArena",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 10,
-            "name": "Old Not",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 11,
-            "name": "Alpha7 Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 12,
-            "name": "Dplus",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
-          },
-          {
-            "rank": 13,
-            "name": "Gaming Stars Esports",
-            "points": 0,
-            "wins": 0,
-            "placementPoints": 0,
-            "eliminations": 0,
-            "matchesPlayed": 0
           }
         ]
       },
@@ -782,6 +479,741 @@
             "matchesPlayed": 12
           }
         ]
+      },
+      {
+        "stage": "Last Chance",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "Nongshim RedForce",
+            "points": 143,
+            "wins": 2,
+            "placementPoints": 43,
+            "eliminations": 100,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 2,
+            "name": "Nigma Galaxy",
+            "points": 97,
+            "wins": 2,
+            "placementPoints": 31,
+            "eliminations": 66,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 3,
+            "name": "BRX MSM Esports",
+            "points": 95,
+            "wins": 2,
+            "placementPoints": 36,
+            "eliminations": 59,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 4,
+            "name": "RoW Esports",
+            "points": 95,
+            "wins": 1,
+            "placementPoints": 25,
+            "eliminations": 70,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 5,
+            "name": "The MongolZ",
+            "points": 89,
+            "wins": 2,
+            "placementPoints": 38,
+            "eliminations": 51,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 6,
+            "name": "FURIA",
+            "points": 79,
+            "wins": 1,
+            "placementPoints": 32,
+            "eliminations": 47,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 7,
+            "name": "4K Esports",
+            "points": 77,
+            "wins": 0,
+            "placementPoints": 25,
+            "eliminations": 52,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 8,
+            "name": "Bigetron by Vitality",
+            "points": 75,
+            "wins": 0,
+            "placementPoints": 26,
+            "eliminations": 49,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 9,
+            "name": "Wolves Esports",
+            "points": 71,
+            "wins": 1,
+            "placementPoints": 24,
+            "eliminations": 47,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 10,
+            "name": "AlUla Club Esports",
+            "points": 70,
+            "wins": 1,
+            "placementPoints": 31,
+            "eliminations": 39,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 11,
+            "name": "Aurora Gaming",
+            "points": 64,
+            "wins": 0,
+            "placementPoints": 13,
+            "eliminations": 51,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 12,
+            "name": "Selibon Esports",
+            "points": 59,
+            "wins": 0,
+            "placementPoints": 18,
+            "eliminations": 41,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 13,
+            "name": "Trained to Kill",
+            "points": 55,
+            "wins": 0,
+            "placementPoints": 18,
+            "eliminations": 37,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 14,
+            "name": "LGD Gaming",
+            "points": 42,
+            "wins": 0,
+            "placementPoints": 8,
+            "eliminations": 34,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 15,
+            "name": "VARREL",
+            "points": 39,
+            "wins": 0,
+            "placementPoints": 15,
+            "eliminations": 24,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 16,
+            "name": "XForce Rejects",
+            "points": 27,
+            "wins": 0,
+            "placementPoints": 1,
+            "eliminations": 26,
+            "matchesPlayed": 12
+          }
+        ]
+      },
+      {
+        "stage": "Grand Finals",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "Dplus KIA",
+            "points": 172,
+            "wins": 4,
+            "placementPoints": 70,
+            "eliminations": 102,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 2,
+            "name": "Gaming Stars Esports",
+            "points": 152,
+            "wins": 2,
+            "placementPoints": 51,
+            "eliminations": 101,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 3,
+            "name": "Alpha7 Esports",
+            "points": 144,
+            "wins": 1,
+            "placementPoints": 49,
+            "eliminations": 95,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 4,
+            "name": "Nongshim RedForce",
+            "points": 142,
+            "wins": 3,
+            "placementPoints": 55,
+            "eliminations": 87,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 5,
+            "name": "Team Flash",
+            "points": 142,
+            "wins": 2,
+            "placementPoints": 55,
+            "eliminations": 87,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 6,
+            "name": "Nigma Galaxy",
+            "points": 131,
+            "wins": 1,
+            "placementPoints": 43,
+            "eliminations": 88,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 7,
+            "name": "All Gamers",
+            "points": 127,
+            "wins": 1,
+            "placementPoints": 38,
+            "eliminations": 89,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 8,
+            "name": "4Thrives Esports",
+            "points": 122,
+            "wins": 2,
+            "placementPoints": 38,
+            "eliminations": 84,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 9,
+            "name": "Sharper Esports",
+            "points": 109,
+            "wins": 1,
+            "placementPoints": 38,
+            "eliminations": 71,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 10,
+            "name": "AK Gold Esports",
+            "points": 108,
+            "wins": 1,
+            "placementPoints": 37,
+            "eliminations": 71,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 11,
+            "name": "BRX MSM Esports",
+            "points": 97,
+            "wins": 0,
+            "placementPoints": 31,
+            "eliminations": 66,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 12,
+            "name": "eArena",
+            "points": 91,
+            "wins": 1,
+            "placementPoints": 29,
+            "eliminations": 62,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 13,
+            "name": "ULF Esports",
+            "points": 86,
+            "wins": 0,
+            "placementPoints": 20,
+            "eliminations": 66,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 14,
+            "name": "S2G Esports",
+            "points": 86,
+            "wins": 0,
+            "placementPoints": 19,
+            "eliminations": 67,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 15,
+            "name": "OLD NOT",
+            "points": 77,
+            "wins": 0,
+            "placementPoints": 15,
+            "eliminations": 62,
+            "matchesPlayed": 19
+          },
+          {
+            "rank": 16,
+            "name": "Team SouL",
+            "points": 67,
+            "wins": 0,
+            "placementPoints": 20,
+            "eliminations": 47,
+            "matchesPlayed": 19
+          }
+        ]
+      }
+    ],
+    "schedule": [
+      {
+        "stage": "The Gauntlet",
+        "startDate": "2026-11-26",
+        "endDate": "2026-11-27",
+        "detail": "12 matches; top six advanced to Grand Finals."
+      },
+      {
+        "stage": "Group Stage · Group Green",
+        "startDate": "2026-11-29",
+        "endDate": "2026-11-30",
+        "detail": "12 matches."
+      },
+      {
+        "stage": "Group Stage · Group Red",
+        "startDate": "2026-12-02",
+        "endDate": "2026-12-03",
+        "detail": "12 matches."
+      },
+      {
+        "stage": "Last Chance",
+        "startDate": "2026-12-05",
+        "endDate": "2026-12-06",
+        "detail": "12 matches; top three advanced to Grand Finals."
+      },
+      {
+        "stage": "Grand Finals",
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-13",
+        "detail": "Up to 19 matches; Dplus KIA won after Match 19."
+      }
+    ],
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Dplus KIA",
+        "points": 172,
+        "wins": 4,
+        "placementPoints": 70,
+        "eliminations": 102,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 2,
+        "name": "Gaming Stars Esports",
+        "points": 152,
+        "wins": 2,
+        "placementPoints": 51,
+        "eliminations": 101,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 3,
+        "name": "Alpha7 Esports",
+        "points": 144,
+        "wins": 1,
+        "placementPoints": 49,
+        "eliminations": 95,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 4,
+        "name": "Nongshim RedForce",
+        "points": 142,
+        "wins": 3,
+        "placementPoints": 55,
+        "eliminations": 87,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 5,
+        "name": "Team Flash",
+        "points": 142,
+        "wins": 2,
+        "placementPoints": 55,
+        "eliminations": 87,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 6,
+        "name": "Nigma Galaxy",
+        "points": 131,
+        "wins": 1,
+        "placementPoints": 43,
+        "eliminations": 88,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 7,
+        "name": "All Gamers",
+        "points": 127,
+        "wins": 1,
+        "placementPoints": 38,
+        "eliminations": 89,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 8,
+        "name": "4Thrives Esports",
+        "points": 122,
+        "wins": 2,
+        "placementPoints": 38,
+        "eliminations": 84,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 9,
+        "name": "Sharper Esports",
+        "points": 109,
+        "wins": 1,
+        "placementPoints": 38,
+        "eliminations": 71,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 10,
+        "name": "AK Gold Esports",
+        "points": 108,
+        "wins": 1,
+        "placementPoints": 37,
+        "eliminations": 71,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 11,
+        "name": "BRX MSM Esports",
+        "points": 97,
+        "wins": 0,
+        "placementPoints": 31,
+        "eliminations": 66,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 12,
+        "name": "eArena",
+        "points": 91,
+        "wins": 1,
+        "placementPoints": 29,
+        "eliminations": 62,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 13,
+        "name": "ULF Esports",
+        "points": 86,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 66,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 14,
+        "name": "S2G Esports",
+        "points": 86,
+        "wins": 0,
+        "placementPoints": 19,
+        "eliminations": 67,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 15,
+        "name": "OLD NOT",
+        "points": 77,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 62,
+        "matchesPlayed": 19
+      },
+      {
+        "rank": 16,
+        "name": "Team SouL",
+        "points": 67,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 47,
+        "matchesPlayed": 19
+      }
+    ],
+    "awards": [
+      {
+        "award": "Grand Finals MVP",
+        "player": "Yuseph",
+        "team": "Gaming Stars Esports"
+      },
+      {
+        "award": "Best IGL",
+        "player": "FAVIAN",
+        "team": "Dplus KIA"
+      },
+      {
+        "award": "Eagle Eye",
+        "player": "LORD",
+        "team": "Nigma Galaxy"
+      },
+      {
+        "award": "Grenade Master",
+        "player": "Kam1kaze",
+        "team": "S2G Esports"
+      },
+      {
+        "award": "Field Medic",
+        "player": "IQ",
+        "team": "4Thrives Esports"
+      }
+    ],
+    "news": [
+      {
+        "title": "Dplus KIA win PMGC 2026",
+        "url": "https://www.mynewsdesk.com/uk/swipe-right/pressreleases/dplus-kia-become-double-champions-at-the-2026-pubg-mobile-global-championship-grand-finals-3487992",
+        "publishedAt": "2026-12-13T17:34:00Z",
+        "summary": "Dplus KIA won the championship with 172 points; Yuseph of Gaming Stars Esports earned Grand Finals MVP."
+      }
+    ],
+    "participants": [
+      {
+        "name": "Dplus KIA",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Gaming Stars Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Alpha7 Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Nongshim RedForce",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Team Flash",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Nigma Galaxy",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "All Gamers",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "4Thrives Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Sharper Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "AK Gold Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "BRX MSM Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "eArena",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "ULF Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "S2G Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "OLD NOT",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Team SouL",
+        "group": "Grand Finals"
+      }
+    ],
+    "prizes": [
+      {
+        "place": "1st · Dplus",
+        "amount": "$545,000"
+      },
+      {
+        "place": "2nd · Gaming Stars Esports",
+        "amount": "$303,000"
+      },
+      {
+        "place": "3rd · Alpha7 Esports",
+        "amount": "$196,000"
+      },
+      {
+        "place": "4th · Nongshim RedForce",
+        "amount": "$152,500"
+      },
+      {
+        "place": "5th · Team Flash",
+        "amount": "$131,000"
+      },
+      {
+        "place": "6th · Nigma Galaxy",
+        "amount": "$110,000"
+      },
+      {
+        "place": "7th · All Gamers",
+        "amount": "$130,500"
+      },
+      {
+        "place": "8th · 4Thrives Esports",
+        "amount": "$122,000"
+      },
+      {
+        "place": "9th · Sharper Esports",
+        "amount": "$113,000"
+      },
+      {
+        "place": "10th · AK Gold Esports",
+        "amount": "$115,000"
+      },
+      {
+        "place": "11th · BRX MSM Esports",
+        "amount": "$77,000"
+      },
+      {
+        "place": "12th · eArena",
+        "amount": "$84,000"
+      },
+      {
+        "place": "13th · ULF Esports",
+        "amount": "$35,000"
+      },
+      {
+        "place": "14th · S2G Esports",
+        "amount": "$90,000"
+      },
+      {
+        "place": "15th · OLD NOT",
+        "amount": "$72,500"
+      },
+      {
+        "place": "16th · Team SouL",
+        "amount": "$81,000"
+      },
+      {
+        "place": "17th · RoW Esports",
+        "amount": "$35,000"
+      },
+      {
+        "place": "18th · The MongolZ",
+        "amount": "$41,000"
+      },
+      {
+        "place": "19th · FURIA",
+        "amount": "$33,000"
+      },
+      {
+        "place": "20th · 4K Esports",
+        "amount": "$39,000"
+      },
+      {
+        "place": "21st · Bigetron by Vitality",
+        "amount": "$30,500"
+      },
+      {
+        "place": "22nd · Wolves Esports",
+        "amount": "$33,500"
+      },
+      {
+        "place": "23rd · AlUla Club Esports",
+        "amount": "$28,000"
+      },
+      {
+        "place": "24th · Aurora Gaming",
+        "amount": "$36,000"
+      },
+      {
+        "place": "25th · Selibon Esports",
+        "amount": "$30,500"
+      },
+      {
+        "place": "26th · Trained to Kill",
+        "amount": "$27,500"
+      },
+      {
+        "place": "27th · LGD Gaming",
+        "amount": "$29,000"
+      },
+      {
+        "place": "28th · VARREL",
+        "amount": "$25,500"
+      },
+      {
+        "place": "29th · XForce Rejects",
+        "amount": "$30,000"
+      },
+      {
+        "place": "30-31st · Horaa Esports",
+        "amount": "$22,500"
+      },
+      {
+        "place": "30-31st · GOAT Team",
+        "amount": "$22,500"
+      },
+      {
+        "place": "32-33rd · Hustler Crew",
+        "amount": "$29,000"
+      },
+      {
+        "place": "32-33rd · Geekay Esports",
+        "amount": "$22,000"
+      },
+      {
+        "place": "34-35th · DRX",
+        "amount": "$21,000"
+      },
+      {
+        "place": "34-35th · R8 Esports",
+        "amount": "$21,000"
+      },
+      {
+        "place": "36-37th · Weibo Gaming",
+        "amount": "$20,500"
+      },
+      {
+        "place": "36-37th · BUF Esports",
+        "amount": "$20,500"
+      },
+      {
+        "place": "38-39th · Boars Gaming",
+        "amount": "$20,000"
+      },
+      {
+        "place": "38-39th · iKURD ESPORTS",
+        "amount": "$25,000"
       }
     ]
   },
@@ -790,39 +1222,70 @@
       "id": "bgis-2021",
       "name": "Battlegrounds Mobile India Series 2021",
       "game": "BGMI",
-      "date": "Jan 13–16, 2022",
-      "startDate": "2022-01-13",
+      "date": "Dec 4, 2021 – Jan 16, 2022",
+      "startDate": "2021-12-04",
       "endDate": "2022-01-16",
-      "location": "India",
+      "location": "Online · India",
       "prize": "₹1,00,00,000",
       "status": "Completed",
       "sourceUrl": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-series-2021",
       "sourceLabel": "esportsverse.live",
-      "lastVerifiedAt": "2026-12-04T12:50:00Z",
+      "lastVerifiedAt": "2026-12-20T00:00:00Z",
       "dataStatus": "verified",
       "teams": 16,
       "tier": "A-Tier",
-      "description": "Battlegrounds Mobile India Series 2021 was Krafton's inaugural open esports tournament for BGMI in India, drawing thousands of aspiring teams. The massive event featured a ₹1 crore prize pool and concluded with Skylightz Gaming crowning themselves as the champions.",
+      "description": "KRAFTON’s inaugural Battlegrounds Mobile India national series ran from December 2021 to January 2022. Skylightz Gaming won the 24-match Grand Finals with 273 points, three points ahead of TSM.",
       "organizer": "KRAFTON, Tesseract Esports",
-      "format": "16-team Squads tournament",
-      "formatDetail": "The BGIS 2021 was Krafton's first open BGMI esports event in India. It featured a ₹1 crore prize pool, and Skylightz Gaming won first place",
+      "format": "Open qualifiers → Quarter-finals → Semi-finals → 16-team Grand Finals",
+      "formatDetail": "The event began with open in-game and online qualifiers, narrowed through Quarter-finals and Semi-finals, and ended with a 16-team, 24-match Grand Finals. Skylightz Gaming won by three points over TSM and qualified for PMGC 2021.",
       "broadcast": "Event concluded",
-      "stages": 1,
+      "stages": 5,
       "season": "2022",
       "competitionMode": "Squads TPP",
       "eventType": "Online",
       "winner": "Skylightz Gaming",
       "runnerUp": "TSM",
       "thirdPlace": "Team XO",
-      "matches": 24
+      "matches": 24,
+      "dataNotes": "Completed event. Final standings, qualified teams, prize ladder and awards are recorded; final scores are retained where published.",
+      "color": "blue",
+      "mark": "BGIS 2021"
     },
     "schedule": [
       {
-        "stage": "Main Event",
+        "stage": "In-game qualifiers",
+        "startDate": "2021-12-04",
+        "endDate": "2021-12-08",
+        "dateLabel": "Dec 4–8, 2021",
+        "detail": "Open entry stage; the top 1,024 teams advanced."
+      },
+      {
+        "stage": "Online qualifiers",
+        "startDate": "2021-12-16",
+        "endDate": "2021-12-30",
+        "dateLabel": "Dec 16–30, 2021",
+        "detail": "Three online rounds narrowed the field to the Quarter-finals."
+      },
+      {
+        "stage": "Quarter-finals",
+        "startDate": "2022-01-02",
+        "endDate": "2022-01-05",
+        "dateLabel": "Jan 2–5, 2022",
+        "detail": "Four groups competed; top teams advanced to the Semi-finals."
+      },
+      {
+        "stage": "Semi-finals",
+        "startDate": "2022-01-07",
+        "endDate": "2022-01-10",
+        "dateLabel": "Jan 7–10, 2022",
+        "detail": "Twenty-four teams in three groups competed for 16 Grand Finals places."
+      },
+      {
+        "stage": "Grand Finals",
         "startDate": "2022-01-13",
         "endDate": "2022-01-16",
-        "dateLabel": "Jan 13–16, 2022",
-        "detail": "The BGIS 2021 was Krafton's first open BGMI esports event in India. It featured a ₹1 crore prize pool, and Skylightz Gaming won first place"
+        "dateLabel": "Jan 13–16, 2022 · 24 matches",
+        "detail": "Sixteen teams played 24 matches. Skylightz Gaming won with 273 points."
       }
     ],
     "standings": [
@@ -973,7 +1436,7 @@
     ],
     "stageStandings": [
       {
-        "stage": "Overall Standings",
+        "stage": "Grand Finals",
         "standings": [
           {
             "rank": 1,
@@ -1136,7 +1599,7 @@
         "amount": "₹10,00,000"
       },
       {
-        "place": "4th · Godlike Esports",
+        "place": "4th · GodLike Esports",
         "amount": "₹3,00,000"
       },
       {
@@ -1148,7 +1611,7 @@
         "amount": "₹1,50,000"
       },
       {
-        "place": "7th · OREsports",
+        "place": "7th · OR Esports",
         "amount": "₹1,00,000"
       },
       {
@@ -1172,15 +1635,15 @@
         "amount": "₹50,000"
       },
       {
-        "place": "13th · OH",
+        "place": "13th · Old Hood Esports",
         "amount": "₹40,000"
       },
       {
-        "place": "14th · Tactical eSports",
+        "place": "14th · Tactical Esports",
         "amount": "₹30,000"
       },
       {
-        "place": "15th · TSG",
+        "place": "15th · The Supari Gang",
         "amount": "₹20,000"
       },
       {
@@ -1191,67 +1654,67 @@
     "participants": [
       {
         "name": "Skylightz Gaming",
-        "seed": 1
+        "group": "Grand Finals"
       },
       {
         "name": "TSM",
-        "seed": 2
+        "group": "Grand Finals"
       },
       {
         "name": "Team XO",
-        "seed": 3
+        "group": "Grand Finals"
       },
       {
-        "name": "Godlike Esports",
-        "seed": 4
+        "name": "GodLike Esports",
+        "group": "Grand Finals"
       },
       {
         "name": "7Sea Esports",
-        "seed": 5
+        "group": "Grand Finals"
       },
       {
         "name": "Hyderabad Hydras",
-        "seed": 6
+        "group": "Grand Finals"
       },
       {
-        "name": "OREsports",
-        "seed": 7
+        "name": "OR Esports",
+        "group": "Grand Finals"
       },
       {
         "name": "Revenant Esports",
-        "seed": 8
+        "group": "Grand Finals"
       },
       {
         "name": "Reckoning Esports",
-        "seed": 9
+        "group": "Grand Finals"
       },
       {
         "name": "Enigma Gaming",
-        "seed": 10
+        "group": "Grand Finals"
       },
       {
         "name": "UDOG India",
-        "seed": 11
+        "group": "Grand Finals"
       },
       {
         "name": "Team XSpark",
-        "seed": 12
+        "group": "Grand Finals"
       },
       {
-        "name": "OH",
-        "seed": 13
+        "name": "Old Hood Esports",
+        "group": "Grand Finals"
       },
       {
-        "name": "Tactical eSports",
-        "seed": 14
+        "name": "Tactical Esports",
+        "group": "Grand Finals"
       },
       {
-        "name": "TSG",
-        "seed": 15
+        "name": "The Supari Gang",
+        "group": "Grand Finals"
       },
       {
         "name": "R Esports",
-        "seed": 16
+        "group": "Grand Finals"
       }
     ],
     "rosters": {
@@ -4703,7 +5166,7 @@
       {
         "award": "MVP",
         "player": "Neyoo",
-        "team": "Godlike Esports",
+        "team": "GodLike Esports",
         "prize": "₹1,00,000"
       },
       {
@@ -4720,8 +5183,12 @@
       },
       {
         "award": "The Redeemer",
-        "player": "ZGOD",
-        "team": "Godlike Esports",
+        "player": "ZGod",
+        "team": "GodLike Esports"
+      },
+      {
+        "award": "Most Finishes by a Squad",
+        "team": "GodLike Esports",
         "prize": "₹50,000"
       }
     ]
@@ -5382,6 +5849,7 @@
     "tournament": {
       "id": "bmic-2026",
       "name": "Battlegrounds Mobile India International Cup 2026",
+      "logoUrl": "/assets/tournaments/bmic-2026.avif",
       "game": "BGMI",
       "date": "Oct 30 – Nov 1, 2026",
       "startDate": "2026-10-30",
@@ -8522,16 +8990,17 @@
     "tournament": {
       "id": "bmsd-2026",
       "name": "Battlegrounds Mobile India ShowDown 2026",
+      "logoUrl": "/assets/tournaments/bmsd-2026.avif",
       "game": "BGMI",
       "date": "Sep 22 – Oct 18, 2026",
       "startDate": "2026-09-22",
       "endDate": "2026-10-18",
-      "location": "Hyderabad, India",
+      "location": "Savaaya Convention, Gandipet, Hyderabad, India",
       "prize": "₹1,00,00,000",
       "status": "Completed",
       "sourceUrl": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-showdown-2026",
       "sourceLabel": "esportsverse.live",
-      "lastVerifiedAt": "2026-12-04T12:50:00Z",
+      "lastVerifiedAt": "2026-12-20T06:19:00Z",
       "dataStatus": "verified",
       "teams": 48,
       "tier": "A-Tier",
@@ -8583,7 +9052,7 @@
         "startDate": "2026-10-16",
         "endDate": "2026-10-18",
         "dateLabel": "Oct 16–18, 2026",
-        "detail": "🏆 Grand Finals | October 16th – 18th, 2026 📍 Hyderabad, India (Venue: TBD) 16 teams compete 👑 3 matchdays 📅 18 matches (6 matches per day) The highest-scoring team at the end of the Grand Finals is crowned the champion 👑🏆"
+        "detail": "🏆 Grand Finals | October 16th – 18th, 2026 📍 Savaaya Convention, Gandipet, Hyderabad 16 teams compete 👑 3 matchdays 📅 18 matches (6 matches per day) The highest-scoring team at the end of the Grand Finals is crowned the champion 👑🏆"
       }
     ],
     "standings": [
@@ -31633,6 +32102,7 @@
     "tournament": {
       "id": "bgms-2026",
       "name": "Battlegrounds Mobile India Masters Series 2026",
+      "logoUrl": "/assets/tournaments/bgms-2026.avif",
       "game": "BGMI",
       "date": "Aug 10 – Sep 6, 2026",
       "startDate": "2026-08-10",
@@ -56316,6 +56786,7 @@
     "tournament": {
       "id": "bmps-2026",
       "name": "Battlegrounds Mobile India Pro Series 2026",
+      "logoUrl": "/assets/tournaments/bmps-2026.avif",
       "game": "BGMI",
       "date": "May 6 – Jun 21, 2026",
       "startDate": "2026-05-06",
@@ -61605,11 +62076,12 @@
     "tournament": {
       "id": "bgis-2026",
       "name": "Battlegrounds Mobile India Series 2026",
+      "logoUrl": "/assets/tournaments/bgis-2026.png",
       "game": "BGMI",
-      "date": "Jan 17 – Mar 29, 2026",
-      "startDate": "2026-01-17",
+      "date": "Jan 26 – Mar 29, 2026",
+      "startDate": "2026-01-26",
       "endDate": "2026-03-29",
-      "location": "Chennai, India",
+      "location": "Online · Hyderabad & Chennai, India",
       "prize": "₹4,00,00,000",
       "status": "Completed",
       "sourceUrl": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-series-2026",
@@ -61618,26 +62090,83 @@
       "dataStatus": "verified",
       "teams": 16,
       "tier": "A-Tier",
-      "description": "BGIS 2026 (Battlegrounds Mobile India Series 2026) is the fifth edition of India’s official BGMI esports tournament organized by KRAFTON, featuring a massive ₹4 crore prize pool and open qualifiers for teams across India, where players compete through multiple stages for national recognition and a spot among the country’s top BGMI teams.",
-      "organizer": "KRAFTON, Tesseract Esports",
-      "format": "16-team Squads tournament",
-      "formatDetail": "BGIS 2026: Battlegrounds Mobile India Series (2026), ₹4Cr prize pool, KRAFTON tournament, open qualifiers.",
+      "description": "The 2026 Battlegrounds Mobile India Series ran from the opening rounds through the Grand Finals in Chennai. Sixteen finalists played 18 matches for the ₹4 crore prize pool, with Team SouL finishing first, Genesis Esports second and Orangutan third.",
+      "organizer": "KRAFTON · Tesseract Esports",
+      "format": "16-team Grand Finals · 9-stage national series",
+      "formatDetail": "The national series progressed through four rounds, Quarter Finals, Wildcard, Semi Finals, Survival Stage and Grand Finals. The 16-team final ran for 18 matches in Chennai; Team SouL won the championship.",
       "broadcast": "Event concluded",
-      "stages": 1,
+      "stages": 9,
       "season": "2026",
       "competitionMode": "Squads TPP",
-      "eventType": "open qualifieres +invited (1016 Open Qualifiers  +64 Invited)",
-      "winner": "IQOO SOUL",
-      "runnerUp": "GENESIS ESPORTS",
-      "thirdPlace": "IQOO ORANGUTAN"
+      "eventType": "Online & LAN",
+      "winner": "Team SouL",
+      "runnerUp": "Genesis Esports",
+      "thirdPlace": "Orangutan",
+      "matches": 18
     },
     "schedule": [
       {
-        "stage": "Main Event",
-        "startDate": "2026-01-17",
+        "stage": "Round 1",
+        "startDate": "2026-01-26",
+        "endDate": "2026-02-01",
+        "dateLabel": "Jan 26 – Feb 1, 2026",
+        "detail": "Open qualifiers and The Grind qualifiers competed in 64 groups. The leading teams advanced to Round 2."
+      },
+      {
+        "stage": "Round 2",
+        "startDate": "2026-02-05",
+        "endDate": "2026-02-08",
+        "dateLabel": "Feb 5 – Feb 8, 2026",
+        "detail": "Round 1 qualifiers joined The Grind teams across 32 groups; six matches per group determined advancement."
+      },
+      {
+        "stage": "Round 3",
+        "startDate": "2026-02-12",
+        "endDate": "2026-02-15",
+        "dateLabel": "Feb 12 – Feb 15, 2026",
+        "detail": "Qualified teams played across 16 groups; the top six and selected next-best teams advanced."
+      },
+      {
+        "stage": "Round 4",
+        "startDate": "2026-02-19",
+        "endDate": "2026-02-22",
+        "dateLabel": "Feb 19 – Feb 22, 2026",
+        "detail": "The field played across eight groups. Top teams moved to Quarter Finals, with additional teams entering Wildcard."
+      },
+      {
+        "stage": "Quarter Finals",
+        "startDate": "2026-02-26",
+        "endDate": "2026-03-01",
+        "dateLabel": "Feb 26 – Mar 1, 2026",
+        "detail": "Sixty-four teams played in four groups. The top 16 advanced to Semi Finals and the next 24 moved to Wildcard."
+      },
+      {
+        "stage": "Wildcard",
+        "startDate": "2026-03-05",
+        "endDate": "2026-03-08",
+        "dateLabel": "Mar 5 – Mar 8, 2026",
+        "detail": "Thirty-two teams played across four groups; the top eight qualified for Semi Finals."
+      },
+      {
+        "stage": "Semi Finals",
+        "startDate": "2026-03-12",
+        "endDate": "2026-03-15",
+        "dateLabel": "Mar 12 – Mar 15, 2026",
+        "detail": "Twenty-four teams played in three groups. The top eight advanced to Grand Finals; the remaining 16 entered Survival Stage."
+      },
+      {
+        "stage": "Survival Stage",
+        "startDate": "2026-03-16",
+        "endDate": "2026-03-17",
+        "dateLabel": "Mar 16 – Mar 17, 2026",
+        "detail": "Sixteen teams played 12 matches; the top eight advanced to Grand Finals."
+      },
+      {
+        "stage": "Grand Finals",
+        "startDate": "2026-03-27",
         "endDate": "2026-03-29",
-        "dateLabel": "Jan 17 – Mar 29, 2026",
-        "detail": "BGIS 2026: Battlegrounds Mobile India Series (2026), ₹4Cr prize pool, KRAFTON tournament, open qualifiers."
+        "dateLabel": "Mar 27 – Mar 29, 2026",
+        "detail": "Sixteen teams played 18 LAN matches at Chennai Trade Centre. Team SouL won the title."
       }
     ],
     "standings": [
@@ -66550,7 +67079,7 @@
       },
       {
         "rank": 31,
-        "name": "TBD"
+        "name": "Troy Tamilans Esports"
       },
       {
         "rank": 32,
@@ -66830,7 +67359,7 @@
         "amount": "₹3,00,000"
       },
       {
-        "place": "31st · TBD",
+        "place": "31st · Troy Tamilans Esports",
         "amount": "₹3,00,000"
       },
       {
@@ -73168,6 +73697,7 @@
     "tournament": {
       "id": "pmwc-2026",
       "name": "PUBG Mobile World Cup 2026",
+      "logoUrl": "/assets/tournaments/pmwc.png",
       "game": "PUBG Mobile",
       "date": "Aug 6–16, 2026",
       "startDate": "2026-08-06",
@@ -88349,7 +88879,6 @@
       },
       "Burmese Ghouls": {
         "players": [
-          "Unknown",
           "ICHI",
           "Yatkha",
           "Godspeed"
@@ -134656,7 +135185,40 @@
   },
   {
     "tournament": {
-      "id": "cegc-2026"
+      "id": "cegc-2026",
+      "name": "Chennai Esports Global Championship 2026",
+      "logoUrl": "/images/CEGC.png",
+      "game": "BGMI",
+      "date": "Nov 3 – Dec 13, 2026",
+      "startDate": "2026-11-03",
+      "endDate": "2026-12-13",
+      "location": "Online (Grand Finals)",
+      "prize": "₹80,00,000",
+      "status": "Completed",
+      "asOf": "Completed · Dec 13, 2026",
+      "lastVerifiedAt": "2026-12-18T07:09:47Z",
+      "dataStatus": "verified",
+      "dataNotes": "Final Grand Finals 2 standings follow official broadcast results reported by TalkEsport. Bonus points from Grand Finals 1 are included in total points; the table exposes them separately.",
+      "sourceUrl": "https://www.talkesport.com/mobile-gaming/bgmi/cegc-2026-grand-finals-points-table/",
+      "sourceLabel": "TalkEsport",
+      "referenceUrls": [
+        "https://www.talkesport.com/mobile-gaming/bgmi/cegc-2026-grand-finals-points-table/",
+        "https://esportsamaze.com/bgmi/tournaments/chennai-esports-global-championship-2026/standings"
+      ],
+      "teams": 32,
+      "tier": "A-Tier",
+      "winner": "GodLike Esports",
+      "runnerUp": "Team Outrage",
+      "thirdPlace": "Nebula Esports",
+      "points": 170,
+      "stages": 7,
+      "matches": 166,
+      "organizer": "Skyesports · Sports Development Authority of Tamil Nadu",
+      "format": "32-team BGMI championship · two Grand Finals",
+      "formatDetail": "The seven-stage, 32-team event ran Nov 3–Dec 13. Grand Finals 1 · The Rise ran online Dec 9–10; Grand Finals 2 · The Smashdown ran Dec 11–13 for 18 matches and ₹60 lakh. GodLike Esports won Match 18 while on match point.",
+      "broadcast": "Skyesports",
+      "eventType": "Online",
+      "description": "GodLike Esports won CEGC 2026 after a 170-point Grand Finals 2, finishing five points ahead of Team Outrage. The seven-stage championship ran Nov 3–Dec 13 with an ₹80 lakh prize pool."
     },
     "stageStandings": [
       {
@@ -135624,6 +136186,3216 @@
             "matchesPlayed": 18
           }
         ]
+      },
+      {
+        "stage": "Grand Finals 1 · The Rise",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "Thunder Hawks",
+            "points": 122,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 2,
+            "name": "Epigrotive Gaming",
+            "points": 93,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 3,
+            "name": "GodLike Esports",
+            "points": 92,
+            "matchesPlayed": 18
+          }
+        ]
+      },
+      {
+        "stage": "Grand Finals 2 · The Smashdown",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "GodLike Esports",
+            "points": 170,
+            "wins": 4,
+            "placementPoints": 71,
+            "eliminations": 94,
+            "bonusPoints": 5,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 2,
+            "name": "Team Outrage",
+            "points": 165,
+            "wins": 2,
+            "placementPoints": 57,
+            "eliminations": 108,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 3,
+            "name": "Nebula Esports",
+            "points": 141,
+            "wins": 2,
+            "placementPoints": 42,
+            "eliminations": 98,
+            "bonusPoints": 1,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 4,
+            "name": "Mysterious 4",
+            "points": 141,
+            "wins": 1,
+            "placementPoints": 48,
+            "eliminations": 93,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 5,
+            "name": "RNTX",
+            "points": 132,
+            "wins": 1,
+            "placementPoints": 25,
+            "eliminations": 104,
+            "bonusPoints": 3,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 6,
+            "name": "Team Tamilas",
+            "points": 115,
+            "wins": 1,
+            "placementPoints": 40,
+            "eliminations": 75,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 7,
+            "name": "4TR Official",
+            "points": 111,
+            "wins": 2,
+            "placementPoints": 41,
+            "eliminations": 70,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 8,
+            "name": "Wyld Fangs",
+            "points": 107,
+            "wins": 2,
+            "placementPoints": 45,
+            "eliminations": 62,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 9,
+            "name": "Unsigned Esports",
+            "points": 105,
+            "wins": 1,
+            "placementPoints": 34,
+            "eliminations": 71,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 10,
+            "name": "Vasista Gaming",
+            "points": 104,
+            "wins": 0,
+            "placementPoints": 29,
+            "eliminations": 75,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 11,
+            "name": "Myth Esports",
+            "points": 99,
+            "wins": 1,
+            "placementPoints": 26,
+            "eliminations": 73,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 12,
+            "name": "Gladiators Esports",
+            "points": 92,
+            "wins": 1,
+            "placementPoints": 33,
+            "eliminations": 57,
+            "bonusPoints": 2,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 13,
+            "name": "Epigrotive Gaming",
+            "points": 89,
+            "wins": 0,
+            "placementPoints": 28,
+            "eliminations": 54,
+            "bonusPoints": 7,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 14,
+            "name": "K9",
+            "points": 81,
+            "wins": 0,
+            "placementPoints": 23,
+            "eliminations": 58,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 15,
+            "name": "Thunder Hawks",
+            "points": 80,
+            "wins": 0,
+            "placementPoints": 16,
+            "eliminations": 54,
+            "bonusPoints": 10,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 16,
+            "name": "Rapid Chaos Esports",
+            "points": 74,
+            "wins": 0,
+            "placementPoints": 18,
+            "eliminations": 56,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          }
+        ]
+      }
+    ],
+    "schedule": [
+      {
+        "stage": "Group Stage 1",
+        "startDate": "2026-11-03",
+        "endDate": "2026-11-13",
+        "detail": "Opening group-stage phase."
+      },
+      {
+        "stage": "Group Stage 2",
+        "startDate": "2026-11-14",
+        "endDate": "2026-11-16",
+        "detail": "Second group-stage phase."
+      },
+      {
+        "stage": "Upper Bracket",
+        "startDate": "2026-11-17",
+        "endDate": "2026-11-19"
+      },
+      {
+        "stage": "Lower Bracket",
+        "startDate": "2026-11-20",
+        "endDate": "2026-11-22"
+      },
+      {
+        "stage": "Last Chance Qualifier",
+        "startDate": "2026-11-28",
+        "endDate": "2026-11-30"
+      },
+      {
+        "stage": "Grand Finals 1 · The Rise",
+        "startDate": "2026-12-09",
+        "endDate": "2026-12-10",
+        "detail": "Online; Thunder Hawks finished first on 122 points."
+      },
+      {
+        "stage": "Grand Finals 2 · The Smashdown",
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-13",
+        "detail": "Online; 18 matches; GodLike Esports won Match 18 while on match point."
+      }
+    ],
+    "standings": [
+      {
+        "rank": 1,
+        "name": "GodLike Esports",
+        "points": 170,
+        "wins": 4,
+        "placementPoints": 71,
+        "eliminations": 94,
+        "bonusPoints": 5,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 2,
+        "name": "Team Outrage",
+        "points": 165,
+        "wins": 2,
+        "placementPoints": 57,
+        "eliminations": 108,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 3,
+        "name": "Nebula Esports",
+        "points": 141,
+        "wins": 2,
+        "placementPoints": 42,
+        "eliminations": 98,
+        "bonusPoints": 1,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 4,
+        "name": "Mysterious 4",
+        "points": 141,
+        "wins": 1,
+        "placementPoints": 48,
+        "eliminations": 93,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 5,
+        "name": "RNTX",
+        "points": 132,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 104,
+        "bonusPoints": 3,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 6,
+        "name": "Team Tamilas",
+        "points": 115,
+        "wins": 1,
+        "placementPoints": 40,
+        "eliminations": 75,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 7,
+        "name": "4TR Official",
+        "points": 111,
+        "wins": 2,
+        "placementPoints": 41,
+        "eliminations": 70,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 8,
+        "name": "Wyld Fangs",
+        "points": 107,
+        "wins": 2,
+        "placementPoints": 45,
+        "eliminations": 62,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 9,
+        "name": "Unsigned Esports",
+        "points": 105,
+        "wins": 1,
+        "placementPoints": 34,
+        "eliminations": 71,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 10,
+        "name": "Vasista Gaming",
+        "points": 104,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 75,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 11,
+        "name": "Myth Esports",
+        "points": 99,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 73,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 12,
+        "name": "Gladiators Esports",
+        "points": 92,
+        "wins": 1,
+        "placementPoints": 33,
+        "eliminations": 57,
+        "bonusPoints": 2,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 13,
+        "name": "Epigrotive Gaming",
+        "points": 89,
+        "wins": 0,
+        "placementPoints": 28,
+        "eliminations": 54,
+        "bonusPoints": 7,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 14,
+        "name": "K9",
+        "points": 81,
+        "wins": 0,
+        "placementPoints": 23,
+        "eliminations": 58,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 15,
+        "name": "Thunder Hawks",
+        "points": 80,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 54,
+        "bonusPoints": 10,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 16,
+        "name": "Rapid Chaos Esports",
+        "points": 74,
+        "wins": 0,
+        "placementPoints": 18,
+        "eliminations": 56,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      }
+    ],
+    "news": [
+      {
+        "title": "CEGC 2026 final standings: GodLike Esports crowned champions",
+        "url": "https://www.talkesport.com/mobile-gaming/bgmi/cegc-2026-grand-finals-points-table/",
+        "publishedAt": "2026-12-13T11:23:00Z",
+        "summary": "GodLike Esports beat Team Outrage by five points and won the title in Match 18."
+      }
+    ],
+    "participants": [
+      {
+        "name": "GodLike Esports",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Team Outrage",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Nebula Esports",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Mysterious 4",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "RNTX",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Team Tamilas",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "4TR Official",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Wyld Fangs",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Unsigned Esports",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Vasista Gaming",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Myth Esports",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Gladiators Esports",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Epigrotive Gaming",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "K9",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Thunder Hawks",
+        "group": "Grand Finals 2"
+      },
+      {
+        "name": "Rapid Chaos Esports",
+        "group": "Grand Finals 2"
+      }
+    ]
+  },
+  {
+    "tournament": {
+      "id": "google-play-arena-2026",
+      "name": "Google Play Arena BGMI Pro Grand Finals",
+      "game": "BGMI",
+      "date": "Dec 15–20, 2026",
+      "startDate": "2026-12-15",
+      "endDate": "2026-12-20",
+      "location": "Online · Mukesh Mills, Colaba, Mumbai (LAN finale)",
+      "prize": "₹28,00,000",
+      "status": "Completed",
+      "asOf": "Updated Dec 20, 2026",
+      "lastVerifiedAt": "2026-12-20T15:16:39Z",
+      "dataStatus": "partially_verified",
+      "dataNotes": "Final 18-match LAN standings recorded.",
+      "sourceUrl": "https://esportsamaze.com/bgmi/tournaments/google-play-arena-bgmi/standings",
+      "sourceLabel": "eSportsAmaze",
+      "referenceUrls": [
+        "https://esportsamaze.com/bgmi/tournaments/google-play-arena-bgmi/standings",
+        "https://www.youtube.com/watch?v=9c3j7cU8h5o",
+        "https://services.google.com/fh/files/events/google_play_arena_bgmi_playbook.pdf"
+      ],
+      "teams": 16,
+      "confirmedTeams": 16,
+      "tier": "B-Tier",
+      "stages": 1,
+      "matches": 18,
+      "season": "2026",
+      "competitionMode": "Squads TPP",
+      "eventType": "Online & LAN",
+      "format": "16-team Pro Grand Finals · 18 matches",
+      "formatDetail": "The 16-team Pro Grand Finals use 18 matches across online and LAN play, with the finale at Mukesh Mills in Mumbai.",
+      "broadcast": "NODWIN Gaming · YouTube and Facebook",
+      "description": "Orangutan won the Mumbai LAN finale with 172 points, followed by Team SouL (144) and Revenant XSpark (141)."
+    },
+    "schedule": [
+      {
+        "stage": "Online Finals · Day 1",
+        "startDate": "2026-12-15",
+        "detail": "Six matches."
+      },
+      {
+        "stage": "Online Finals · Day 2",
+        "startDate": "2026-12-16",
+        "detail": "Six matches; 12-match standings recorded."
+      },
+      {
+        "stage": "LAN Finale",
+        "startDate": "2026-12-20",
+        "detail": "LAN finale at Mukesh Mills, Mumbai."
+      }
+    ],
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Orangutan",
+        "points": 172,
+        "wins": 2,
+        "placementPoints": 59,
+        "eliminations": 113,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 2,
+        "name": "Team SouL",
+        "points": 144,
+        "wins": 1,
+        "placementPoints": 53,
+        "eliminations": 91,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 3,
+        "name": "Revenant XSpark",
+        "points": 141,
+        "wins": 4,
+        "placementPoints": 57,
+        "eliminations": 84,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 4,
+        "name": "Nebula Esports",
+        "points": 140,
+        "wins": 3,
+        "placementPoints": 52,
+        "eliminations": 88,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 5,
+        "name": "4TR Official",
+        "points": 121,
+        "wins": 1,
+        "placementPoints": 34,
+        "eliminations": 87,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 6,
+        "name": "GodLike Esports",
+        "points": 116,
+        "wins": 0,
+        "placementPoints": 32,
+        "eliminations": 84,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 7,
+        "name": "Genesis Esports",
+        "points": 113,
+        "wins": 0,
+        "placementPoints": 33,
+        "eliminations": 80,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 8,
+        "name": "Thunder Hawks",
+        "points": 112,
+        "wins": 3,
+        "placementPoints": 46,
+        "eliminations": 66,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 9,
+        "name": "Team Outrage",
+        "points": 106,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 78,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 10,
+        "name": "Vasista Esports",
+        "points": 98,
+        "wins": 0,
+        "placementPoints": 37,
+        "eliminations": 61,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 11,
+        "name": "Epigrotive Gaming",
+        "points": 94,
+        "wins": 0,
+        "placementPoints": 24,
+        "eliminations": 70,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 12,
+        "name": "Team 8Bit",
+        "points": 92,
+        "wins": 1,
+        "placementPoints": 23,
+        "eliminations": 69,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 13,
+        "name": "Mahi Clutchers",
+        "points": 86,
+        "wins": 1,
+        "placementPoints": 29,
+        "eliminations": 57,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 14,
+        "name": "Team AX",
+        "points": 84,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 60,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 15,
+        "name": "Team OK",
+        "points": 84,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 58,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 16,
+        "name": "Team Apex Gaming",
+        "points": 65,
+        "wins": 0,
+        "placementPoints": 19,
+        "eliminations": 46,
+        "matchesPlayed": 18
+      }
+    ],
+    "stageStandings": [
+      {
+        "stage": "Pro Grand Finals · LAN finale",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "Orangutan",
+            "points": 156,
+            "wins": 2,
+            "placementPoints": 53,
+            "eliminations": 103,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 2,
+            "name": "Revenant XSpark",
+            "points": 136,
+            "wins": 4,
+            "placementPoints": 54,
+            "eliminations": 82,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 3,
+            "name": "Team SouL",
+            "points": 135,
+            "wins": 1,
+            "placementPoints": 48,
+            "eliminations": 87,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 4,
+            "name": "4TR Official",
+            "points": 119,
+            "wins": 1,
+            "placementPoints": 34,
+            "eliminations": 85,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 5,
+            "name": "Nebula Esports",
+            "points": 117,
+            "wins": 2,
+            "placementPoints": 42,
+            "eliminations": 75,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 6,
+            "name": "Genesis Esports",
+            "points": 111,
+            "wins": 0,
+            "placementPoints": 33,
+            "eliminations": 78,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 7,
+            "name": "Thunder Hawks",
+            "points": 108,
+            "wins": 3,
+            "placementPoints": 42,
+            "eliminations": 66,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 8,
+            "name": "GodLike Esports",
+            "points": 107,
+            "wins": 0,
+            "placementPoints": 31,
+            "eliminations": 76,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 9,
+            "name": "Team Outrage",
+            "points": 101,
+            "wins": 1,
+            "placementPoints": 27,
+            "eliminations": 74,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 10,
+            "name": "Vasista Esports",
+            "points": 98,
+            "wins": 0,
+            "placementPoints": 37,
+            "eliminations": 61,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 11,
+            "name": "Team 8Bit",
+            "points": 88,
+            "wins": 1,
+            "placementPoints": 23,
+            "eliminations": 65,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 12,
+            "name": "Epigrotive Gaming",
+            "points": 88,
+            "wins": 0,
+            "placementPoints": 24,
+            "eliminations": 64,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 13,
+            "name": "Mahi Clutchers",
+            "points": 86,
+            "wins": 1,
+            "placementPoints": 29,
+            "eliminations": 57,
+            "matchesPlayed": 17,
+            "logoUrl": "/images/team-logos/Mahi%20Clutchers.png"
+          },
+          {
+            "rank": 14,
+            "name": "Team AX",
+            "points": 83,
+            "wins": 1,
+            "placementPoints": 24,
+            "eliminations": 59,
+            "matchesPlayed": 17
+          },
+          {
+            "rank": 15,
+            "name": "Team OK",
+            "points": 79,
+            "wins": 0,
+            "placementPoints": 24,
+            "eliminations": 55,
+            "matchesPlayed": 17,
+            "logoUrl": "/images/team-logos/Team%20OK.png"
+          },
+          {
+            "rank": 16,
+            "name": "Team Apex Gaming",
+            "points": 64,
+            "wins": 0,
+            "placementPoints": 19,
+            "eliminations": 45,
+            "matchesPlayed": 17
+          }
+        ]
+      }
+    ],
+    "participants": [
+      {
+        "name": "Nebula Esports",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "Vasista Esports",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "iQOO 8BIT",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "GENESIS ESPORTS",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "Thunder Hawks",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "GoSolo Epigrotive Gaming",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "iQOO Orangutan",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "iQOORNTX",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "Team Outrage",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "Godlike Esports",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "Team Apex Gaming",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "iQOO SOUL",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "Mahi Clutchers",
+        "group": "Pro Grand Finals",
+        "logoUrl": "/images/team-logos/Mahi%20Clutchers.png"
+      },
+      {
+        "name": "Team OK",
+        "group": "Pro Grand Finals",
+        "logoUrl": "/images/team-logos/Team%20OK.png"
+      },
+      {
+        "name": "Team AX",
+        "group": "Pro Grand Finals"
+      },
+      {
+        "name": "4TR Official",
+        "group": "Pro Grand Finals"
+      }
+    ],
+    "scoringRules": {
+      "eliminationPointsPerFinish": 1,
+      "placementPointsByRank": {
+        "1": 10,
+        "2": 6,
+        "3": 5,
+        "4": 4,
+        "5": 3,
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "placementPoints",
+        "eliminations",
+        "lastMatchHeadToHead"
+      ],
+      "notes": "The totals shown include placement points and one point per finish. Ties use WWCDs, placement points, finishes, then the most recent match placement."
+    },
+    "awards": [
+      {
+        "award": "Most Valuable Player",
+        "player": "AKOP"
+      }
+    ]
+  },
+  {
+    "tournament": {
+      "id": "iesf-wec-2026",
+      "name": "IESF World Esports Championship 2026 · PUBG MOBILE",
+      "game": "PUBG MOBILE",
+      "date": "Dec 17–19, 2026",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-19",
+      "location": "ICE BSD City, Banten, Indonesia",
+      "prize": "$120,000",
+      "status": "Completed",
+      "asOf": "Final standings · Dec 19, 2026",
+      "lastVerifiedAt": "2026-12-20T00:00:00Z",
+      "dataStatus": "verified",
+      "dataNotes": "Official final standings after all 18 matches, with country totals, match wins and placement/kill point splits.",
+      "sourceUrl": "https://iesf.gg/public/event/284/sub/290?tab=stages",
+      "sourceLabel": "IESF",
+      "referenceUrls": [
+        "https://iesf.gg/public/event/284/sub/290?tab=stages",
+        "https://iesf.gg/",
+        "https://www.bernama.com/en/news.php?id=2649811"
+      ],
+      "teams": 16,
+      "tier": "B-Tier",
+      "stages": 1,
+      "matches": 18,
+      "season": "2026",
+      "competitionMode": "Squads TPP",
+      "eventType": "LAN",
+      "organizer": "International Esports Federation (IESF)",
+      "format": "16 national teams · 18-match Grand Final",
+      "formatDetail": "Sixteen national teams competed over 18 matches at ICE BSD City. Türkiye won with 203 points, followed by Kyrgyzstan (159) and Indonesia (149).",
+      "broadcast": "IESF · YouTube and Twitch",
+      "description": "The PUBG MOBILE competition at the 2026 IESF World Esports Championship brought together 16 national teams in Banten, Indonesia. Türkiye won the 18-match final with 203 points; Kyrgyzstan finished second and Indonesia third.",
+      "winner": "Türkiye",
+      "runnerUp": "Kyrgyzstan",
+      "thirdPlace": "Indonesia",
+      "points": 203,
+      "confirmedTeams": 16,
+      "color": "blue",
+      "mark": "IESF WEC"
+    },
+    "schedule": [
+      {
+        "stage": "Grand Final · Matches 1–6",
+        "startDate": "2026-12-17",
+        "dateLabel": "Dec 17, 2026 · Matches 1–6",
+        "detail": "Six matches opened the 18-match final."
+      },
+      {
+        "stage": "Grand Final · Matches 7–12",
+        "startDate": "2026-12-18",
+        "dateLabel": "Dec 18, 2026 · Matches 7–12",
+        "detail": "Six matches continued the cumulative country standings."
+      },
+      {
+        "stage": "Grand Final · Matches 13–18",
+        "startDate": "2026-12-19",
+        "dateLabel": "Dec 19, 2026 · Matches 13–18",
+        "detail": "The last six matches determined final placements."
+      }
+    ],
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Türkiye",
+        "wins": 4,
+        "placementPoints": 74,
+        "eliminations": 129,
+        "points": 203,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 2,
+        "name": "Kyrgyzstan",
+        "wins": 1,
+        "placementPoints": 54,
+        "eliminations": 105,
+        "points": 159,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 3,
+        "name": "Indonesia",
+        "wins": 2,
+        "placementPoints": 50,
+        "eliminations": 99,
+        "points": 149,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 4,
+        "name": "Malaysia",
+        "wins": 3,
+        "placementPoints": 53,
+        "eliminations": 93,
+        "points": 146,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 5,
+        "name": "Brazil",
+        "wins": 2,
+        "placementPoints": 49,
+        "eliminations": 91,
+        "points": 140,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 6,
+        "name": "Egypt",
+        "wins": 1,
+        "placementPoints": 44,
+        "eliminations": 94,
+        "points": 138,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 7,
+        "name": "Mongolia",
+        "wins": 1,
+        "placementPoints": 38,
+        "eliminations": 78,
+        "points": 116,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 8,
+        "name": "Romania",
+        "wins": 2,
+        "placementPoints": 38,
+        "eliminations": 70,
+        "points": 108,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 9,
+        "name": "Bangladesh",
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 71,
+        "points": 99,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 10,
+        "name": "Belarus",
+        "wins": 0,
+        "placementPoints": 23,
+        "eliminations": 72,
+        "points": 95,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 11,
+        "name": "Uzbekistan",
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 65,
+        "points": 85,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 12,
+        "name": "Serbia",
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 56,
+        "points": 82,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 13,
+        "name": "Myanmar",
+        "wins": 0,
+        "placementPoints": 23,
+        "eliminations": 56,
+        "points": 79,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 14,
+        "name": "Colombia",
+        "wins": 1,
+        "placementPoints": 27,
+        "eliminations": 46,
+        "points": 73,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 15,
+        "name": "Morocco",
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 42,
+        "points": 56,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 16,
+        "name": "Montenegro",
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 25,
+        "points": 40,
+        "matchesPlayed": 18
+      }
+    ],
+    "participants": [
+      {
+        "name": "Türkiye",
+        "group": "National teams"
+      },
+      {
+        "name": "Kyrgyzstan",
+        "group": "National teams"
+      },
+      {
+        "name": "Indonesia",
+        "group": "National teams"
+      },
+      {
+        "name": "Malaysia",
+        "group": "National teams"
+      },
+      {
+        "name": "Brazil",
+        "group": "National teams"
+      },
+      {
+        "name": "Egypt",
+        "group": "National teams"
+      },
+      {
+        "name": "Mongolia",
+        "group": "National teams"
+      },
+      {
+        "name": "Romania",
+        "group": "National teams"
+      },
+      {
+        "name": "Bangladesh",
+        "group": "National teams"
+      },
+      {
+        "name": "Belarus",
+        "group": "National teams"
+      },
+      {
+        "name": "Uzbekistan",
+        "group": "National teams"
+      },
+      {
+        "name": "Serbia",
+        "group": "National teams"
+      },
+      {
+        "name": "Myanmar",
+        "group": "National teams"
+      },
+      {
+        "name": "Colombia",
+        "group": "National teams"
+      },
+      {
+        "name": "Morocco",
+        "group": "National teams"
+      },
+      {
+        "name": "Montenegro",
+        "group": "National teams"
+      }
+    ],
+    "stageStandings": [
+      {
+        "stage": "Grand Final · Final Standings",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "Türkiye",
+            "wins": 4,
+            "placementPoints": 74,
+            "eliminations": 129,
+            "points": 203,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 2,
+            "name": "Kyrgyzstan",
+            "wins": 1,
+            "placementPoints": 54,
+            "eliminations": 105,
+            "points": 159,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 3,
+            "name": "Indonesia",
+            "wins": 2,
+            "placementPoints": 50,
+            "eliminations": 99,
+            "points": 149,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 4,
+            "name": "Malaysia",
+            "wins": 3,
+            "placementPoints": 53,
+            "eliminations": 93,
+            "points": 146,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 5,
+            "name": "Brazil",
+            "wins": 2,
+            "placementPoints": 49,
+            "eliminations": 91,
+            "points": 140,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 6,
+            "name": "Egypt",
+            "wins": 1,
+            "placementPoints": 44,
+            "eliminations": 94,
+            "points": 138,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 7,
+            "name": "Mongolia",
+            "wins": 1,
+            "placementPoints": 38,
+            "eliminations": 78,
+            "points": 116,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 8,
+            "name": "Romania",
+            "wins": 2,
+            "placementPoints": 38,
+            "eliminations": 70,
+            "points": 108,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 9,
+            "name": "Bangladesh",
+            "wins": 1,
+            "placementPoints": 28,
+            "eliminations": 71,
+            "points": 99,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 10,
+            "name": "Belarus",
+            "wins": 0,
+            "placementPoints": 23,
+            "eliminations": 72,
+            "points": 95,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 11,
+            "name": "Uzbekistan",
+            "wins": 0,
+            "placementPoints": 20,
+            "eliminations": 65,
+            "points": 85,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 12,
+            "name": "Serbia",
+            "wins": 0,
+            "placementPoints": 26,
+            "eliminations": 56,
+            "points": 82,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 13,
+            "name": "Myanmar",
+            "wins": 0,
+            "placementPoints": 23,
+            "eliminations": 56,
+            "points": 79,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 14,
+            "name": "Colombia",
+            "wins": 1,
+            "placementPoints": 27,
+            "eliminations": 46,
+            "points": 73,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 15,
+            "name": "Morocco",
+            "wins": 0,
+            "placementPoints": 14,
+            "eliminations": 42,
+            "points": 56,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 16,
+            "name": "Montenegro",
+            "wins": 0,
+            "placementPoints": 15,
+            "eliminations": 25,
+            "points": 40,
+            "matchesPlayed": 18
+          }
+        ]
+      }
+    ],
+    "scoringRules": {
+      "placementPointsByRank": {
+        "1": 10,
+        "2": 6,
+        "3": 5,
+        "4": 4,
+        "5": 3,
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0
+      },
+      "eliminationPointsPerFinish": 1,
+      "tieBreakers": [
+        "wins",
+        "placementPoints",
+        "eliminations",
+        "lastMatchHeadToHead"
+      ],
+      "notes": "One point per elimination. Placement points: 1st 10, 2nd 6, 3rd 5, 4th 4, 5th 3, 6th 2, 7th–8th 1, 9th–16th 0."
+    },
+    "prizes": [
+      {
+        "place": "1st · Türkiye",
+        "amount": "$30,000"
+      },
+      {
+        "place": "2nd · Kyrgyzstan",
+        "amount": "$20,000"
+      },
+      {
+        "place": "3rd · Indonesia",
+        "amount": "$15,000"
+      },
+      {
+        "place": "4th · Malaysia",
+        "amount": "$10,000"
+      },
+      {
+        "place": "5th · Brazil",
+        "amount": "$6,500"
+      },
+      {
+        "place": "6th · Egypt",
+        "amount": "$6,000"
+      },
+      {
+        "place": "7th · Mongolia",
+        "amount": "$5,500"
+      },
+      {
+        "place": "8th · Romania",
+        "amount": "$5,500"
+      },
+      {
+        "place": "9th · Bangladesh",
+        "amount": "$4,500"
+      },
+      {
+        "place": "10th · Belarus",
+        "amount": "$4,000"
+      },
+      {
+        "place": "11th · Uzbekistan",
+        "amount": "$3,500"
+      },
+      {
+        "place": "12th · Serbia",
+        "amount": "$3,000"
+      },
+      {
+        "place": "13th · Myanmar",
+        "amount": "$2,500"
+      },
+      {
+        "place": "14th · Colombia",
+        "amount": "$2,000"
+      },
+      {
+        "place": "15th · Morocco",
+        "amount": "$1,500"
+      },
+      {
+        "place": "16th · Montenegro",
+        "amount": "$1,000"
+      }
+    ],
+    "awards": [
+      {
+        "award": "MVP",
+        "player": "WARRIOR",
+        "team": "Kyrgyzstan"
+      }
+    ]
+  },
+  {
+    "tournament": {
+      "id": "pmgo-2026-s1",
+      "name": "PUBG Mobile Global Open 2026 Season 1",
+      "game": "PUBG Mobile",
+      "date": "Jun 2–7, 2026",
+      "startDate": "2026-06-02",
+      "endDate": "2026-06-07",
+      "location": "Jakarta, Indonesia",
+      "prize": "$500,000",
+      "status": "Completed",
+      "asOf": "Grand Finals completed · Jun 7, 2026",
+      "lastVerifiedAt": "2026-12-19T04:22:03Z",
+      "dataStatus": "verified",
+      "dataNotes": "Grand Finals standings are cross-checked against Liquipedia and post-event reporting. Rankings follow the published 12-match final table; prize pool is the full event pool.",
+      "sourceUrl": "https://liquipedia.net/pubgmobile/PUBG_Mobile_Global_Open/2026/Season_1",
+      "sourceLabel": "Liquipedia",
+      "referenceUrls": [
+        "https://liquipedia.net/pubgmobile/PUBG_Mobile_Global_Open/2026/Season_1",
+        "https://www.talkesport.com/news/4thrives-esports-crowned-pmgo-2026-season-1-champions-qualify-for-pmwc-2026-paris/"
+      ],
+      "winner": "4Thrives Esports",
+      "runnerUp": "ULF Esports",
+      "thirdPlace": "FURIA",
+      "points": 122,
+      "teams": 32,
+      "confirmedTeams": 16,
+      "tier": "S-Tier",
+      "stages": 3,
+      "matches": 12,
+      "season": "2026",
+      "competitionMode": "Squads TPP",
+      "eventType": "LAN",
+      "organizer": "KRAFTON · Level Infinite",
+      "format": "32-team event · 16-team Grand Finals",
+      "formatDetail": "The event progressed through Group Stage, Survival Stage and Grand Finals. Sixteen teams contested the 12-match Grand Finals in Jakarta; 4Thrives Esports won with 122 points.",
+      "broadcast": "PUBG MOBILE Esports",
+      "mark": "PMGO S1",
+      "color": "blue",
+      "logoUrl": "/assets/tournaments/pmgo-2026-s1.png",
+      "description": "4Thrives Esports won the first PUBG Mobile Global Open of 2026 in Jakarta, finishing the Grand Finals with 122 points. ULF Esports placed second and FURIA third."
+    },
+    "standings": [
+      {
+        "rank": 1,
+        "name": "4Thrives Esports",
+        "points": 122,
+        "wins": 3,
+        "placementPoints": 45,
+        "eliminations": 77,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 2,
+        "name": "ULF Esports",
+        "points": 104,
+        "wins": 1,
+        "placementPoints": 34,
+        "eliminations": 70,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 3,
+        "name": "FURIA",
+        "points": 97,
+        "wins": 2,
+        "placementPoints": 32,
+        "eliminations": 65,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 4,
+        "name": "S2G Esports",
+        "points": 83,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 53,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 5,
+        "name": "eArena",
+        "points": 83,
+        "wins": 1,
+        "placementPoints": 27,
+        "eliminations": 56,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 6,
+        "name": "TT Project",
+        "points": 77,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 51,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 7,
+        "name": "GOAT Team",
+        "points": 75,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 49,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 8,
+        "name": "Aurora Gaming",
+        "points": 73,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 47,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 9,
+        "name": "BOOM Esports",
+        "points": 71,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 49,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 10,
+        "name": "Team Flash",
+        "points": 69,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 45,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 11,
+        "name": "Gaming Stars Esports",
+        "points": 59,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 42,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 12,
+        "name": "Horaa Esports",
+        "points": 59,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 49,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 13,
+        "name": "Geekay Esports",
+        "points": 54,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 30,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 14,
+        "name": "Bigetron by Vitality",
+        "points": 53,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 40,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 15,
+        "name": "721 Esports",
+        "points": 51,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 36,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 16,
+        "name": "Team Pandum",
+        "points": 30,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 17,
+        "matchesPlayed": 12
+      }
+    ],
+    "stageStandings": [
+      {
+        "stage": "Grand Finals",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "4Thrives Esports",
+            "points": 122,
+            "wins": 3,
+            "placementPoints": 45,
+            "eliminations": 77,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 2,
+            "name": "ULF Esports",
+            "points": 104,
+            "wins": 1,
+            "placementPoints": 34,
+            "eliminations": 70,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 3,
+            "name": "FURIA",
+            "points": 97,
+            "wins": 2,
+            "placementPoints": 32,
+            "eliminations": 65,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 4,
+            "name": "S2G Esports",
+            "points": 83,
+            "wins": 1,
+            "placementPoints": 30,
+            "eliminations": 53,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 5,
+            "name": "eArena",
+            "points": 83,
+            "wins": 1,
+            "placementPoints": 27,
+            "eliminations": 56,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 6,
+            "name": "TT Project",
+            "points": 77,
+            "wins": 1,
+            "placementPoints": 26,
+            "eliminations": 51,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 7,
+            "name": "GOAT Team",
+            "points": 75,
+            "wins": 0,
+            "placementPoints": 26,
+            "eliminations": 49,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 8,
+            "name": "Aurora Gaming",
+            "points": 73,
+            "wins": 1,
+            "placementPoints": 26,
+            "eliminations": 47,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 9,
+            "name": "BOOM Esports",
+            "points": 71,
+            "wins": 0,
+            "placementPoints": 22,
+            "eliminations": 49,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 10,
+            "name": "Team Flash",
+            "points": 69,
+            "wins": 1,
+            "placementPoints": 24,
+            "eliminations": 45,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 11,
+            "name": "Gaming Stars Esports",
+            "points": 59,
+            "wins": 0,
+            "placementPoints": 17,
+            "eliminations": 42,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 12,
+            "name": "Horaa Esports",
+            "points": 59,
+            "wins": 0,
+            "placementPoints": 10,
+            "eliminations": 49,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 13,
+            "name": "Geekay Esports",
+            "points": 54,
+            "wins": 1,
+            "placementPoints": 24,
+            "eliminations": 30,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 14,
+            "name": "Bigetron by Vitality",
+            "points": 53,
+            "wins": 0,
+            "placementPoints": 13,
+            "eliminations": 40,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 15,
+            "name": "721 Esports",
+            "points": 51,
+            "wins": 0,
+            "placementPoints": 15,
+            "eliminations": 36,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 16,
+            "name": "Team Pandum",
+            "points": 30,
+            "wins": 0,
+            "placementPoints": 13,
+            "eliminations": 17,
+            "matchesPlayed": 12
+          }
+        ]
+      }
+    ],
+    "schedule": [
+      {
+        "stage": "Group Stage",
+        "startDate": "2026-06-02",
+        "endDate": "2026-06-03",
+        "detail": "Thirty-two teams competed for places in the 16-team Grand Finals."
+      },
+      {
+        "stage": "Survival Stage",
+        "startDate": "2026-06-04",
+        "detail": "Six matches determined the final four Grand Finals qualifiers."
+      },
+      {
+        "stage": "Grand Finals",
+        "startDate": "2026-06-06",
+        "endDate": "2026-06-07",
+        "detail": "Twelve matches; 4Thrives won the title under the published scoring format."
+      }
+    ],
+    "participants": [
+      {
+        "name": "4Thrives Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "ULF Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "FURIA",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "S2G Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "eArena",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "TT Project",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "GOAT Team",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Aurora Gaming",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "BOOM Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Team Flash",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Gaming Stars Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Horaa Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Geekay Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Bigetron by Vitality",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "721 Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Team Pandum",
+        "group": "Grand Finals"
+      }
+    ],
+    "awards": [
+      {
+        "award": "Grand Finals MVP",
+        "player": "Kecth",
+        "team": "ULF Esports"
+      },
+      {
+        "award": "Best IGL",
+        "player": "Kecth",
+        "team": "ULF Esports"
+      },
+      {
+        "award": "Eagle Eye",
+        "player": "win",
+        "team": "Team Flash"
+      },
+      {
+        "award": "Grenade Master",
+        "player": "FALAK"
+      },
+      {
+        "award": "Field Medic",
+        "player": "MOXXXYY"
+      }
+    ],
+    "scoringRules": {
+      "eliminationPointsPerFinish": 1,
+      "placementPointsByRank": {
+        "1": 10,
+        "2": 6,
+        "3": 5,
+        "4": 4,
+        "5": 3,
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "placementPoints",
+        "eliminations",
+        "lastMatchHeadToHead"
+      ]
+    },
+    "prizes": [
+      {
+        "place": "1st · 4Thrives Esports",
+        "amount": "$62,500"
+      },
+      {
+        "place": "2nd · ULF Esports",
+        "amount": "$34,000"
+      },
+      {
+        "place": "3rd · FURIA",
+        "amount": "$27,000"
+      },
+      {
+        "place": "4th · S2G Esports",
+        "amount": "$26,000"
+      },
+      {
+        "place": "5th · eArena",
+        "amount": "$25,000"
+      },
+      {
+        "place": "6th · TT Project",
+        "amount": "$23,000"
+      },
+      {
+        "place": "7th · GOAT Team",
+        "amount": "$26,500"
+      },
+      {
+        "place": "8th · Aurora Gaming",
+        "amount": "$20,500"
+      },
+      {
+        "place": "9th · BOOM Esports",
+        "amount": "$19,000"
+      },
+      {
+        "place": "10th · Team Flash",
+        "amount": "$22,500"
+      },
+      {
+        "place": "11th · Gaming Stars Esports",
+        "amount": "$18,500"
+      },
+      {
+        "place": "12th · Horaa Esports",
+        "amount": "$19,000"
+      },
+      {
+        "place": "13th · Geekay Esports",
+        "amount": "$15,500"
+      },
+      {
+        "place": "14th · Bigetron by Vitality",
+        "amount": "$17,000"
+      },
+      {
+        "place": "15th · 721 Esports",
+        "amount": "$16,500"
+      },
+      {
+        "place": "16th · Team Pandum",
+        "amount": "$13,500"
+      },
+      {
+        "place": "17th · AlUla Club Esports",
+        "amount": "$10,500"
+      },
+      {
+        "place": "18th · Nigma Galaxy",
+        "amount": "$9,500"
+      },
+      {
+        "place": "19th · FUT Esports",
+        "amount": "$9,500"
+      },
+      {
+        "place": "20th · Loops Esports",
+        "amount": "$10,000"
+      },
+      {
+        "place": "21th · Wolves Esports",
+        "amount": "$11,000"
+      },
+      {
+        "place": "22th · The Vicious",
+        "amount": "$9,500"
+      },
+      {
+        "place": "23th · IDA Esports",
+        "amount": "$9,500"
+      },
+      {
+        "place": "24th · VOIN Esports",
+        "amount": "$8,500"
+      },
+      {
+        "place": "25th · XForce Rejects",
+        "amount": "$8,500"
+      },
+      {
+        "place": "26th · Boars Gaming",
+        "amount": "$8,500"
+      },
+      {
+        "place": "27th · Trained to Kill",
+        "amount": "$4,500"
+      },
+      {
+        "place": "28th · R8 Esports",
+        "amount": "$5,500"
+      },
+      {
+        "place": "29th · Alpha7 Esports",
+        "amount": "$2,500"
+      },
+      {
+        "place": "30th · RRQ RYU",
+        "amount": "$2,500"
+      },
+      {
+        "place": "31th · ETSH Esports",
+        "amount": "$2,000"
+      },
+      {
+        "place": "32th · Hustler Crew",
+        "amount": "$2,000"
+      }
+    ]
+  },
+  {
+    "tournament": {
+      "id": "pmgo-2026-s2",
+      "name": "PUBG Mobile Global Open 2026 Season 2",
+      "game": "PUBG Mobile",
+      "date": "Oct 20–25, 2026",
+      "startDate": "2026-10-20",
+      "endDate": "2026-10-25",
+      "location": "Lahore, Pakistan",
+      "prize": "$500,000",
+      "status": "Completed",
+      "asOf": "Grand Finals completed · Oct 25, 2026",
+      "lastVerifiedAt": "2026-12-19T04:22:03Z",
+      "dataStatus": "verified",
+      "dataNotes": "Grand Finals standings are cross-checked against the publisher's event recap and two published results tables. Wolves Esports won by the Smash Rule; AK Gold Esports finished with the highest point total.",
+      "sourceUrl": "https://press.levelinfinite.com/WOLVES-ESPORTS-MAKE-HISTORY-WITH-VICTORY-AT-2026-PUBG-MOBILE-GLOBAL-OP",
+      "sourceLabel": "Level Infinite",
+      "referenceUrls": [
+        "https://press.levelinfinite.com/WOLVES-ESPORTS-MAKE-HISTORY-WITH-VICTORY-AT-2026-PUBG-MOBILE-GLOBAL-OP",
+        "https://www.talkesport.com/mobile-gaming/wolves-esports-win-pmgo-2026-season-2/",
+        "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/standings"
+      ],
+      "winner": "Wolves Esports",
+      "runnerUp": "AK Gold Esports",
+      "thirdPlace": "4K Esports",
+      "points": 86,
+      "teams": 32,
+      "confirmedTeams": 16,
+      "tier": "S-Tier",
+      "stages": 3,
+      "matches": 30,
+      "season": "2026",
+      "competitionMode": "Squads TPP",
+      "eventType": "LAN",
+      "organizer": "KRAFTON · Level Infinite · StarLadder · NODWIN Gaming",
+      "format": "32-team event · 16-team Grand Finals",
+      "formatDetail": "Group Stage and Survival Stage reduced the field to 16 finalists. Wolves Esports won the Grand Finals in Match 12 after reaching the Smash Rule threshold; the final points leader was AK Gold Esports.",
+      "broadcast": "PUBG MOBILE Esports",
+      "mark": "PMGO S2",
+      "color": "blue",
+      "logoUrl": "/assets/tournaments/pmgo-global-dark.png",
+      "description": "Wolves Esports won PMGO Season 2 in Lahore through the Smash Rule. AK Gold Esports led the final points table with 94 points, while Wolves finished on 86; 4K Esports placed third."
+    },
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Wolves Esports",
+        "points": 86,
+        "wins": 2,
+        "placementPoints": 38,
+        "eliminations": 48,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 2,
+        "name": "AK Gold Esports",
+        "points": 94,
+        "wins": 2,
+        "placementPoints": 33,
+        "eliminations": 61,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 3,
+        "name": "4K Esports",
+        "points": 88,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 61,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 4,
+        "name": "Horaa Esports",
+        "points": 86,
+        "wins": 1,
+        "placementPoints": 39,
+        "eliminations": 47,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 5,
+        "name": "OLD NOT",
+        "points": 83,
+        "wins": 2,
+        "placementPoints": 26,
+        "eliminations": 57,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 6,
+        "name": "The MongolZ",
+        "points": 82,
+        "wins": 0,
+        "placementPoints": 28,
+        "eliminations": 54,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 7,
+        "name": "Influence Rage",
+        "points": 81,
+        "wins": 2,
+        "placementPoints": 29,
+        "eliminations": 52,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 8,
+        "name": "ULF Esports",
+        "points": 77,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 56,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 9,
+        "name": "Alpha7 Esports",
+        "points": 75,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 48,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 10,
+        "name": "Bigetron by Vitality",
+        "points": 73,
+        "wins": 1,
+        "placementPoints": 29,
+        "eliminations": 44,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 11,
+        "name": "S2G Esports",
+        "points": 66,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 39,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 12,
+        "name": "Vampire Esports",
+        "points": 59,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 47,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 13,
+        "name": "AlUla Club Esports",
+        "points": 58,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 14,
+        "name": "Alter Ego Ares",
+        "points": 56,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 15,
+        "name": "BUF Esports",
+        "points": 53,
+        "matchesPlayed": 12
+      },
+      {
+        "rank": 16,
+        "name": "Regnum Carya Esports",
+        "points": 36,
+        "matchesPlayed": 12
+      }
+    ],
+    "stageStandings": [
+      {
+        "stage": "Grand Finals · Smash Rule",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "Wolves Esports",
+            "points": 86,
+            "wins": 2,
+            "placementPoints": 38,
+            "eliminations": 48,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 2,
+            "name": "AK Gold Esports",
+            "points": 94,
+            "wins": 2,
+            "placementPoints": 33,
+            "eliminations": 61,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 3,
+            "name": "4K Esports",
+            "points": 88,
+            "wins": 0,
+            "placementPoints": 27,
+            "eliminations": 61,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 4,
+            "name": "Horaa Esports",
+            "points": 86,
+            "wins": 1,
+            "placementPoints": 39,
+            "eliminations": 47,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 5,
+            "name": "OLD NOT",
+            "points": 83,
+            "wins": 2,
+            "placementPoints": 26,
+            "eliminations": 57,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 6,
+            "name": "The MongolZ",
+            "points": 82,
+            "wins": 0,
+            "placementPoints": 28,
+            "eliminations": 54,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 7,
+            "name": "Influence Rage",
+            "points": 81,
+            "wins": 2,
+            "placementPoints": 29,
+            "eliminations": 52,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 8,
+            "name": "ULF Esports",
+            "points": 77,
+            "wins": 1,
+            "placementPoints": 21,
+            "eliminations": 56,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 9,
+            "name": "Alpha7 Esports",
+            "points": 75,
+            "wins": 0,
+            "placementPoints": 27,
+            "eliminations": 48,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 10,
+            "name": "Bigetron by Vitality",
+            "points": 73,
+            "wins": 1,
+            "placementPoints": 29,
+            "eliminations": 44,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 11,
+            "name": "S2G Esports",
+            "points": 66,
+            "wins": 0,
+            "placementPoints": 27,
+            "eliminations": 39,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 12,
+            "name": "Vampire Esports",
+            "points": 59,
+            "wins": 0,
+            "placementPoints": 12,
+            "eliminations": 47,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 13,
+            "name": "AlUla Club Esports",
+            "points": 58,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 14,
+            "name": "Alter Ego Ares",
+            "points": 56,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 15,
+            "name": "BUF Esports",
+            "points": 53,
+            "matchesPlayed": 12
+          },
+          {
+            "rank": 16,
+            "name": "Regnum Carya Esports",
+            "points": 36,
+            "matchesPlayed": 12
+          }
+        ]
+      }
+    ],
+    "schedule": [
+      {
+        "stage": "Group Stage",
+        "startDate": "2026-10-20",
+        "endDate": "2026-10-21"
+      },
+      {
+        "stage": "Survival Stage",
+        "startDate": "2026-10-22",
+        "endDate": "2026-10-22"
+      },
+      {
+        "stage": "Grand Finals",
+        "startDate": "2026-10-24",
+        "endDate": "2026-10-25",
+        "detail": "Twelve-match finals; champion determined under the Smash Rule."
+      }
+    ],
+    "participants": [
+      {
+        "name": "Wolves Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "AK Gold Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "4K Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Horaa Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "OLD NOT",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "The MongolZ",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Influence Rage",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "ULF Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Alpha7 Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Bigetron by Vitality",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "S2G Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Vampire Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "AlUla Club Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Alter Ego Ares",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "BUF Esports",
+        "group": "Grand Finals"
+      },
+      {
+        "name": "Regnum Carya Esports",
+        "group": "Grand Finals"
+      }
+    ],
+    "awards": [
+      {
+        "award": "Grand Finals MVP",
+        "player": "ALA",
+        "team": "4K Esports"
+      },
+      {
+        "award": "Best IGL",
+        "player": "Satar",
+        "team": "AK Gold Esports"
+      },
+      {
+        "award": "Eagle Eye",
+        "player": "SkY",
+        "team": "Horaa Esports"
+      },
+      {
+        "award": "Grenade Master",
+        "player": "Carrilho",
+        "team": "Alpha7 Esports"
+      },
+      {
+        "award": "Field Medic",
+        "player": "Zeta",
+        "team": "Bigetron by Vitality"
+      }
+    ],
+    "scoringRules": {
+      "eliminationPointsPerFinish": 1,
+      "placementPointsByRank": {
+        "1": 10,
+        "2": 6,
+        "3": 5,
+        "4": 4,
+        "5": 3,
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "placementPoints",
+        "eliminations",
+        "lastMatchHeadToHead"
+      ],
+      "notes": "The title was decided by Smash Rule: reach the match-point threshold, then win a match. Final place is the championship result, while points are shown separately."
+    },
+    "prizes": [
+      {
+        "place": "1st · Wolves Esports",
+        "amount": "$50,000"
+      },
+      {
+        "place": "2nd · AK Gold Esports",
+        "amount": "$25,000"
+      },
+      {
+        "place": "3rd · 4K Esports",
+        "amount": "$20,000"
+      },
+      {
+        "place": "4th · Horaa Esports",
+        "amount": "$18,000"
+      },
+      {
+        "place": "5th · OLD NOT",
+        "amount": "$16,000"
+      },
+      {
+        "place": "6th · The MongolZ",
+        "amount": "$15,000"
+      },
+      {
+        "place": "7th · Influence Rage",
+        "amount": "$14,000"
+      },
+      {
+        "place": "8th · ULF Esports",
+        "amount": "$13,000"
+      },
+      {
+        "place": "9th · Alpha7 Esports",
+        "amount": "$12,000"
+      },
+      {
+        "place": "10th · Bigetron by Vitality",
+        "amount": "$11,000"
+      },
+      {
+        "place": "11th · S2G Esports",
+        "amount": "$10,000"
+      },
+      {
+        "place": "12th · Vampire Esports",
+        "amount": "$9,000"
+      },
+      {
+        "place": "13th · AlUla Club Esports",
+        "amount": "$8,000"
+      },
+      {
+        "place": "14th · Alter Ego Ares",
+        "amount": "$7,000"
+      },
+      {
+        "place": "15th · BUF Esports",
+        "amount": "$6,000"
+      },
+      {
+        "place": "16th · Regnum Carya Esports",
+        "amount": "$5,000"
+      }
+    ]
+  },
+  {
+    "tournament": {
+      "id": "pel-2026-spring",
+      "name": "Peacekeeper Elite League Spring 2026",
+      "game": "Game for Peace",
+      "date": "Feb 5 – Apr 26, 2026",
+      "startDate": "2026-02-05",
+      "endDate": "2026-04-26",
+      "location": "Chengdu & Changsha, China",
+      "prize": "¥16,400,000",
+      "status": "Completed",
+      "asOf": "Grand Finals completed · Apr 26, 2026",
+      "lastVerifiedAt": "2026-12-19T04:22:03Z",
+      "dataStatus": "verified",
+      "dataNotes": "Finals standings cover all 16 finalists and include the published Finals Headstart points. The season included a 22-team field across Regular Season, Playoffs and Finals.",
+      "sourceUrl": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring",
+      "sourceLabel": "Liquipedia",
+      "referenceUrls": [
+        "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring",
+        "https://fieldlevelmedia.com/esports/all-gamers-edges-weibo-gaming-to-win-peacekeeper-elite-league-spring-title/"
+      ],
+      "winner": "All Gamers",
+      "runnerUp": "Weibo Gaming",
+      "thirdPlace": "ThunderTalk Gaming",
+      "points": 150,
+      "teams": 22,
+      "confirmedTeams": 16,
+      "tier": "S-Tier",
+      "stages": 3,
+      "matches": 18,
+      "season": "2026",
+      "competitionMode": "Squads TPP",
+      "eventType": "LAN",
+      "organizer": "Tencent Games · Hero Esports",
+      "format": "22-team season · 16-team Finals",
+      "formatDetail": "The season ran through Regular Season, Playoffs and Finals. Sixteen teams played 18 Grand Finals matches in Changsha; All Gamers won by one point after the final match.",
+      "broadcast": "PEL Esports",
+      "mark": "PEL",
+      "color": "blue",
+      "description": "All Gamers won the 2026 PEL Spring Grand Finals with 150 points, one ahead of Weibo Gaming. The final included 16 teams and 18 matches."
+    },
+    "standings": [
+      {
+        "rank": 1,
+        "name": "All Gamers",
+        "points": 150,
+        "wins": 2,
+        "placementPoints": 52,
+        "eliminations": 88,
+        "bonusPoints": 10,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 2,
+        "name": "Weibo Gaming",
+        "points": 149,
+        "wins": 3,
+        "placementPoints": 58,
+        "eliminations": 88,
+        "bonusPoints": 3,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 3,
+        "name": "ThunderTalk Gaming",
+        "points": 143,
+        "wins": 1,
+        "placementPoints": 49,
+        "eliminations": 88,
+        "bonusPoints": 6,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 4,
+        "name": "Tong Jia Bao Esports",
+        "points": 138,
+        "wins": 2,
+        "placementPoints": 52,
+        "eliminations": 85,
+        "bonusPoints": 1,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 5,
+        "name": "KONE ESPORT",
+        "points": 127,
+        "wins": 3,
+        "placementPoints": 51,
+        "eliminations": 75,
+        "bonusPoints": 1,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 6,
+        "name": "KuaiShou Gaming",
+        "points": 120,
+        "wins": 2,
+        "placementPoints": 42,
+        "eliminations": 73,
+        "bonusPoints": 5,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 7,
+        "name": "LGD Gaming",
+        "points": 120,
+        "wins": 1,
+        "placementPoints": 27,
+        "eliminations": 85,
+        "bonusPoints": 8,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 8,
+        "name": "JD Gaming",
+        "points": 117,
+        "wins": 1,
+        "placementPoints": 27,
+        "eliminations": 86,
+        "bonusPoints": 4,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 9,
+        "name": "Regans Gaming",
+        "points": 115,
+        "wins": 2,
+        "placementPoints": 49,
+        "eliminations": 63,
+        "bonusPoints": 3,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 10,
+        "name": "Six Two Eight",
+        "points": 101,
+        "wins": 0,
+        "placementPoints": 25,
+        "eliminations": 74,
+        "bonusPoints": 2,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 11,
+        "name": "Nova Esports",
+        "points": 96,
+        "wins": 0,
+        "placementPoints": 28,
+        "eliminations": 68,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 12,
+        "name": "Four Angry Men",
+        "points": 93,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 64,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 13,
+        "name": "Tianba",
+        "points": 88,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 55,
+        "bonusPoints": 7,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 14,
+        "name": "Rogue Warriors",
+        "points": 80,
+        "wins": 1,
+        "placementPoints": 23,
+        "eliminations": 55,
+        "bonusPoints": 2,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 15,
+        "name": "Vision Esports",
+        "points": 69,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 47,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      },
+      {
+        "rank": 16,
+        "name": "Crab Esports",
+        "points": 67,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 51,
+        "bonusPoints": 0,
+        "matchesPlayed": 18
+      }
+    ],
+    "stageStandings": [
+      {
+        "stage": "Finals",
+        "standings": [
+          {
+            "rank": 1,
+            "name": "All Gamers",
+            "points": 150,
+            "wins": 2,
+            "placementPoints": 52,
+            "eliminations": 88,
+            "bonusPoints": 10,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 2,
+            "name": "Weibo Gaming",
+            "points": 149,
+            "wins": 3,
+            "placementPoints": 58,
+            "eliminations": 88,
+            "bonusPoints": 3,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 3,
+            "name": "ThunderTalk Gaming",
+            "points": 143,
+            "wins": 1,
+            "placementPoints": 49,
+            "eliminations": 88,
+            "bonusPoints": 6,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 4,
+            "name": "Tong Jia Bao Esports",
+            "points": 138,
+            "wins": 2,
+            "placementPoints": 52,
+            "eliminations": 85,
+            "bonusPoints": 1,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 5,
+            "name": "KONE ESPORT",
+            "points": 127,
+            "wins": 3,
+            "placementPoints": 51,
+            "eliminations": 75,
+            "bonusPoints": 1,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 6,
+            "name": "KuaiShou Gaming",
+            "points": 120,
+            "wins": 2,
+            "placementPoints": 42,
+            "eliminations": 73,
+            "bonusPoints": 5,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 7,
+            "name": "LGD Gaming",
+            "points": 120,
+            "wins": 1,
+            "placementPoints": 27,
+            "eliminations": 85,
+            "bonusPoints": 8,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 8,
+            "name": "JD Gaming",
+            "points": 117,
+            "wins": 1,
+            "placementPoints": 27,
+            "eliminations": 86,
+            "bonusPoints": 4,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 9,
+            "name": "Regans Gaming",
+            "points": 115,
+            "wins": 2,
+            "placementPoints": 49,
+            "eliminations": 63,
+            "bonusPoints": 3,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 10,
+            "name": "Six Two Eight",
+            "points": 101,
+            "wins": 0,
+            "placementPoints": 25,
+            "eliminations": 74,
+            "bonusPoints": 2,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 11,
+            "name": "Nova Esports",
+            "points": 96,
+            "wins": 0,
+            "placementPoints": 28,
+            "eliminations": 68,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 12,
+            "name": "Four Angry Men",
+            "points": 93,
+            "wins": 0,
+            "placementPoints": 29,
+            "eliminations": 64,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 13,
+            "name": "Tianba",
+            "points": 88,
+            "wins": 0,
+            "placementPoints": 26,
+            "eliminations": 55,
+            "bonusPoints": 7,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 14,
+            "name": "Rogue Warriors",
+            "points": 80,
+            "wins": 1,
+            "placementPoints": 23,
+            "eliminations": 55,
+            "bonusPoints": 2,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 15,
+            "name": "Vision Esports",
+            "points": 69,
+            "wins": 0,
+            "placementPoints": 22,
+            "eliminations": 47,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          },
+          {
+            "rank": 16,
+            "name": "Crab Esports",
+            "points": 67,
+            "wins": 0,
+            "placementPoints": 16,
+            "eliminations": 51,
+            "bonusPoints": 0,
+            "matchesPlayed": 18
+          }
+        ]
+      }
+    ],
+    "schedule": [
+      {
+        "stage": "Regular Season",
+        "startDate": "2026-02-05",
+        "endDate": "2026-04-05"
+      },
+      {
+        "stage": "Playoffs",
+        "startDate": "2026-04-09",
+        "endDate": "2026-04-12"
+      },
+      {
+        "stage": "Finals",
+        "startDate": "2026-04-24",
+        "endDate": "2026-04-26",
+        "detail": "Sixteen teams played 18 matches; All Gamers won by one point."
+      }
+    ],
+    "participants": [
+      {
+        "name": "All Gamers",
+        "group": "Finals"
+      },
+      {
+        "name": "Weibo Gaming",
+        "group": "Finals"
+      },
+      {
+        "name": "ThunderTalk Gaming",
+        "group": "Finals"
+      },
+      {
+        "name": "Tong Jia Bao Esports",
+        "group": "Finals"
+      },
+      {
+        "name": "KONE ESPORT",
+        "group": "Finals"
+      },
+      {
+        "name": "KuaiShou Gaming",
+        "group": "Finals"
+      },
+      {
+        "name": "LGD Gaming",
+        "group": "Finals"
+      },
+      {
+        "name": "JD Gaming",
+        "group": "Finals"
+      },
+      {
+        "name": "Regans Gaming",
+        "group": "Finals"
+      },
+      {
+        "name": "Six Two Eight",
+        "group": "Finals"
+      },
+      {
+        "name": "Nova Esports",
+        "group": "Finals"
+      },
+      {
+        "name": "Four Angry Men",
+        "group": "Finals"
+      },
+      {
+        "name": "Tianba",
+        "group": "Finals"
+      },
+      {
+        "name": "Rogue Warriors",
+        "group": "Finals"
+      },
+      {
+        "name": "Vision Esports",
+        "group": "Finals"
+      },
+      {
+        "name": "Crab Esports",
+        "group": "Finals"
+      }
+    ],
+    "awards": [
+      {
+        "award": "Finals MVP",
+        "player": "HuaHua",
+        "team": "All Gamers"
+      },
+      {
+        "award": "Regular Season MVP",
+        "player": "HuaHua",
+        "team": "All Gamers"
+      },
+      {
+        "award": "Best Rookie",
+        "player": "Zifeng",
+        "team": "All Gamers"
+      },
+      {
+        "award": "Most Improved Player",
+        "player": "HuaHua",
+        "team": "All Gamers"
+      },
+      {
+        "award": "Regular Season Elimination King",
+        "player": "HuaHua",
+        "team": "All Gamers"
+      },
+      {
+        "award": "Best Regular Season Team",
+        "player": "Team award",
+        "team": "Tianba"
+      }
+    ],
+    "prizes": [
+      {
+        "place": "1st · All Gamers",
+        "amount": "¥5,720,000"
+      },
+      {
+        "place": "2nd · Weibo Gaming",
+        "amount": "¥1,810,000"
+      },
+      {
+        "place": "3rd · ThunderTalk Gaming",
+        "amount": "¥1,480,000"
+      },
+      {
+        "place": "4th · Tong Jia Bao Esports",
+        "amount": "¥950,000"
+      },
+      {
+        "place": "5th · KONE ESPORT",
+        "amount": "¥850,000"
+      },
+      {
+        "place": "6th · KuaiShou Gaming",
+        "amount": "¥810,000"
+      },
+      {
+        "place": "7th · LGD Gaming",
+        "amount": "¥1,360,000"
+      },
+      {
+        "place": "8th · JD Gaming",
+        "amount": "¥390,000"
+      },
+      {
+        "place": "9th · Regans Gaming",
+        "amount": "¥80,000"
+      },
+      {
+        "place": "10th · Six Two Eight",
+        "amount": "¥60,000"
+      },
+      {
+        "place": "11th · Nova Esports",
+        "amount": "¥60,000"
+      },
+      {
+        "place": "12th · Four Angry Men",
+        "amount": "¥330,000"
+      },
+      {
+        "place": "13th · Tianba",
+        "amount": "¥840,000"
+      },
+      {
+        "place": "14th · Rogue Warriors",
+        "amount": "¥110,000"
+      },
+      {
+        "place": "15th · Vision Esports",
+        "amount": "No published prize"
+      },
+      {
+        "place": "16th · Crab Esports",
+        "amount": "¥320,000"
+      },
+      {
+        "place": "17th · Action Culture Technology",
+        "amount": "¥50,000"
+      },
+      {
+        "place": "18th · The Chosen",
+        "amount": "¥320,000"
+      },
+      {
+        "place": "19th · Hao Han Gaming",
+        "amount": "¥100,000"
+      },
+      {
+        "place": "20th · LT Gaming",
+        "amount": "¥20,000"
+      },
+      {
+        "place": "21th · Titan Esports Club",
+        "amount": "¥40,000"
+      },
+      {
+        "place": "22th · Everyone Take Dreams E-sports",
+        "amount": "No published prize"
+      }
+    ]
+  },
+  {
+    "tournament": {
+      "id": "skyesports-championship-2026",
+      "name": "Skyesports Championship 2026",
+      "game": "BGMI",
+      "date": "Dec 27, 2026 – Jan 14, 2027",
+      "startDate": "2026-12-27",
+      "endDate": "2027-01-14",
+      "location": "India",
+      "prize": "Not announced",
+      "status": "Upcoming",
+      "color": "rose",
+      "mark": "SKY",
+      "sourceUrl": "https://skyesports.in/",
+      "sourceLabel": "Skyesports",
+      "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
+      "dataStatus": "pending_verification",
+      "dataNotes": "Stage dates supplied by the user. Venue, teams, prize pool and results are not yet confirmed.",
+      "organizer": "Skyesports",
+      "format": "Five stages · BGMI",
+      "formatDetail": "The Gauntlet runs Dec 27–30, 2026. The Vanguard runs Jan 2–3, The Conquest Jan 4–6, Final Survival Jan 7, and the Grand Finale Jan 11–14, 2027.",
+      "broadcast": "Skyesports",
+      "description": "Skyesports Championship 2026 runs across five stages from December 27, 2026 to January 14, 2027.",
+      "logoUrl": "/images/Skyesports Championship 2026.png"
+    },
+    "schedule": [
+      {
+        "stage": "The Gauntlet",
+        "startDate": "2026-12-27",
+        "endDate": "2026-12-30",
+        "dateLabel": "Dec 27–30, 2026"
+      },
+      {
+        "stage": "The Vanguard",
+        "startDate": "2027-01-02",
+        "endDate": "2027-01-03",
+        "dateLabel": "Jan 2–3, 2027"
+      },
+      {
+        "stage": "The Conquest",
+        "startDate": "2027-01-04",
+        "endDate": "2027-01-06",
+        "dateLabel": "Jan 4–6, 2027"
+      },
+      {
+        "stage": "The Final Survival",
+        "startDate": "2027-01-07",
+        "endDate": "2027-01-07",
+        "dateLabel": "Jan 7, 2027"
+      },
+      {
+        "stage": "The Grand Finale",
+        "startDate": "2027-01-11",
+        "endDate": "2027-01-14",
+        "dateLabel": "Jan 11–14, 2027"
       }
     ]
   }

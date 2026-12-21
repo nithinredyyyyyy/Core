@@ -1,51 +1,29 @@
-# Cloudflare Pages deployment
+# Production deployment
 
-## Project settings to verify
+The public app is served from `https://core.nithinsurkanti.workers.dev`. Its frontend and same-origin `/api/*` proxy use `wrangler.worker.toml`. The proxy forwards API calls to the D1-backed Pages Functions on the Cloudflare Pages project `ludex`, at `https://ludex-cmn.pages.dev`, without exposing the cross-origin request to the browser.
 
-In the Cloudflare dashboard, open **Workers & Pages → ludex-cmn → Settings → Builds & deployments** and confirm:
+## Deploy
 
-- Git repository: `nithinredyyyyyy/Ludex`
-- Production branch: `main`
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Node.js version: `22` (set `NODE_VERSION=22` for production and preview builds)
-- Preview deployments: enable non-production branch previews, including `codex/ludex-complete-audit`
+Build once, then deploy the Pages API and Workers frontend:
 
-The repository `origin` URL and `public/_redirects` / `public/_headers` were inspected locally. Cloudflare project settings live in the dashboard and must be confirmed there; a Pages configuration file is not present in this repository. Do not change the production branch to the audit branch.
+```sh
+npm run build
+npx wrangler pages deploy dist --project-name ludex --branch main
+npx wrangler deploy --config wrangler.worker.toml
+```
 
-## Branch preview procedure
+Keep the Workers static asset configuration and API proxy in `wrangler.worker.toml` and `worker/index.ts`. The Pages configuration in `wrangler.toml` must not contain a Workers `[assets]` block.
 
-1. Push the reviewed branch only after that action has been authorized:
+## Verify
 
-   ```sh
-   git push -u origin codex/ludex-complete-audit
-   ```
+After deployment, request `/`, a tournament deep link, `/sitemap.xml`, and the exact JavaScript and CSS paths referenced by `/`. Confirm that JavaScript uses a JavaScript MIME type and CSS uses `text/css`. Missing asset paths can return the SPA HTML fallback with status 200, so status alone is insufficient.
 
-2. In Cloudflare Pages, open **Deployments** and wait for the branch preview deployment. Use the preview URL shown by the dashboard; do not guess it from a branch name.
-3. Confirm the deployment used the build settings above and did not promote to production.
-4. Verify the deployment before considering production promotion:
+The local production build can be checked with:
 
-   ```sh
-   npm ci
-   npm run build
-   ```
+```sh
+npm run build
+$env:PREVIEW_URL = 'https://core.nithinsurkanti.workers.dev/'
+node scripts/verify-preview.mjs
+```
 
-   PowerShell:
-
-   ```powershell
-   $env:PREVIEW_URL = 'https://<confirmed-preview-host>/'
-   node scripts/verify-preview.mjs
-   ```
-
-   The verifier checks the canonical base, static assets, robots, sitemap, Cloudflare files, and nested SPA fallback routes. Also run the Playwright route and accessibility suites against the preview and inspect the preview's response headers. The repository's current Playwright config targets the local Vite server, so use its configured `baseURL` or a dedicated preview config for remote browser testing.
-
-## Cloudflare Pages behavior
-
-- `public/_redirects` rewrites unmatched paths to `/index.html` with status `200` for SPA routing.
-- `public/_headers` defines security headers and immutable caching for `/assets/*`.
-- `vite.config.ts` emits `sitemap.xml` from application routes; `public/robots.txt` references it.
-- The current CSP is report-only. Do not make it enforcing without checking actual resources and reports.
-
-Missing static assets can be caught by the SPA fallback and return HTML with status `200`; verify content types for the favicon, Open Graph image, JS and CSS assets explicitly.
-
-No Cloudflare settings were changed and no production or preview deployment was made during this work.
+The browser app uses the Pages origin for API requests. Keep both deployments current when changing frontend code or Pages Functions.

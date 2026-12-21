@@ -1,4 +1,6 @@
 import { kiePlayerRankings } from "./rankings.ts";
+import { currentPlayers, currentTeams } from "./current.ts";
+import pubgmOfficialAssets from "./pubgm-official-assets.json" with { type: "json" };
 
 export type PlayerAchievement = {
   title: string;
@@ -15,6 +17,7 @@ export type PlayerProfileRecord = {
   nationality: string;
   role: string;
   currentTeam: string;
+  photoUrl?: string;
   born?: string;
   stats?: {
     totalFinishes: number;
@@ -4452,20 +4455,103 @@ const publishedEventStats: Record<string, PlayerProfileRecord["eventStats"]> = {
   ],
 };
 
-export const playerProfiles: PlayerProfileRecord[] = [
+type OfficialPubgmPlayer = {
+  id: string;
+  name: string;
+  country: string;
+  teamName: string;
+  role: string;
+  position: string;
+  avatarPath: string | null;
+};
+
+const officialPubgmPlayers = (
+  pubgmOfficialAssets as unknown as { players: OfficialPubgmPlayer[] }
+).players;
+const officialPubgmPlayerByName = new Map(
+  officialPubgmPlayers.map((player) => [
+    normalizePlayerName(player.name),
+    player,
+  ]),
+);
+
+const knownPlayerProfiles: PlayerProfileRecord[] = [
   ...detailedPlayers,
   ...rankedPlayerProfiles,
 ].map((profile) => {
   const hitboardKey = normalizePlayerName(profile.name);
   const hitboardSplit = officialHitboardSplits[hitboardKey];
   const eventStats = publishedEventStats[hitboardKey];
-  if (!hitboardSplit && !eventStats) return profile;
+  const officialPlayer = [profile.name, ...profile.aliases]
+    .map((name) => officialPubgmPlayerByName.get(normalizePlayerName(name)))
+    .find(Boolean);
+  if (!hitboardSplit && !eventStats && !officialPlayer) return profile;
   return {
     ...profile,
-    hitboardSplit,
-    eventStats,
+    ...(hitboardSplit ? { hitboardSplit } : {}),
+    ...(eventStats ? { eventStats } : {}),
+    ...(officialPlayer
+      ? {
+          nationality: officialPlayer.country || profile.nationality,
+          currentTeam: officialPlayer.teamName || profile.currentTeam,
+          photoUrl: officialPlayer.avatarPath || profile.photoUrl,
+        }
+      : {}),
     esportStatsUrl:
       profile.esportStatsUrl ??
       `https://esportstats.in/players/${encodeURIComponent(profile.name.toUpperCase())}`,
   };
 });
+
+const knownPlayerNames = new Set(
+  knownPlayerProfiles.flatMap((player) =>
+    [player.name, ...player.aliases].map(normalizePlayerName),
+  ),
+);
+const additionalOfficialPlayerProfiles: PlayerProfileRecord[] =
+  officialPubgmPlayers
+    .filter((player) => !knownPlayerNames.has(normalizePlayerName(player.name)))
+    .map((player) => ({
+      id: `pubgm-${player.id}`,
+      name: player.name,
+      aliases: [],
+      nationality: player.country || "Unknown",
+      role: player.role || `${player.position || "Pro"} PUBG MOBILE player`,
+      currentTeam: player.teamName || "Unattached",
+      photoUrl: player.avatarPath || undefined,
+      achievements: [],
+      esportStatsUrl: `https://esports.pubgmobile.com/#/player`,
+    }));
+
+const profilesBeforeCurrentSeed = [
+  ...knownPlayerProfiles,
+  ...additionalOfficialPlayerProfiles,
+];
+const profileNamesBeforeCurrentSeed = new Set(
+  profilesBeforeCurrentSeed.flatMap((player) =>
+    [player.name, ...player.aliases].map(normalizePlayerName),
+  ),
+);
+const currentTeamById = new Map(currentTeams.map((team) => [team.id, team]));
+const additionalCurrentPlayerProfiles: PlayerProfileRecord[] = currentPlayers
+  .filter(
+    (player) => !profileNamesBeforeCurrentSeed.has(normalizePlayerName(player.ign)),
+  )
+  .map((player) => {
+    const team = player.teamId ? currentTeamById.get(player.teamId) : undefined;
+    return {
+      id: `current-${player.id}`,
+      name: player.ign,
+      aliases: [],
+      nationality: team?.country || "Not listed",
+      role: player.role || "BGMI player",
+      currentTeam: team?.name || "Unattached",
+      photoUrl: player.logoUrl,
+      achievements: [],
+    };
+  });
+
+export const playerProfiles: PlayerProfileRecord[] = [
+  ...profilesBeforeCurrentSeed,
+  ...additionalCurrentPlayerProfiles,
+];

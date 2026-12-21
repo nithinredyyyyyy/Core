@@ -5,7 +5,7 @@ export function DataNotice() {
   return (
     <div className="data-notice">
       <Sparkles size={14} />
-      <span>Season data reviewed {dataCheckedAt}</span>
+      <span>Season data last reviewed {dataCheckedAt}</span>
     </div>
   );
 }

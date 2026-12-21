@@ -29,7 +29,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       FROM match_results mr
       JOIN matches m ON mr.match_id = m.id
       JOIN tournaments tr ON m.tournament_id = tr.id
-      WHERE mr.team_id = ? AND mr.status = 'published'
+      WHERE mr.team_id = ? AND mr.status IN ('published', 'corrected')
+        AND tr.published = 1
       ORDER BY tr.date DESC
     `).bind(teamId).all();
 
@@ -38,8 +39,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       SELECT tr.*, p.name as captain_name
       FROM team_rosters tr
       LEFT JOIN players p ON tr.captain_player_id = p.id
+      JOIN tournaments published_tournament
+        ON published_tournament.id = tr.tournament_id
+       AND published_tournament.published = 1
       WHERE tr.team_id = ?
-      ORDER BY tr.created_at DESC
+      ORDER BY COALESCE(published_tournament.end_date, published_tournament.date) DESC,
+               tr.updated_at DESC
       LIMIT 1
     `).bind(teamId).first();
 
@@ -55,6 +60,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       FROM tournament_prizes tp
       JOIN tournaments tr ON tp.tournament_id = tr.id
       WHERE tp.team_id = ? AND tp.amount NOT LIKE '%Award%'
+        AND tr.published = 1
     `).bind(teamId).first();
 
     const result = {

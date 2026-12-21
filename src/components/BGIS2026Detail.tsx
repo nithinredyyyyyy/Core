@@ -11,6 +11,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { teams, type Tournament } from "../data";
+import { PlayerAvatar } from "./PlayerAvatar";
 import {
   bgisAwards,
   bgisFinalResults,
@@ -526,7 +527,10 @@ export default function BGIS2026Detail({ item, favorite, onFavorite }: Props) {
               ].map(([rank, player, rating, detail]) => (
                 <div className="bgis-stat-row" key={player}>
                   <span>{rank}</span>
-                  <b>{player}</b>
+                  <span className="player-ranking-cell">
+                    <PlayerAvatar name={player.split(" · ")[0]} size="small" />
+                    <b>{player}</b>
+                  </span>
                   <strong>{rating}</strong>
                   <small>{detail}</small>
                 </div>
@@ -551,7 +555,10 @@ export default function BGIS2026Detail({ item, favorite, onFavorite }: Props) {
                 {bgisFmvpRankings.map((row) => (
                   <article key={row.player}>
                     <span>{String(row.rank).padStart(2, "0")}</span>
-                    <b>{row.player}</b>
+                    <span className="player-ranking-cell">
+                      <PlayerAvatar name={row.player} size="small" />
+                      <b>{row.player}</b>
+                    </span>
                     <strong>{row.rating}</strong>
                     <small>
                       {row.finishes} finishes · {row.damage} damage ·{" "}
@@ -576,7 +583,10 @@ export default function BGIS2026Detail({ item, favorite, onFavorite }: Props) {
                 {bgisIglRankings.map((row) => (
                   <article key={row.player}>
                     <span>{String(row.rank).padStart(2, "0")}</span>
-                    <b>{row.player}</b>
+                    <span className="player-ranking-cell">
+                      <PlayerAvatar name={row.player} size="small" />
+                      <b>{row.player}</b>
+                    </span>
                     <strong>{row.rating}</strong>
                     <small>
                       {row.avgPoints} avg. points · {row.wwcd} WWCD · {row.top5}{" "}
@@ -590,7 +600,10 @@ export default function BGIS2026Detail({ item, favorite, onFavorite }: Props) {
             <ul className="bgis-award-list">
               {bgisAwards.map(([award, player, team]) => (
                 <li key={award}>
-                  <b>{award}</b>
+                    <span className="player-ranking-cell">
+                      {player && <PlayerAvatar name={player} size="small" />}
+                      <b>{award}</b>
+                    </span>
                   <span>
                     {player} · {team}
                   </span>

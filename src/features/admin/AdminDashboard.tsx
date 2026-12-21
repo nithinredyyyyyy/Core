@@ -5,13 +5,13 @@ import {
   Users,
   User,
   Calendar,
-  Newspaper,
   Clock,
   TrendingUp,
   AlertTriangle,
   CheckCircle,
   XCircle,
   Activity,
+  Newspaper,
 } from "lucide-react";
 
 interface ActivityLog {
@@ -33,6 +33,7 @@ export function AdminDashboard() {
     upcoming_tournaments: 0,
     completed_tournaments: 0,
     pending_results: 0,
+    pending_news: 0,
   });
   const [recentActivity, setRecentActivity] = useState<ActivityLog[]>([]);
   const [loading, setLoading] = useState(true);
@@ -92,7 +93,7 @@ export function AdminDashboard() {
       icon: Users,
       color: "blue",
       subLabel: "Active organizations",
-      link: "/admin/teams",
+      link: undefined,
     },
     {
       label: "Players",
@@ -100,7 +101,7 @@ export function AdminDashboard() {
       icon: User,
       color: "green",
       subLabel: "In database",
-      link: "/admin/players",
+      link: undefined,
     },
     {
       label: "Matches",
@@ -108,7 +109,7 @@ export function AdminDashboard() {
       icon: Calendar,
       color: "amber",
       subLabel: "Across all tournaments",
-      link: "/admin/matches",
+      link: undefined,
     },
     {
       label: "Pending Results",
@@ -116,7 +117,15 @@ export function AdminDashboard() {
       icon: AlertTriangle,
       color: stats.pending_results > 0 ? "amber" : "green",
       subLabel: "Awaiting publication",
-      link: "/admin/results",
+      link: undefined,
+    },
+    {
+      label: "News drafts",
+      value: stats.pending_news,
+      icon: Newspaper,
+      color: stats.pending_news > 0 ? "amber" : "green",
+      subLabel: "Awaiting detailed reports",
+      link: "/admin/automation",
     },
   ];
 
@@ -144,9 +153,9 @@ export function AdminDashboard() {
   return (
     <div className="admin-dashboard">
       <div className="admin-stats-grid">
-        {statCards.map((stat) => (
-          <Link key={stat.label} to={stat.link} className="admin-stat-card-link">
-            <div className="admin-stat-card">
+        {statCards.map((stat) => {
+          const card = (
+            <div className="admin-stat-card" key={stat.label}>
               <div className={`admin-stat-icon ${stat.color}`}>
                 <stat.icon size={24} aria-hidden="true" />
               </div>
@@ -156,8 +165,13 @@ export function AdminDashboard() {
                 <div className="admin-stat-sublabel">{stat.subLabel}</div>
               </div>
             </div>
-          </Link>
-        ))}
+          );
+          return stat.link ? (
+            <Link key={stat.label} to={stat.link} className="admin-stat-card-link">
+              {card}
+            </Link>
+          ) : card;
+        })}
       </div>
 
       <div className="admin-dashboard-grid">
@@ -185,7 +199,6 @@ export function AdminDashboard() {
         <div className="admin-card">
           <div className="admin-card-header">
             <h2 className="admin-card-title">Recent Activity</h2>
-            <Link to="/admin/audit" className="admin-text-link">View all</Link>
           </div>
           <div className="admin-card-body">
             {recentActivity.length === 0 ? (
@@ -229,17 +242,9 @@ export function AdminDashboard() {
               <Trophy size={24} />
               <span>Create Tournament</span>
             </Link>
-            <Link to="/admin/teams/new" className="admin-quick-action">
-              <Users size={24} />
-              <span>Add Team</span>
-            </Link>
-            <Link to="/admin/players/new" className="admin-quick-action">
-              <User size={24} />
-              <span>Add Player</span>
-            </Link>
-            <Link to="/admin/news/new" className="admin-quick-action">
+            <Link to="/admin/automation" className="admin-quick-action">
               <Newspaper size={24} />
-              <span>Write News</span>
+              <span>Review News & Automation</span>
             </Link>
           </div>
         </div>\n      </div>

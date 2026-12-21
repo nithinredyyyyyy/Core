@@ -51,7 +51,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `).bind(id, tournamentId, stage_id, group_name, display_order ?? 0, now, now).run();
 
-    await logAudit(env.DB, 'tournament_group', id, 'create', null, body, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'tournament_group', id, 'create', null, body, user.id, request);
     return jsonResponse({ success: true, id, group_name });
   } catch (e) {
     console.error('Create group error:', e);

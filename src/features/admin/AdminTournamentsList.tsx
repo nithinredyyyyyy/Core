@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import {
   Plus,
@@ -44,6 +44,7 @@ export function AdminTournamentsList() {
   const [tournaments, setTournaments] = useState<Tournament[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [publishedFilter, setPublishedFilter] = useState("");
@@ -55,7 +56,7 @@ export function AdminTournamentsList() {
 
   const ITEMS_PER_PAGE = 20;
 
-  async function fetchTournaments() {
+  const fetchTournaments = useCallback(async () => {
     setLoading(true);
     setError("");
 
@@ -81,12 +82,12 @@ export function AdminTournamentsList() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [page, search, statusFilter, publishedFilter]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time data load on mount/dependency change
     fetchTournaments();
-  }, [page, search, statusFilter, publishedFilter]);
+  }, [fetchTournaments]);
 
   const handleDelete = async (id: string) => {
     setDeleteConfirm(id);
@@ -94,15 +95,18 @@ export function AdminTournamentsList() {
 
   const confirmDelete = async (id: string) => {
     setDeletingId(id);
+    setError("");
+    setSuccess("");
     try {
       const res = await fetch(`/api/admin/tournaments/${id}`, {
         method: "DELETE",
         credentials: "include"
       });
       if (!res.ok) throw new Error("Failed to delete tournament");
-      fetchTournaments();
+      await fetchTournaments();
+      setSuccess("Tournament deleted successfully.");
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Failed to delete");
+      setError(err instanceof Error ? err.message : "Failed to delete");
     } finally {
       setDeletingId(null);
       setDeleteConfirm(null);
@@ -141,9 +145,14 @@ export function AdminTournamentsList() {
       </div>
 
       {error && (
-        <div className="admin-alert admin-alert-error">
+        <div className="admin-alert admin-alert-error" role="alert">
           <XCircle size={20} />
           <span>{error}</span>
+        </div>
+      )}
+      {success && (
+        <div className="admin-alert admin-alert-success" role="status">
+          <span>{success}</span>
         </div>
       )}
 

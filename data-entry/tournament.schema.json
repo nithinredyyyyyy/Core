@@ -82,10 +82,12 @@
         "properties": {
           "rank": { "type": "integer", "minimum": 1 },
           "name": { "type": "string", "minLength": 1 },
+          "logoUrl": { "type": "string" },
           "points": { "type": "integer", "minimum": 0 },
           "wins": { "type": "integer", "minimum": 0 },
           "placementPoints": { "type": "integer", "minimum": 0 },
           "eliminations": { "type": "integer", "minimum": 0 },
+          "bonusPoints": { "type": "integer", "minimum": 0 },
           "matchesPlayed": { "type": "integer", "minimum": 0 }
         }
       }
@@ -107,10 +109,12 @@
               "properties": {
                 "rank": { "type": "integer", "minimum": 1 },
                 "name": { "type": "string", "minLength": 1 },
+                "logoUrl": { "type": "string" },
                 "points": { "type": "integer", "minimum": 0 },
                 "wins": { "type": "integer", "minimum": 0 },
                 "placementPoints": { "type": "integer", "minimum": 0 },
                 "eliminations": { "type": "integer", "minimum": 0 },
+                "bonusPoints": { "type": "integer", "minimum": 0 },
                 "matchesPlayed": { "type": "integer", "minimum": 0 }
               }
             }

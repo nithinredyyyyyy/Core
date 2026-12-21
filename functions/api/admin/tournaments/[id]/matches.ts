@@ -71,7 +71,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
     `).bind(id, tournamentId, stage_id || null, group_id || null, match_number, date, map, status || 'scheduled', now, now, user.id, user.id).run();
 
-    await logAudit(env.DB, 'match', id, 'create', null, body, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'match', id, 'create', null, body, user.id, request);
     return jsonResponse({ success: true, id, match_number });
   } catch (e) {
     console.error('Create match error:', e);

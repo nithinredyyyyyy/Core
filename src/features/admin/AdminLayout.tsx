@@ -3,13 +3,6 @@ import { Link, useLocation, NavLink, Outlet } from "react-router-dom";
 import {
   LayoutDashboard,
   Trophy,
-  Users,
-  User,
-  Calendar,
-  ListChecks,
-  BarChart2,
-  Newspaper,
-  Settings,
   LogOut,
   Menu,
   ChevronLeft,
@@ -17,6 +10,7 @@ import {
   Eye,
   XCircle,
   Loader2,
+  Newspaper,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import "./AdminPanel.css";
@@ -24,13 +18,7 @@ import "./AdminPanel.css";
 const adminNav = [
   { label: "Dashboard", to: "/admin", icon: LayoutDashboard },
   { label: "Tournaments", to: "/admin/tournaments", icon: Trophy },
-  { label: "Teams", to: "/admin/teams", icon: Users },
-  { label: "Players", to: "/admin/players", icon: User },
-  { label: "Matches", to: "/admin/matches", icon: Calendar },
-  { label: "Results", to: "/admin/results", icon: ListChecks },
-  { label: "Standings", to: "/admin/standings", icon: BarChart2 },
-  { label: "News", to: "/admin/news", icon: Newspaper },
-  { label: "Audit Log", to: "/admin/audit", icon: Settings },
+  { label: "Automation & News", to: "/admin/automation", icon: Newspaper },
 ];
 
 export function AdminLayout() {
@@ -49,7 +37,7 @@ export function AdminLayout() {
   }
 
   if (!user) {
-    return <Outlet />;
+    return <AdminLoginPage />;
   }
 
   return (
@@ -190,6 +178,7 @@ export function AdminLoginPage() {
       }
 
       await login(data.user);
+      window.location.assign("/admin");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {

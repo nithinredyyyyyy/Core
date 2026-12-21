@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { type Tournament } from "../../data";
+import { getTournamentLogoUrl } from "../../utils/tournamentLogo";
 
 interface TournamentLogoProps {
   item: Tournament;
@@ -7,27 +8,36 @@ interface TournamentLogoProps {
 }
 
 export function TournamentLogo({ item, size = "normal" }: TournamentLogoProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
   const dimensions = size === "large" ? 92 : 40;
+  const logoUrl = getTournamentLogoUrl(item);
+  const failed = failedLogoUrl === logoUrl;
+  const fallbackMark = item.mark?.trim() || item.name
+    .replace(/\b(20\d{2})\b/g, "")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
   return (
     <span
-      className={`tournament-logo tournament-logo-${size} ${item.color}`}
+      className={`tournament-logo tournament-logo-${size} tournament-logo-${item.id} ${logoUrl?.includes("pmgo-2026-s2") ? "tournament-logo-pmgo-pak" : ""} ${item.color}`}
       aria-label={`${item.name} logo`}
     >
-      {item.logoUrl && !failed ? (
+      {logoUrl && !failed ? (
         <img
-          src={item.logoUrl}
+          src={logoUrl}
           alt={`${item.name} logo`}
           width={dimensions}
           height={dimensions}
+          loading={size === "large" ? "eager" : "lazy"}
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => setFailedLogoUrl(logoUrl ?? null)}
         />
       ) : null}
-      {(!item.logoUrl || failed) && (
-        <span className="tournament-logo-fallback">
-          {item.mark}
-        </span>
+      {(!logoUrl || failed) && (
+        <span className="tournament-logo-fallback">{fallbackMark}</span>
       )}
     </span>
   );

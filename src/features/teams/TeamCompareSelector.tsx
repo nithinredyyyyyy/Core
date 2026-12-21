@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, Search, X } from "lucide-react";
 import { teams } from "../../data";
@@ -9,6 +9,8 @@ function TeamCompareSelector() {
   const [team2, setTeam2] = useState<string | null>(null);
   const [query1, setQuery1] = useState("");
   const [query2, setQuery2] = useState("");
+  const searchInput1 = useRef<HTMLInputElement>(null);
+  const searchInput2 = useRef<HTMLInputElement>(null);
 
   const filteredTeams1 = useMemo(() => {
     const term = query1.trim().toLowerCase();
@@ -93,7 +95,11 @@ function TeamCompareSelector() {
                 })()}
               </div>
             ) : (
-              <button className="add-team-btn" onClick={() => {}}>
+              <button
+                type="button"
+                className="add-team-btn"
+                onClick={() => searchInput1.current?.focus()}
+              >
                 + Add Team
               </button>
             )}
@@ -102,6 +108,7 @@ function TeamCompareSelector() {
                 <div className="search-input-wrapper">
                   <Search size={16} />
                   <input
+                    ref={searchInput1}
                     type="text"
                     placeholder="Search teams..."
                     value={query1}
@@ -154,7 +161,11 @@ function TeamCompareSelector() {
                 })()}
               </div>
             ) : (
-              <button className="add-team-btn" onClick={() => {}}>
+              <button
+                type="button"
+                className="add-team-btn"
+                onClick={() => searchInput2.current?.focus()}
+              >
                 + Add Team
               </button>
             )}
@@ -163,6 +174,7 @@ function TeamCompareSelector() {
                 <div className="search-input-wrapper">
                   <Search size={16} />
                   <input
+                    ref={searchInput2}
                     type="text"
                     placeholder="Search teams..."
                     value={query2}

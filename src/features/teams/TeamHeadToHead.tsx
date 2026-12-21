@@ -163,7 +163,7 @@ function TeamHeadToHead() {
             <div className="team-info">
               <b>{t1.name}</b>
               <span>
-                #{t1.rank} · {t1.region} · {t1.points.toLocaleString()} pts
+                {t1.region} · {t1.kieRanked ? `#${t1.rank} KIE · ${t1.points.toLocaleString()} pts` : "No KIE ranking"}
               </span>
             </div>
           </Link>
@@ -189,7 +189,7 @@ function TeamHeadToHead() {
             <div className="team-info right">
               <b>{t2.name}</b>
               <span>
-                #{t2.rank} · {t2.region} · {t2.points.toLocaleString()} pts
+                {t2.region} · {t2.kieRanked ? `#${t2.rank} KIE · ${t2.points.toLocaleString()} pts` : "No KIE ranking"}
               </span>
             </div>
             <div className="team-avatar">
@@ -217,31 +217,31 @@ function TeamHeadToHead() {
               <span className="stat-label">Current KIE Rank</span>
               <div className="stat-values">
                 <span
-                  className={`stat-value ${t1.rank < t2.rank ? "better" : ""}`}
+                  className={`stat-value ${t1.kieRanked && t2.kieRanked && t1.rank < t2.rank ? "better" : ""}`}
                 >
-                  #{t1.rank}
+                  {t1.kieRanked ? `#${t1.rank}` : "—"}
                 </span>
                 <span className="stat-separator">—</span>
                 <span
-                  className={`stat-value ${t2.rank < t1.rank ? "better" : ""}`}
+                  className={`stat-value ${t1.kieRanked && t2.kieRanked && t2.rank < t1.rank ? "better" : ""}`}
                 >
-                  #{t2.rank}
+                  {t2.kieRanked ? `#${t2.rank}` : "—"}
                 </span>
               </div>
             </div>
             <div className="stat-row">
-              <span className="stat-label">Total Points</span>
+              <span className="stat-label">KIE Points</span>
               <div className="stat-values">
                 <span
-                  className={`stat-value ${t1.points > t2.points ? "better" : ""}`}
+                  className={`stat-value ${t1.kieRanked && t2.kieRanked && t1.points > t2.points ? "better" : ""}`}
                 >
-                  {t1.points.toLocaleString()}
+                  {t1.kieRanked ? t1.points.toLocaleString() : "—"}
                 </span>
                 <span className="stat-separator">—</span>
                 <span
-                  className={`stat-value ${t2.points > t1.points ? "better" : ""}`}
+                  className={`stat-value ${t1.kieRanked && t2.kieRanked && t2.points > t1.points ? "better" : ""}`}
                 >
-                  {t2.points.toLocaleString()}
+                  {t2.kieRanked ? t2.points.toLocaleString() : "—"}
                 </span>
               </div>
             </div>

@@ -1,4 +1,6 @@
 import seed from "./current-seed.json" with { type: "json" };
+import teamCountries from "./team-countries.json" with { type: "json" };
+import pubgmOfficialAssets from "./pubgm-official-assets.json" with { type: "json" };
 import type {
   Tournament,
   TournamentAward,
@@ -20,6 +22,67 @@ type Seed = {
 };
 
 const source = seed as unknown as Seed;
+const countryByTeamName = new Map(
+  Object.entries(teamCountries as Record<string, string>),
+);
+const normalizeExactTeamCountryName = (name: string) =>
+  name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+const normalizeTeamCountryName = (name: string) =>
+  name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\b(?:iqoo|gosolo|team|esports?|gaming|official)\b/g, "")
+    .replace(/[^a-z0-9]/g, "");
+const exactTeamCountriesByName = new Map<string, Set<string>>();
+for (const [teamName, country] of countryByTeamName) {
+  const key = normalizeExactTeamCountryName(teamName);
+  const countries = exactTeamCountriesByName.get(key) ?? new Set<string>();
+  countries.add(country);
+  exactTeamCountriesByName.set(key, countries);
+}
+const normalizedTeamCountries = new Map<string, Set<string>>();
+for (const [teamName, country] of countryByTeamName) {
+  const key = normalizeTeamCountryName(teamName);
+  const countries = normalizedTeamCountries.get(key) ?? new Set<string>();
+  countries.add(country);
+  normalizedTeamCountries.set(key, countries);
+}
+const pubgmOfficialCountryByTeamName = new Map<string, Set<string>>();
+for (const team of (
+  pubgmOfficialAssets as { teams: { name: string; country: string }[] }
+).teams) {
+  if (!team.name || !team.country) continue;
+  const key = normalizeTeamCountryName(team.name);
+  const countries =
+    pubgmOfficialCountryByTeamName.get(key) ?? new Set<string>();
+  countries.add(team.country);
+  pubgmOfficialCountryByTeamName.set(key, countries);
+}
+
+export function getTeamCountry(
+  name?: string,
+  fallback?: string,
+): string | undefined {
+  if (!name) return fallback || undefined;
+  const exactCountries = exactTeamCountriesByName.get(
+    normalizeExactTeamCountryName(name),
+  );
+  if (exactCountries?.size === 1) return [...exactCountries][0];
+  const normalizedCountries = normalizedTeamCountries.get(
+    normalizeTeamCountryName(name),
+  );
+  if (normalizedCountries?.size === 1) return [...normalizedCountries][0];
+  const officialCountries = pubgmOfficialCountryByTeamName.get(
+    normalizeTeamCountryName(name),
+  );
+  if (officialCountries?.size === 1) return [...officialCountries][0];
+  return fallback || undefined;
+}
 const text = (value: unknown, fallback = "") =>
   typeof value === "string" ? value : fallback;
 const number = (value: unknown, fallback = 0) =>
@@ -108,7 +171,11 @@ export const currentTournaments: Tournament[] = source.tournaments
     const startDate = text(row.start_date);
     const formatDate = (d: string) => {
       const date = new Date(d);
-      return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      return date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
     };
     return {
       id: text(row.id),
@@ -118,7 +185,7 @@ export const currentTournaments: Tournament[] = source.tournaments
       startDate,
       endDate,
       location: text(row.location, "India"),
-      prize: text(row.prize_pool, "TBA"),
+      prize: text(row.prize_pool, "Not announced"),
       status:
         status === "ongoing" || status === "live"
           ? "Live now"
@@ -136,7 +203,7 @@ export const currentTournaments: Tournament[] = source.tournaments
           : "verified",
       dataNotes: text(row.dataNotes, text(row.description)),
       color: "rose",
-      sourceUrl: text(row.source_url, "#"),
+      sourceUrl: text(row.source_url),
       sourceLabel: text(row.source_name, "CORE Esports archive"),
       description: text(row.description, text(row.name)),
       mark: mark(text(row.name)),
@@ -162,6 +229,7 @@ export type CurrentTeam = {
   name: string;
   game: string;
   region: string;
+  country?: string;
   points: number;
   rank: number;
   trend: string;
@@ -190,6 +258,7 @@ export const currentTeams: CurrentTeam[] = (() => {
       name,
       game: text(row.game, "BGMI"),
       region: text(row.region, "India"),
+      country: getTeamCountry(name, text(row.country) || undefined),
       points: number(row.total_points),
       rank: 0,
       trend: "—",
@@ -211,6 +280,7 @@ const playerLogoMap: Record<string, string> = {
   aadii: "/images/players/AADII.png",
   aaru: "/images/players/aaru.png",
   aimgodd: "/images/players/Aimgodd.png",
+  ak: "/images/players/akop.png",
   akop: "/images/players/akop.png",
   aquanox: "/images/players/AQUANOX.png",
   arjun: "/images/players/ARJUN.png",
@@ -229,13 +299,17 @@ const playerLogoMap: Record<string, string> = {
   favian: "/images/players/FAVIAN.png",
   frentzy: "/images/players/Frentzy.png",
   fury: "/images/players/FURY.png",
-  goblin: "/images/players/GOBLIN.png",
+  goblin: "/images/players/pubgm-official/101198.webp",
   godladmino: "/images/players/GodlAdmino.png",
   godlgodzz: "/images/players/GodlGodzz.png",
   godlmanya: "/images/players/GodlManya.png",
+  saumay: "/images/players/GodlSaumay.png",
   godlsaumay: "/images/players/GodlSaumay.png",
+  spower: "/images/players/GodlSpower.png",
   godlspower: "/images/players/GodlSpower.png",
+  gravitygod: "/images/players/GRAVITY.png",
   gravity: "/images/players/GRAVITY.png",
+  gravityjod: "/images/players/GRAVITY.png",
   hamsig: "/images/players/HAMSIG.png",
   harsh: "/images/players/HARSH.png",
   henry: "/images/players/HENRY.png",
@@ -247,7 +321,8 @@ const playerLogoMap: Record<string, string> = {
   iq: "/images/players/IQ.png",
   jelly: "/images/players/JELLY.png",
   jiggl3: "/images/players/JIGGL3.png",
-  jokerr: "/images/players/Jokerr.png",
+  joker: "/images/players/pubgm-official/101200.webp",
+  jokerr: "/images/players/pubgm-official/101200.webp",
   jonathan: "/images/players/Jonathan.png",
   juicy: "/images/players/JUICY.png",
   justin: "/images/players/JUSTIN.png",
@@ -256,7 +331,7 @@ const playerLogoMap: Record<string, string> = {
   kiolmao: "/images/players/KioLmao.png",
   knowme: "/images/players/KNOWME.png",
   kratos: "/images/players/KRATOS.png",
-  legit: "/images/players/LEGIT.png",
+  legit: "/images/players/pubgm-official/101199.webp",
   levii: "/images/players/LEVII.png",
   lingsha: "/images/players/LINGSHA.png",
   lost: "/images/players/LOST.png",
@@ -264,7 +339,7 @@ const playerLogoMap: Record<string, string> = {
   mafia: "/images/players/MAFIA.png",
   mafia36: "/images/players/MAFIA36.png",
   morman: "/images/players/MORMAN.png",
-  nakul: "/images/players/NAKUL.png",
+  nakul: "/images/players/pubgm-official/101197.webp",
   neyo: "/images/players/NEYO.png",
   ninjaboi: "/images/players/NINJABOI.png",
   ninjajod: "/images/players/Ninja Jod.png",
@@ -306,8 +381,8 @@ const playerLogoMap: Record<string, string> = {
   t24op: "/images/players/T24Op.png",
   taurus: "/images/players/TAURUS.png",
   termi: "/images/players/TERMI.png",
+  thunder: "/images/players/pubgm-official/101201.webp",
   ternyk: "/images/players/TernyK.png",
-  thunder: "/images/players/THUNDER.png",
   tizi: "/images/players/TIZI.png",
   top: "/images/players/TOP.png",
   trace: "/images/players/Trace.png",
@@ -323,6 +398,11 @@ function normalizeIgn(value: unknown) {
   return text(value)
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
+}
+
+export function getCurrentPlayerImage(name?: string) {
+  if (!name) return undefined;
+  return playerLogoMap[normalizeIgn(name)];
 }
 
 export type CurrentPlayer = {
@@ -342,7 +422,12 @@ export const currentPlayers: CurrentPlayer[] = source.players.map((row) => {
     realName: text(row.real_name) || undefined,
     teamId: text(row.team_id) || undefined,
     role: text(row.role) || undefined,
-    logoUrl: playerLogoMap[normalizeIgn(ign)] || undefined,
+    logoUrl:
+      playerLogoMap[normalizeIgn(ign)] ||
+      (text(row.photo_url).startsWith("https://") ||
+      text(row.photo_url).startsWith("/")
+        ? text(row.photo_url)
+        : undefined),
   };
 });
 
@@ -624,7 +709,7 @@ for (const row of source.tournaments) {
   if (prizeRows.length > 0) {
     currentTournamentPrizes[id] = prizeRows.map((p) => ({
       place: `${text(p.placement)} · ${text(p.team)}`,
-      amount: text(p.inr) || text(p.usd) || "TBA",
+      amount: text(p.inr) || text(p.usd) || "Not announced",
     }));
   }
 
@@ -752,7 +837,7 @@ export const currentArticles = source.news_articles.map((row) => ({
   date: text(row.created_date).slice(0, 10),
   readTime: "3 min read",
   summary: text(row.summary, text(row.content).slice(0, 180)),
-  sourceUrl: text(row.source_url, "#"),
+  sourceUrl: text(row.source_url),
   sourceLabel: text(row.source_name, "CORE Esports"),
 }));
 

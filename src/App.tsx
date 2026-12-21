@@ -28,7 +28,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  Calculator,
   Crown,
   Gamepad2,
   Heart,
@@ -55,13 +54,10 @@ import {
   teams,
   tournaments,
   tournamentAwards,
-  tournamentMatchCoverage,
   tournamentMatches,
   tournamentMatchResults,
-  tournamentMatchStandings,
   tournamentNews,
   tournamentParticipants,
-  tournamentPlayerStats,
   tournamentPrizes,
   tournamentRosters,
   tournamentScoringRules,
@@ -75,30 +71,52 @@ import {
   type TournamentParticipant,
   type TournamentStanding,
 } from "./data";
+import { currentPlayers, currentTeams } from "./data/current.ts";
 import "./styles/tournament-participants.css";
 import "./styles/tournament-detail.css";
 import type { PlayerProfileRecord } from "./data/players";
 import { kieRankingsSnapshot } from "./data/rankings-summary";
-import { calculateTeamEarnings, getTeamEarningsDisplay } from "./utils/teamEarnings";
-import { fetchArticles, fetchTeams, fetchTournaments } from "./utils/api";
+import {
+  calculateTeamEarnings,
+  getTeamEarningsDisplay,
+} from "./utils/teamEarnings";
+import { teamLocationLabel } from "./utils/teamLocation";
+import {
+  fetchArticles,
+  fetchTeams,
+  fetchTournamentStandings,
+  fetchTournaments,
+} from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
+import {
+  getTournamentLogoUrl,
+  getTournamentSeriesTheme,
+} from "./utils/tournamentLogo";
 import "./styles.css";
 import "./styles/profiles.css";
 import "./styles/pickems.css";
 import "./styles/layout-fixes.css";
 import "./components/StoryExport.css";
 import { StoryExportModal } from "./components/StoryExportModal";
+import { PlayerAvatar } from "./components/PlayerAvatar";
 import { canonicalBaseUrl } from "./seo-config";
+import {
+  countryFlags,
+  localTeamLogo,
+  resolveTeamCountry,
+} from "./features/ui/TeamLogo";
+import { TournamentDataNotice } from "./features/ui/TournamentDataNotice";
 
-const BGIS2026Detail = lazy(() => import("./components/BGIS2026Detail"));
 const TeamCompareSelector = lazy(() =>
   import("./features/teams/TeamCompareSelector").then((m) => ({
     default: m.default,
   })),
 );
 import { HomePage } from "./features/home/HomePage";
-import { PointsPage } from "./features/points/PointsPage";
 import { PickemsPage } from "./features/pickems/PickemsPage";
+import { PlayerProfilePage } from "./features/player/PlayerProfilePage";
+import { ViewerProfilePage } from "./features/profile/ViewerProfilePage";
+import { findTeamByRoute } from "./utils/teamLookup";
 
 const TeamHeadToHead = lazy(() =>
   import("./features/teams/TeamHeadToHead").then((m) => ({
@@ -130,6 +148,11 @@ const AdminTournamentsList = lazy(() =>
 const AdminTournamentForm = lazy(() =>
   import("./features/admin/AdminTournamentForm").then((m) => ({
     default: m.AdminTournamentForm,
+  })),
+);
+const AdminMatches = lazy(() =>
+  import("./features/admin/AdminMatches").then((m) => ({
+    default: m.AdminMatches,
   })),
 );
 const AdminSeeds = lazy(() =>
@@ -177,6 +200,11 @@ const AdminHistory = lazy(() =>
     default: m.AdminHistory,
   })),
 );
+const AdminNewsReview = lazy(() =>
+  import("./features/admin/AdminNewsReview").then((m) => ({
+    default: m.AdminNewsReview,
+  })),
+);
 
 function usePlayerProfiles() {
   const [profiles, setProfiles] = useState<PlayerProfileRecord[]>([]);
@@ -200,7 +228,6 @@ const nav = [
   { label: "Tournaments", to: "/tournaments", icon: Trophy },
   { label: "Teams", to: "/teams", icon: Users },
   { label: "Rankings", to: "/rankings", icon: Activity },
-  { label: "Points", to: "/points", icon: Calculator },
   { label: "Pick'ems", to: "/pickems", icon: Target },
   { label: "News", to: "/news", icon: Newspaper },
   { label: "Calendar", to: "/calendar", icon: CalendarDays },
@@ -226,18 +253,14 @@ function sanitizeInput(value: string): string {
 function Brand() {
   return (
     <Link className="brand" to="/">
-      <span className="brand-mark">
-        <img
-          src="/images/core-logo.svg"
-          alt="CORE ESPORTS logo"
-          width="32"
-          height="32"
-        />
-      </span>
-      <span>
-        <b>CORE</b>
-        <small>ESPORTS</small>
-      </span>
+      <img
+        className="brand-wordmark"
+        src="/images/core-wordmark-red.png"
+        alt="CORE ESPORTS"
+        width="64"
+        height="70"
+        fetchPriority="high"
+      />
     </Link>
   );
 }
@@ -299,7 +322,7 @@ function AppShell() {
       path.startsWith("/teams/") &&
       !path.includes("/compare") &&
       !path.includes("/vs/")
-        ? teams.find((entry) => entry.id === detailId)
+        ? findTeamByRoute(detailId)
         : undefined;
     const articlePage = path.startsWith("/news/")
       ? articles.find((entry) => entry.id === detailId)
@@ -309,11 +332,11 @@ function AppShell() {
       "/tournaments": "Tournaments",
       "/teams": "Teams",
       "/rankings": "Rankings",
-      "/points": "Points extractor",
       "/news": "News",
       "/calendar": "Event Calendar",
       "/search": "Search",
       "/favorites": "Favorites",
+      "/profile": "Your profile",
       "/pickems": "Pick'ems",
       "/teams/compare": "Compare Teams",
     };
@@ -346,13 +369,13 @@ function AppShell() {
         "Explore BGMI esports teams, active rosters, rankings and achievements.",
       "/rankings":
         "Review KIE team and player rankings, points, movement and event activity.",
-      "/points":
-        "Extract tournament points from pasted match rows with a local calculator.",
       "/news": "Read esports tournament news and coverage on CORE ESPORTS.",
       "/calendar":
         "See the CORE ESPORTS tournament calendar and scheduled match events.",
       "/search": "Search CORE ESPORTS tournaments, teams, players and news.",
       "/favorites": "Your saved CORE ESPORTS tournaments, teams and stories.",
+      "/profile":
+        "Manage your local CORE ESPORTS profile and saved esports on this device.",
       "/pickems": "Make picks for currently live CORE ESPORTS tournaments.",
       "/teams/compare":
         "Select two teams to compare their tournament history, stats, and achievements side by side.",
@@ -490,7 +513,23 @@ function AppShell() {
       });
     }
   };
+  const clearFavorites = () => {
+    setFavorites([]);
+    try {
+      localStorage.removeItem("core-favorites");
+    } catch {
+      // The profile page reports the sign-out result; state is still cleared for this session.
+    }
+  };
   const runSearch = (value: string) => setQuery(value);
+
+  useEffect(() => {
+    if (location.pathname !== "/search") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("search-page-input")?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname]);
 
   return (
     <div className="app-shell">
@@ -524,6 +563,13 @@ function AppShell() {
             <span className="nav-count">{favorites.length}</span>
           )}
         </NavLink>
+        <NavLink
+          to="/profile"
+          className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+        >
+          <Users size={18} strokeWidth={1.8} />
+          <span>My profile</span>
+        </NavLink>
         <div className="sidebar-bottom">
           <div className="community-icon">
             <Sparkles size={17} />
@@ -537,31 +583,39 @@ function AppShell() {
           <div className="mobile-brand">
             <Brand />
           </div>
-          <label className="global-search">
-            <Search size={17} />
-            <input
-              ref={searchInputRef}
-              value={query}
-              onChange={(e) => {
-                runSearch(sanitizeInput(e.target.value));
-                navigate("/search");
-              }}
-              onFocus={() => navigate("/search")}
-              placeholder="Search tournaments, teams, news..."
-              aria-label="Search CORE ESPORTS"
-            />
-            {query && (
-              <button aria-label="Clear search" onClick={() => setQuery("")}>
-                <X size={15} />
-              </button>
-            )}
-            <kbd>⌘ K</kbd>
-          </label>
+          {location.pathname !== "/search" && (
+            <label className="global-search">
+              <Search size={17} />
+              <input
+                ref={searchInputRef}
+                value={query}
+                onChange={(e) => {
+                  runSearch(sanitizeInput(e.target.value));
+                  navigate("/search");
+                }}
+                onFocus={() => navigate("/search")}
+                placeholder="Search tournaments, teams, news..."
+                aria-label="Search CORE ESPORTS"
+              />
+              {query && (
+                <button aria-label="Clear search" onClick={() => setQuery("")}>
+                  <X size={15} />
+                </button>
+              )}
+              <kbd>⌘ K</kbd>
+            </label>
+          )}
           <div className="top-actions">
-            <div className="profile-avatar" aria-hidden="true">
-              LX
-            </div>
-            <span className="profile-name">CORE</span>
+            <Link
+              to="/profile"
+              className="profile-account-link"
+              aria-label="Open your profile"
+            >
+              <span className="profile-avatar" aria-hidden="true">
+                CE
+              </span>
+              <span className="profile-name">Profile</span>
+            </Link>
           </div>
         </header>
         <Routes>
@@ -574,19 +628,29 @@ function AppShell() {
           <Route
             path="/tournaments"
             element={
-              <TournamentsPage favorites={favorites} toggleFavorite={toggleFavorite} />
+              <TournamentsPage
+                favorites={favorites}
+                toggleFavorite={toggleFavorite}
+              />
             }
           />
           <Route
             path="/tournaments/:id"
             element={
-              <TournamentDetail favorites={favorites} toggleFavorite={toggleFavorite} />
+              <TournamentDetail
+                favorites={favorites}
+                toggleFavorite={toggleFavorite}
+              />
             }
           />
           <Route
             path="/tournaments/:id/analytics"
             element={
-              <Suspense fallback={<div className="route-loading">Loading analytics…</div>}>
+              <Suspense
+                fallback={
+                  <div className="route-loading">Loading analytics…</div>
+                }
+              >
                 <TournamentAnalytics />
               </Suspense>
             }
@@ -598,10 +662,19 @@ function AppShell() {
             element={<TeamHeadToHead />}
           />
           <Route path="/teams/:id" element={<TeamDetail />} />
-          <Route path="/players/:id" element={<PlayerDetail />} />
+          <Route path="/players/:id" element={<PlayerProfilePage />} />
+          <Route
+            path="/profile"
+            element={
+              <ViewerProfilePage
+                favorites={favorites}
+                toggleFavorite={toggleFavorite}
+                clearFavorites={clearFavorites}
+              />
+            }
+          />
           <Route path="/matches/:id" element={<MatchDetail />} />
           <Route path="/rankings" element={<RankingsPage />} />
-          <Route path="/points" element={<PointsPage />} />
           <Route path="/pickems" element={<PickemsPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/news/:id" element={<ArticleDetail />} />
@@ -620,24 +693,76 @@ function AppShell() {
           <Route
             path="/favorites"
             element={
-              <FavoritesPage favorites={favorites} toggleFavorite={toggleFavorite} />
+              <FavoritesPage
+                favorites={favorites}
+                toggleFavorite={toggleFavorite}
+              />
             }
           />
           {/* Admin Panel Routes */}
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<AdminDashboard />} />
-            <Route path="/admin/tournaments" element={<AdminTournamentsList />} />
-            <Route path="/admin/tournaments/new" element={<AdminTournamentForm />} />
-            <Route path="/admin/tournaments/:id/edit" element={<AdminTournamentForm />} />
-            <Route path="/admin/tournaments/:id/seeds" element={<AdminSeeds />} />
-            <Route path="/admin/tournaments/:id/progression" element={<AdminProgression />} />
-            <Route path="/admin/tournaments/:id/allocation" element={<AdminAllocation />} />
-            <Route path="/admin/tournaments/:id/reseed" element={<AdminReseed />} />
-            <Route path="/admin/tournaments/:id/tie-breakers" element={<AdminTieBreakers />} />
-            <Route path="/admin/tournaments/:id/wildcards" element={<AdminWildcards />} />
-            <Route path="/admin/tournaments/:id/sources" element={<AdminSources />} />
-            <Route path="/admin/tournaments/:id/preview" element={<AdminPreview />} />
-            <Route path="/admin/tournaments/:id/history" element={<AdminHistory />} />
+            <Route path="/admin/automation" element={<AdminNewsReview />} />
+            <Route
+              path="/admin/tournaments"
+              element={<AdminTournamentsList />}
+            />
+            <Route
+              path="/admin/tournaments/new"
+              element={<AdminTournamentForm />}
+            />
+            <Route
+              path="/admin/tournaments/:id"
+              element={
+                <Suspense fallback={<div className="admin-loading-panel">Loading...</div>}>
+                  <AdminTournamentForm />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/admin/tournaments/:id/edit"
+              element={<AdminTournamentForm />}
+            />
+            <Route
+              path="/admin/tournaments/:id/matches"
+              element={<AdminMatches />}
+            />
+            <Route
+              path="/admin/tournaments/:id/seeds"
+              element={<AdminSeeds />}
+            />
+            <Route
+              path="/admin/tournaments/:id/progression"
+              element={<AdminProgression />}
+            />
+            <Route
+              path="/admin/tournaments/:id/allocation"
+              element={<AdminAllocation />}
+            />
+            <Route
+              path="/admin/tournaments/:id/reseed"
+              element={<AdminReseed />}
+            />
+            <Route
+              path="/admin/tournaments/:id/tie-breakers"
+              element={<AdminTieBreakers />}
+            />
+            <Route
+              path="/admin/tournaments/:id/wildcards"
+              element={<AdminWildcards />}
+            />
+            <Route
+              path="/admin/tournaments/:id/sources"
+              element={<AdminSources />}
+            />
+            <Route
+              path="/admin/tournaments/:id/preview"
+              element={<AdminPreview />}
+            />
+            <Route
+              path="/admin/tournaments/:id/history"
+              element={<AdminHistory />}
+            />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -653,10 +778,7 @@ function AppShell() {
             ))}
             <Link to="/favorites">Favorites</Link>
           </nav>
-          <span>
-            © {new Date().getFullYear()} CORE ESPORTS · Sample data for
-            demonstration
-          </span>
+          <span>© {new Date().getFullYear()} CORE ESPORTS</span>
         </footer>
       </main>
       <nav className="mobile-nav" aria-label="Mobile navigation">
@@ -699,11 +821,11 @@ function AppShell() {
             <div className="mobile-more-menu" id="mobile-more-menu">
               {[
                 { label: "Pick'ems", to: "/pickems", icon: Target },
-                { label: "Points", to: "/points", icon: Calculator },
                 { label: "News", to: "/news", icon: Newspaper },
                 { label: "Calendar", to: "/calendar", icon: CalendarDays },
                 { label: "Search", to: "/search", icon: Search },
                 { label: "Favorites", to: "/favorites", icon: Heart },
+                { label: "My profile", to: "/profile", icon: Users },
               ].map(({ label, to, icon: Icon }) => (
                 <NavLink key={to} to={to} onClick={() => setMoreOpen(false)}>
                   <Icon size={18} />
@@ -795,7 +917,7 @@ function DataNotice() {
   return (
     <div className="data-notice">
       <Sparkles size={14} />
-      <span>Season data reviewed {dataCheckedAt}</span>
+      <span>Season data last reviewed {dataCheckedAt}</span>
     </div>
   );
 }
@@ -817,7 +939,10 @@ function DataSyncNotice({
       {loading ? (
         <span>Loading latest data…</span>
       ) : (
-        <span>Could not reach live data ({error}).</span>
+        <span>
+          Could not reach live data ({error}). Showing the latest available
+          data.
+        </span>
       )}
     </div>
   );
@@ -856,7 +981,7 @@ function TournamentCard({
       : undefined;
   return (
     <Card className="tournament-card">
-      <div className={`game-banner ${item.color}`}>
+      <div className={`game-banner ${item.color} ${getTournamentSeriesTheme(item)}`}>
         <TournamentLogo item={item} size="normal" />
         <span>{item.game}</span>
         <button
@@ -918,14 +1043,10 @@ function TournamentStandings({
 }) {
   const detailed = rows.some(
     (row) =>
-      row.placementPoints !== undefined || row.eliminations !== undefined,
+      row.placementPoints !== undefined ||
+      row.eliminations !== undefined ||
+      row.bonusPoints !== undefined,
   );
-  const countryRegions = new Set(
-    rows
-      .map((row) => findKnownTeam(row.name)?.region)
-      .filter((region): region is string => Boolean(region)),
-  );
-  const showCountryFlags = countryRegions.size > 1;
   return (
     <div
       className={`source-standings${detailed ? " detailed-standings" : ""}`}
@@ -956,6 +1077,11 @@ function TournamentStandings({
                 <th scope="col" className="standing-elims-col">
                   Elims
                 </th>
+                {rows.some((row) => row.bonusPoints !== undefined) && (
+                  <th scope="col" className="standing-place-col">
+                    Bonus
+                  </th>
+                )}
               </>
             )}
             <th scope="col" className="standing-points-col">
@@ -985,7 +1111,7 @@ function TournamentStandings({
             const blockedExternalLogos = new Set<string>([]);
             const logoUrl = blockedExternalLogos.has(row.name)
               ? undefined
-              : (team?.logoUrl ?? participant?.logoUrl);
+              : (team?.logoUrl ?? participant?.logoUrl ?? row.logoUrl);
             const initials = row.name
               .split(/\s+/)
               .map((part) => part[0])
@@ -997,7 +1123,7 @@ function TournamentStandings({
                   name={row.name}
                   logoUrl={logoUrl}
                   initials={initials}
-                  country={showCountryFlags ? team?.region : undefined}
+                  country={team?.country}
                   size="small"
                 />
                 <b>{row.name}</b>
@@ -1027,6 +1153,11 @@ function TournamentStandings({
                     <td className="standing-number-cell">
                       {row.eliminations ?? "—"}
                     </td>
+                    {rows.some((entry) => entry.bonusPoints !== undefined) && (
+                      <td className="standing-number-cell">
+                        {row.bonusPoints ?? "—"}
+                      </td>
+                    )}
                   </>
                 )}
                 <td className="standing-points-cell">{row.points ?? "—"}</td>
@@ -1039,57 +1170,27 @@ function TournamentStandings({
   );
 }
 
-const localTeamLogoFiles: Record<string, string> = (() => {
-  const map: Record<string, string> = {};
-  for (const team of teams) {
-    if (team.logoUrl && !team.logoUrl.startsWith("http")) {
-      // Extract path after /images/team-logos/
-      const match = team.logoUrl.match(/^\/images\/team-logos\/(.+)$/);
-      if (match) {
-        map[team.name] = match[1];
-      }
-    }
-  }
-  return map;
-})();
-
-const countryFlags: Record<string, string> = {
-  India: "🇮🇳",
-  "South Korea": "🇰🇷",
-  Korea: "🇰🇷",
-  Japan: "🇯🇵",
-  Thailand: "🇹🇭",
-  Indonesia: "🇮🇩",
-  Vietnam: "🇻🇳",
-  China: "🇨🇳",
-  Brazil: "🇧🇷",
-  Turkey: "🇹🇷",
-  France: "🇫🇷",
-  "United States": "🇺🇸",
-  "Saudi Arabia": "🇸🇦",
-};
-
-function localTeamLogo(name: string) {
-  const filename =
-    localTeamLogoFiles[name] ??
-    Object.entries(localTeamLogoFiles).find(
-      ([key]) => key.toLowerCase() === name.toLowerCase(),
-    )?.[1];
-  if (!filename) return undefined;
-  // Encode each segment separately so "dark-theme/soul-dark.png" stays a valid path
-  const encodedPath = filename.split("/").map(encodeURIComponent).join("/");
-  return `/images/team-logos/${encodedPath}`;
-}
-
 function findKnownTeam(name: string) {
+  const normalizedName = name
+    .toLowerCase()
+    .replace(/\b(?:iqoo|gosolo|team|esports?|gaming|official)\b/g, "")
+    .replace(/[^a-z0-9]/g, "");
   return teams.find(
     (entry) =>
       entry.name === name ||
+      entry.name
+        .toLowerCase()
+        .replace(/\b(?:iqoo|gosolo|team|esports?|gaming|official)\b/g, "")
+        .replace(/[^a-z0-9]/g, "") === normalizedName ||
       (entry.id === "8bit" && name === "iQOO 8Bit") ||
       (entry.name === "Team Tamilas" && name === "iQOO Team Tamilas") ||
       (entry.name === "Revenant XSpark" && name === "iQOO Revenant XSpark") ||
       (entry.name === "Orangutan" && name === "iQOO Orangutan"),
   );
+}
+
+function displayTournamentTeamName(name: string) {
+  return name.replace(/^(?:GoSolo|iQOO)\s+/i, "").trim();
 }
 
 function TeamLogoBadge({
@@ -1110,8 +1211,14 @@ function TeamLogoBadge({
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const dimensions = size === "small" ? 26 : size === "large" ? 48 : 40;
-  const resolvedLogoUrl = localTeamLogo(name) ?? logoUrl;
-  const flag = country ? countryFlags[country] : undefined;
+  const resolvedLogoUrl =
+    localTeamLogo(name, teams) ??
+    (logoUrl?.startsWith("/images/team-logos/") ? undefined : logoUrl);
+  const resolvedCountry = resolveTeamCountry(
+    name,
+    country ?? findKnownTeam(name)?.country,
+  );
+  const flag = resolvedCountry ? countryFlags[resolvedCountry] : undefined;
   const badge = (
     <span className={`team-logo team-logo-${size} ${accent}`}>
       {resolvedLogoUrl && !failed ? (
@@ -1139,7 +1246,11 @@ function TeamLogoBadge({
   );
   return flag ? (
     <span className="team-logo-country">
-      <span className="team-country-flag" title={country} aria-label={country}>
+      <span
+        className="team-country-flag"
+        title={resolvedCountry}
+        aria-label={resolvedCountry}
+      >
         {flag}
       </span>
       {badge}
@@ -1160,6 +1271,7 @@ function TeamLogo({
       name={team.name}
       logoUrl={team.logoUrl}
       initials={team.initials}
+      country={team.country}
       accent={team.accent}
       size={size}
     />
@@ -1172,25 +1284,37 @@ function TournamentLogo({
   item: Tournament;
   size?: "normal" | "large";
 }) {
-  const [failed, setFailed] = useState(false);
+  const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
   const dimensions = size === "large" ? 92 : 40;
+  const logoUrl = getTournamentLogoUrl(item);
+  const failed = failedLogoUrl === logoUrl;
+  const fallbackMark =
+    item.mark?.trim() ||
+    item.name
+      .replace(/\b20\d{2}\b/g, "")
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean)
+      .slice(0, 3)
+      .map((part) => part[0])
+      .join("")
+      .toUpperCase();
   return (
     <span
       className={`tournament-logo tournament-logo-${size} ${item.color}`}
       aria-label={`${item.name} logo`}
     >
-      {item.logoUrl && !failed ? (
+      {logoUrl && !failed ? (
         <img
-          src={item.logoUrl}
+          src={logoUrl}
           alt={`${item.name} logo`}
           width={dimensions}
           height={dimensions}
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => setFailedLogoUrl(logoUrl ?? null)}
         />
       ) : (
-        <b aria-hidden="true">{item.mark}</b>
+        <b aria-hidden="true">{fallbackMark}</b>
       )}
     </span>
   );
@@ -1210,19 +1334,6 @@ function TournamentParticipantList({
     },
     {},
   );
-  const countryRegions = new Set(
-    entries
-      .map(({ name }) => {
-        const match = teams.find(
-          (entry) =>
-            entry.name.toLowerCase() === name.toLowerCase() ||
-            name.toLowerCase().includes(entry.name.toLowerCase()),
-        );
-        return match?.region;
-      })
-      .filter((region): region is string => Boolean(region)),
-  );
-  const showCountryFlags = countryRegions.size > 1;
   const rosters = tournamentRosters[tournamentId] ?? {};
   const rosterFor = (name: string) =>
     rosters[name] ??
@@ -1235,15 +1346,8 @@ function TournamentParticipantList({
         } as Record<string, string>
       )[name] ?? ""
     ];
-  const rosterCount = entries.filter(
-    ({ name }) => rosterFor(name)?.players.length,
-  ).length;
   return (
     <>
-      <p className="roster-coverage">
-        Lineups available for {rosterCount} of {entries.length} teams. Select a
-        team to view registered players and substitutes.
-      </p>
       <div className="tournament-participant-groups">
         {Object.entries(groups).map(([route, group]) => (
           <section className="tournament-participant-group" key={route}>
@@ -1253,12 +1357,9 @@ function TournamentParticipantList({
             </h3>
             <div className="tournament-participant-grid">
               {group.map(({ name, logoUrl }) => {
-                const team = teams.find(
-                  (entry) =>
-                    entry.name.toLowerCase() === name.toLowerCase() ||
-                    name.toLowerCase().includes(entry.name.toLowerCase()),
-                );
-                const initials = name
+                const team = findKnownTeam(name);
+                const displayName = displayTournamentTeamName(name);
+                const initials = displayName
                   .split(/\s+/)
                   .map((word) => word[0])
                   .join("")
@@ -1271,11 +1372,11 @@ function TournamentParticipantList({
                       name={name}
                       logoUrl={logoUrl ?? team?.logoUrl}
                       initials={initials}
-                      country={showCountryFlags ? team?.region : undefined}
+                      country={team?.country}
                       accent={team?.accent}
                       size="small"
                     />
-                    <b>{name}</b>
+                    <b>{displayName}</b>
                   </>
                 );
                 return (
@@ -1417,24 +1518,24 @@ function TournamentStageResults({
           ))}
         </div>
         {stage.views.length > 1 && (
-        <div
-          className="stage-results-tabs stage-results-tabs-secondary"
-          role="tablist"
-          aria-label={`${stage.title} standings views`}
-        >
-          {stage.views.map((entry, index) => (
-            <button
-              key={entry.label}
-              type="button"
-              role="tab"
-              aria-selected={viewIndex === index}
-              className={viewIndex === index ? "is-active" : ""}
-              onClick={() => setViewIndex(index)}
-            >
-              {entry.label}
-            </button>
-          ))}
-        </div>
+          <div
+            className="stage-results-tabs stage-results-tabs-secondary"
+            role="tablist"
+            aria-label={`${stage.title} standings views`}
+          >
+            {stage.views.map((entry, index) => (
+              <button
+                key={entry.label}
+                type="button"
+                role="tab"
+                aria-selected={viewIndex === index}
+                className={viewIndex === index ? "is-active" : ""}
+                onClick={() => setViewIndex(index)}
+              >
+                {entry.label}
+              </button>
+            ))}
+          </div>
         )}
       </div>
       <ResultSubsection
@@ -1444,141 +1545,6 @@ function TournamentStageResults({
         note={view.note}
       />
     </div>
-  );
-}
-
-function TournamentMatchResultsSection({
-  matches,
-  coverage,
-  standings,
-  expectedMatchCount,
-  scoringRules,
-}: {
-  matches: (typeof tournamentMatches)[string];
-  coverage?: (typeof tournamentMatchCoverage)[string];
-  standings: (typeof tournamentMatchStandings)[string];
-  expectedMatchCount?: number;
-  scoringRules?: (typeof tournamentScoringRules)[string];
-}) {
-  const [selectedStage, setSelectedStage] = useState<string>("all");
-  if (!matches.length) return null;
-
-  const stages = [
-    ...new Set(matches.map((m) => m.stage).filter(Boolean)),
-  ].sort();
-  const filteredMatches =
-    selectedStage === "all"
-      ? matches
-      : matches.filter((m) => m.stage === selectedStage);
-
-  return (
-    <Card
-      className="detail-main wiki-section match-results-section"
-      id="match-results"
-    >
-      <h2 className="wiki-heading">Match results</h2>
-      <div className="match-filter-wrap">
-        <label className="match-filter-label">Stage</label>
-        <select
-          className="match-filter-select"
-          value={selectedStage}
-          onChange={(e) => setSelectedStage(e.target.value)}
-        >
-          <option value="all">All stages ({matches.length} matches)</option>
-          {stages.map((stage) => {
-            const count = matches.filter((m) => m.stage === stage).length;
-            return (
-              <option key={stage} value={stage}>
-                {stage} ({count} matches)
-              </option>
-            );
-          })}
-        </select>
-      </div>
-      <p className="body-copy">
-        {coverage === "complete"
-          ? `Complete match records · ${filteredMatches.length} matches.`
-          : `Partial match records · ${filteredMatches.length}${
-              expectedMatchCount ? ` of ${expectedMatchCount}` : ""
-            } matches. Totals below cover only the listed records.`}
-      </p>
-      {scoringRules?.notes && (
-        <p className="match-scoring-note">Scoring: {scoringRules.notes}</p>
-      )}
-      {standings.length > 0 && (
-        <>
-          <h3 className="wiki-subheading">
-            {coverage === "complete"
-              ? "Match-derived overall standings"
-              : "Totals from listed matches"}
-          </h3>
-          <TournamentStandings rows={standings} />
-        </>
-      )}
-      <div className="match-result-list">
-        {filteredMatches.map((match) => (
-          <details className="match-result-card" key={match.id}>
-            <summary>
-              <b>Match {match.matchNumber}</b>
-              <span>
-                {match.stage}
-                {match.group ? ` · ${match.group}` : ""}
-              </span>
-              <span>
-                {match.map} · {match.date}
-              </span>
-              <ChevronDown size={15} aria-hidden="true" />
-            </summary>
-            <div className="match-table-wrap" data-horizontal-scroll="true">
-              <table className="match-result-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Place</th>
-                    <th scope="col">Team</th>
-                    <th scope="col">WWCD</th>
-                    <th scope="col">Place pts</th>
-                    <th scope="col">Elims</th>
-                    <th scope="col">Bonus</th>
-                    <th scope="col">Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[...match.teamResults]
-                    .sort((left, right) => left.placement - right.placement)
-                    .map((row) => (
-                      <tr key={`${match.id}-${row.teamName}`}>
-                        <td>{row.placement}</td>
-                        <td>{row.teamName}</td>
-                        <td>{row.wwcd ? "Yes" : "—"}</td>
-                        <td>{row.placementPoints}</td>
-                        <td>{row.eliminations}</td>
-                        <td>{row.bonusPoints ?? 0}</td>
-                        <td>
-                          <b>{row.totalPoints}</b>
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-            {match.teamResults.some((row) => row.players?.length) && (
-              <div className="match-player-stats">
-                {match.teamResults.flatMap((row) =>
-                  (row.players ?? []).map((player) => (
-                    <span
-                      key={`${match.id}-${row.teamName}-${player.playerName}`}
-                    >
-                      {player.playerName} · {row.teamName} · {player.finishes}{" "}
-                      finishes
-                    </span>
-                  )),
-                )}
-              </div>
-            )}
-          </details>
-        ))}
-      </div>
-    </Card>
   );
 }
 
@@ -1749,10 +1715,11 @@ function TournamentsPage({
   const [filter, setFilter] = useState("All events");
   const [series, setSeries] = useState("All series");
   const [year, setYear] = useState("All years");
-  const { data: tournamentList, loading, error } = useApiResource(
-    fetchTournaments,
-    tournaments,
-  );
+  const {
+    data: tournamentList,
+    loading,
+    error,
+  } = useApiResource(fetchTournaments, tournaments);
   const archiveYears = [
     ...new Set(
       tournamentList
@@ -1918,7 +1885,7 @@ function buildStageResultsFromSeed(tournamentId: string) {
       date: schedule?.dateLabel ?? "",
       views: [
         {
-          label: "Grand Finals",
+          label: stage,
           rows: standings,
           note: "",
         },
@@ -1927,7 +1894,7 @@ function buildStageResultsFromSeed(tournamentId: string) {
   });
 }
 
-function BroadcastStandings({
+export function BroadcastStandings({
   title,
   subtitle,
   dateLabel,
@@ -1938,32 +1905,26 @@ function BroadcastStandings({
   dateLabel: string;
   rows: TournamentStanding[];
 }) {
-  const countryRegions = new Set(
-    rows
-      .map((row) => findKnownTeam(row.name)?.region)
-      .filter((region): region is string => Boolean(region)),
-  );
-  const showCountryFlags = countryRegions.size > 1;
-
   const statusForRow = (
     row: TournamentStanding,
   ): "advance" | "lastchance" | "eliminated" | undefined => {
+    if (title === "GRAND FINALS") return undefined;
     const rank = row.rank;
     if (rank <= 8) return "advance";
     if (rank <= 16) return "lastchance";
     return "eliminated";
   };
 
-  const getCountryFlag = (region: string | undefined): string => {
-    if (!region) return "";
-    const flag = countryFlags[region];
+  const getCountryFlag = (country: string | undefined): string => {
+    if (!country) return "";
+    const flag = countryFlags[country];
     if (flag) return flag;
     return "";
   };
 
   const getTeamLogo = (row: TournamentStanding): string | undefined => {
     const team = findKnownTeam(row.name);
-    const participant = tournamentParticipants["cegc-2026"]?.find(
+    const participant = tournamentParticipants["pmgc-2026"]?.find(
       (entry) =>
         entry.name === row.name ||
         (row.name === "Team Tamilas" && entry.name === "iQOO Team Tamilas") ||
@@ -1978,7 +1939,9 @@ function BroadcastStandings({
           entry.name === "GoSolo Higgboson") ||
         (row.name === "8Bit" && entry.name === "iQOO 8Bit"),
     );
-    return team?.logoUrl ?? participant?.logoUrl;
+    return (
+      localTeamLogo(row.name, teams) ?? team?.logoUrl ?? participant?.logoUrl
+    );
   };
 
   if (!rows.length) return null;
@@ -2002,7 +1965,9 @@ function BroadcastStandings({
           }}
         >
           <span className="broadcast-date-pill">{dateLabel}</span>
-          <span className="broadcast-day-label">DAY 1</span>
+          <span className="broadcast-day-label">
+            {title === "GRAND FINALS" ? "FINAL STANDINGS" : "DAY 1"}
+          </span>
         </div>
       </div>
       <div className="broadcast-table-wrap">
@@ -2010,7 +1975,7 @@ function BroadcastStandings({
           <thead>
             <tr>
               <th className="rank-col">#</th>
-              {showCountryFlags && <th className="flag-col">FLAG</th>}
+              <th className="flag-col">FLAG</th>
               <th className="logo-col">LOGO</th>
               <th className="team-col">TEAM</th>
               <th className="num-col">MATCHES</th>
@@ -2018,14 +1983,16 @@ function BroadcastStandings({
               <th className="num-col">PLACEMENT</th>
               <th className="num-col">FINISHES</th>
               <th className="total-col">TOTAL</th>
-              <th style={{ width: 20 }}>STATUS</th>
+              {title !== "GRAND FINALS" && (
+                <th style={{ width: 20 }}>STATUS</th>
+              )}
             </tr>
           </thead>
           <tbody>
             {rows.map((row, index) => {
               const team = findKnownTeam(row.name);
-              const region = team?.region;
-              const flag = getCountryFlag(region);
+              const country = resolveTeamCountry(row.name, team?.country);
+              const flag = getCountryFlag(country);
               const logoUrl = getTeamLogo(row);
               const status = statusForRow(row);
               const isLast = index === rows.length - 1;
@@ -2037,13 +2004,9 @@ function BroadcastStandings({
                   }}
                 >
                   <td className="rank-cell">{row.rank}</td>
-                  {showCountryFlags && (
-                    <td className="flag-cell" style={{ paddingRight: 0 }}>
-                      <span style={{ fontSize: 16, lineHeight: 1 }}>
-                        {flag}
-                      </span>
-                    </td>
-                  )}
+                  <td className="flag-cell" style={{ paddingRight: 0 }}>
+                    <span style={{ fontSize: 16, lineHeight: 1 }}>{flag}</span>
+                  </td>
                   <td className="logo-cell" style={{ paddingRight: 0 }}>
                     {logoUrl ? (
                       <img
@@ -2078,7 +2041,9 @@ function BroadcastStandings({
                   <td className="team-cell">
                     <div className="team-display">
                       <span className="team-name">
-                        {row.name.toUpperCase()}
+                        {row.name
+                          .replace(/^(?:GoSolo|iQOO)\s+/i, "")
+                          .toUpperCase()}
                       </span>
                     </div>
                   </td>
@@ -2087,28 +2052,24 @@ function BroadcastStandings({
                   <td className="num-cell">{row.placementPoints ?? "—"}</td>
                   <td className="num-cell">{row.eliminations ?? "—"}</td>
                   <td className="total-cell">{row.points ?? "—"}</td>
-                  <td>
-                    {status && (
-                      <span className={`broadcast-status-strip ${status}`}>
-                        {status === "advance"
-                          ? "GRAND FINALS"
-                          : status === "lastchance"
-                            ? "MOVE TO LAST CHANCE"
-                            : "ELIMINATED"}
-                      </span>
-                    )}
-                  </td>
+                  {title !== "GRAND FINALS" && (
+                    <td>
+                      {status && (
+                        <span className={`broadcast-status-strip ${status}`}>
+                          {status === "advance"
+                            ? "GRAND FINALS"
+                            : status === "lastchance"
+                              ? "MOVE TO LAST CHANCE"
+                              : "ELIMINATED"}
+                        </span>
+                      )}
+                    </td>
+                  )}
                 </tr>
               );
             })}
           </tbody>
         </table>
-      </div>
-      <div className="broadcast-footer">
-        <div className="broadcast-sponsor-logos">
-          <img src="/images/core-logo.svg" alt="Core Esports" />
-        </div>
-        <div className="broadcast-footer-title">PMGC 2026</div>
       </div>
     </section>
   );
@@ -2124,7 +2085,30 @@ function TournamentDetail({
   const [storyExportOpen, setStoryExportOpen] = useState(false);
 
   const { id = "" } = useParams();
-  const item = tournaments.find((entry) => entry.id === id);
+  const {
+    data: tournamentList,
+    loading: tournamentsLoading,
+    error: tournamentsError,
+  } = useApiResource(fetchTournaments, tournaments);
+  const item = tournamentList.find((entry) => entry.id === id);
+  const [liveStandings, setLiveStandings] = useState<TournamentStanding[]>([]);
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      try {
+        const latest = await fetchTournamentStandings(id);
+        if (active) setLiveStandings(latest);
+      } catch {
+        // Keep the bundled standings visible if the live standings API is unavailable.
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 5_000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [id]);
   if (!item)
     return (
       <EmptyPage
@@ -2132,23 +2116,22 @@ function TournamentDetail({
         description="This event may have moved or ended."
       />
     );
-  if (item.id === "bgis-2026")
-    return (
-      <Suspense fallback={<PageLoading />}>
-        <BGIS2026Detail
-          item={item}
-          favorite={favorites.includes(item.id)}
-          onFavorite={() => toggleFavorite(item.id)}
-        />
-      </Suspense>
-    );
-  const standings: TournamentStanding[] = tournamentStandings[item.id] ?? [];
+  const seedStandings = tournamentStandings[item.id] ?? [];
+  const seedMatchCount = Math.max(
+    0,
+    ...seedStandings.map((row) => row.matchesPlayed ?? 0),
+  );
+  const liveMatchCount = Math.max(
+    0,
+    ...liveStandings.map((row) => row.matchesPlayed ?? 0),
+  );
+  const liveStandingsAreCurrent =
+    liveStandings.length > 0 && liveMatchCount >= seedMatchCount;
+  const standings: TournamentStanding[] = liveStandingsAreCurrent
+    ? liveStandings
+    : seedStandings;
   const prizeRows = tournamentPrizes[item.id] ?? [];
   const participants = tournamentParticipants[item.id] ?? [];
-  const matchResults = tournamentMatches[item.id] ?? [];
-  const matchStandings = tournamentMatchStandings[item.id] ?? [];
-  const matchCoverage = tournamentMatchCoverage[item.id];
-  const playerStats = tournamentPlayerStats[item.id] ?? [];
   const awards = tournamentAwards[item.id] ?? [];
   const newsReferences = tournamentNews[item.id] ?? [];
   const legacyRelatedArticles = articles.filter((article) =>
@@ -2366,6 +2349,15 @@ function TournamentDetail({
       note: string;
     }>;
   }> = buildStageResultsFromSeed(item.id);
+  const exportStages = [
+    ...stageResults.map((stage) => ({
+      label: stage.title,
+      standings: stage.views[0]?.rows ?? [],
+    })),
+    ...(liveStandingsAreCurrent && liveMatchCount > seedMatchCount
+      ? [{ label: "Current standings", standings: liveStandings }]
+      : []),
+  ];
   return (
     <div className="page-content tournament-detail-page">
       <Link to="/tournaments" className="back-link">
@@ -2405,7 +2397,8 @@ function TournamentDetail({
           {favorites.includes(item.id) ? "Saved" : "Save event"}
         </button>
       </div>
-      <DataNotice />
+      <TournamentDataNotice item={item} />
+      <DataSyncNotice loading={tournamentsLoading} error={tournamentsError} />
       <div className="event-stats-grid">
         <Card>
           <small>GAME</small>
@@ -2552,9 +2545,9 @@ function TournamentDetail({
               </span>
             </div>
           </Card>
-          {schedule.length > 0 && (
-            <Card className="detail-main wiki-section" id="schedule">
-              <h2 className="wiki-heading">Tournament schedule</h2>
+          <Card className="detail-main wiki-section" id="schedule">
+            <h2 className="wiki-heading">Tournament schedule</h2>
+            {schedule.length > 0 ? (
               <div className="event-timeline">
                 {schedule.map(([stage, date, detail], index) => (
                   <article
@@ -2582,8 +2575,13 @@ function TournamentDetail({
                   </article>
                 ))}
               </div>
-            </Card>
-          )}
+            ) : (
+              <p className="wiki-empty">
+                A stage-by-stage schedule has not been published for this
+                edition.
+              </p>
+            )}
+          </Card>
           <Card className="detail-main wiki-section" id="prize-pool">
             <h2 className="wiki-heading">Prize pool</h2>
             <div className="prize-pool-total">
@@ -2621,137 +2619,122 @@ function TournamentDetail({
               </details>
             )}
           </Card>
-          {(participants.length > 0 || Boolean(item.confirmedTeams)) && (
-            <Card className="detail-main wiki-section" id="participants">
-              <h2 className="wiki-heading">Participants</h2>
-              <p className="body-copy">
-                {item.teams
-                  ? `${item.teams} teams in the tournament field.`
-                  : "The confirmed participant count has not been published."}
-              </p>
-              {participants.length ? (
-                <TournamentParticipantList
-                  tournamentId={item.id}
-                  entries={participants}
-                />
-              ) : item.confirmedTeams ? (
-                <div className="qualification-progress">
-                  <div>
-                    <b>
-                      {item.confirmedTeams} of {item.teams} team slots filled
-                    </b>
-                    <span>
-                      Team names have not been confirmed in the available
-                      listings.
-                    </span>
-                  </div>
-                  <div className="progress-track">
-                    <i
-                      style={{
-                        width: `${Math.round((item.confirmedTeams / item.teams!) * 100)}%`,
-                      }}
-                    />
-                  </div>
+          <Card className="detail-main wiki-section" id="participants">
+            <h2 className="wiki-heading">Participants</h2>
+            {participants.length ? (
+              <TournamentParticipantList
+                tournamentId={item.id}
+                entries={participants}
+              />
+            ) : item.confirmedTeams ? (
+              <div className="qualification-progress">
+                <div>
+                  <b>
+                    {item.confirmedTeams} of {item.teams} team slots filled
+                  </b>
+                  <span>
+                    Team names have not been confirmed in the available
+                    listings.
+                  </span>
                 </div>
-              ) : (
-                <p className="wiki-empty">
-                  Participant names are not published yet.
-                </p>
-              )}
-            </Card>
-          )}
-          {item.id === "pmgc-2026" && (
-            <BroadcastStandings
-              title="GROUP STAGE"
-              subtitle="OVERALL STANDINGS"
-              dateLabel="Nov 23 – Dec 13, 2026 · Istanbul, Turkey"
-              rows={tournamentStandings[item.id] ?? []}
-            />
-          )}
-          {standings.length > 0 && (
-            <Card className="detail-main wiki-section" id="results">
-              <h2 className="wiki-heading">Results</h2>
-              {item.status === "Live now" && item.asOf && (
-                <p className="results-snapshot-note" role="note">
-                  {item.asOf}. Match totals and team points reflect the latest
-                  available stage snapshot; this page is not a live feed.
-                </p>
-              )}
-              <div className="story-export-button-row">
-                <button
-                  className="button button-secondary story-export-btn"
-                  onClick={() => setStoryExportOpen(true)}
-                >
-                  <Share size={16} /> Export Story
-                </button>
-                <Link
-                  to={`/tournaments/${item.id}/analytics`}
-                  className="button button-secondary story-export-btn"
-                >
-                  <BarChart2 size={16} /> Analytics
-                </Link>
+                <div className="progress-track">
+                  <i
+                    style={{
+                      width: `${Math.round((item.confirmedTeams / item.teams!) * 100)}%`,
+                    }}
+                  />
+                </div>
               </div>
-              {stageResults.length > 0 && (
-                <TournamentStageResults stages={stageResults} />
-              )}
-              {playerStats.length > 0 && (
-                <div className="results-statistics">
-                  <h3 className="wiki-subheading">Player statistics</h3>
-                  <div className="stat-player-list">
-                    {playerStats.map((stat) => (
-                      <div
-                        className="stat-player-row"
-                        key={`${stat.playerName}-${stat.teamName}`}
-                      >
-                        <span>
-                          <b>{stat.playerName}</b>
-                          <small>{stat.teamName}</small>
-                        </span>
-                        <span>
-                          {stat.finishes} finishes · {stat.matches} matches
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </Card>
-          )}
-          <TournamentMatchResultsSection
-            matches={matchResults}
-            coverage={matchCoverage}
-            standings={matchStandings}
-            expectedMatchCount={item.matches}
-            scoringRules={tournamentScoringRules[item.id]}
-          />
-          {awards.length > 0 && (
-            <Card className="detail-main wiki-section" id="awards">
-              <h2 className="wiki-heading">Awards</h2>
+            ) : (
+              <p className="wiki-empty">
+                Participant names are not published yet.
+              </p>
+            )}
+          </Card>
+          <Card className="detail-main wiki-section" id="results">
+            <h2 className="wiki-heading">Results</h2>
+            {standings.length === 0 && stageResults.length === 0 && (
+              <p className="wiki-empty">
+                Verified final standings have not been published for this
+                tournament.
+              </p>
+            )}
+            <div className="story-export-button-row">
+              <button
+                className="button button-secondary story-export-btn"
+                onClick={() => {
+                  setStoryExportOpen(true);
+                  void fetchTournamentStandings(item.id)
+                    .then(setLiveStandings)
+                    .catch(() => undefined);
+                }}
+              >
+                <Share size={16} /> Export Story
+              </button>
+              <Link
+                to={`/tournaments/${item.id}/analytics`}
+                className="button button-secondary story-export-btn"
+              >
+                <BarChart2 size={16} /> Analytics
+              </Link>
+            </div>
+            {stageResults.length > 0 && (
+              <TournamentStageResults stages={stageResults} />
+            )}
+          </Card>
+          <Card className="detail-main wiki-section" id="awards">
+            <div className="award-section-heading">
+              <span className="award-section-kicker">TOURNAMENT HONORS</span>
+              <span className="award-count">
+                {awards.length ? `${awards.length} AWARDS` : "AWARDS"}
+              </span>
+            </div>
+            {awards.length > 0 ? (
               <div className="tournament-award-list">
                 {awards.map((award) => (
                   <div
                     className="tournament-award-row"
                     key={`${award.award}-${award.player ?? ""}-${award.team ?? ""}`}
                   >
-                    <span>
+                    <span className="award-medal">
+                      {award.player ? (
+                        <PlayerAvatar name={award.player} size="small" />
+                      ) : String(award.award).toLowerCase().includes("mvp") ? (
+                        "MVP"
+                      ) : (
+                        "CORE"
+                      )}
+                    </span>
+                    <span className="award-content">
                       <b>{award.award}</b>
                       {(award.player || award.team) && (
                         <small>
-                          {[award.player, award.team]
+                          {[
+                            award.player,
+                            award.team
+                              ? displayTournamentTeamName(award.team)
+                              : undefined,
+                          ]
                             .filter(Boolean)
                             .join(" · ")}
                         </small>
                       )}
                     </span>
-                    {award.prize && <b>{award.prize}</b>}
+                    {award.prize && (
+                      <b className="award-prize">{award.prize}</b>
+                    )}
                   </div>
                 ))}
               </div>
-            </Card>
-          )}
-          {newsReferences.length > 0 && (
-            <Card className="detail-main wiki-section" id="tournament-news">
-              <h2 className="wiki-heading">Tournament news</h2>
+            ) : (
+              <p className="wiki-empty">
+                Individual tournament awards have not been confirmed.
+              </p>
+            )}
+          </Card>
+          <Card className="detail-main wiki-section" id="tournament-news">
+            <h2 className="wiki-heading">Tournament news</h2>
+            {newsReferences.length > 0 ? (
               <div className="tournament-news-list">
                 {newsReferences.map((reference) => (
                   <div className="tournament-news-row" key={reference.url}>
@@ -2762,8 +2745,12 @@ function TournamentDetail({
                   </div>
                 ))}
               </div>
-            </Card>
-          )}
+            ) : (
+              <p className="wiki-empty">
+                No tournament news has been added for this edition.
+              </p>
+            )}
+          </Card>
           {relatedArticles.length > 0 && (
             <Card className="detail-main">
               <SectionHeading title="Related story" />
@@ -2778,19 +2765,12 @@ function TournamentDetail({
           <nav className="event-toc">
             <a href="#about">About</a>
             <a href="#format">Format</a>
-            {schedule.length > 0 && <a href="#schedule">Tournament schedule</a>}
+            <a href="#schedule">Tournament schedule</a>
             <a href="#prize-pool">Prize pool</a>
-            {(participants.length > 0 || Boolean(item.confirmedTeams)) && (
-              <a href="#participants">Participants</a>
-            )}
-            {standings.length > 0 && <a href="#results">Results</a>}
-            {matchResults.length > 0 && (
-              <a href="#match-results">Match results</a>
-            )}
-            {awards.length > 0 && <a href="#awards">Awards</a>}
-            {newsReferences.length > 0 && (
-              <a href="#tournament-news">Tournament news</a>
-            )}
+            <a href="#participants">Participants</a>
+            <a href="#results">Results</a>
+            <a href="#awards">Awards</a>
+            <a href="#tournament-news">Tournament news</a>
             {standings.length > 0 && (
               <a href="#result-finals">Final standings</a>
             )}
@@ -2852,21 +2832,13 @@ function TournamentDetail({
         </Card>
       </div>
       <StoryExportModal
+        key={`${item.id}-${storyExportOpen}-${exportStages.length}`}
         isOpen={storyExportOpen}
         onClose={() => setStoryExportOpen(false)}
         tournamentId={item.id}
         tournamentName={item.name}
-        stages={
-          stageResults.length > 0
-            ? stageResults.map((s) => ({
-                label: s.title,
-                standings: s.views[0]?.rows ?? [],
-              }))
-            : standings.length > 0
-              ? [{ label: "Overall standings", standings }]
-              : []
-        }
-        logoUrl={item.logoUrl}
+        stages={exportStages.length > 0 ? exportStages : standings.length > 0 ? [{ label: "Overall standings", standings }] : []}
+        logoUrl={getTournamentLogoUrl(item)}
       />
     </div>
   );
@@ -2874,10 +2846,7 @@ function TournamentDetail({
 
 function TeamsPage() {
   const [search, setSearch] = useState("");
-  const { data: teamList, loading, error } = useApiResource(
-    fetchTeams,
-    teams,
-  );
+  const { data: teamList, loading, error } = useApiResource(fetchTeams, teams);
   const shown = teamList.filter((team) =>
     `${team.name} ${team.game} ${team.region}`
       .toLowerCase()
@@ -2902,7 +2871,7 @@ function TeamsPage() {
           />
         </label>
         <span className="result-count">
-          Showing {shown.length} of {teamList.length} ranked teams
+          Showing {shown.length} of {teamList.length} teams
         </span>
         <Link to="/teams/compare" className="button button-secondary">
           <Users size={14} /> Compare Teams
@@ -2930,7 +2899,9 @@ function TeamCard({ team, rank }: { team: Team; rank?: number }) {
       <div className="team-card-head">
         <TeamLogo team={team} size="large" />
         <span className="team-card-rank">
-          #{String(rank ?? team.rank).padStart(2, "0")} <small>KIE</small>
+          {team.kieRanked
+            ? `#${String(rank ?? team.rank).padStart(2, "0")}`
+            : "—"} <small>{team.kieRanked ? "KIE" : "NO KIE RANK"}</small>
         </span>
       </div>
       <Link to={`/teams/${team.id}`} className="team-card-title">
@@ -2938,14 +2909,16 @@ function TeamCard({ team, rank }: { team: Team; rank?: number }) {
         <ArrowUpRight size={15} />
       </Link>
       <p>
-        {team.game} <i /> {team.region}
+        {team.game} <i /> {teamLocationLabel(team)}
       </p>
       <div className="team-card-footer">
         <span>
           <Trophy size={14} />
-          {team.points.toLocaleString()} pts
+          {team.kieRanked ? `${team.points.toLocaleString()} KIE pts` : "Not on KIE leaderboard"}
         </span>
-        <span className="roster-status">{team.trend} ranking trend</span>
+        {team.kieRanked && (
+          <span className="roster-status">{team.trend} ranking trend</span>
+        )}
       </div>
     </Card>
   );
@@ -3057,7 +3030,7 @@ function playerLineups(name: string, aliases: string[] = []) {
 function TeamDetail() {
   const { id = "" } = useParams();
   const [activeTab, setActiveTab] = useState<string>("overview");
-  const team = teams.find((entry) => entry.id === id);
+  const team = findTeamByRoute(id);
   if (!team)
     return (
       <EmptyPage
@@ -3068,6 +3041,22 @@ function TeamDetail() {
   const results = teamRecords(team);
   const rosters = teamRosters(team);
   const activeRoster = rosters[0];
+  const currentTeamIds = new Set(
+    currentTeams
+      .filter(
+        (entry) =>
+          findKnownTeam(entry.name)?.id === team.id ||
+          normalizedName(entry.name) === normalizedName(team.name),
+      )
+      .map((entry) => entry.id),
+  );
+  currentTeamIds.add(team.id);
+  const connectedPlayers = currentPlayers
+    .filter((player) => player.teamId && currentTeamIds.has(player.teamId))
+    .map((player) => player.ign);
+  const activeRosterPlayers = connectedPlayers.length
+    ? connectedPlayers
+    : (activeRoster?.roster.players ?? []);
   const titles = results.filter(({ rank }) => rank === 1).length;
   const topFive = results.filter(({ rank }) => rank && rank <= 5).length;
   const matchesPlayed = results.length;
@@ -3090,7 +3079,8 @@ function TeamDetail() {
         )
       : 0;
   const recentForm = last20.slice(0, 10).reverse();
-  const { totalEarnings: teamEarnings, earningsByEvent } = calculateTeamEarnings(team.name);
+  const { totalEarnings: teamEarnings, earningsByEvent } =
+    calculateTeamEarnings(team.name);
 
   const socialLinks: Array<{ label: string; url: string; icon: any }> = [
     {
@@ -3142,7 +3132,7 @@ function TeamDetail() {
           </div>
           <h1 className="team-hero-name">{team.name}</h1>
           <p className="team-hero-region">
-            {team.region} · {team.game}
+            {teamLocationLabel(team)} · {team.game}
           </p>
           <div className="team-social-links">
             {socialLinks.map((s) => (
@@ -3204,9 +3194,13 @@ function TeamDetail() {
               <span>of last 20 games</span>
             </div>
             <div className="team-stat-card">
-              <small>KIE RANKING</small>
-              <b>#{team.rank}</b>
-              <span>{team.points.toLocaleString()} pts</span>
+              <small>{team.kieRanked ? "KIE RANKING" : "KIE STATUS"}</small>
+              <b>{team.kieRanked ? `#${team.rank}` : "Not ranked"}</b>
+              <span>
+                {team.kieRanked
+                  ? `${team.points.toLocaleString()} pts`
+                  : "KIE standings cover Indian teams"}
+              </span>
             </div>
           </div>
           {teamEarnings > 0 && (
@@ -3223,10 +3217,10 @@ function TeamDetail() {
               <div className="team-earnings-by-event">
                 {earningsByEvent.slice(0, 5).map((earning, index) => (
                   <div key={index} className="team-earning-row">
-                    <span className="team-earning-event">{earning.tournamentName}</span>
-                    <span className="team-earning-place">
-                      {earning.place}
+                    <span className="team-earning-event">
+                      {earning.tournamentName}
                     </span>
+                    <span className="team-earning-place">{earning.place}</span>
                     <span className="team-earning-value">
                       {earning.amountFormatted}
                     </span>
@@ -3292,15 +3286,6 @@ function TeamDetail() {
                 </div>
               </div>
             </div>
-            <a
-              href="#"
-              className="team-trophy-link"
-              onClick={(e) => {
-                e.preventDefault();
-              }}
-            >
-              Open trophy cabinet <ArrowUpRight size={12} />
-            </a>
           </div>
           <div className="team-events-card">
             <h2 className="team-section-title">Recent events</h2>
@@ -3342,7 +3327,7 @@ function TeamDetail() {
               </div>
               <div className="team-detail-row">
                 <small>Roster</small>
-                <span>{activeRoster?.roster.players.length ?? 0} players</span>
+                <span>{activeRosterPlayers.length} players</span>
               </div>
             </div>
           </div>
@@ -3351,7 +3336,7 @@ function TeamDetail() {
       {activeTab === "roster" && (
         <div className="team-tab-content">
           <SectionHeading title="Active roster" />
-          {activeRoster ? (
+          {activeRosterPlayers.length ? (
             <Card className="profile-roster">
               <div className="profile-roster-head">
                 <span>
@@ -3360,20 +3345,18 @@ function TeamDetail() {
                 </span>
               </div>
               <div className="profile-player-grid">
-                {activeRoster.roster.players.map((name) => (
+                {activeRosterPlayers.map((name) => (
                   <Link
                     className="profile-player-card"
                     to={`/players/${playerSlug(name)}`}
                     key={name}
                   >
-                    <span className="profile-player-initials">
-                      {name.slice(0, 2).toUpperCase()}
-                    </span>
+                    <PlayerAvatar name={name} size="medium" />
                     <span>
                       <b>{name}</b>
                       <small>
                         {normalizedName(name) ===
-                        normalizedName(activeRoster.roster.captain ?? "")
+                        normalizedName(activeRoster?.roster.captain ?? "")
                           ? "Captain · "
                           : ""}
                         Player profile
@@ -3458,7 +3441,9 @@ function TeamDetail() {
                 <div className="team-earnings-by-event">
                   {earningsByEvent.slice(0, 5).map((earning, index) => (
                     <div key={index} className="team-earning-row">
-                      <span className="team-earning-event">{earning.tournamentName}</span>
+                      <span className="team-earning-event">
+                        {earning.tournamentName}
+                      </span>
                       <span className="team-earning-place">
                         {earning.place}
                       </span>
@@ -3495,397 +3480,6 @@ function TeamDetail() {
             </div>
           </Card>
         </div>
-      )}
-    </div>
-  );
-}
-
-function PlayerDetail() {
-  const { id = "" } = useParams();
-  const { profiles, loaded } = usePlayerProfiles();
-  const profile = profiles.find((entry) =>
-    [entry.id, entry.name, ...entry.aliases].some(
-      (alias) => playerSlug(alias) === id,
-    ),
-  );
-  const lineups = playerLineups(
-    profile?.name ?? id.replaceAll("-", " "),
-    profile?.aliases,
-  );
-  const playerName =
-    profile?.name ??
-    lineups[0]?.listedName ??
-    id.replaceAll("-", " ").toUpperCase();
-  const currentTeam = profile?.currentTeam ?? lineups[0]?.teamName;
-  const team = teams.find(
-    (entry) =>
-      currentTeam && normalizedName(entry.name) === normalizedName(currentTeam),
-  );
-  if (!loaded) return <PageLoading />;
-  if (!profile && !lineups.length)
-    return (
-      <EmptyPage
-        title="Player profile not found"
-        description="This player is not in the registered lineups currently tracked by CORE."
-      />
-    );
-  return (
-    <div className="page-content profile-page">
-      <Link to={team ? `/teams/${team.id}` : "/teams"} className="back-link">
-        <ChevronLeft size={16} />
-        {team ? `Back to ${team.name}` : "All teams"}
-      </Link>
-      <PageHeader
-        eyebrow={`${profile?.nationality ?? "PLAYER"} · ${profile?.role ?? lineups[0]?.position ?? "COMPETITIVE PLAYER"}`}
-        title={playerName}
-        description={`${currentTeam ?? lineups[0]?.teamName ?? "Registered esports player"} · individual player profile`}
-      />
-      <div className="player-hero card">
-        <div className="player-avatar">
-          {playerName.slice(0, 2).toUpperCase()}
-        </div>
-        <div>
-          <small>PLAYER PROFILE</small>
-          <h2>{playerName}</h2>
-          <p>
-            {profile?.nationality ?? "India"} ·{" "}
-            {profile?.role ?? "Roster player"} ·{" "}
-            {currentTeam ?? lineups[0]?.teamName}
-            {profile?.born ? ` · Born ${profile.born}` : ""}
-          </p>
-        </div>
-        {team && (
-          <Link className="button button-secondary" to={`/teams/${team.id}`}>
-            Team profile <ArrowUpRight size={14} />
-          </Link>
-        )}
-      </div>
-      {profile?.kieRanking && (
-        <>
-          <SectionHeading
-            title="KIE player ranking"
-            action={
-              <span className="result-count">Latest listed snapshot</span>
-            }
-          />
-          <div className="player-stat-grid kie-player-stat-grid">
-            <Card>
-              <small>KIE RANK</small>
-              <b>#{profile.kieRanking.rank}</b>
-              <span>Decay-adjusted leaderboard position</span>
-            </Card>
-            <Card>
-              <small>KIE POINTS</small>
-              <b>{profile.kieRanking.points.toLocaleString()}</b>
-              <span>Current ranking points</span>
-            </Card>
-            <Card>
-              <small>KIE ELIMS</small>
-              <b>{profile.kieRanking.eliminations.toLocaleString()}</b>
-              <span>Eliminations on the ranking board</span>
-            </Card>
-            <Card>
-              <small>RANK MOVEMENT</small>
-              <b>{profile.kieRanking.change}</b>
-              <span>Since prior snapshot</span>
-            </Card>
-          </div>
-        </>
-      )}
-      {profile?.stats ? (
-        <>
-          <SectionHeading
-            title="Career stats"
-            action={<span className="result-count">Career hitboard</span>}
-          />
-          <div className="player-stat-grid">
-            <Card>
-              <small>TOTAL FINISHES</small>
-              <b>{profile.stats.totalFinishes.toLocaleString()}</b>
-              <span>Tracked across listed matches</span>
-            </Card>
-            <Card>
-              <small>MATCHES</small>
-              <b>{profile.stats.matches.toLocaleString()}</b>
-              <span>Career hitboard</span>
-            </Card>
-            <Card>
-              <small>FINISHES PER MATCH</small>
-              <b>{profile.stats.finishesPerMatch.toFixed(2)}</b>
-              <span>Overall rate</span>
-            </Card>
-            <Card>
-              <small>FINALS FINISHES</small>
-              <b>{profile.stats.finalsFinishes.toLocaleString()}</b>
-              <span>Finishes in finals</span>
-            </Card>
-          </div>
-          {profile.hitboardSplit && (
-            <Card className="hitboard-splits">
-              <div>
-                <small>BGIS</small>
-                <b>{profile.hitboardSplit.bgis}</b>
-              </div>
-              <div>
-                <small>BMPS</small>
-                <b>{profile.hitboardSplit.bmps}</b>
-              </div>
-              <div>
-                <small>BMSD</small>
-                <b>{profile.hitboardSplit.bmsd}</b>
-              </div>
-              <div>
-                <small>GLOBAL & INTERNATIONAL</small>
-                <b>{profile.hitboardSplit.global ?? "—"}</b>
-              </div>
-              <p>Finishes by competition group on the official hitboard.</p>
-            </Card>
-          )}
-        </>
-      ) : (
-        <>
-          <SectionHeading title="Career stats" />
-          <Card className="profile-note-card">
-            <p>
-              This player is included in the KIE ranking, but does not appear on
-              the currently published global career hitboard. Career totals are
-              not shown to avoid mixing event-only stats with career totals.
-            </p>
-          </Card>
-        </>
-      )}
-      {profile?.eventStats?.length ? (
-        <>
-          <SectionHeading
-            title="Tournament statistics"
-            action={
-              <span className="result-count">
-                Event data · not career totals
-              </span>
-            }
-          />
-          <Card className="profile-results">
-            <div
-              className="player-history-scroll"
-              data-horizontal-scroll="true"
-            >
-              <table className="player-history-table event-stats-table">
-                <thead>
-                  <tr>
-                    <th>Tournament</th>
-                    <th>Stage</th>
-                    <th>Matches</th>
-                    <th>Finishes</th>
-                    <th>FPM</th>
-                    <th>Knocks</th>
-                    <th>Headshots</th>
-                    <th>Grenade finishes</th>
-                    <th>Powerplay finishes</th>
-                    <th>Avg survival</th>
-                    <th>Team contribution</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {profile.eventStats.map((stat) => (
-                    <tr key={`${stat.event}-${stat.stage}`}>
-                      <td>
-                        <b>{stat.event}</b>
-                      </td>
-                      <td>{stat.stage}</td>
-                      <td>{stat.matches}</td>
-                      <td>{stat.finishes}</td>
-                      <td>{stat.fpm.toFixed(2)}</td>
-                      <td>{stat.knocks ?? "—"}</td>
-                      <td>{stat.headshots ?? "—"}</td>
-                      <td>{stat.grenadeFinishes ?? "—"}</td>
-                      <td>{stat.powerplayFinishes ?? "—"}</td>
-                      <td>
-                        {stat.avgSurvivalSeconds
-                          ? `${Math.floor(stat.avgSurvivalSeconds / 60)}:${String(stat.avgSurvivalSeconds % 60).padStart(2, "0")}`
-                          : "—"}
-                      </td>
-                      <td>{stat.teamContribution ?? "—"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Card>
-        </>
-      ) : null}
-      <SectionHeading
-        title="Achievements"
-        action={
-          <span className="result-count">
-            {profile?.results?.length
-              ? `${profile.results.length} results`
-              : "Team results are labelled"}
-          </span>
-        }
-      />
-      {profile?.results?.length ? (
-        <Card className="profile-results">
-          <div className="player-history-scroll" data-horizontal-scroll="true">
-            <table className="player-history-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Place</th>
-                  <th>Tournament</th>
-                  <th>Team</th>
-                  <th>Prize</th>
-                </tr>
-              </thead>
-              <tbody>
-                {profile.results.map((result) => (
-                  <tr key={`${result.date}-${result.event}`}>
-                    <td>{result.date}</td>
-                    <td>
-                      <b>{result.place}</b>
-                    </td>
-                    <td>{result.event}</td>
-                    <td>{result.team}</td>
-                    <td>{result.prize}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Card>
-      ) : profile?.achievements.length ? (
-        <Card className="profile-results">
-          {profile.achievements.map((achievement, index) => (
-            <div
-              className="profile-result-row profile-achievement"
-              key={`${achievement.event}-${achievement.year}-${index}`}
-            >
-              <span className="profile-result-rank">
-                <Trophy size={15} />
-              </span>
-              <span>
-                <b>
-                  {achievement.title} · {achievement.event}
-                </b>
-                <small>
-                  {achievement.year}
-                  {achievement.detail ? ` · ${achievement.detail}` : ""}
-                </small>
-              </span>
-              <em>{achievement.distinction ?? "Team result"}</em>
-            </div>
-          ))}
-        </Card>
-      ) : (
-        <Card className="profile-note-card">
-          <p>
-            No tournament result rows are currently loaded for this player. The
-            KIE leaderboard record and rank movement above are available for
-            this profile.
-          </p>
-        </Card>
-      )}
-      {profile?.awards?.length ? (
-        <>
-          <SectionHeading
-            title="Awards"
-            action={
-              <span className="result-count">
-                {profile.awards.length} awards
-              </span>
-            }
-          />
-          <Card className="profile-results">
-            <div
-              className="player-history-scroll"
-              data-horizontal-scroll="true"
-            >
-              <table className="player-history-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Award</th>
-                    <th>Tournament</th>
-                    <th>Team</th>
-                    <th>Prize</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {profile.awards.map((award) => (
-                    <tr key={`${award.date}-${award.event}-${award.award}`}>
-                      <td>{award.date}</td>
-                      <td>
-                        <b>{award.award}</b>
-                      </td>
-                      <td>{award.event}</td>
-                      <td>{award.team}</td>
-                      <td>{award.prize}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Card>
-        </>
-      ) : null}
-      {profile?.history?.length ? (
-        <>
-          <SectionHeading title="Team history" />
-          <Card className="profile-results">
-            <div
-              className="player-history-scroll"
-              data-horizontal-scroll="true"
-            >
-              <table className="player-history-table">
-                <thead>
-                  <tr>
-                    <th>Joined</th>
-                    <th>Left</th>
-                    <th>Team</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {profile.history.map((entry) => (
-                    <tr key={`${entry.join}-${entry.team}`}>
-                      <td>{entry.join}</td>
-                      <td>{entry.leave}</td>
-                      <td>
-                        <b>{entry.team}</b>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Card>
-        </>
-      ) : null}
-      {lineups.length > 0 && (
-        <>
-          <SectionHeading title="Registered lineups" />
-          <Card className="profile-results">
-            {lineups.map(({ event, teamName, position, roster }) => (
-              <Link
-                className="profile-result-row"
-                to={`/tournaments/${event.id}`}
-                key={`${event.id}-${teamName}`}
-              >
-                <span className="profile-result-rank">
-                  <Users size={15} />
-                </span>
-                <span>
-                  <b>{teamName}</b>
-                  <small>
-                    {event.name} · {position}
-                    {roster.captain?.toLowerCase() === playerName.toLowerCase()
-                      ? " · Captain"
-                      : ""}
-                  </small>
-                </span>
-                <ChevronRight size={16} />
-              </Link>
-            ))}
-          </Card>
-        </>
       )}
     </div>
   );
@@ -3976,7 +3570,6 @@ function MatchDetail() {
                             .join("")
                             .slice(0, 2)}
                           size="small"
-                         
                         />
                         <b>{row.teamName}</b>
                       </Link>
@@ -3991,7 +3584,6 @@ function MatchDetail() {
                             .join("")
                             .slice(0, 2)}
                           size="small"
-                         
                         />
                         <b>{row.teamName}</b>
                       </span>
@@ -4036,19 +3628,12 @@ function RankingsPage() {
   const [board, setBoard] = useState<"teams" | "players">("teams");
   const [limit, setLimit] = useState<10 | 25 | 50>(50);
   const [query, setQuery] = useState("");
-  const [regionFilter, setRegionFilter] = useState("");
   const isTeams = board === "teams";
   const term = query.trim().toLowerCase();
   const { profiles: playerProfiles } = usePlayerProfiles();
   const teamRows = teamRankingRows
     .filter((row) => {
       if (term && !row.name.toLowerCase().includes(term)) return false;
-      if (regionFilter) {
-        const team = teams.find(
-          (entry) => normalizedName(entry.name) === normalizedName(row.name),
-        );
-        return team?.region === regionFilter;
-      }
       return true;
     })
     .slice(0, limit);
@@ -4066,7 +3651,7 @@ function RankingsPage() {
     : kieRankingsSnapshot.playerDate;
   if (!rankingsLoaded) return <PageLoading />;
   return (
-    <div className="page-content">
+    <div className="page-content rankings-page">
       <PageHeader
         eyebrow="KRAFTON INDIA ESPORTS · BGMI"
         title="Rankings"
@@ -4095,7 +3680,7 @@ function RankingsPage() {
           </span>
           <small>SELECTED BOARD UPDATED</small>
           <b>{updated}</b>
-          <span>Rolling points snapshot</span>
+          <span>Current points board</span>
         </Card>
       </div>
       <div className="rankings-toolbar">
@@ -4108,7 +3693,6 @@ function RankingsPage() {
             onClick={() => {
               setBoard("teams");
               setQuery("");
-              setRegionFilter("");
             }}
           >
             KIE team leaderboard
@@ -4146,7 +3730,7 @@ function RankingsPage() {
         <div className="ranking-table-header">
           <div>
             <h2>{isTeams ? "KIE team leaderboard" : "KIE player rankings"}</h2>
-            <p>Decay-adjusted standings · snapshot {updated}</p>
+            <p>Decay-adjusted standings · updated {updated}</p>
           </div>
           <span className="source-tag">
             {isTeams ? "TEAM POINTS" : "PLAYER POINTS"}
@@ -4166,33 +3750,6 @@ function RankingsPage() {
             </button>
           ))}
         </div>
-        {isTeams && (
-          <div className="ranking-range-tabs" aria-label="Filter by region">
-            {[
-              "All regions",
-              "India",
-              "South Korea",
-              "Japan",
-              "Middle East",
-              "Brazil",
-              "Mongolia",
-            ].map((region) => (
-              <button
-                key={region}
-                onClick={() =>
-                  setRegionFilter(region === "All regions" ? "" : region)
-                }
-                className={
-                  regionFilter === (region === "All regions" ? "" : region)
-                    ? "active"
-                    : ""
-                }
-              >
-                {region}
-              </button>
-            ))}
-          </div>
-        )}
         {isTeams ? (
           <div className="table-scroll" data-horizontal-scroll>
             <table className="kie-ranking-table kie-team-table">
@@ -4224,7 +3781,6 @@ function RankingsPage() {
                           .join("")
                           .slice(0, 2)}
                         size="small"
-                       
                       />
                       <b>{row.name}</b>
                     </>
@@ -4249,7 +3805,7 @@ function RankingsPage() {
                       </td>
                       <td>
                         <span className="ranking-region-tag">
-                          {team?.region || "—"}
+                          {team ? teamLocationLabel(team) : "—"}
                         </span>
                       </td>
                       <td>{row.events ?? "—"}</td>
@@ -4293,10 +3849,15 @@ function RankingsPage() {
                   );
                   const hasLineup = playerLineups(row.name).length > 0;
                   const name = (
-                    <>
-                      <b>{row.name}</b>
-                      <small className="ranking-mobile-team">{row.team}</small>
-                    </>
+                    <span className="player-ranking-cell">
+                      <PlayerAvatar name={row.name} size="small" />
+                      <span className="player-row-copy">
+                        <b>{row.name}</b>
+                        <small className="ranking-mobile-team">
+                          {row.team}
+                        </small>
+                      </span>
+                    </span>
                   );
                   return (
                     <tr key={row.rank}>
@@ -4336,7 +3897,7 @@ function RankingsPage() {
         )}
         <div className="table-footer">
           Showing {shownCount} of {total} ranked {isTeams ? "teams" : "players"}{" "}
-          · displayed rows are the available top 50 snapshot
+          · displayed rows are the available top 50
         </div>
       </Card>
     </div>
@@ -4346,10 +3907,11 @@ function RankingsPage() {
 function NewsPage() {
   const [category, setCategory] = useState("All stories");
   const filters = ["All stories", "BGMI", "Multi-game", "Results"];
-  const { data: articleList, loading, error } = useApiResource(
-    fetchArticles,
-    articles,
-  );
+  const {
+    data: articleList,
+    loading,
+    error,
+  } = useApiResource(fetchArticles, articles);
   const filtered = articleList.filter(
     (article) =>
       category === "All stories" ||
@@ -4563,12 +4125,19 @@ function ArticleDetail() {
       </div>
       <p className="article-lead">{article.summary}</p>
       <div className="article-body">
-        {storySections.map((section) => (
-          <section key={section.heading}>
-            <h2>{section.heading}</h2>
-            <p>{section.text}</p>
-          </section>
-        ))}
+        {storySections.length
+          ? storySections.map((section) => (
+              <section key={section.heading}>
+                <h2>{section.heading}</h2>
+                <p>{section.text}</p>
+              </section>
+            ))
+          : article.content?.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
+              <section key={`${article.id}-report-${index}`}>
+                {index === 0 && <h2>Detailed report</h2>}
+                <p>{paragraph}</p>
+              </section>
+            ))}
       </div>
       <Card className="article-takeaway">
         <span className="card-overline">THE TAKEAWAY</span>
@@ -4596,35 +4165,115 @@ function ArticleDetail() {
   );
 }
 
-function eventOccursOnDay(event: Event, day: number, month: number) {
-  const numbers = event.day.match(/\d+/g)?.map(Number) ?? [];
-  const start = numbers[0];
-  const end = numbers[1] ?? start;
-  if (!start) return false;
-  if (month === 10)
-    return (
-      event.month.includes("NOV") &&
-      day >= start &&
-      (event.month.includes("DEC") ? day <= 30 : day <= end)
-    );
-  return (
-    event.month.includes("DEC") &&
-    (end < start ? day >= 1 && day <= end : day >= start && day <= end)
-  );
+type CalendarRange = { event: Event; start: Date; end: Date };
+
+function eventDate(value?: string) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}/.test(value)) return undefined;
+  const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? undefined : date;
 }
+
+function staticEventRange(event: Event): CalendarRange | undefined {
+  const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const monthParts = event.month.match(/\d{1,2}|[A-Z]{3}/gi) ?? [];
+  const monthNumbers = monthParts
+    .map((part) =>
+      /^\d+$/.test(part)
+        ? Number(part)
+        : monthNames.indexOf(part.toUpperCase()) + 1,
+    )
+    .filter((value) => value > 0);
+  const days = event.day.match(/\d+/g)?.map(Number) ?? [];
+  const firstMonth = monthNumbers[0];
+  const secondMonth = monthNumbers[1] ?? firstMonth;
+  const firstDay = days[0];
+  const lastDay = days[1] ?? firstDay;
+  if (!firstMonth || !firstDay || !lastDay) return undefined;
+  const start = new Date(2026, firstMonth - 1, firstDay, 12);
+  let end = new Date(2026, secondMonth - 1, lastDay, 12);
+  if (secondMonth === firstMonth && lastDay < firstDay) {
+    end = new Date(2026, firstMonth, lastDay, 12);
+  }
+  return { event, start, end };
+}
+
 function CalendarPage() {
-  const [month, setMonth] = useState(10);
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
-  const monthName = month === 10 ? "November 2026" : "December 2026";
-  const monthEvents = events.filter((event) =>
-    month === 10 ? event.month.includes("NOV") : event.month.includes("DEC"),
+  const { data: calendarTournaments, loading, error } = useApiResource(
+    fetchTournaments,
+    tournaments,
   );
-  const visibleEvents =
+  const [month, setMonth] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const monthName = month.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
+  const liveDateById = new Map(
+    calendarTournaments.flatMap((tournament) => {
+      const start = eventDate(tournament.startDate);
+      const end = eventDate(tournament.endDate) ?? start;
+      return start && end ? [[tournament.id, { start, end }] as const] : [];
+    }),
+  );
+  const mergedEvents = new Map(events.map((event) => [event.id, event]));
+  const calendarTitleKey = (title: string) =>
+    title
+      .toLowerCase()
+      .replace(/\b20\d{2}\b/g, "")
+      .replace(/pubg\s*mobile|bgmi|pro|grand\s*finals?|championship|tournament/g, "")
+      .replace(/[^a-z0-9]/g, "");
+  for (const tournament of calendarTournaments) {
+    const start = eventDate(tournament.startDate);
+    const end = eventDate(tournament.endDate) ?? start;
+    if (!start || !end) continue;
+    const day = `${start.getDate()}${end.getTime() === start.getTime() ? "" : `–${end.getDate()}`}`;
+    const eventMonth = `${start.toLocaleDateString("en-US", { month: "short" }).toUpperCase()}${end.getMonth() !== start.getMonth() ? `–${end.toLocaleDateString("en-US", { month: "short" }).toUpperCase()}` : ""}`;
+    const titleKey = calendarTitleKey(tournament.name);
+    for (const [existingId, existingEvent] of mergedEvents) {
+      if (
+        existingId !== tournament.id &&
+        titleKey &&
+        calendarTitleKey(existingEvent.title) === titleKey
+      ) {
+        mergedEvents.delete(existingId);
+      }
+    }
+    mergedEvents.set(tournament.id, {
+      id: tournament.id,
+      day,
+      month: eventMonth,
+      title: tournament.name,
+      meta: `${tournament.game} · ${tournament.location} · ${tournament.status}`,
+      sourceUrl: tournament.sourceUrl,
+    });
+  }
+  const datedEvents = [...mergedEvents.values()].flatMap((event) => {
+    const liveDates = liveDateById.get(event.id);
+    const fallback = liveDates ? undefined : staticEventRange(event);
+    return liveDates
+      ? [{ event, ...liveDates }]
+      : fallback
+        ? [fallback]
+        : [];
+  });
+  const monthEvents = datedEvents.filter(
+    ({ start, end }) =>
+      start <= new Date(month.getFullYear(), month.getMonth() + 1, 0, 23, 59) &&
+      end >= new Date(month.getFullYear(), month.getMonth(), 1),
+  );
+  const visibleRanges =
     selectedDay === null
       ? monthEvents
-      : monthEvents.filter((event) =>
-          eventOccursOnDay(event, selectedDay, month),
-        );
+      : monthEvents.filter(({ start, end }) => {
+          const selected = new Date(month.getFullYear(), month.getMonth(), selectedDay, 12);
+          return selected >= start && selected <= end;
+        });
+  const firstWeekday = (new Date(month.getFullYear(), month.getMonth(), 1).getDay() + 6) % 7;
+  const lastDay = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const calendarItems = visibleRanges.map(({ event }) => event);
   return (
     <div className="page-content">
       <PageHeader
@@ -4633,15 +4282,15 @@ function CalendarPage() {
         description="Browse upcoming BGMI and PUBG Mobile dates and open any event for details."
       />
       <DataNotice />
+      <DataSyncNotice loading={loading} error={error} />
       <Card className="calendar-card">
         <div className="calendar-head">
           <button
             className="icon-button"
             onClick={() => {
-              setMonth(10);
+              setMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1));
               setSelectedDay(null);
             }}
-            disabled={month === 10}
             aria-label="Previous month"
           >
             <ChevronLeft size={19} />
@@ -4650,10 +4299,9 @@ function CalendarPage() {
           <button
             className="icon-button"
             onClick={() => {
-              setMonth(11);
+              setMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1));
               setSelectedDay(null);
             }}
-            disabled={month === 11}
             aria-label="Next month"
           >
             <ChevronRight size={19} />
@@ -4666,13 +4314,14 @@ function CalendarPage() {
         </div>
         <div className="calendar-grid">
           {Array.from({ length: 42 }, (_, index) => {
-            const offset = month === 10 ? 6 : 1;
-            const lastDay = month === 10 ? 30 : 31;
-            const date = index - offset + 1;
+            const date = index - firstWeekday + 1;
             const shown = date > 0 && date <= lastDay;
             const dayHasEvent =
               shown &&
-              monthEvents.some((event) => eventOccursOnDay(event, date, month));
+              monthEvents.some(({ start, end }) => {
+                const current = new Date(month.getFullYear(), month.getMonth(), date, 12);
+                return current >= start && current <= end;
+              });
             const selected = shown && selectedDay === date;
             return (
               <button
@@ -4682,7 +4331,7 @@ function CalendarPage() {
                 aria-pressed={selected}
                 aria-label={
                   shown
-                    ? `${monthName.split(" ")[0]} ${date}${dayHasEvent ? ", scheduled events" : ""}`
+                    ? `${month.toLocaleDateString("en-US", { month: "long" })} ${date}${dayHasEvent ? ", scheduled events" : ""}`
                     : undefined
                 }
                 onClick={() => shown && setSelectedDay(selected ? null : date)}
@@ -4690,9 +4339,7 @@ function CalendarPage() {
                 {shown
                   ? date
                   : date <= 0
-                    ? month === 10
-                      ? 31 + date
-                      : 30 + date
+                    ? new Date(month.getFullYear(), month.getMonth(), date).getDate()
                     : date - lastDay}
               </button>
             );
@@ -4706,7 +4353,7 @@ function CalendarPage() {
         title={
           selectedDay === null
             ? "This month"
-            : `Events on ${monthName.split(" ")[0]} ${selectedDay}`
+            : `Events on ${month.toLocaleDateString("en-US", { month: "long" })} ${selectedDay}`
         }
         action={
           selectedDay !== null ? (
@@ -4721,8 +4368,8 @@ function CalendarPage() {
           )
         }
       />
-      {visibleEvents.length ? (
-        <EventList items={visibleEvents} />
+      {calendarItems.length ? (
+        <EventList items={calendarItems} />
       ) : (
         <Card className="empty-state">
           <b>No events on this date</b>
@@ -4754,6 +4401,7 @@ function SearchPage({
   const regionOptions = [
     ...new Set(teams.map((t) => t.region).filter(Boolean)),
   ].sort();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const result = useMemo(() => {
     const value = query.trim().toLowerCase();
     return {
@@ -4784,25 +4432,54 @@ function SearchPage({
     };
   }, [query, playerProfiles, gameFilter, regionFilter]);
   return (
-    <div className="page-content">
-      <PageHeader
-        eyebrow="EXPLORE CORE ESPORTS"
-        title="Search"
-        description="Find tournaments, teams, players and stories."
-      />
-      <label className="search-large">
-        <Search size={20} />
-        <input
-          autoFocus
-          aria-label="Search tournaments, teams, players, and news"
-          value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
-          placeholder="Search events, teams, players, news..."
-        />
-        <kbd>ESC</kbd>
-      </label>
+    <div className="page-content search-page">
+      <section className="search-hero" aria-labelledby="search-title">
+        <div className="search-hero-copy">
+          <span className="search-eyebrow">
+            <i /> CORE INDEX
+          </span>
+          <h1 id="search-title">
+            Find your next
+            <br />
+            <em>big moment.</em>
+          </h1>
+          <p>
+            Search the teams, players, tournaments and stories shaping the
+            scene.
+          </p>
+        </div>
+        <div className="search-hero-panel">
+          <label className="search-large">
+            <Search size={20} />
+            <input
+              autoFocus
+              id="search-page-input"
+              aria-label="Search tournaments, teams, players, and news"
+              value={query}
+              onChange={(e) => onQueryChange(e.target.value)}
+              placeholder="Try a team, player or event..."
+            />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div className="search-filter-toolbar">
+            <span>
+              {gameFilter === "All games" ? "All games" : gameFilter}{" "}
+              <span>·</span>{" "}
+              {regionFilter === "All regions" ? "All regions" : regionFilter}
+            </span>
+            <button
+              type="button"
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen((open) => !open)}
+            >
+              {filtersOpen ? "Hide filters" : "Filters"}{" "}
+              <ChevronDown size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
       {(gameOptions.length > 0 || regionOptions.length > 0) && (
-        <div className="search-filter-wrap">
+        <div className={`search-filter-wrap${filtersOpen ? " is-open" : ""}`}>
           {gameOptions.length > 0 && (
             <div className="search-filter-group">
               <span className="search-filter-label">Game</span>
@@ -4850,14 +4527,63 @@ function SearchPage({
         </div>
       )}
       {!query.trim() ? (
-        <Card className="empty-state">
-          <Search size={25} />
-          <b>What are you looking for?</b>
-          <p>Try an event, team or player name.</p>
-        </Card>
+        <section className="search-discovery">
+          <div className="search-discovery-heading">
+            <span>START EXPLORING</span>
+            <small>Choose a lane</small>
+          </div>
+          <div className="search-discovery-grid">
+            {[
+              {
+                label: "Tournaments",
+                detail: "Schedules, standings & prize pools",
+                query: "PMGC",
+              },
+              {
+                label: "Teams",
+                detail: "Clubs, regions & rosters",
+                query: "Soul",
+              },
+              {
+                label: "Players",
+                detail: "Profiles & competitive careers",
+                query: "Jonathan",
+              },
+              {
+                label: "News",
+                detail: "Stories from the competitive scene",
+                query: "BMSD",
+              },
+            ].map((item, index) => (
+              <button
+                key={item.label}
+                className="search-discovery-card"
+                type="button"
+                onClick={() => onQueryChange(item.query)}
+              >
+                <span className="search-discovery-number">0{index + 1}</span>
+                <b>{item.label}</b>
+                <small>{item.detail}</small>
+                <ArrowUpRight size={16} />
+              </button>
+            ))}
+          </div>
+        </section>
       ) : (
         <div className="search-results">
-          <span className="result-count">Results for “{query}”</span>
+          <div className="search-result-heading">
+            <div>
+              <span>SEARCH RESULTS</span>
+              <h2>“{query}”</h2>
+            </div>
+            <span className="result-count">
+              {result.tournamentResults.length +
+                result.teamResults.length +
+                result.playerResults.length +
+                result.articleResults.length}{" "}
+              matches
+            </span>
+          </div>
           {result.tournamentResults.length > 0 && (
             <>
               <SectionHeading title="Tournaments" />
@@ -4893,9 +4619,7 @@ function SearchPage({
                     to={`/players/${player.id}`}
                     key={player.id}
                   >
-                    <span className="profile-player-initials">
-                      {player.name.slice(0, 2)}
-                    </span>
+                    <PlayerAvatar name={player.name} size="medium" />
                     <span>
                       <b>{player.name}</b>
                       <small>

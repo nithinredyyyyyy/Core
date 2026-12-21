@@ -20,7 +20,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       liveTournaments,
       upcomingTournaments,
       completedTournaments,
-      pendingResults
+      pendingResults,
+      pendingNews
     ] = await Promise.all([
       env.DB.prepare('SELECT COUNT(*) as count FROM tournaments').bind().first(),
       env.DB.prepare('SELECT COUNT(*) as count FROM teams').bind().first(),
@@ -31,6 +32,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       env.DB.prepare('SELECT COUNT(*) as count FROM tournaments WHERE status = "Upcoming"').bind().first(),
       env.DB.prepare('SELECT COUNT(*) as count FROM tournaments WHERE status = "Completed"').bind().first(),
       env.DB.prepare('SELECT COUNT(*) as count FROM match_results WHERE status = "draft"').bind().first(),
+      env.DB.prepare('SELECT COUNT(*) as count FROM news_articles WHERE published = 0').bind().first(),
     ]);
 
     // Recent activity
@@ -59,6 +61,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         upcoming_tournaments: upcomingTournaments?.count || 0,
         completed_tournaments: completedTournaments?.count || 0,
         pending_results: pendingResults?.count || 0,
+        pending_news: pendingNews?.count || 0,
       },
       recent_activity: activity
     });

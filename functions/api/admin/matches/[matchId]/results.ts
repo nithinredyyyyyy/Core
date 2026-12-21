@@ -19,7 +19,7 @@ export const onRequestPut: PagesFunction<Env> = async (context) => {
 
     if (status) {
       await env.DB.prepare('UPDATE matches SET status = ?, updated_at = ?, updated_by = ? WHERE id = ?').bind(status, Math.floor(Date.now() / 1000), user.id, matchId).run();
-      await logAudit(env.DB, 'match', matchId, 'update', match, { status }, user.id, undefined as unknown as Request);
+      await logAudit(env.DB, 'match', matchId, 'update', match, { status }, user.id, request);
       return jsonResponse({ success: true, id: matchId, status });
     }
 
@@ -44,7 +44,7 @@ export const onRequestDelete: PagesFunction<Env> = async (context) => {
 
     await env.DB.prepare('DELETE FROM match_results WHERE match_id = ?').bind(matchId).run();
     await env.DB.prepare('DELETE FROM matches WHERE id = ?').bind(matchId).run();
-    await logAudit(env.DB, 'match', matchId, 'delete', match, null, user.id, undefined as unknown as Request);
+    await logAudit(env.DB, 'match', matchId, 'delete', match, null, user.id, request);
     return jsonResponse({ success: true });
   } catch (e) {
     console.error('Delete match error:', e);

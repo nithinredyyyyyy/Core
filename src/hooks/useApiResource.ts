@@ -15,12 +15,10 @@ export function useApiResource<T>(
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const fetcherRef = useRef(fetcher);
-  const fallbackRef = useRef(fallback);
 
   useEffect(() => {
     fetcherRef.current = fetcher;
-    fallbackRef.current = fallback;
-  }, [fetcher, fallback]);
+  }, [fetcher]);
 
   const load = useCallback(() => {
     let active = true;
@@ -36,7 +34,6 @@ export function useApiResource<T>(
         setError(
           cause instanceof Error ? cause.message : "Failed to load live data",
         );
-        setData(fallbackRef.current);
       })
       .finally(() => {
         if (active) setLoading(false);
