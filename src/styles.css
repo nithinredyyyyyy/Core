@@ -614,18 +614,44 @@ button {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  border-radius: 14px;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.tournament-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.18);
+  border-color: #d1d5db;
 }
 .game-banner {
-  height: 72px;
-  border-radius: 9px;
+  height: 76px;
+  border-radius: 10px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   font: 800 13px var(--serif);
-  background: #f3f4f6;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
   color: #454752;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.game-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 55%);
+  pointer-events: none;
+}
+.game-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: currentColor;
+  opacity: 0.75;
 }
 .game-banner.rose,
 .team-avatar.rose,
