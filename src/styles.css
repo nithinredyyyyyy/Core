@@ -6267,10 +6267,37 @@ body,
 
 /* Featured Tournament Hero Hover */
 .hero-card.featured-tournament {
+  position: relative;
+  overflow: hidden;
   transition:
     transform 0.2s ease-out,
     box-shadow 0.2s ease-out,
     border-color 0.2s ease-out;
+}
+.hero-card.featured-tournament[data-watermark]::after {
+  content: attr(data-watermark);
+  position: absolute;
+  right: 24px;
+  bottom: -14px;
+  font: 900 72px/0.9 var(--serif);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  user-select: none;
+  text-transform: uppercase;
+  z-index: 0;
+}
+.hero-card.featured-tournament.series-pmgo .hero-gradient {
+  background: linear-gradient(115deg, #1b122b 0%, #5b21b6 65%, #8b5cf6 100%);
+}
+.hero-card.featured-tournament.series-bgis .hero-gradient {
+  background: linear-gradient(115deg, #1f1215 0%, #7f1d1d 65%, #e11d48 100%);
+}
+.hero-card.featured-tournament.series-pmgc .hero-gradient {
+  background: linear-gradient(115deg, #231b08 0%, #854d0e 65%, #eab308 100%);
+}
+.hero-card.featured-tournament.series-pmwc .hero-gradient {
+  background: linear-gradient(115deg, #0f1b2e 0%, #1e40af 65%, #3b82f6 100%);
 }
 .hero-card.featured-tournament:hover {
   transform: translateY(-4px);
