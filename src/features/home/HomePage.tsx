@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
 import {
+  getTournamentSeriesMark,
+  getTournamentSeriesTheme,
+} from "../../utils/tournamentLogo";
+import {
   CalendarDays,
   Trophy,
   ArrowRight,
@@ -326,7 +330,8 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           {/* Featured Live Tournament Hero */}
           {liveTournament && (
             <section
-              className={`hero-card featured-tournament fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
+              className={`hero-card featured-tournament ${getTournamentSeriesTheme(liveTournament)} fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
+              data-watermark={getTournamentSeriesMark(liveTournament)}
               aria-label={`Featured tournament ${liveTournament.name}`}
             >
               <div className="hero-background">
