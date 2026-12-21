@@ -59,6 +59,8 @@ const knownSeriesThemes: Array<[RegExp, string]> = [
   [/\biesf\b|world esports championship/i, "series-iesf"],
   [/\bcegc\b|chennai esports global championship/i, "series-cegc"],
   [/\bskyesports\b/i, "series-skyesports"],
+  [/india.*korea|in-kr/i, "series-inkr"],
+  [/macau invitational|pmmi/i, "series-pmmi"],
   [/google play arena/i, "series-gpa"],
   [/\bbattlin\b/i, "series-battlin"],
   [/\bjioblast\b|jio blast/i, "series-jioblast"],

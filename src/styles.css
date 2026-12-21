@@ -749,6 +749,14 @@ button {
   background: linear-gradient(115deg, #11182c 0%, #1d4ed8 65%, #60a5fa 100%);
   color: #eff6ff;
 }
+.game-banner.series-pmmi {
+  background: linear-gradient(115deg, #121c24 0%, #0f766e 65%, #2dd4bf 100%);
+  color: #f0fdfa;
+}
+.game-banner.series-inkr {
+  background: linear-gradient(115deg, #1e1429 0%, #7e22ce 65%, #c084fc 100%);
+  color: #faf5ff;
+}
 .game-mark {
   height: 28px;
   width: 28px;
