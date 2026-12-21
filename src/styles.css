@@ -1524,6 +1524,11 @@ tbody tr:last-child td {
 .calendar-grid button:disabled {
   cursor: default;
 }
+.calendar-grid button.today-day {
+  box-shadow: inset 0 0 0 2px var(--red);
+  color: var(--red);
+  font-weight: 700;
+}
 .calendar-grid button.selected-day {
   background: var(--red);
   color: white;

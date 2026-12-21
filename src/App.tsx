@@ -4004,7 +4004,52 @@ function NewsPage() {
 
 function ArticleDetail() {
   const { id = "" } = useParams();
-  const article = articles.find((entry) => entry.id === id);
+  const staticArticle = articles.find((entry) => entry.id === id);
+  const [remoteArticle, setRemoteArticle] = useState<(typeof articles)[number] | null>(null);
+  const [loadingRemote, setLoadingRemote] = useState(!staticArticle);
+
+  useEffect(() => {
+    if (staticArticle || !id) {
+      setLoadingRemote(false);
+      return;
+    }
+    let cancelled = false;
+    setLoadingRemote(true);
+    fetch(`/api/news?published=true&limit=100`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { articles?: Array<Record<string, unknown>> } | null) => {
+        if (cancelled) return;
+        const found = data?.articles?.find((a) => a.id === id);
+        if (found) {
+          setRemoteArticle({
+            id: String(found.id ?? id),
+            tag: String(found.tag ?? "News"),
+            title: String(found.title ?? ""),
+            summary: String(found.summary ?? ""),
+            date: String(found.date ?? ""),
+            sourceLabel: String(found.source_label ?? found.sourceLabel ?? "CORE"),
+            sourceUrl: String(found.source_url ?? found.sourceUrl ?? ""),
+            content: typeof found.content === "string" ? found.content : undefined,
+          } as (typeof articles)[number]);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoadingRemote(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id, staticArticle]);
+
+  const article = staticArticle ?? remoteArticle;
+  if (loadingRemote) {
+    return (
+      <div className="page-shell">
+        <p className="body-copy">Loading story...</p>
+      </div>
+    );
+  }
   if (!article)
     return (
       <EmptyPage
@@ -4132,12 +4177,25 @@ function ArticleDetail() {
                 <p>{section.text}</p>
               </section>
             ))
-          : article.content?.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
-              <section key={`${article.id}-report-${index}`}>
-                {index === 0 && <h2>Detailed report</h2>}
-                <p>{paragraph}</p>
-              </section>
-            ))}
+          : (article.content ?? "")
+              .split(/\n\s*\n/)
+              .flatMap((block) => {
+                const trimmed = block.trim();
+                if (!trimmed) return [];
+                if (trimmed.length <= 320) return [trimmed];
+                const sentences = trimmed.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [trimmed];
+                const chunks: string[] = [];
+                for (let i = 0; i < sentences.length; i += 2) {
+                  chunks.push(sentences.slice(i, i + 2).join(" ").trim());
+                }
+                return chunks.filter(Boolean);
+              })
+              .map((paragraph, index) => (
+                <section key={`${article.id}-report-${index}`}>
+                  {index === 0 && <h2>Story Overview</h2>}
+                  <p>{paragraph}</p>
+                </section>
+              ))}
       </div>
       <Card className="article-takeaway">
         <span className="card-overline">THE TAKEAWAY</span>
@@ -4323,10 +4381,16 @@ function CalendarPage() {
                 return current >= start && current <= end;
               });
             const selected = shown && selectedDay === date;
+            const now = new Date();
+            const isToday =
+              shown &&
+              now.getFullYear() === month.getFullYear() &&
+              now.getMonth() === month.getMonth() &&
+              now.getDate() === date;
             return (
               <button
                 key={index}
-                className={`${shown ? "" : "outside"}${selected ? " selected-day" : ""}${dayHasEvent ? " has-event" : ""}`}
+                className={`${shown ? "" : "outside"}${isToday ? " today-day" : ""}${selected ? " selected-day" : ""}${dayHasEvent ? " has-event" : ""}`}
                 disabled={!shown}
                 aria-pressed={selected}
                 aria-label={

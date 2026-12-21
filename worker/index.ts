@@ -30,6 +30,17 @@ import * as adminTournamentAdvance from "../functions/api/admin/tournaments/[id]
 import * as adminTournamentProgRuns from "../functions/api/admin/tournaments/[id]/progression-runs";
 import * as adminTournamentProgRunId from "../functions/api/admin/tournaments/[id]/progression-runs/[runId]";
 import * as adminMatchResults from "../functions/api/admin/matches/[matchId]/results";
+import * as publicTournamentId from "../functions/api/tournaments/[id]";
+import * as publicTournamentStandings from "../functions/api/tournaments/[id]/standings";
+import * as publicTournamentMatches from "../functions/api/tournaments/[id]/matches";
+import * as adminAuditLogs from "../functions/api/admin/audit-logs";
+import * as adminPlayers from "../functions/api/admin/players";
+import * as adminTeams from "../functions/api/admin/teams";
+import * as publicTournaments from "../functions/api/tournaments/index";
+import * as publicTeams from "../functions/api/teams/index";
+import * as publicTeamId from "../functions/api/teams/[id]";
+import * as publicPlayers from "../functions/api/players/index";
+import * as publicNews from "../functions/api/news/index";
 
 interface Env extends NewsSchedulerEnv {
   ASSETS: {
@@ -104,6 +115,35 @@ export default {
           return adminTournamentsPost({ request, env } as never);
         }
       }
+      if (url.pathname === "/api/news" && request.method === "GET") {
+        return dispatchMethod(publicNews as never, {})!;
+      }
+      if (url.pathname === "/api/tournaments" && request.method === "GET") {
+        return dispatchMethod(publicTournaments as never, {})!;
+      }
+      if (url.pathname === "/api/teams" && request.method === "GET") {
+        return dispatchMethod(publicTeams as never, {})!;
+      }
+      const publicTeamMatch = url.pathname.match(/^\/api\/teams\/([^/]+)$/);
+      if (publicTeamMatch && request.method === "GET") {
+        const [, id] = publicTeamMatch;
+        const res = dispatchMethod(publicTeamId as never, { id });
+        if (res) return res;
+      }
+      if (url.pathname === "/api/players" && request.method === "GET") {
+        return dispatchMethod(publicPlayers as never, {})!;
+      }
+      if (url.pathname === "/api/admin/audit-logs" && request.method === "GET") {
+        return dispatchMethod(adminAuditLogs as never, {})!;
+      }
+      if (url.pathname === "/api/admin/players") {
+        const res = dispatchMethod(adminPlayers as never, {});
+        if (res) return res;
+      }
+      if (url.pathname === "/api/admin/teams") {
+        const res = dispatchMethod(adminTeams as never, {});
+        if (res) return res;
+      }
       if (url.pathname === "/api/admin/news") {
         if (request.method === "GET") {
           return adminNewsGet({ request, env, params: {} } as never);
@@ -169,6 +209,20 @@ export default {
           const res = dispatchMethod(mod as never, { id });
           if (res) return res;
         }
+      }
+
+      const publicTournamentMatch = url.pathname.match(
+        /^\/api\/tournaments\/([^/]+)(?:\/(standings|matches))?$/,
+      );
+      if (publicTournamentMatch) {
+        const [, id, sub] = publicTournamentMatch;
+        const mod = !sub
+          ? publicTournamentId
+          : sub === "standings"
+            ? publicTournamentStandings
+            : publicTournamentMatches;
+        const res = dispatchMethod(mod as never, { id });
+        if (res) return res;
       }
 
       const matchResultsMatch = url.pathname.match(
