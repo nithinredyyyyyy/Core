@@ -119,7 +119,7 @@ export default {
         return dispatchMethod(publicNews as never, {})!;
       }
       if (url.pathname === "/api/tournaments" && request.method === "GET") {
-        return dispatchMethod(publicTournaments as never, {})!;
+        return publicTournaments.onRequestGet({ request, env, params: {} } as never);
       }
       if (url.pathname === "/api/teams" && request.method === "GET") {
         return dispatchMethod(publicTeams as never, {})!;
