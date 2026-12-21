@@ -6287,6 +6287,13 @@ body,
   text-transform: uppercase;
   z-index: 0;
 }
+.hero-card.featured-tournament[class*="series-"] {
+  color: #f8fafc;
+}
+.hero-card.featured-tournament[class*="series-"] p,
+.hero-card.featured-tournament[class*="series-"] .stat-label {
+  color: rgba(248, 250, 252, 0.78);
+}
 .hero-card.featured-tournament.series-pmgo .hero-gradient {
   background: linear-gradient(115deg, #1b122b 0%, #5b21b6 65%, #8b5cf6 100%);
 }
