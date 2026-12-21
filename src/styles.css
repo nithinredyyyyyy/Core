@@ -623,7 +623,7 @@ button {
   border-color: #d1d5db;
 }
 .game-banner {
-  height: 76px;
+  height: 80px;
   border-radius: 10px;
   position: relative;
   display: flex;
@@ -631,16 +631,18 @@ button {
   justify-content: center;
   gap: 7px;
   font: 800 13px var(--serif);
-  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-  color: #454752;
+  background: linear-gradient(120deg, #1e293b 0%, #334155 100%);
+  color: #f8fafc;
   overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.14);
 }
 .game-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 55%);
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(255, 255, 255, 0.28) 0%, transparent 52%);
   pointer-events: none;
 }
 .game-banner::after {
@@ -649,9 +651,17 @@ button {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: 5px;
   background: currentColor;
-  opacity: 0.75;
+  opacity: 0.9;
+}
+.tournament-winner-line {
+  color: #111827;
+  font-weight: 500;
+}
+.tournament-winner-line b {
+  color: var(--red);
+  font-weight: 700;
 }
 .game-banner.rose,
 .team-avatar.rose,

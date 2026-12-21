@@ -1011,6 +1011,14 @@ function TournamentCard({
           <CalendarDays size={13} />
           {item.date}
         </div>
+        {item.winner && (
+          <div className="meta-line tournament-winner-line">
+            <Trophy size={13} />
+            <span>
+              Winner: <b>{item.winner}</b>
+            </span>
+          </div>
+        )}
         <div className="tournament-footer">
           <span
             className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
@@ -1019,12 +1027,8 @@ function TournamentCard({
             {item.status ?? "—"}
           </span>
           <span className="prize-value">
-            {item.isArchiveEdition && item.winner ? item.winner : item.prize}
-            <small>
-              {item.isArchiveEdition && item.winner
-                ? " champion"
-                : " prize pool"}
-            </small>
+            {item.prize}
+            <small> prize pool</small>
           </span>
         </div>
         <Link className="text-link" to={`/tournaments/${item.id}`}>
