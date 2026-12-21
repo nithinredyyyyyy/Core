@@ -71,3 +71,28 @@ export function getTournamentSeriesTheme(item: Tournament): string {
     "series-default"
   );
 }
+
+const knownSeriesMarks: Array<[RegExp, string]> = [
+  [/\bbgis\b|battlegrounds mobile india series/i, "BGIS"],
+  [/\bbmps\b|india pro series/i, "BMPS"],
+  [/\bbgms\b|masters series/i, "BGMS"],
+  [/\bbmsd\b|india showdown/i, "BMSD"],
+  [/\bbmic\b|international cup/i, "BMIC"],
+  [/\bpmwc\b|world cup/i, "PMWC"],
+  [/\bpmgc\b|pubg mobile global championship/i, "PMGC"],
+  [/\bpmgo\b|global open/i, "PMGO"],
+  [/india.*korea|in-kr/i, "IN-KR"],
+  [/\bcegc\b|chennai esports global championship/i, "CEGC"],
+  [/\bpeacekeeper elite league\b|\bpel\b/i, "PEL"],
+  [/macau invitational|pmmi/i, "PMMI"],
+  [/google play arena/i, "GPA"],
+];
+
+export function getTournamentSeriesMark(item: Tournament): string {
+  const identity = `${item.id} ${item.archiveSeries ?? ""} ${item.name}`;
+  return (
+    knownSeriesMarks.find(([pattern]) => pattern.test(identity))?.[1] ??
+    item.mark ??
+    item.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase()
+  );
+}
