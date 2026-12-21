@@ -23,10 +23,6 @@ import {
   ArticleRow,
 } from "../ui";
 import {
-  getTournamentSeriesMark,
-  getTournamentSeriesTheme,
-} from "../../utils/tournamentLogo";
-import {
   calculateTeamEarnings,
   getTeamEarningsDisplay,
 } from "../../utils/teamEarnings";
@@ -337,13 +333,6 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                 <div className="hero-gradient" />
               </div>
               <div className="featured-tournament-content">
-                <div
-                  className={`game-banner ${liveTournament.color} ${getTournamentSeriesTheme(liveTournament)}`}
-                  data-watermark={getTournamentSeriesMark(liveTournament)}
-                >
-                  <TournamentLogo item={liveTournament} size="normal" />
-                  <span>{liveTournament.game}</span>
-                </div>
                 <div className="featured-tournament-status">
                   <span
                     className={`live-indicator ${liveTournament.status === "Live now" ? "" : "upcoming"}`}
