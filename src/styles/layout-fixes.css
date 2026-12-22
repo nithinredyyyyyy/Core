@@ -576,3 +576,39 @@
     min-width: 500px;
   }
 }
+
+
+@media (max-width: 720px) {
+  html,
+  body,
+  #root,
+  .app-shell,
+  .main-content {
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .source-standings,
+  .source-standings:not(.detailed-standings),
+  .source-standings.detailed-standings,
+  .stage-results-table-wrap {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .source-standings table,
+  .stage-results-table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+
+  .tournament-card,
+  .profile-page,
+  .article-detail {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

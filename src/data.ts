@@ -4492,26 +4492,212 @@ tournamentParticipants["bgms-s4"] = teamParticipants([
 ]);
 
 tournamentStandings["battlin-open-track-1"] = [
-  ["Legions Officials", 96], ["Gods Omen", 65], ["Team Elixmos", 63], ["Sky Official", 61], ["Godsent Assassins", 48], ["Team Goku", 44], ["DeadlineX Esports", 39], ["Ninjas in Pyjamas", 38], ["Whizz Esports", 33], ["Silver Fangs", 29], ["Team Tayzoo", 26], ["Prominence Esports", 17], ["Redline Esports", 16], ["Galaxy Retribution", 9], ["Megatron Esports NE", 8], ["R4G X MW", 6],
-].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 6 }));
+  ["Legions Officials", 6, 45, 51, 96],
+  ["Gods Omen", 6, 31, 34, 65],
+  ["Team Elixmos", 6, 17, 46, 63],
+  ["Sky Official", 6, 18, 43, 61],
+  ["Godsent Assassins", 6, 12, 36, 48],
+  ["Team Goku", 6, 10, 34, 44],
+  ["DeadlineX Esports", 6, 17, 22, 39],
+  ["Ninjas in Pyjamas", 6, 12, 26, 38],
+  ["Whizz Esports", 6, 11, 22, 33],
+  ["Silver Fangs", 6, 0, 29, 29],
+  ["Team Tayzoo", 6, 7, 19, 26],
+  ["Prominence Esports", 6, 0, 17, 17],
+  ["Redline Esports", 6, 6, 10, 16],
+  ["Galaxy Retribution", 6, 0, 9, 9],
+  ["Megatron Esports NE", 6, 4, 4, 8],
+  ["R4G X MW", 6, 2, 4, 6],
+].map(([name, matchesPlayed, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
 tournamentStandings["battlin-open-track-2"] = [
-  ["Team Tamilas", 161], ["Myth Official", 160], ["Revenant XSpark", 149], ["Genesis Esports", 124], ["Vasista Esports", 115], ["Higgboson Esports", 114], ["Unsigned Esports", 112], ["GodLike Esports", 110], ["Nebula Esports", 107], ["Team Outrage", 102], ["Team Apex Gaming", 101], ["Epigrotive Gaming", undefined], ["Gladiators Esports", undefined], ["Rapid Chaos Esports", undefined], ["Team Aryan", undefined], ["K9 Esports", undefined],
-].map(([name, points], i) => ({ rank: i + 1, name: String(name), ...(typeof points === "number" ? { points } : {}), matchesPlayed: 18 }));
+  ["Team Tamilas", 18, 1, 57, 104, 161],
+  ["Myth Official", 18, 4, 67, 93, 160],
+  ["Revenant XSpark", 18, 0, 44, 105, 149],
+  ["Genesis Esports", 18, 1, 37, 87, 124],
+  ["Vasista Esports", 18, 1, 41, 74, 115],
+  ["Higgboson Esports", 18, 1, 38, 76, 114],
+  ["Unsigned Esports", 18, 0, 41, 71, 112],
+  ["GodLike Esports", 18, 1, 29, 81, 110],
+  ["Nebula Esports", 18, 2, 26, 81, 107],
+  ["Team Outrage", 18, 2, 35, 67, 102],
+  ["Team Apex Gaming", 18, 1, 38, 63, 101],
+  ["Epigrotive Gaming", 18, 2, 32, 64, 96],
+  ["Gladiators Esports", 18, 1, 22, 66, 88],
+  ["Rapid Chaos Esports", 18, 0, 31, 55, 86],
+  ["Team AX", 18, 1, 18, 64, 82],
+  ["K9 Esports", 18, 0, 20, 58, 78],
+].map(([name, matchesPlayed, wins, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  wins: Number(wins),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
 tournamentStandings["jioblast-gully-wars"] = [
-  ["VSN Esports", 201], ["OSH Reborn", 179], ["Rider Provider", 149], ["Shadow Garden", 141], ["LastHope Esports", 139], ["Goat of Goats Esports", 138], ["Veltrix FTW", 120], ["Godsent Assassins", 117], ["Only Reign", 97], ["Original Gangstars", 96], ["Bodelar", 81], ["ASLAAA Esportsss", 80], ["Team SMR", 69], ["Team Ascend", 67], ["Lucifer Esports", 46], ["Carpediem", 42],
-].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 18 }));
+  ["VSN Esports", 18, 1, 133, 68, 201],
+  ["OSH Reborn", 18, 4, 121, 58, 179],
+  ["Rider Provider", 18, 1, 97, 52, 149],
+  ["Shadow Garden", 18, 3, 76, 65, 141],
+  ["LastHope Esports", 18, 2, 95, 44, 139],
+  ["Goat of Goats Esports", 18, 2, 98, 40, 138],
+  ["Veltrix FTW", 18, 0, 82, 38, 120],
+  ["Godsent Assassins", 18, 1, 82, 35, 117],
+  ["Only Reign", 18, 1, 67, 30, 97],
+  ["Original Gangsters", 18, 1, 72, 24, 96],
+  ["Bodelar", 18, 1, 50, 31, 81],
+  ["ASLAAA Esportsss", 18, 1, 44, 36, 80],
+  ["Team SMR", 18, 0, 59, 10, 69],
+  ["Team Ascend", 18, 0, 38, 29, 67],
+  ["Lucifer Esports", 18, 0, 39, 7, 46],
+  ["Carpediem", 18, 0, 33, 9, 42],
+].map(([name, matchesPlayed, wins, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  wins: Number(wins),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
+tournamentStandings["bmsd-2022"] = [
+  ["7Sea Esports", 6, 2, 51, 41, 92],
+  ["Orangutan", 6, 2, 54, 29, 83],
+  ["Enigma Gaming", 6, 0, 30, 35, 65],
+  ["Skylightz Gaming", 6, 1, 38, 25, 63],
+  ["Team XO", 6, 0, 32, 23, 55],
+  ["Hydra", 6, 1, 30, 17, 47],
+  ["Team SouL", 6, 0, 18, 27, 45],
+  ["Team Kinetic", 6, 0, 22, 22, 44],
+  ["OR Esports", 6, 0, 20, 17, 37],
+  ["Global Esports", 6, 0, 13, 22, 35],
+  ["Team INS", 6, 0, 19, 14, 33],
+  ["Hyderabad Hydras", 6, 0, 21, 7, 28],
+  ["Nigma Galaxy", 6, 0, 6, 20, 26],
+  ["GodLike Esports", 6, 0, 7, 17, 24],
+  ["TSM", 6, 0, 4, 20, 24],
+  ["R Esports", 6, 0, 7, 12, 19],
+].map(([name, matchesPlayed, wins, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  wins: Number(wins),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
 tournamentStandings["bmps-2022"] = [
-  ["Team SouL", 335], ["OR Esports", 250], ["Enigma Gaming", 228], ["Global Esports", 227], ["FS Esports", 223], ["Nigma Galaxy", 205], ["Big Brother Esports", 188], ["Team XO", 188], ["Team INS", 178], ["7Sea Esports", 145], ["Hydra Official", 142], ["Autobotz Esports", 141], ["Hyderabad Hydras", 140], ["R Esports", 119], ["Team Kinetic", 91], ["EsportsWala X WSF", 77],
-].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 24 }));
+  ["Team SouL", 24, 5, 169, 166, 335],
+  ["OR Esports", 24, 3, 140, 110, 250],
+  ["Enigma Gaming", 24, 2, 111, 117, 228],
+  ["Global Esports", 24, 4, 123, 104, 227],
+  ["FS Esports", 24, 1, 119, 104, 223],
+  ["Nigma Galaxy", 24, 2, 99, 106, 205],
+  ["Big Brother Esports", 24, 3, 116, 72, 188],
+  ["Team XO", 24, 1, 99, 89, 188],
+  ["Team INS", 24, 0, 73, 105, 178],
+  ["7Sea Esports", 24, 1, 65, 80, 145],
+  ["Hydra Official", 24, 0, 76, 66, 142],
+  ["Autobotz Esports", 24, 1, 79, 62, 141],
+  ["Hyderabad Hydras", 24, 1, 59, 81, 140],
+  ["R Esports", 24, 0, 56, 63, 119],
+  ["Team Kinetic", 24, 0, 59, 32, 91],
+  ["EsportsWala X WSF", 24, 0, 45, 32, 77],
+].map(([name, matchesPlayed, wins, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  wins: Number(wins),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
 tournamentStandings["bgms-s1"] = [
-  ["Global Esports", 201], ["GodLike Esports", 197], ["Orangutan", 192], ["Team Enigma Forever", 191], ["Skylightz Gaming", 169], ["Team SouL", 164], ["Chemin Esports", 161], ["Team Insane Esports", 152], ["Enigma Gaming", 144], ["Team XO", 140], ["OR Esports", 130], ["Team 8Bit", 129], ["Blind Esports", 122], ["Nigma Galaxy", 106], ["FS Esports", 97], ["Revenant Esports", 78],
-].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 20 }));
+  ["Global Esports", 20, 3, 101, 100, 201],
+  ["GodLike Esports", 20, 2, 94, 103, 197],
+  ["Orangutan", 20, 3, 113, 79, 192],
+  ["Team Enigma Forever", 20, 1, 104, 87, 191],
+  ["Skylightz Gaming", 20, 0, 101, 68, 169],
+  ["Team SouL", 20, 1, 71, 93, 164],
+  ["Chemin Esports", 20, 1, 97, 64, 161],
+  ["Team Insane Esports", 20, 1, 72, 80, 152],
+  ["Enigma Gaming", 20, 1, 75, 69, 144],
+  ["Team XO", 20, 1, 66, 74, 140],
+  ["OR Esports", 20, 2, 79, 51, 130],
+  ["Team 8Bit", 20, 1, 68, 61, 129],
+  ["Blind Esports", 20, 1, 65, 57, 122],
+  ["Nigma Galaxy", 20, 1, 51, 55, 106],
+  ["FS Esports", 20, 0, 41, 56, 97],
+  ["Revenant Esports", 20, 1, 42, 36, 78],
+].map(([name, matchesPlayed, wins, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  wins: Number(wins),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
 tournamentStandings["bgms-s2"] = [
-  ["Gladiators Esports", 150], ["Orangutan", 149], ["Velocity Gaming", 137], ["Global Esports", 128], ["Team iNSANE", 126], ["Medal Esports", 111], ["Team XSpark", 107], ["Gods Reign", 94], ["Blind Esports", 90], ["8Bit", 89], ["WSB Gaming", 78], ["Marcos Gaming", 75], ["OR Esports", 71], ["Lucknow Giants", 68], ["Enigma Gaming", 52], ["OneBlade Esports", 48],
-].map(([name, points], i) => ({ rank: i + 1, name: String(name), ...(typeof points === "number" ? { points } : {}) }));
+  ["Gladiators Esports", 12, 2, 77, 65, 150],
+  ["Orangutan", 12, 2, 81, 57, 149],
+  ["Velocity Gaming", 12, 3, 79, 53, 137],
+  ["Global Esports", 12, 0, 49, 60, 128],
+  ["Team iNSANE", 12, 1, 59, 59, 126],
+  ["Medal Esports", 12, 0, 68, 43, 111],
+  ["Team XSpark", 12, 1, 49, 47, 107],
+  ["Gods Reign", 12, 1, 42, 39, 94],
+  ["Blind Esports", 12, 0, 29, 46, 90],
+  ["8Bit", 12, 2, 46, 37, 89],
+  ["WSB Gaming", 12, 0, 34, 30, 78],
+  ["Marcos Gaming", 12, 0, 30, 39, 75],
+  ["OR Esports", 12, 0, 36, 29, 71],
+  ["Lucknow Giants", 12, 0, 36, 31, 68],
+  ["Enigma Gaming", 12, 0, 16, 30, 52],
+  ["OneBlade Esports", 12, 0, 13, 26, 48],
+].map(([name, matchesPlayed, wins, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  wins: Number(wins),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
 tournamentStandings["bgms-s4"] = [
-  ["K9 Esports", 107], ["Sinewy Esports", 96], ["Team SouL", 96], ["True Rippers", 93], ["Revenant XSpark", 89], ["Gods Reign", 80], ["Orangutan", 80], ["Medal Esports", 79], ["Nebula Esports", 73], ["GodLike Esports", 71], ["Genesis Esports", 69], ["Los Hermanos", 66], ["Team Versatile", 65], ["Global Esports", 60], ["NoNx Esports", 49], ["Phoenix Esports", 35],
-].map(([name, points], i) => ({ rank: i + 1, name: String(name), points: Number(points), matchesPlayed: 12 }));
+  ["K9 Esports", 12, 2, 46, 61, 107],
+  ["Sinewy Esports", 12, 1, 37, 59, 96],
+  ["Team SouL", 12, 1, 42, 54, 96],
+  ["True Rippers", 12, 2, 37, 56, 93],
+  ["Revenant XSpark", 12, 1, 34, 55, 89],
+  ["Gods Reign", 12, 1, 30, 50, 80],
+  ["Orangutan", 12, 1, 40, 40, 80],
+  ["Medal Esports", 12, 2, 35, 44, 79],
+  ["Nebula Esports", 12, 0, 31, 42, 73],
+  ["GodLike Esports", 12, 2, 30, 41, 71],
+  ["Genesis Esports", 12, 0, 36, 33, 69],
+  ["Los Hermanos Esports", 12, 0, 30, 36, 66],
+  ["Team Versatile", 12, 1, 28, 37, 65],
+  ["Global Esports", 12, 0, 30, 30, 60],
+  ["NoNx Esports", 12, 0, 25, 24, 49],
+  ["Phoenix Esports", 12, 0, 26, 9, 35],
+].map(([name, matchesPlayed, wins, placementPoints, eliminations, points], i) => ({
+  rank: i + 1,
+  name: String(name),
+  matchesPlayed: Number(matchesPlayed),
+  wins: Number(wins),
+  placementPoints: Number(placementPoints),
+  eliminations: Number(eliminations),
+  points: Number(points),
+}));
 
 tournamentPrizes["battlin-open-track-1"] = [
   ["Legions Officials", "₹1,50,000"], ["Gods Omen", "₹1,00,000"], ["Team Elixmos", "₹60,000"], ["Sky Official", "₹40,000"], ["Godsent Assassins", "₹30,000"], ["Team Goku", "₹20,000"], ["DeadlineX Esports", "₹16,000"], ["Ninjas in Pyjamas", "₹14,000"], ["Whizz Esports", "₹10,000"], ["Silver Fangs", "₹8,000"], ["Team Tayzoo", "₹7,000"], ["Prominence Esports", "₹6,000"], ["Redline Esports", "₹5,000"], ["Galaxy Retribution", "₹4,000"], ["Megatron Esports NE", "₹3,000"], ["R4G X MW", "₹2,000"],
@@ -4597,3 +4783,6392 @@ for (const tournament of tournaments) {
   const correction = tournamentFactCorrections[tournament.id];
   if (correction) Object.assign(tournament, correction);
 }
+
+tournamentStageStandings["bmps-2026"] = [
+  {
+    "stage": "Qualifiers Round 1 · Group A",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Tamilas",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 36,
+        "points": 58
+      },
+      {
+        "rank": 2,
+        "name": "Nebula Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 35,
+        "points": 55
+      },
+      {
+        "rank": 3,
+        "name": "Team SouL",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 19,
+        "eliminations": 30,
+        "points": 49
+      },
+      {
+        "rank": 4,
+        "name": "Orangutan",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 31,
+        "points": 48
+      },
+      {
+        "rank": 5,
+        "name": "Learn From Past",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 27,
+        "points": 47
+      },
+      {
+        "rank": 6,
+        "name": "Victores Sumus",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 29,
+        "points": 39
+      },
+      {
+        "rank": 7,
+        "name": "Reckoning Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 24,
+        "points": 35
+      },
+      {
+        "rank": 8,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 29,
+        "points": 35
+      },
+      {
+        "rank": 9,
+        "name": "Divine Gaming",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 14,
+        "eliminations": 20,
+        "points": 34
+      },
+      {
+        "rank": 10,
+        "name": "Meta Ninza",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 10,
+        "eliminations": 23,
+        "points": 33
+      },
+      {
+        "rank": 11,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 29,
+        "points": 32
+      },
+      {
+        "rank": 12,
+        "name": "GodLike Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 18,
+        "points": 30
+      },
+      {
+        "rank": 13,
+        "name": "Myth Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 21,
+        "points": 29
+      },
+      {
+        "rank": 14,
+        "name": "Welt Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 10,
+        "eliminations": 16,
+        "points": 26
+      },
+      {
+        "rank": 15,
+        "name": "Genesis Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 4,
+        "eliminations": 20,
+        "points": 24
+      },
+      {
+        "rank": 16,
+        "name": "Vasista Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 12,
+        "points": 18
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 1 · Group B",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "K9 Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 52,
+        "points": 76
+      },
+      {
+        "rank": 2,
+        "name": "WindGod Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 27,
+        "eliminations": 32,
+        "points": 59
+      },
+      {
+        "rank": 3,
+        "name": "7Gods Esports",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 25,
+        "eliminations": 33,
+        "points": 58
+      },
+      {
+        "rank": 4,
+        "name": "White Walkers",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 35,
+        "points": 46
+      },
+      {
+        "rank": 5,
+        "name": "8Bit",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 27,
+        "points": 41
+      },
+      {
+        "rank": 6,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 25,
+        "points": 37
+      },
+      {
+        "rank": 7,
+        "name": "Naqsh Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 26,
+        "points": 37
+      },
+      {
+        "rank": 8,
+        "name": "Lastade Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 10,
+        "eliminations": 26,
+        "points": 36
+      },
+      {
+        "rank": 9,
+        "name": "Riot Nationz",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 26,
+        "points": 33
+      },
+      {
+        "rank": 10,
+        "name": "Team H4K",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 20,
+        "points": 32
+      },
+      {
+        "rank": 11,
+        "name": "Jaguar Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 15,
+        "eliminations": 16,
+        "points": 31
+      },
+      {
+        "rank": 12,
+        "name": "HADX Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 21,
+        "points": 28
+      },
+      {
+        "rank": 13,
+        "name": "Troy Tamilans",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 17,
+        "points": 23
+      },
+      {
+        "rank": 14,
+        "name": "4TR Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 18,
+        "points": 23
+      },
+      {
+        "rank": 15,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 15,
+        "points": 21
+      },
+      {
+        "rank": 16,
+        "name": "Madkings Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 0,
+        "eliminations": 11,
+        "points": 11
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 1 · Group C",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Zero Ark",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 51,
+        "points": 68
+      },
+      {
+        "rank": 2,
+        "name": "Rapid Chaos",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 40,
+        "points": 66
+      },
+      {
+        "rank": 3,
+        "name": "MYSTERIOUS 4",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 44,
+        "points": 65
+      },
+      {
+        "rank": 4,
+        "name": "Ares Esport",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 28,
+        "eliminations": 28,
+        "points": 56
+      },
+      {
+        "rank": 5,
+        "name": "T7xOrion",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 12,
+        "eliminations": 36,
+        "points": 48
+      },
+      {
+        "rank": 6,
+        "name": "Rising Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 24,
+        "points": 44
+      },
+      {
+        "rank": 7,
+        "name": "Santa Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 24,
+        "points": 38
+      },
+      {
+        "rank": 8,
+        "name": "Blink Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 17,
+        "points": 30
+      },
+      {
+        "rank": 9,
+        "name": "GENxFM",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 24,
+        "points": 30
+      },
+      {
+        "rank": 10,
+        "name": "7ACESxTRB",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 23,
+        "points": 29
+      },
+      {
+        "rank": 11,
+        "name": "Aura x Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 17,
+        "points": 28
+      },
+      {
+        "rank": 12,
+        "name": "Godsent Legions",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 11,
+        "eliminations": 12,
+        "points": 23
+      },
+      {
+        "rank": 13,
+        "name": "Likitha Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 2,
+        "eliminations": 16,
+        "points": 18
+      },
+      {
+        "rank": 14,
+        "name": "Flying Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 12,
+        "points": 17
+      },
+      {
+        "rank": 15,
+        "name": "Thundergods",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 0,
+        "eliminations": 17,
+        "points": 17
+      },
+      {
+        "rank": 16,
+        "name": "NoNx Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 0,
+        "eliminations": 17,
+        "points": 17
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 1 · Group D",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Autobotz Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 52,
+        "points": 74
+      },
+      {
+        "rank": 2,
+        "name": "Godsent Esports",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 22,
+        "eliminations": 40,
+        "points": 62
+      },
+      {
+        "rank": 3,
+        "name": "Gods Reign",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 35,
+        "points": 56
+      },
+      {
+        "rank": 4,
+        "name": "True Rippers",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 33,
+        "points": 54
+      },
+      {
+        "rank": 5,
+        "name": "Quantum Sparks",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 30,
+        "points": 50
+      },
+      {
+        "rank": 6,
+        "name": "Esports Social",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 13,
+        "eliminations": 36,
+        "points": 49
+      },
+      {
+        "rank": 7,
+        "name": "Phoenix",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 22,
+        "points": 37
+      },
+      {
+        "rank": 8,
+        "name": "Team Aryan",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 30,
+        "points": 37
+      },
+      {
+        "rank": 9,
+        "name": "Jaapi Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 23,
+        "points": 36
+      },
+      {
+        "rank": 10,
+        "name": "Team Versatile",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 13,
+        "points": 27
+      },
+      {
+        "rank": 11,
+        "name": "Someones Dream",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 15,
+        "points": 21
+      },
+      {
+        "rank": 12,
+        "name": "DCxSCR Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 15,
+        "points": 20
+      },
+      {
+        "rank": 13,
+        "name": "Team RedXRoss",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 16,
+        "points": 19
+      },
+      {
+        "rank": 14,
+        "name": "Team Doxy",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 16,
+        "points": 17
+      },
+      {
+        "rank": 15,
+        "name": "Futurise x Empire",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 4,
+        "eliminations": 10,
+        "points": 14
+      },
+      {
+        "rank": 16,
+        "name": "Oops Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 7,
+        "points": 12
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 2 · Group A",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Tamilas",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 32,
+        "points": 54
+      },
+      {
+        "rank": 2,
+        "name": "Divine Gaming",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 31,
+        "points": 51
+      },
+      {
+        "rank": 3,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 29,
+        "points": 49
+      },
+      {
+        "rank": 4,
+        "name": "Nebula Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 32,
+        "points": 46
+      },
+      {
+        "rank": 5,
+        "name": "Team SouL",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 43,
+        "points": 46
+      },
+      {
+        "rank": 6,
+        "name": "Victores Sumus",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 25,
+        "points": 45
+      },
+      {
+        "rank": 7,
+        "name": "Reckoning Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 21,
+        "points": 42
+      },
+      {
+        "rank": 8,
+        "name": "Meta Ninza",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 12,
+        "eliminations": 26,
+        "points": 38
+      },
+      {
+        "rank": 9,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 10,
+        "eliminations": 24,
+        "points": 34
+      },
+      {
+        "rank": 10,
+        "name": "White Walkers",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 22,
+        "points": 31
+      },
+      {
+        "rank": 11,
+        "name": "Orangutan",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 20,
+        "points": 30
+      },
+      {
+        "rank": 12,
+        "name": "7Gods Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 24,
+        "points": 29
+      },
+      {
+        "rank": 13,
+        "name": "K9 Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 21,
+        "points": 26
+      },
+      {
+        "rank": 13,
+        "name": "Learn From Past",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 21,
+        "points": 26
+      },
+      {
+        "rank": 15,
+        "name": "WindGod Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 15,
+        "points": 23
+      },
+      {
+        "rank": 16,
+        "name": "GodLike Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 14,
+        "points": 22
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 2 · Group B",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Vasista Esports",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 27,
+        "eliminations": 63,
+        "points": 90
+      },
+      {
+        "rank": 2,
+        "name": "Team H4K",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 19,
+        "eliminations": 37,
+        "points": 58
+      },
+      {
+        "rank": 3,
+        "name": "Welt Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 33,
+        "points": 53
+      },
+      {
+        "rank": 4,
+        "name": "Genesis Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 34,
+        "points": 51
+      },
+      {
+        "rank": 5,
+        "name": "Zero Ark",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 19,
+        "eliminations": 27,
+        "points": 46
+      },
+      {
+        "rank": 6,
+        "name": "MYSTERIOUS 4",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 24,
+        "points": 45
+      },
+      {
+        "rank": 7,
+        "name": "8Bit",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 33,
+        "points": 43
+      },
+      {
+        "rank": 8,
+        "name": "Myth Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 19,
+        "points": 35
+      },
+      {
+        "rank": 9,
+        "name": "Ares Esport",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 19,
+        "points": 30
+      },
+      {
+        "rank": 10,
+        "name": "HADX Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 13,
+        "points": 25
+      },
+      {
+        "rank": 11,
+        "name": "Naqsh Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 13,
+        "points": 23
+      },
+      {
+        "rank": 12,
+        "name": "Jaguar Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 13,
+        "points": 23
+      },
+      {
+        "rank": 13,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 17,
+        "points": 22
+      },
+      {
+        "rank": 14,
+        "name": "Riot Nationz",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 15,
+        "points": 22
+      },
+      {
+        "rank": 15,
+        "name": "Rapid Chaos",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 11,
+        "points": 14
+      },
+      {
+        "rank": 16,
+        "name": "Lastade Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 2,
+        "eliminations": 10,
+        "points": 12
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 2 · Group C",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "True Rippers",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 39,
+        "points": 61
+      },
+      {
+        "rank": 2,
+        "name": "Godsent Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 31,
+        "points": 59
+      },
+      {
+        "rank": 3,
+        "name": "4TR Official",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 23,
+        "eliminations": 33,
+        "points": 56
+      },
+      {
+        "rank": 4,
+        "name": "Gods Reign",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 33,
+        "points": 54
+      },
+      {
+        "rank": 5,
+        "name": "Rising Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 23,
+        "eliminations": 27,
+        "points": 50
+      },
+      {
+        "rank": 6,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 23,
+        "eliminations": 25,
+        "points": 48
+      },
+      {
+        "rank": 7,
+        "name": "GENxFM",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 17,
+        "points": 37
+      },
+      {
+        "rank": 8,
+        "name": "Autobotz Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 22,
+        "points": 34
+      },
+      {
+        "rank": 9,
+        "name": "Madkings Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 27,
+        "points": 34
+      },
+      {
+        "rank": 10,
+        "name": "Blink Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 21,
+        "points": 33
+      },
+      {
+        "rank": 11,
+        "name": "Aura x Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 15,
+        "points": 31
+      },
+      {
+        "rank": 12,
+        "name": "Troy Tamilans",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 16,
+        "points": 26
+      },
+      {
+        "rank": 13,
+        "name": "7ACESxTRB",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 11,
+        "points": 17
+      },
+      {
+        "rank": 14,
+        "name": "Godsent Legions",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 11,
+        "points": 17
+      },
+      {
+        "rank": 15,
+        "name": "Santa Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 2,
+        "eliminations": 13,
+        "points": 15
+      },
+      {
+        "rank": 16,
+        "name": "T7xOrion",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 12,
+        "points": 13
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 2 · Group D",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Aryan",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 29,
+        "eliminations": 39,
+        "points": 68
+      },
+      {
+        "rank": 2,
+        "name": "Team RedXRoss",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 44,
+        "points": 58
+      },
+      {
+        "rank": 3,
+        "name": "Phoenix",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 17,
+        "eliminations": 32,
+        "points": 49
+      },
+      {
+        "rank": 4,
+        "name": "Likitha Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 18,
+        "eliminations": 31,
+        "points": 49
+      },
+      {
+        "rank": 5,
+        "name": "Team Doxy",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 18,
+        "eliminations": 30,
+        "points": 48
+      },
+      {
+        "rank": 6,
+        "name": "Oops Official",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 26,
+        "points": 46
+      },
+      {
+        "rank": 7,
+        "name": "Team Versatile",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 18,
+        "eliminations": 27,
+        "points": 45
+      },
+      {
+        "rank": 8,
+        "name": "Quantum Sparks",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 33,
+        "points": 45
+      },
+      {
+        "rank": 9,
+        "name": "Thundergods",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 23,
+        "points": 35
+      },
+      {
+        "rank": 10,
+        "name": "Someones Dream",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 26,
+        "points": 29
+      },
+      {
+        "rank": 11,
+        "name": "NoNx Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 16,
+        "points": 28
+      },
+      {
+        "rank": 12,
+        "name": "Esports Social",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 4,
+        "eliminations": 21,
+        "points": 25
+      },
+      {
+        "rank": 13,
+        "name": "Futurise x Empire",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 9,
+        "points": 18
+      },
+      {
+        "rank": 14,
+        "name": "Jaapi Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 16,
+        "points": 17
+      },
+      {
+        "rank": 15,
+        "name": "Flying Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 4,
+        "eliminations": 12,
+        "points": 16
+      },
+      {
+        "rank": 16,
+        "name": "DCxSCR Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 13,
+        "points": 14
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 3 · Group A",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Victores Sumus",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 44,
+        "eliminations": 33,
+        "points": 77
+      },
+      {
+        "rank": 2,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 39,
+        "points": 67
+      },
+      {
+        "rank": 3,
+        "name": "Nebula Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 29,
+        "points": 59
+      },
+      {
+        "rank": 4,
+        "name": "Orangutan",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 18,
+        "points": 44
+      },
+      {
+        "rank": 5,
+        "name": "Divine Gaming",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 18,
+        "eliminations": 24,
+        "points": 42
+      },
+      {
+        "rank": 6,
+        "name": "Team Tamilas",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 20,
+        "points": 42
+      },
+      {
+        "rank": 7,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 18,
+        "points": 38
+      },
+      {
+        "rank": 8,
+        "name": "Vasista Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 14,
+        "points": 31
+      },
+      {
+        "rank": 9,
+        "name": "Team SouL",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 12,
+        "points": 28
+      },
+      {
+        "rank": 10,
+        "name": "7Gods Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 11,
+        "points": 27
+      },
+      {
+        "rank": 11,
+        "name": "Welt Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 6,
+        "points": 27
+      },
+      {
+        "rank": 12,
+        "name": "Meta Ninza",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 7,
+        "points": 27
+      },
+      {
+        "rank": 13,
+        "name": "White Walkers",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 18,
+        "eliminations": 4,
+        "points": 22
+      },
+      {
+        "rank": 14,
+        "name": "Team H4K",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 6,
+        "points": 21
+      },
+      {
+        "rank": 15,
+        "name": "Reckoning Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 9,
+        "points": 20
+      },
+      {
+        "rank": 16,
+        "name": "Genesis Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 11,
+        "points": 13
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 3 · Group B",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "GodLike Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 46,
+        "points": 66
+      },
+      {
+        "rank": 2,
+        "name": "WindGod Esports",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 27,
+        "eliminations": 30,
+        "points": 57
+      },
+      {
+        "rank": 3,
+        "name": "8Bit",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 39,
+        "points": 52
+      },
+      {
+        "rank": 4,
+        "name": "4TR Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 39,
+        "points": 49
+      },
+      {
+        "rank": 5,
+        "name": "Godsent Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 25,
+        "points": 45
+      },
+      {
+        "rank": 6,
+        "name": "True Rippers",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 16,
+        "eliminations": 28,
+        "points": 44
+      },
+      {
+        "rank": 7,
+        "name": "Myth Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 27,
+        "points": 39
+      },
+      {
+        "rank": 8,
+        "name": "Gods Reign",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 11,
+        "eliminations": 26,
+        "points": 37
+      },
+      {
+        "rank": 9,
+        "name": "Zero Ark",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 25,
+        "points": 35
+      },
+      {
+        "rank": 10,
+        "name": "MYSTERIOUS 4",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 22,
+        "points": 34
+      },
+      {
+        "rank": 11,
+        "name": "Jaguar Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 18,
+        "points": 27
+      },
+      {
+        "rank": 12,
+        "name": "Naqsh Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 21,
+        "points": 26
+      },
+      {
+        "rank": 13,
+        "name": "Ares Esport",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 14,
+        "points": 25
+      },
+      {
+        "rank": 14,
+        "name": "K9 Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 16,
+        "points": 25
+      },
+      {
+        "rank": 15,
+        "name": "Learn From Past",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 18,
+        "points": 24
+      },
+      {
+        "rank": 16,
+        "name": "HADX Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 9,
+        "points": 10
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 3 · Group C",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 41,
+        "points": 66
+      },
+      {
+        "rank": 2,
+        "name": "Rapid Chaos",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 32,
+        "eliminations": 33,
+        "points": 65
+      },
+      {
+        "rank": 3,
+        "name": "Madkings Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 19,
+        "eliminations": 47,
+        "points": 56
+      },
+      {
+        "rank": 4,
+        "name": "Autobotz Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 32,
+        "points": 53
+      },
+      {
+        "rank": 5,
+        "name": "Rising Esports",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 30,
+        "eliminations": 20,
+        "points": 50
+      },
+      {
+        "rank": 6,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 28,
+        "points": 49
+      },
+      {
+        "rank": 7,
+        "name": "Troy Tamilans",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 15,
+        "points": 42
+      },
+      {
+        "rank": 8,
+        "name": "Lastade Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 28,
+        "eliminations": 13,
+        "points": 41
+      },
+      {
+        "rank": 9,
+        "name": "Team Aryan",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 18,
+        "points": 39
+      },
+      {
+        "rank": 10,
+        "name": "Riot Nationz",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 14,
+        "points": 29
+      },
+      {
+        "rank": 11,
+        "name": "Team RedXRoss",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 13,
+        "points": 29
+      },
+      {
+        "rank": 12,
+        "name": "Aura x Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 10,
+        "points": 24
+      },
+      {
+        "rank": 13,
+        "name": "Likitha Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 7,
+        "points": 22
+      },
+      {
+        "rank": 14,
+        "name": "GENxFM",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 18,
+        "points": 20
+      },
+      {
+        "rank": 15,
+        "name": "Blink Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 9,
+        "points": 9
+      },
+      {
+        "rank": 16,
+        "name": "Phoenix",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 5,
+        "points": 6
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 3 · Group D",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Versatile",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 31,
+        "eliminations": 47,
+        "points": 78
+      },
+      {
+        "rank": 2,
+        "name": "DCxSCR Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 44,
+        "points": 72
+      },
+      {
+        "rank": 3,
+        "name": "Quantum Sparks",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 43,
+        "points": 69
+      },
+      {
+        "rank": 4,
+        "name": "Esports Social",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 30,
+        "eliminations": 25,
+        "points": 55
+      },
+      {
+        "rank": 5,
+        "name": "Thundergods",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 37,
+        "eliminations": 14,
+        "points": 51
+      },
+      {
+        "rank": 6,
+        "name": "Godsent Legions",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 31,
+        "points": 47
+      },
+      {
+        "rank": 7,
+        "name": "Flying Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 13,
+        "eliminations": 14,
+        "points": 28
+      },
+      {
+        "rank": 8,
+        "name": "7ACESxTRB",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 15,
+        "eliminations": 16,
+        "points": 28
+      },
+      {
+        "rank": 9,
+        "name": "Someones Dream",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 21,
+        "points": 25
+      },
+      {
+        "rank": 10,
+        "name": "NoNx Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 13,
+        "points": 23
+      },
+      {
+        "rank": 11,
+        "name": "T7xOrion",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 7,
+        "points": 22
+      },
+      {
+        "rank": 12,
+        "name": "Oops Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 8,
+        "points": 22
+      },
+      {
+        "rank": 13,
+        "name": "Santa Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 20,
+        "points": 22
+      },
+      {
+        "rank": 14,
+        "name": "Jaapi Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 13,
+        "points": 20
+      },
+      {
+        "rank": 15,
+        "name": "Team Doxy",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 15,
+        "points": 19
+      },
+      {
+        "rank": 16,
+        "name": "Futurise x Empire",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 9,
+        "points": 10
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 4 · Group A",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "GodLike Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 43,
+        "points": 64
+      },
+      {
+        "rank": 2,
+        "name": "8Bit",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 19,
+        "eliminations": 40,
+        "points": 59
+      },
+      {
+        "rank": 3,
+        "name": "Team SouL",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 38,
+        "points": 58
+      },
+      {
+        "rank": 4,
+        "name": "Vasista Esports",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 20,
+        "eliminations": 36,
+        "points": 56
+      },
+      {
+        "rank": 5,
+        "name": "Divine Gaming",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 26,
+        "points": 46
+      },
+      {
+        "rank": 6,
+        "name": "Orangutan",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 26,
+        "points": 46
+      },
+      {
+        "rank": 7,
+        "name": "Victores Sumus",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 28,
+        "points": 42
+      },
+      {
+        "rank": 8,
+        "name": "7Gods Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 23,
+        "points": 40
+      },
+      {
+        "rank": 9,
+        "name": "4TR Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 30,
+        "points": 35
+      },
+      {
+        "rank": 10,
+        "name": "Team Tamilas",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 20,
+        "points": 27
+      },
+      {
+        "rank": 11,
+        "name": "Nebula Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 14,
+        "points": 25
+      },
+      {
+        "rank": 12,
+        "name": "Welt Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 14,
+        "points": 22
+      },
+      {
+        "rank": 13,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 19,
+        "points": 22
+      },
+      {
+        "rank": 14,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 19,
+        "points": 22
+      },
+      {
+        "rank": 15,
+        "name": "Meta Ninza",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 4,
+        "eliminations": 16,
+        "points": 20
+      },
+      {
+        "rank": 16,
+        "name": "WindGod Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 0,
+        "eliminations": 8,
+        "points": 8
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 4 · Group B",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Gods Reign",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 23,
+        "eliminations": 30,
+        "points": 53
+      },
+      {
+        "rank": 2,
+        "name": "Genesis Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 30,
+        "points": 52
+      },
+      {
+        "rank": 3,
+        "name": "Reckoning Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 27,
+        "points": 51
+      },
+      {
+        "rank": 4,
+        "name": "Autobotz Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 19,
+        "eliminations": 35,
+        "points": 48
+      },
+      {
+        "rank": 5,
+        "name": "White Walkers",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 23,
+        "eliminations": 20,
+        "points": 43
+      },
+      {
+        "rank": 6,
+        "name": "Zero Ark",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 21,
+        "points": 43
+      },
+      {
+        "rank": 7,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 14,
+        "points": 40
+      },
+      {
+        "rank": 8,
+        "name": "MYSTERIOUS 4",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 20,
+        "points": 36
+      },
+      {
+        "rank": 9,
+        "name": "Team H4K",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 16,
+        "eliminations": 19,
+        "points": 35
+      },
+      {
+        "rank": 10,
+        "name": "Rapid Chaos",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 11,
+        "points": 33
+      },
+      {
+        "rank": 11,
+        "name": "Godsent Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 17,
+        "points": 31
+      },
+      {
+        "rank": 12,
+        "name": "Madkings Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 10,
+        "points": 31
+      },
+      {
+        "rank": 13,
+        "name": "Jaguar Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 7,
+        "points": 29
+      },
+      {
+        "rank": 14,
+        "name": "Myth Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 9,
+        "points": 25
+      },
+      {
+        "rank": 15,
+        "name": "True Rippers",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 11,
+        "points": 24
+      },
+      {
+        "rank": 16,
+        "name": "Naqsh Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 3,
+        "points": 11
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 4 · Group C",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Versatile",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 31,
+        "eliminations": 39,
+        "points": 70
+      },
+      {
+        "rank": 2,
+        "name": "Learn From Past",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 42,
+        "points": 66
+      },
+      {
+        "rank": 3,
+        "name": "K9 Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 44,
+        "points": 64
+      },
+      {
+        "rank": 4,
+        "name": "Troy Tamilans",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 30,
+        "points": 52
+      },
+      {
+        "rank": 5,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 23,
+        "points": 49
+      },
+      {
+        "rank": 6,
+        "name": "Lastade Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 23,
+        "eliminations": 22,
+        "points": 45
+      },
+      {
+        "rank": 7,
+        "name": "Quantum Sparks",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 31,
+        "eliminations": 13,
+        "points": 44
+      },
+      {
+        "rank": 8,
+        "name": "Team Aryan",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 17,
+        "points": 39
+      },
+      {
+        "rank": 9,
+        "name": "Rising Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 17,
+        "points": 38
+      },
+      {
+        "rank": 10,
+        "name": "Aura x Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 23,
+        "eliminations": 6,
+        "points": 29
+      },
+      {
+        "rank": 11,
+        "name": "Riot Nationz",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 12,
+        "points": 23
+      },
+      {
+        "rank": 12,
+        "name": "DCxSCR Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 7,
+        "points": 21
+      },
+      {
+        "rank": 13,
+        "name": "Ares Esport",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 11,
+        "points": 20
+      },
+      {
+        "rank": 14,
+        "name": "Team RedXRoss",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 6,
+        "points": 18
+      },
+      {
+        "rank": 15,
+        "name": "Esports Social",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 6,
+        "points": 18
+      },
+      {
+        "rank": 16,
+        "name": "HADX Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 3,
+        "points": 9
+      }
+    ]
+  },
+  {
+    "stage": "Qualifiers Round 4 · Group D",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Santa Esports",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 20,
+        "eliminations": 43,
+        "points": 63
+      },
+      {
+        "rank": 2,
+        "name": "Team Doxy",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 31,
+        "points": 53
+      },
+      {
+        "rank": 3,
+        "name": "GENxFM",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 14,
+        "eliminations": 34,
+        "points": 48
+      },
+      {
+        "rank": 4,
+        "name": "Phoenix",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 18,
+        "eliminations": 30,
+        "points": 48
+      },
+      {
+        "rank": 5,
+        "name": "Likitha Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 34,
+        "points": 45
+      },
+      {
+        "rank": 6,
+        "name": "T7xOrion",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 13,
+        "eliminations": 28,
+        "points": 41
+      },
+      {
+        "rank": 7,
+        "name": "Thundergods",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 26,
+        "points": 41
+      },
+      {
+        "rank": 8,
+        "name": "NoNx Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 30,
+        "points": 37
+      },
+      {
+        "rank": 9,
+        "name": "Godsent Legions",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 22,
+        "points": 36
+      },
+      {
+        "rank": 10,
+        "name": "Someones Dream",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 15,
+        "eliminations": 20,
+        "points": 35
+      },
+      {
+        "rank": 11,
+        "name": "Jaapi Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 21,
+        "points": 30
+      },
+      {
+        "rank": 12,
+        "name": "7ACESxTRB",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 21,
+        "points": 27
+      },
+      {
+        "rank": 13,
+        "name": "Futurise x Empire",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 15,
+        "points": 23
+      },
+      {
+        "rank": 14,
+        "name": "Flying Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 13,
+        "points": 22
+      },
+      {
+        "rank": 15,
+        "name": "Blink Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 15,
+        "points": 21
+      },
+      {
+        "rank": 16,
+        "name": "Oops Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 14,
+        "points": 19
+      }
+    ]
+  },
+  {
+    "stage": "Survival Stage",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 49,
+        "eliminations": 88,
+        "points": 137
+      },
+      {
+        "rank": 2,
+        "name": "Myth Official",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 40,
+        "eliminations": 82,
+        "points": 122
+      },
+      {
+        "rank": 3,
+        "name": "Team AX",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 45,
+        "eliminations": 75,
+        "points": 120
+      },
+      {
+        "rank": 4,
+        "name": "True Rippers",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 34,
+        "eliminations": 83,
+        "points": 117
+      },
+      {
+        "rank": 5,
+        "name": "Team Versatile",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 33,
+        "eliminations": 73,
+        "points": 106
+      },
+      {
+        "rank": 6,
+        "name": "Lastade Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 38,
+        "eliminations": 60,
+        "points": 98
+      },
+      {
+        "rank": 7,
+        "name": "Rising Esports",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 42,
+        "eliminations": 53,
+        "points": 95
+      },
+      {
+        "rank": 8,
+        "name": "Rapid Chaos",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 35,
+        "eliminations": 59,
+        "points": 94
+      },
+      {
+        "rank": 9,
+        "name": "Madkings Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 29,
+        "eliminations": 64,
+        "points": 93
+      },
+      {
+        "rank": 10,
+        "name": "GENxFM",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 33,
+        "eliminations": 59,
+        "points": 92
+      },
+      {
+        "rank": 11,
+        "name": "K9 Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 59,
+        "points": 88
+      },
+      {
+        "rank": 12,
+        "name": "Esports Social",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 32,
+        "eliminations": 52,
+        "points": 84
+      },
+      {
+        "rank": 13,
+        "name": "Learn From Past",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 29,
+        "eliminations": 52,
+        "points": 81
+      },
+      {
+        "rank": 14,
+        "name": "Troy Tamilans",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 31,
+        "eliminations": 46,
+        "points": 77
+      },
+      {
+        "rank": 15,
+        "name": "DCxSCR Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 50,
+        "points": 77
+      },
+      {
+        "rank": 16,
+        "name": "Team H4K",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 57,
+        "points": 74
+      },
+      {
+        "rank": 17,
+        "name": "Santa Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 52,
+        "points": 72
+      },
+      {
+        "rank": 18,
+        "name": "Team RedXRoss",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 47,
+        "points": 71
+      },
+      {
+        "rank": 19,
+        "name": "Ares Esport",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 45,
+        "points": 71
+      },
+      {
+        "rank": 20,
+        "name": "Quantum Sparks",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 46,
+        "points": 68
+      },
+      {
+        "rank": 21,
+        "name": "Aura x Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 24,
+        "eliminations": 41,
+        "points": 65
+      },
+      {
+        "rank": 22,
+        "name": "T7xOrion",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 14,
+        "eliminations": 42,
+        "points": 56
+      },
+      {
+        "rank": 23,
+        "name": "NoNx Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 37,
+        "points": 54
+      },
+      {
+        "rank": 24,
+        "name": "Godsent Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 38,
+        "points": 50
+      },
+      {
+        "rank": 25,
+        "name": "HADX Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 31,
+        "points": 44
+      },
+      {
+        "rank": 26,
+        "name": "Thundergods",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 37,
+        "points": 43
+      },
+      {
+        "rank": 27,
+        "name": "Naqsh Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 18,
+        "eliminations": 23,
+        "points": 41
+      },
+      {
+        "rank": 28,
+        "name": "Jaguar Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 13,
+        "eliminations": 26,
+        "points": 39
+      },
+      {
+        "rank": 29,
+        "name": "Team Doxy",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 30,
+        "points": 36
+      },
+      {
+        "rank": 30,
+        "name": "Riot Nationz",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 33,
+        "points": 34
+      },
+      {
+        "rank": 31,
+        "name": "Phoenix",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 4,
+        "eliminations": 27,
+        "points": 31
+      },
+      {
+        "rank": 32,
+        "name": "Likitha Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 15,
+        "points": 20
+      }
+    ]
+  },
+  {
+    "stage": "Semi Finals",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team AX",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 16,
+        "eliminations": 43,
+        "points": 59
+      },
+      {
+        "rank": 2,
+        "name": "Meta Ninza",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 29,
+        "eliminations": 26,
+        "points": 55
+      },
+      {
+        "rank": 3,
+        "name": "Autobotz Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 30,
+        "points": 47
+      },
+      {
+        "rank": 4,
+        "name": "Reckoning Esports",
+        "matchesPlayed": 3,
+        "wins": 1,
+        "placementPoints": 15,
+        "eliminations": 28,
+        "points": 43
+      },
+      {
+        "rank": 5,
+        "name": "Genesis Esports",
+        "matchesPlayed": 3,
+        "wins": 1,
+        "placementPoints": 10,
+        "eliminations": 27,
+        "points": 37
+      },
+      {
+        "rank": 6,
+        "name": "Rising Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 11,
+        "eliminations": 25,
+        "points": 36
+      },
+      {
+        "rank": 7,
+        "name": "Team Tamilas",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 23,
+        "points": 34
+      },
+      {
+        "rank": 8,
+        "name": "4TR Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 21,
+        "points": 28
+      },
+      {
+        "rank": 9,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 22,
+        "points": 28
+      },
+      {
+        "rank": 10,
+        "name": "MYSTERIOUS 4",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 18,
+        "points": 27
+      },
+      {
+        "rank": 11,
+        "name": "Gods Reign",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 19,
+        "points": 25
+      },
+      {
+        "rank": 12,
+        "name": "Zero Ark",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 14,
+        "points": 19
+      },
+      {
+        "rank": 13,
+        "name": "WindGod Esports",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 4,
+        "eliminations": 15,
+        "points": 19
+      },
+      {
+        "rank": 14,
+        "name": "Rapid Chaos",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 12,
+        "points": 18
+      },
+      {
+        "rank": 15,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 9,
+        "points": 16
+      },
+      {
+        "rank": 16,
+        "name": "Lastade Esports",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 8,
+        "points": 15
+      },
+      {
+        "rank": 17,
+        "name": "Nebula Esports",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 8,
+        "points": 15
+      },
+      {
+        "rank": 18,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 9,
+        "points": 15
+      },
+      {
+        "rank": 19,
+        "name": "True Rippers",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 2,
+        "eliminations": 13,
+        "points": 15
+      },
+      {
+        "rank": 20,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 7,
+        "points": 13
+      },
+      {
+        "rank": 21,
+        "name": "Team Versatile",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 3,
+        "eliminations": 10,
+        "points": 13
+      },
+      {
+        "rank": 22,
+        "name": "Welt Esports",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 7,
+        "points": 8
+      },
+      {
+        "rank": 23,
+        "name": "Myth Official",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 0,
+        "eliminations": 5,
+        "points": 5
+      },
+      {
+        "rank": 24,
+        "name": "White Walkers",
+        "matchesPlayed": 3,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 3,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "stage": "Last Chance",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 6,
+        "wins": 2,
+        "placementPoints": 25,
+        "eliminations": 36,
+        "points": 61
+      },
+      {
+        "rank": 2,
+        "name": "Rapid Chaos",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 16,
+        "eliminations": 38,
+        "points": 54
+      },
+      {
+        "rank": 3,
+        "name": "Autobotz Esports",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 19,
+        "eliminations": 33,
+        "points": 52
+      },
+      {
+        "rank": 4,
+        "name": "Zero Ark",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 32,
+        "points": 46
+      },
+      {
+        "rank": 5,
+        "name": "Meta Ninza",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 12,
+        "eliminations": 31,
+        "points": 43
+      },
+      {
+        "rank": 6,
+        "name": "4TR Official",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 32,
+        "points": 41
+      },
+      {
+        "rank": 7,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 24,
+        "points": 40
+      },
+      {
+        "rank": 8,
+        "name": "Lastade Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 23,
+        "points": 38
+      },
+      {
+        "rank": 9,
+        "name": "True Rippers",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 24,
+        "points": 35
+      },
+      {
+        "rank": 10,
+        "name": "WindGod Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 25,
+        "points": 35
+      },
+      {
+        "rank": 11,
+        "name": "Team Tamilas",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "placementPoints": 14,
+        "eliminations": 20,
+        "points": 34
+      },
+      {
+        "rank": 12,
+        "name": "MYSTERIOUS 4",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 8,
+        "eliminations": 25,
+        "points": 33
+      },
+      {
+        "rank": 13,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 16,
+        "points": 27
+      },
+      {
+        "rank": 14,
+        "name": "Welt Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 19,
+        "points": 24
+      },
+      {
+        "rank": 15,
+        "name": "Rising Esports",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 1,
+        "eliminations": 19,
+        "points": 20
+      },
+      {
+        "rank": 16,
+        "name": "Team AX",
+        "matchesPlayed": 6,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 9,
+        "points": 15
+      }
+    ]
+  },
+  {
+    "stage": "Grand Finals",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "GodLike Esports",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 58,
+        "eliminations": 104,
+        "points": 162
+      },
+      {
+        "rank": 2,
+        "name": "Divine Gaming",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 56,
+        "eliminations": 96,
+        "points": 152
+      },
+      {
+        "rank": 3,
+        "name": "Victores Sumus",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 54,
+        "eliminations": 79,
+        "points": 133
+      },
+      {
+        "rank": 4,
+        "name": "Gods Reign",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 35,
+        "eliminations": 93,
+        "points": 128
+      },
+      {
+        "rank": 5,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 28,
+        "eliminations": 95,
+        "points": 123
+      },
+      {
+        "rank": 6,
+        "name": "Orangutan",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 41,
+        "eliminations": 78,
+        "points": 119
+      },
+      {
+        "rank": 7,
+        "name": "Team Tamilas",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 38,
+        "eliminations": 78,
+        "points": 116
+      },
+      {
+        "rank": 8,
+        "name": "Vasista Esports",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 37,
+        "eliminations": 76,
+        "points": 113
+      },
+      {
+        "rank": 9,
+        "name": "Reckoning Esports",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 43,
+        "eliminations": 68,
+        "points": 111
+      },
+      {
+        "rank": 10,
+        "name": "Nebula Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 34,
+        "eliminations": 73,
+        "points": 107
+      },
+      {
+        "rank": 11,
+        "name": "Team 8Bit",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 30,
+        "eliminations": 73,
+        "points": 103
+      },
+      {
+        "rank": 12,
+        "name": "Genesis Esports",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 70,
+        "points": 99
+      },
+      {
+        "rank": 13,
+        "name": "Team SouL",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 66,
+        "points": 96
+      },
+      {
+        "rank": 14,
+        "name": "7Gods Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 31,
+        "eliminations": 64,
+        "points": 95
+      },
+      {
+        "rank": 15,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 19,
+        "eliminations": 67,
+        "points": 86
+      },
+      {
+        "rank": 16,
+        "name": "Myth Official",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 50,
+        "points": 63
+      }
+    ]
+  }
+];
+
+tournamentStageStandings["cegc-2026"] = [
+  {
+    "stage": "Group Stage 1",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Outrage",
+        "matchesPlayed": 32,
+        "wins": 5,
+        "placementPoints": 105,
+        "eliminations": 173,
+        "points": 278
+      },
+      {
+        "rank": 2,
+        "name": "Team Tamilas",
+        "matchesPlayed": 32,
+        "wins": 4,
+        "placementPoints": 105,
+        "eliminations": 170,
+        "points": 275
+      },
+      {
+        "rank": 3,
+        "name": "Unsigned Esports",
+        "matchesPlayed": 32,
+        "wins": 3,
+        "placementPoints": 86,
+        "eliminations": 168,
+        "points": 254
+      },
+      {
+        "rank": 4,
+        "name": "GodLike Esports",
+        "matchesPlayed": 32,
+        "wins": 6,
+        "placementPoints": 102,
+        "eliminations": 137,
+        "points": 239
+      },
+      {
+        "rank": 5,
+        "name": "Epigrotive Gaming",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 91,
+        "eliminations": 138,
+        "points": 229
+      },
+      {
+        "rank": 6,
+        "name": "Raven Esports",
+        "matchesPlayed": 32,
+        "wins": 3,
+        "placementPoints": 94,
+        "eliminations": 129,
+        "points": 223
+      },
+      {
+        "rank": 7,
+        "name": "Rapid Chaos Esports",
+        "matchesPlayed": 32,
+        "wins": 3,
+        "placementPoints": 84,
+        "eliminations": 138,
+        "points": 222
+      },
+      {
+        "rank": 8,
+        "name": "Mysterious4 Esports",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 60,
+        "eliminations": 151,
+        "points": 211
+      },
+      {
+        "rank": 9,
+        "name": "Blue Army",
+        "matchesPlayed": 32,
+        "wins": 4,
+        "placementPoints": 93,
+        "eliminations": 117,
+        "points": 210
+      },
+      {
+        "rank": 10,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 32,
+        "wins": 3,
+        "placementPoints": 73,
+        "eliminations": 136,
+        "points": 209
+      },
+      {
+        "rank": 11,
+        "name": "Thunder Hawks",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 74,
+        "eliminations": 129,
+        "points": 203
+      },
+      {
+        "rank": 12,
+        "name": "Genesis Esports",
+        "matchesPlayed": 32,
+        "wins": 3,
+        "placementPoints": 59,
+        "eliminations": 141,
+        "points": 200
+      },
+      {
+        "rank": 13,
+        "name": "4TR Official",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 70,
+        "eliminations": 126,
+        "points": 196
+      },
+      {
+        "rank": 14,
+        "name": "Myth Official",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 64,
+        "eliminations": 130,
+        "points": 194
+      },
+      {
+        "rank": 15,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 61,
+        "eliminations": 133,
+        "points": 194
+      },
+      {
+        "rank": 16,
+        "name": "RSPT Official",
+        "matchesPlayed": 32,
+        "wins": 4,
+        "placementPoints": 86,
+        "eliminations": 106,
+        "points": 192
+      },
+      {
+        "rank": 17,
+        "name": "Nebula Esports",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 52,
+        "eliminations": 133,
+        "points": 185
+      },
+      {
+        "rank": 18,
+        "name": "Orangutan",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 47,
+        "eliminations": 134,
+        "points": 181
+      },
+      {
+        "rank": 19,
+        "name": "VR1 Esports",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 57,
+        "eliminations": 120,
+        "points": 177
+      },
+      {
+        "rank": 20,
+        "name": "K9 Esports",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 56,
+        "eliminations": 121,
+        "points": 177
+      },
+      {
+        "rank": 21,
+        "name": "Gladiators Esports",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 59,
+        "eliminations": 113,
+        "points": 172
+      },
+      {
+        "rank": 22,
+        "name": "Vasista Esports",
+        "matchesPlayed": 32,
+        "wins": 0,
+        "placementPoints": 57,
+        "eliminations": 108,
+        "points": 165
+      },
+      {
+        "rank": 23,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 32,
+        "wins": 2,
+        "placementPoints": 54,
+        "eliminations": 96,
+        "points": 150
+      },
+      {
+        "rank": 24,
+        "name": "Team 8Bit",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 117,
+        "points": 145
+      },
+      {
+        "rank": 25,
+        "name": "Blitz Esports",
+        "matchesPlayed": 32,
+        "wins": 0,
+        "placementPoints": 44,
+        "eliminations": 101,
+        "points": 145
+      },
+      {
+        "rank": 26,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 32,
+        "wins": 0,
+        "placementPoints": 41,
+        "eliminations": 104,
+        "points": 145
+      },
+      {
+        "rank": 27,
+        "name": "Team AX",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 54,
+        "eliminations": 88,
+        "points": 142
+      },
+      {
+        "rank": 28,
+        "name": "Meta Ninza",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 48,
+        "eliminations": 91,
+        "points": 139
+      },
+      {
+        "rank": 29,
+        "name": "Welt Esports",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 41,
+        "eliminations": 93,
+        "points": 134
+      },
+      {
+        "rank": 30,
+        "name": "Santa Esports",
+        "matchesPlayed": 32,
+        "wins": 1,
+        "placementPoints": 46,
+        "eliminations": 76,
+        "points": 122
+      },
+      {
+        "rank": 31,
+        "name": "Lastade Esports",
+        "matchesPlayed": 32,
+        "wins": 0,
+        "placementPoints": 35,
+        "eliminations": 86,
+        "points": 121
+      },
+      {
+        "rank": 32,
+        "name": "Madkings Esports",
+        "matchesPlayed": 32,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 70,
+        "points": 92
+      }
+    ]
+  },
+  {
+    "stage": "Group Stage 2",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Gladiators Esports",
+        "matchesPlayed": 12,
+        "wins": 3,
+        "placementPoints": 39,
+        "eliminations": 83,
+        "points": 122
+      },
+      {
+        "rank": 2,
+        "name": "4TR Official",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 40,
+        "eliminations": 75,
+        "points": 115
+      },
+      {
+        "rank": 3,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 33,
+        "eliminations": 74,
+        "points": 107
+      },
+      {
+        "rank": 4,
+        "name": "Orangutan",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 42,
+        "eliminations": 59,
+        "points": 101
+      },
+      {
+        "rank": 5,
+        "name": "Thunder Hawks",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 32,
+        "eliminations": 58,
+        "points": 90
+      },
+      {
+        "rank": 6,
+        "name": "Myth Official",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 36,
+        "eliminations": 51,
+        "points": 87
+      },
+      {
+        "rank": 7,
+        "name": "Nebula Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 61,
+        "points": 83
+      },
+      {
+        "rank": 8,
+        "name": "Vasista Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 50,
+        "points": 75
+      },
+      {
+        "rank": 9,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 51,
+        "points": 75
+      },
+      {
+        "rank": 10,
+        "name": "Lastade Esports",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 25,
+        "eliminations": 48,
+        "points": 73
+      },
+      {
+        "rank": 11,
+        "name": "Genesis Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 45,
+        "points": 71
+      },
+      {
+        "rank": 12,
+        "name": "Madkings Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 45,
+        "points": 70
+      },
+      {
+        "rank": 13,
+        "name": "Meta Ninza",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 50,
+        "points": 70
+      },
+      {
+        "rank": 14,
+        "name": "Team Apex Gaming",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 19,
+        "eliminations": 49,
+        "points": 68
+      },
+      {
+        "rank": 15,
+        "name": "Santa Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 31,
+        "eliminations": 36,
+        "points": 67
+      },
+      {
+        "rank": 16,
+        "name": "Team 8Bit",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 25,
+        "eliminations": 40,
+        "points": 65
+      },
+      {
+        "rank": 17,
+        "name": "Higgboson Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 38,
+        "points": 60
+      },
+      {
+        "rank": 18,
+        "name": "Blue Army",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 42,
+        "points": 57
+      },
+      {
+        "rank": 19,
+        "name": "Team AX",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 41,
+        "points": 55
+      },
+      {
+        "rank": 20,
+        "name": "Blitz Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 44,
+        "points": 55
+      },
+      {
+        "rank": 21,
+        "name": "K9 Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 45,
+        "points": 54
+      },
+      {
+        "rank": 22,
+        "name": "VR1 Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 35,
+        "points": 52
+      },
+      {
+        "rank": 23,
+        "name": "RSPT Official",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 40,
+        "points": 52
+      },
+      {
+        "rank": 24,
+        "name": "Welt Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 36,
+        "points": 48
+      }
+    ]
+  },
+  {
+    "stage": "Grand Finals 1 · The Rise",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Thunder Hawks",
+        "matchesPlayed": 12,
+        "wins": 3,
+        "placementPoints": 44,
+        "eliminations": 78,
+        "points": 122
+      },
+      {
+        "rank": 2,
+        "name": "Epigrotive Gaming",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 29,
+        "eliminations": 64,
+        "points": 93
+      },
+      {
+        "rank": 3,
+        "name": "GodLike Esports",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 32,
+        "eliminations": 60,
+        "points": 92
+      },
+      {
+        "rank": 4,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 67,
+        "points": 88
+      },
+      {
+        "rank": 5,
+        "name": "Gladiators Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 25,
+        "eliminations": 62,
+        "points": 87
+      },
+      {
+        "rank": 6,
+        "name": "Nebula Esports",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 35,
+        "eliminations": 46,
+        "points": 81
+      },
+      {
+        "rank": 7,
+        "name": "Unsigned Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 48,
+        "points": 74
+      },
+      {
+        "rank": 8,
+        "name": "4TR Official",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 42,
+        "points": 72
+      },
+      {
+        "rank": 9,
+        "name": "Vasista Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 42,
+        "points": 71
+      },
+      {
+        "rank": 10,
+        "name": "Myth Official",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 24,
+        "eliminations": 47,
+        "points": 71
+      },
+      {
+        "rank": 11,
+        "name": "Team Outrage",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 57,
+        "points": 70
+      },
+      {
+        "rank": 12,
+        "name": "Team Tamilas",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 25,
+        "eliminations": 36,
+        "points": 61
+      },
+      {
+        "rank": 13,
+        "name": "K9 Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 18,
+        "eliminations": 42,
+        "points": 60
+      },
+      {
+        "rank": 14,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 45,
+        "points": 60
+      },
+      {
+        "rank": 15,
+        "name": "Rapid Chaos Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 12,
+        "eliminations": 32,
+        "points": 44
+      },
+      {
+        "rank": 16,
+        "name": "Mysterious4 Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 31,
+        "points": 37
+      }
+    ]
+  },
+  {
+    "stage": "Grand Finals 2 · The Smashdown",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "GodLike Esports",
+        "matchesPlayed": 18,
+        "wins": 4,
+        "placementPoints": 71,
+        "eliminations": 94,
+        "points": 170
+      },
+      {
+        "rank": 2,
+        "name": "Team Outrage",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 57,
+        "eliminations": 108,
+        "points": 165
+      },
+      {
+        "rank": 3,
+        "name": "Nebula Esports",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 42,
+        "eliminations": 98,
+        "points": 141
+      },
+      {
+        "rank": 4,
+        "name": "Mysterious4 Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 48,
+        "eliminations": 93,
+        "points": 141
+      },
+      {
+        "rank": 5,
+        "name": "Revenant XSpark",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 104,
+        "points": 132
+      },
+      {
+        "rank": 6,
+        "name": "Team Tamilas",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 40,
+        "eliminations": 75,
+        "points": 115
+      },
+      {
+        "rank": 7,
+        "name": "4TR Official",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 41,
+        "eliminations": 70,
+        "points": 111
+      },
+      {
+        "rank": 8,
+        "name": "Wyld Fangs",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 45,
+        "eliminations": 62,
+        "points": 107
+      },
+      {
+        "rank": 9,
+        "name": "Unsigned Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 34,
+        "eliminations": 72,
+        "points": 106
+      },
+      {
+        "rank": 10,
+        "name": "Vasista Esports",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 75,
+        "points": 104
+      },
+      {
+        "rank": 11,
+        "name": "Myth Official",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 26,
+        "eliminations": 73,
+        "points": 99
+      },
+      {
+        "rank": 12,
+        "name": "Gladiators Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 33,
+        "eliminations": 57,
+        "points": 92
+      },
+      {
+        "rank": 13,
+        "name": "Epigrotive Gaming",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 28,
+        "eliminations": 54,
+        "points": 89
+      },
+      {
+        "rank": 14,
+        "name": "K9 Esports",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 23,
+        "eliminations": 59,
+        "points": 82
+      },
+      {
+        "rank": 15,
+        "name": "Thunder Hawks",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 16,
+        "eliminations": 54,
+        "points": 80
+      },
+      {
+        "rank": 16,
+        "name": "Rapid Chaos Esports",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 18,
+        "eliminations": 56,
+        "points": 74
+      }
+    ]
+  }
+];
+tournamentStandings["cegc-2025"] = [
+  {
+    "rank": 1,
+    "name": "Team SouL",
+    "matchesPlayed": 16,
+    "wins": 4,
+    "placementPoints": 55,
+    "eliminations": 107,
+    "points": 162
+  },
+  {
+    "rank": 2,
+    "name": "True Rippers",
+    "matchesPlayed": 16,
+    "wins": 2,
+    "placementPoints": 48,
+    "eliminations": 88,
+    "points": 136
+  },
+  {
+    "rank": 3,
+    "name": "Gods Reign",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 39,
+    "eliminations": 94,
+    "points": 134
+  },
+  {
+    "rank": 4,
+    "name": "Victores Sumus",
+    "matchesPlayed": 16,
+    "wins": 1,
+    "placementPoints": 42,
+    "eliminations": 68,
+    "points": 117
+  },
+  {
+    "rank": 5,
+    "name": "Revenant XSpark",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 38,
+    "eliminations": 70,
+    "points": 108
+  },
+  {
+    "rank": 6,
+    "name": "Welt Esports",
+    "matchesPlayed": 16,
+    "wins": 2,
+    "placementPoints": 38,
+    "eliminations": 59,
+    "points": 97
+  },
+  {
+    "rank": 7,
+    "name": "NoNx Esports",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 37,
+    "eliminations": 58,
+    "points": 97
+  },
+  {
+    "rank": 8,
+    "name": "FS Esports",
+    "matchesPlayed": 16,
+    "wins": 2,
+    "placementPoints": 41,
+    "eliminations": 55,
+    "points": 96
+  },
+  {
+    "rank": 9,
+    "name": "Team 8Bit",
+    "matchesPlayed": 16,
+    "wins": 1,
+    "placementPoints": 34,
+    "eliminations": 55,
+    "points": 94
+  },
+  {
+    "rank": 10,
+    "name": "Vasista Esports",
+    "matchesPlayed": 16,
+    "wins": 2,
+    "placementPoints": 32,
+    "eliminations": 62,
+    "points": 94
+  },
+  {
+    "rank": 11,
+    "name": "Team Versatile",
+    "matchesPlayed": 16,
+    "wins": 2,
+    "placementPoints": 34,
+    "eliminations": 59,
+    "points": 93
+  },
+  {
+    "rank": 12,
+    "name": "Autobotz Esports",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 12,
+    "eliminations": 67,
+    "points": 86
+  },
+  {
+    "rank": 13,
+    "name": "K9 Esports",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 21,
+    "eliminations": 57,
+    "points": 78
+  },
+  {
+    "rank": 14,
+    "name": "Blitz Esports",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 15,
+    "eliminations": 57,
+    "points": 72
+  },
+  {
+    "rank": 15,
+    "name": "Cincinnati Kids",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 16,
+    "eliminations": 44,
+    "points": 60
+  },
+  {
+    "rank": 16,
+    "name": "Team Tamilas",
+    "matchesPlayed": 16,
+    "wins": 0,
+    "placementPoints": 10,
+    "eliminations": 29,
+    "points": 39
+  }
+];
+tournamentAwards["cegc-2025"] = [
+  {
+    "title": "Finals MVP",
+    "recipient": "Hydro (True Rippers)"
+  },
+  {
+    "title": "Best IGL",
+    "recipient": "NakuL (Team SouL)"
+  }
+];
+tournamentStandings["bgis-2024"] = [
+  {
+    "rank": 1,
+    "name": "Team XSpark",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 42,
+    "eliminations": 100,
+    "points": 142
+  },
+  {
+    "rank": 2,
+    "name": "Global Esports",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 41,
+    "eliminations": 93,
+    "points": 134
+  },
+  {
+    "rank": 3,
+    "name": "Reckoning Esports",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 61,
+    "eliminations": 71,
+    "points": 132
+  },
+  {
+    "rank": 4,
+    "name": "Team SouL",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 34,
+    "eliminations": 82,
+    "points": 116
+  },
+  {
+    "rank": 5,
+    "name": "Venom Gaming",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 40,
+    "eliminations": 76,
+    "points": 116
+  },
+  {
+    "rank": 6,
+    "name": "Team Limra",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 37,
+    "eliminations": 78,
+    "points": 115
+  },
+  {
+    "rank": 7,
+    "name": "8Bit",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 42,
+    "eliminations": 65,
+    "points": 107
+  },
+  {
+    "rank": 8,
+    "name": "Team Tamilas",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 53,
+    "eliminations": 53,
+    "points": 106
+  },
+  {
+    "rank": 9,
+    "name": "Raven Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 37,
+    "eliminations": 63,
+    "points": 100
+  },
+  {
+    "rank": 10,
+    "name": "FS Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 42,
+    "eliminations": 57,
+    "points": 99
+  },
+  {
+    "rank": 11,
+    "name": "Team iNSANE",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 38,
+    "eliminations": 58,
+    "points": 96
+  },
+  {
+    "rank": 12,
+    "name": "Team Aaru",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 31,
+    "eliminations": 62,
+    "points": 93
+  },
+  {
+    "rank": 13,
+    "name": "Vasista Esports",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 45,
+    "eliminations": 44,
+    "points": 89
+  },
+  {
+    "rank": 14,
+    "name": "MOGO Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 19,
+    "eliminations": 60,
+    "points": 79
+  },
+  {
+    "rank": 15,
+    "name": "Carnival Gaming",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 21,
+    "eliminations": 44,
+    "points": 65
+  },
+  {
+    "rank": 16,
+    "name": "Inferno Squad",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 2,
+    "eliminations": 23,
+    "points": 25
+  }
+];
+tournamentStandings["bmps-2024"] = [
+  {
+    "rank": 1,
+    "name": "Team XSpark",
+    "matchesPlayed": 18,
+    "wins": 4,
+    "placementPoints": 56,
+    "eliminations": 102,
+    "points": 158
+  },
+  {
+    "rank": 2,
+    "name": "Numen Esports",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 60,
+    "eliminations": 85,
+    "points": 145
+  },
+  {
+    "rank": 3,
+    "name": "GodLike Esports",
+    "matchesPlayed": 18,
+    "wins": 3,
+    "placementPoints": 51,
+    "eliminations": 93,
+    "points": 144
+  },
+  {
+    "rank": 4,
+    "name": "TWOB",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 42,
+    "eliminations": 79,
+    "points": 121
+  },
+  {
+    "rank": 5,
+    "name": "Reckoning Esports",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 29,
+    "eliminations": 82,
+    "points": 111
+  },
+  {
+    "rank": 6,
+    "name": "Orangutan",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 34,
+    "eliminations": 77,
+    "points": 111
+  },
+  {
+    "rank": 7,
+    "name": "Team Limra",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 48,
+    "eliminations": 63,
+    "points": 111
+  },
+  {
+    "rank": 8,
+    "name": "Team Versatile",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 38,
+    "eliminations": 67,
+    "points": 105
+  },
+  {
+    "rank": 9,
+    "name": "Phoenix Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 40,
+    "eliminations": 62,
+    "points": 102
+  },
+  {
+    "rank": 10,
+    "name": "Team Bliss",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 36,
+    "eliminations": 59,
+    "points": 95
+  },
+  {
+    "rank": 11,
+    "name": "Inferno Squad",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 36,
+    "eliminations": 51,
+    "points": 87
+  },
+  {
+    "rank": 12,
+    "name": "Hyderabad Hydras",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 33,
+    "eliminations": 48,
+    "points": 81
+  },
+  {
+    "rank": 13,
+    "name": "Silly Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 27,
+    "eliminations": 50,
+    "points": 77
+  },
+  {
+    "rank": 14,
+    "name": "Medal Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 21,
+    "eliminations": 43,
+    "points": 64
+  },
+  {
+    "rank": 15,
+    "name": "Team 8Bit",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 19,
+    "eliminations": 45,
+    "points": 64
+  },
+  {
+    "rank": 16,
+    "name": "Ignite Gaming",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 6,
+    "eliminations": 26,
+    "points": 32
+  }
+];
+tournamentStandings["pmgc-2024"] = [
+  {
+    "rank": 1,
+    "name": "Dplus KIA",
+    "matchesPlayed": 18,
+    "wins": 3,
+    "placementPoints": 59,
+    "eliminations": 94,
+    "points": 153
+  },
+  {
+    "rank": 2,
+    "name": "Regnum Carya Bra Esports",
+    "matchesPlayed": 18,
+    "wins": 3,
+    "placementPoints": 50,
+    "eliminations": 102,
+    "points": 152
+  },
+  {
+    "rank": 3,
+    "name": "Nigma Galaxy",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 58,
+    "eliminations": 79,
+    "points": 137
+  },
+  {
+    "rank": 4,
+    "name": "Influence Rage",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 56,
+    "eliminations": 61,
+    "points": 117
+  },
+  {
+    "rank": 5,
+    "name": "VOIN Donkey ID",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 42,
+    "eliminations": 70,
+    "points": 112
+  },
+  {
+    "rank": 6,
+    "name": "DRX",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 47,
+    "eliminations": 62,
+    "points": 109
+  },
+  {
+    "rank": 7,
+    "name": "4Merical Vibes",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 33,
+    "eliminations": 71,
+    "points": 104
+  },
+  {
+    "rank": 8,
+    "name": "Team Spirit",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 45,
+    "eliminations": 56,
+    "points": 101
+  },
+  {
+    "rank": 9,
+    "name": "Insilio",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 58,
+    "eliminations": 42,
+    "points": 100
+  },
+  {
+    "rank": 10,
+    "name": "TJB Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 17,
+    "eliminations": 81,
+    "points": 98
+  },
+  {
+    "rank": 11,
+    "name": "Alpha7 Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 35,
+    "eliminations": 60,
+    "points": 95
+  },
+  {
+    "rank": 12,
+    "name": "The Vicious",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 36,
+    "eliminations": 57,
+    "points": 93
+  },
+  {
+    "rank": 13,
+    "name": "ThunderTalk Gaming",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 20,
+    "eliminations": 61,
+    "points": 81
+  },
+  {
+    "rank": 14,
+    "name": "Falcons Force",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 30,
+    "eliminations": 41,
+    "points": 71
+  },
+  {
+    "rank": 15,
+    "name": "Natus Vincere",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 20,
+    "eliminations": 49,
+    "points": 69
+  },
+  {
+    "rank": 16,
+    "name": "Guild Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 15,
+    "eliminations": 29,
+    "points": 44
+  }
+];
+tournamentStageStandings["pmgc-2024"] = [
+  {
+    "stage": "Group Stage · Group Yellow",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Team Spirit",
+        "matchesPlayed": 24,
+        "wins": 3,
+        "placementPoints": 96,
+        "eliminations": 129,
+        "points": 225
+      },
+      {
+        "rank": 2,
+        "name": "DRX",
+        "matchesPlayed": 24,
+        "wins": 4,
+        "placementPoints": 71,
+        "eliminations": 119,
+        "points": 190
+      },
+      {
+        "rank": 3,
+        "name": "Alpha7 Esports",
+        "matchesPlayed": 24,
+        "wins": 4,
+        "placementPoints": 75,
+        "eliminations": 115,
+        "points": 190
+      },
+      {
+        "rank": 4,
+        "name": "Major Pride",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 91,
+        "eliminations": 93,
+        "points": 184
+      },
+      {
+        "rank": 5,
+        "name": "Miraen Sejong",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 73,
+        "eliminations": 94,
+        "points": 167
+      },
+      {
+        "rank": 6,
+        "name": "D'Xavier",
+        "matchesPlayed": 24,
+        "wins": 3,
+        "placementPoints": 65,
+        "eliminations": 100,
+        "points": 165
+      },
+      {
+        "rank": 7,
+        "name": "Vampire Esports",
+        "matchesPlayed": 24,
+        "wins": 4,
+        "placementPoints": 54,
+        "eliminations": 108,
+        "points": 162
+      },
+      {
+        "rank": 8,
+        "name": "Zeus Esports",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 43,
+        "eliminations": 91,
+        "points": 134
+      },
+      {
+        "rank": 9,
+        "name": "iNCO Gaming",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 38,
+        "eliminations": 79,
+        "points": 117
+      },
+      {
+        "rank": 10,
+        "name": "Bigetron Knights",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 43,
+        "eliminations": 73,
+        "points": 116
+      },
+      {
+        "rank": 11,
+        "name": "Loops Esports",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 34,
+        "eliminations": 80,
+        "points": 114
+      },
+      {
+        "rank": 12,
+        "name": "Horaa Esports",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 69,
+        "points": 94
+      },
+      {
+        "rank": 13,
+        "name": "Twisted Minds",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 32,
+        "eliminations": 58,
+        "points": 90
+      },
+      {
+        "rank": 14,
+        "name": "Harame Bro",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 59,
+        "points": 86
+      },
+      {
+        "rank": 15,
+        "name": "Regans Gaming",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 24,
+        "eliminations": 54,
+        "points": 78
+      },
+      {
+        "rank": 16,
+        "name": "De Muerte",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 19,
+        "eliminations": 48,
+        "points": 67
+      }
+    ]
+  },
+  {
+    "stage": "Group Stage · Group Green",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Natus Vincere",
+        "matchesPlayed": 24,
+        "wins": 4,
+        "placementPoints": 72,
+        "eliminations": 114,
+        "points": 186
+      },
+      {
+        "rank": 2,
+        "name": "Tong Jia Bao Esports",
+        "matchesPlayed": 24,
+        "wins": 5,
+        "placementPoints": 65,
+        "eliminations": 112,
+        "points": 177
+      },
+      {
+        "rank": 3,
+        "name": "Nigma Galaxy",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 71,
+        "eliminations": 101,
+        "points": 172
+      },
+      {
+        "rank": 4,
+        "name": "IW NRX",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 56,
+        "eliminations": 115,
+        "points": 171
+      },
+      {
+        "rank": 5,
+        "name": "Falcons Force",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 68,
+        "eliminations": 100,
+        "points": 168
+      },
+      {
+        "rank": 6,
+        "name": "AS i8 Esports",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 47,
+        "eliminations": 117,
+        "points": 164
+      },
+      {
+        "rank": 7,
+        "name": "FaZe Clan",
+        "matchesPlayed": 24,
+        "wins": 3,
+        "placementPoints": 57,
+        "eliminations": 102,
+        "points": 159
+      },
+      {
+        "rank": 8,
+        "name": "Tianba",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 46,
+        "eliminations": 84,
+        "points": 130
+      },
+      {
+        "rank": 9,
+        "name": "Insilio",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 49,
+        "eliminations": 75,
+        "points": 124
+      },
+      {
+        "rank": 10,
+        "name": "GETSO ROY",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 87,
+        "points": 116
+      },
+      {
+        "rank": 11,
+        "name": "Team Queso",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 91,
+        "points": 112
+      },
+      {
+        "rank": 12,
+        "name": "IHC Esports",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 37,
+        "eliminations": 69,
+        "points": 106
+      },
+      {
+        "rank": 13,
+        "name": "Vengeance",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 39,
+        "eliminations": 62,
+        "points": 101
+      },
+      {
+        "rank": 14,
+        "name": "Alter Ego Ares",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 23,
+        "eliminations": 78,
+        "points": 101
+      },
+      {
+        "rank": 15,
+        "name": "FURIA Esports",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 41,
+        "eliminations": 55,
+        "points": 96
+      },
+      {
+        "rank": 16,
+        "name": "Virtus.pro",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 67,
+        "points": 94
+      }
+    ]
+  },
+  {
+    "stage": "Group Stage · Group Red",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Brute Force",
+        "matchesPlayed": 24,
+        "wins": 3,
+        "placementPoints": 77,
+        "eliminations": 110,
+        "points": 187
+      },
+      {
+        "rank": 2,
+        "name": "INFLUENCE RAGE",
+        "matchesPlayed": 24,
+        "wins": 4,
+        "placementPoints": 77,
+        "eliminations": 104,
+        "points": 181
+      },
+      {
+        "rank": 3,
+        "name": "ThunderTalk Gaming",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 66,
+        "eliminations": 112,
+        "points": 178
+      },
+      {
+        "rank": 4,
+        "name": "Dplus KIA",
+        "matchesPlayed": 24,
+        "wins": 3,
+        "placementPoints": 52,
+        "eliminations": 123,
+        "points": 175
+      },
+      {
+        "rank": 5,
+        "name": "4Merical Vibes",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 50,
+        "eliminations": 113,
+        "points": 163
+      },
+      {
+        "rank": 6,
+        "name": "RCB Esports",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 64,
+        "eliminations": 95,
+        "points": 159
+      },
+      {
+        "rank": 7,
+        "name": "VOIN Donkey ID",
+        "matchesPlayed": 24,
+        "wins": 3,
+        "placementPoints": 68,
+        "eliminations": 90,
+        "points": 158
+      },
+      {
+        "rank": 8,
+        "name": "Team Liquid",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 41,
+        "eliminations": 91,
+        "points": 132
+      },
+      {
+        "rank": 9,
+        "name": "DGSTN77",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 37,
+        "eliminations": 84,
+        "points": 121
+      },
+      {
+        "rank": 10,
+        "name": "Stalwart Esports",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 25,
+        "eliminations": 94,
+        "points": 119
+      },
+      {
+        "rank": 11,
+        "name": "The Vicious",
+        "matchesPlayed": 24,
+        "wins": 1,
+        "placementPoints": 50,
+        "eliminations": 62,
+        "points": 112
+      },
+      {
+        "rank": 12,
+        "name": "RRQ RYU",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 78,
+        "points": 107
+      },
+      {
+        "rank": 13,
+        "name": "DRS Gaming",
+        "matchesPlayed": 24,
+        "wins": 2,
+        "placementPoints": 50,
+        "eliminations": 54,
+        "points": 104
+      },
+      {
+        "rank": 14,
+        "name": "CelcomDigi Alliance",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 76,
+        "points": 102
+      },
+      {
+        "rank": 15,
+        "name": "CAG OSAKA",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 31,
+        "eliminations": 64,
+        "points": 95
+      },
+      {
+        "rank": 16,
+        "name": "Team Secret",
+        "matchesPlayed": 24,
+        "wins": 0,
+        "placementPoints": 25,
+        "eliminations": 68,
+        "points": 93
+      }
+    ]
+  },
+  {
+    "stage": "Survival Stage",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "D'Xavier",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 43,
+        "eliminations": 70,
+        "points": 113
+      },
+      {
+        "rank": 2,
+        "name": "Dplus KIA",
+        "matchesPlayed": 16,
+        "wins": 2,
+        "placementPoints": 35,
+        "eliminations": 66,
+        "points": 101
+      },
+      {
+        "rank": 3,
+        "name": "Insilio",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 40,
+        "eliminations": 60,
+        "points": 100
+      },
+      {
+        "rank": 4,
+        "name": "Regnum Carya Bra Esports",
+        "matchesPlayed": 16,
+        "wins": 2,
+        "placementPoints": 31,
+        "eliminations": 65,
+        "points": 96
+      },
+      {
+        "rank": 5,
+        "name": "77",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 33,
+        "eliminations": 60,
+        "points": 93
+      },
+      {
+        "rank": 6,
+        "name": "VOIN Donkey ID",
+        "matchesPlayed": 16,
+        "wins": 2,
+        "placementPoints": 50,
+        "eliminations": 37,
+        "points": 87
+      },
+      {
+        "rank": 7,
+        "name": "Stalwart Esports",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 62,
+        "points": 84
+      },
+      {
+        "rank": 8,
+        "name": "Major Pride",
+        "matchesPlayed": 16,
+        "wins": 2,
+        "placementPoints": 30,
+        "eliminations": 50,
+        "points": 80
+      },
+      {
+        "rank": 9,
+        "name": "IW NRX",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 27,
+        "eliminations": 53,
+        "points": 80
+      },
+      {
+        "rank": 10,
+        "name": "The Vicious",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 42,
+        "points": 72
+      },
+      {
+        "rank": 11,
+        "name": "Falcons Force",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 48,
+        "points": 72
+      },
+      {
+        "rank": 12,
+        "name": "Team Liquid",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 24,
+        "eliminations": 47,
+        "points": 71
+      },
+      {
+        "rank": 13,
+        "name": "4Merical Vibes",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 46,
+        "points": 68
+      },
+      {
+        "rank": 14,
+        "name": "Miraen Sejong",
+        "matchesPlayed": 16,
+        "wins": 2,
+        "placementPoints": 30,
+        "eliminations": 35,
+        "points": 65
+      },
+      {
+        "rank": 15,
+        "name": "Bigetron Knights",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 40,
+        "points": 61
+      },
+      {
+        "rank": 16,
+        "name": "Loops Esports",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 25,
+        "eliminations": 30,
+        "points": 55
+      },
+      {
+        "rank": 17,
+        "name": "FaZe Clan",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 14,
+        "eliminations": 41,
+        "points": 55
+      },
+      {
+        "rank": 18,
+        "name": "Tianba",
+        "matchesPlayed": 16,
+        "wins": 1,
+        "placementPoints": 18,
+        "eliminations": 34,
+        "points": 52
+      },
+      {
+        "rank": 19,
+        "name": "Team Queso",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 34,
+        "points": 47
+      },
+      {
+        "rank": 20,
+        "name": "iNCO Gaming",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 10,
+        "eliminations": 32,
+        "points": 42
+      },
+      {
+        "rank": 21,
+        "name": "Vampire Esports",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 26,
+        "points": 35
+      },
+      {
+        "rank": 22,
+        "name": "AS i8 Esports",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 7,
+        "eliminations": 23,
+        "points": 30
+      },
+      {
+        "rank": 23,
+        "name": "GETSO ROY",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 17,
+        "points": 29
+      },
+      {
+        "rank": 24,
+        "name": "Zeus Esports",
+        "matchesPlayed": 16,
+        "wins": 0,
+        "placementPoints": 6,
+        "eliminations": 23,
+        "points": 29
+      }
+    ]
+  },
+  {
+    "stage": "Last Chance",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Falcons Force",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 43,
+        "eliminations": 98,
+        "points": 141
+      },
+      {
+        "rank": 2,
+        "name": "Insilio",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 34,
+        "eliminations": 63,
+        "points": 97
+      },
+      {
+        "rank": 3,
+        "name": "VOIN Donkey ID",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 39,
+        "eliminations": 58,
+        "points": 97
+      },
+      {
+        "rank": 4,
+        "name": "The Vicious",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 36,
+        "eliminations": 53,
+        "points": 89
+      },
+      {
+        "rank": 5,
+        "name": "Dplus KIA",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 52,
+        "points": 82
+      },
+      {
+        "rank": 6,
+        "name": "Regnum Carya Bra Esports",
+        "matchesPlayed": 12,
+        "wins": 3,
+        "placementPoints": 34,
+        "eliminations": 44,
+        "points": 78
+      },
+      {
+        "rank": 7,
+        "name": "4Merical Vibes",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 27,
+        "eliminations": 42,
+        "points": 69
+      },
+      {
+        "rank": 8,
+        "name": "77",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 14,
+        "eliminations": 49,
+        "points": 63
+      },
+      {
+        "rank": 9,
+        "name": "Loops Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 38,
+        "points": 60
+      },
+      {
+        "rank": 10,
+        "name": "Bigetron Knights",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 36,
+        "points": 57
+      },
+      {
+        "rank": 11,
+        "name": "Stalwart Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 22,
+        "eliminations": 30,
+        "points": 52
+      },
+      {
+        "rank": 12,
+        "name": "D'Xavier",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 29,
+        "points": 51
+      },
+      {
+        "rank": 13,
+        "name": "IW NRX",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 18,
+        "eliminations": 32,
+        "points": 50
+      },
+      {
+        "rank": 14,
+        "name": "Miraen Sejong",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 33,
+        "points": 48
+      },
+      {
+        "rank": 15,
+        "name": "Major Pride",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 24,
+        "points": 33
+      },
+      {
+        "rank": 16,
+        "name": "Team Liquid",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 11,
+        "eliminations": 18,
+        "points": 29
+      }
+    ]
+  },
+  {
+    "stage": "Grand Finals",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Dplus KIA",
+        "matchesPlayed": 18,
+        "wins": 3,
+        "placementPoints": 59,
+        "eliminations": 94,
+        "points": 153
+      },
+      {
+        "rank": 2,
+        "name": "Regnum Carya Bra Esports",
+        "matchesPlayed": 18,
+        "wins": 3,
+        "placementPoints": 50,
+        "eliminations": 102,
+        "points": 152
+      },
+      {
+        "rank": 3,
+        "name": "Nigma Galaxy",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 58,
+        "eliminations": 79,
+        "points": 137
+      },
+      {
+        "rank": 4,
+        "name": "Influence Rage",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 56,
+        "eliminations": 61,
+        "points": 117
+      },
+      {
+        "rank": 5,
+        "name": "VOIN Donkey ID",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 42,
+        "eliminations": 70,
+        "points": 112
+      },
+      {
+        "rank": 6,
+        "name": "DRX",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 47,
+        "eliminations": 62,
+        "points": 109
+      },
+      {
+        "rank": 7,
+        "name": "4Merical Vibes",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 33,
+        "eliminations": 71,
+        "points": 104
+      },
+      {
+        "rank": 8,
+        "name": "Team Spirit",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 45,
+        "eliminations": 56,
+        "points": 101
+      },
+      {
+        "rank": 9,
+        "name": "Insilio",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 58,
+        "eliminations": 42,
+        "points": 100
+      },
+      {
+        "rank": 10,
+        "name": "TJB Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 17,
+        "eliminations": 81,
+        "points": 98
+      },
+      {
+        "rank": 11,
+        "name": "Alpha7 Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 35,
+        "eliminations": 60,
+        "points": 95
+      },
+      {
+        "rank": 12,
+        "name": "The Vicious",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 36,
+        "eliminations": 57,
+        "points": 93
+      },
+      {
+        "rank": 13,
+        "name": "ThunderTalk Gaming",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 61,
+        "points": 81
+      },
+      {
+        "rank": 14,
+        "name": "Falcons Force",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 41,
+        "points": 71
+      },
+      {
+        "rank": 15,
+        "name": "Natus Vincere",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 49,
+        "points": 69
+      },
+      {
+        "rank": 16,
+        "name": "Guild Esports",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 29,
+        "points": 44
+      }
+    ]
+  }
+];
+tournamentStandings["pmwc-2024"] = [
+  {
+    "rank": 1,
+    "name": "Alpha7 Esports",
+    "matchesPlayed": 18,
+    "wins": 5,
+    "placementPoints": 71,
+    "eliminations": 82,
+    "points": 153
+  },
+  {
+    "rank": 2,
+    "name": "Reject",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 40,
+    "eliminations": 84,
+    "points": 124
+  },
+  {
+    "rank": 3,
+    "name": "Tianba",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 27,
+    "eliminations": 97,
+    "points": 124
+  },
+  {
+    "rank": 4,
+    "name": "DRX",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 48,
+    "eliminations": 63,
+    "points": 111
+  },
+  {
+    "rank": 5,
+    "name": "BOOM Esports",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 38,
+    "eliminations": 70,
+    "points": 108
+  },
+  {
+    "rank": 6,
+    "name": "Talon Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 33,
+    "eliminations": 73,
+    "points": 106
+  },
+  {
+    "rank": 7,
+    "name": "Vampire Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 45,
+    "eliminations": 59,
+    "points": 104
+  },
+  {
+    "rank": 8,
+    "name": "Team Liquid",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 35,
+    "eliminations": 66,
+    "points": 101
+  },
+  {
+    "rank": 9,
+    "name": "D'Xavier",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 38,
+    "eliminations": 59,
+    "points": 97
+  },
+  {
+    "rank": 10,
+    "name": "TJB Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 41,
+    "eliminations": 53,
+    "points": 94
+  },
+  {
+    "rank": 11,
+    "name": "Al Ula x IHC Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 35,
+    "eliminations": 58,
+    "points": 93
+  },
+  {
+    "rank": 12,
+    "name": "4Merical Vibes",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 27,
+    "eliminations": 63,
+    "points": 90
+  },
+  {
+    "rank": 13,
+    "name": "Twisted Minds",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 28,
+    "eliminations": 60,
+    "points": 88
+  },
+  {
+    "rank": 14,
+    "name": "IW NRX",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 20,
+    "eliminations": 65,
+    "points": 85
+  },
+  {
+    "rank": 15,
+    "name": "Yoodo Alliance",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 32,
+    "eliminations": 50,
+    "points": 82
+  },
+  {
+    "rank": 16,
+    "name": "POWR Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 18,
+    "eliminations": 47,
+    "points": 65
+  }
+];
+tournamentStageStandings["pmwc-2024"] = [
+  {
+    "stage": "Group Stage",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Yoodo Alliance",
+        "matchesPlayed": 12,
+        "wins": 3,
+        "placementPoints": 43,
+        "eliminations": 79,
+        "points": 122
+      },
+      {
+        "rank": 2,
+        "name": "Tianba",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 29,
+        "eliminations": 77,
+        "points": 106
+      },
+      {
+        "rank": 3,
+        "name": "4Merical Vibes",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 29,
+        "eliminations": 65,
+        "points": 94
+      },
+      {
+        "rank": 4,
+        "name": "Team Liquid",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 37,
+        "eliminations": 54,
+        "points": 91
+      },
+      {
+        "rank": 5,
+        "name": "Alpha7 Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 34,
+        "eliminations": 57,
+        "points": 91
+      },
+      {
+        "rank": 6,
+        "name": "Al Ula x IHC Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 30,
+        "eliminations": 54,
+        "points": 84
+      },
+      {
+        "rank": 7,
+        "name": "D'Xavier",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 39,
+        "eliminations": 43,
+        "points": 82
+      },
+      {
+        "rank": 8,
+        "name": "Talon Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 59,
+        "points": 80
+      },
+      {
+        "rank": 9,
+        "name": "POWR Esports",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 33,
+        "eliminations": 46,
+        "points": 79
+      },
+      {
+        "rank": 10,
+        "name": "BOOM Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 51,
+        "points": 76
+      },
+      {
+        "rank": 11,
+        "name": "Vampire Esports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 28,
+        "eliminations": 42,
+        "points": 70
+      },
+      {
+        "rank": 12,
+        "name": "Reject",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 49,
+        "points": 69
+      },
+      {
+        "rank": 13,
+        "name": "iNCO Gaming",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 38,
+        "points": 66
+      },
+      {
+        "rank": 14,
+        "name": "Dplus KIA",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 14,
+        "eliminations": 49,
+        "points": 63
+      },
+      {
+        "rank": 15,
+        "name": "MadBulls",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 38,
+        "points": 60
+      },
+      {
+        "rank": 16,
+        "name": "Falcons Force",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 45,
+        "points": 60
+      },
+      {
+        "rank": 17,
+        "name": "TJB Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 24,
+        "eliminations": 32,
+        "points": 56
+      },
+      {
+        "rank": 18,
+        "name": "Beşiktaş Black",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 25,
+        "eliminations": 30,
+        "points": 55
+      },
+      {
+        "rank": 19,
+        "name": "Brute Force",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 32,
+        "points": 53
+      },
+      {
+        "rank": 20,
+        "name": "Money Makers",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 14,
+        "eliminations": 37,
+        "points": 51
+      },
+      {
+        "rank": 21,
+        "name": "Harame Bro",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 29,
+        "points": 42
+      },
+      {
+        "rank": 22,
+        "name": "IW NRX",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 13,
+        "eliminations": 29,
+        "points": 42
+      },
+      {
+        "rank": 23,
+        "name": "CAG OSAKA",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 19,
+        "points": 31
+      },
+      {
+        "rank": 24,
+        "name": "DRX",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 5,
+        "eliminations": 18,
+        "points": 23
+      }
+    ]
+  },
+  {
+    "stage": "Survival Stage",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "IW NRX",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 48,
+        "eliminations": 74,
+        "points": 122
+      },
+      {
+        "rank": 2,
+        "name": "DRX",
+        "matchesPlayed": 12,
+        "wins": 3,
+        "placementPoints": 41,
+        "eliminations": 52,
+        "points": 93
+      },
+      {
+        "rank": 3,
+        "name": "TJB Esports",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 33,
+        "eliminations": 48,
+        "points": 81
+      },
+      {
+        "rank": 4,
+        "name": "Twisted Minds",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 32,
+        "eliminations": 48,
+        "points": 80
+      },
+      {
+        "rank": 5,
+        "name": "Falcons Force",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 21,
+        "eliminations": 56,
+        "points": 77
+      },
+      {
+        "rank": 6,
+        "name": "Dplus KIA",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 21,
+        "eliminations": 55,
+        "points": 76
+      },
+      {
+        "rank": 7,
+        "name": "Brute Force",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 26,
+        "eliminations": 48,
+        "points": 74
+      },
+      {
+        "rank": 8,
+        "name": "Money Makers",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 22,
+        "eliminations": 51,
+        "points": 73
+      },
+      {
+        "rank": 9,
+        "name": "Team Pandum",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 19,
+        "eliminations": 53,
+        "points": 72
+      },
+      {
+        "rank": 10,
+        "name": "CAG OSAKA",
+        "matchesPlayed": 12,
+        "wins": 2,
+        "placementPoints": 28,
+        "eliminations": 43,
+        "points": 71
+      },
+      {
+        "rank": 11,
+        "name": "MadBulls",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 17,
+        "eliminations": 50,
+        "points": 67
+      },
+      {
+        "rank": 12,
+        "name": "Harame Bro",
+        "matchesPlayed": 12,
+        "wins": 1,
+        "placementPoints": 20,
+        "eliminations": 29,
+        "points": 49
+      },
+      {
+        "rank": 13,
+        "name": "Beşiktaş Black",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 25,
+        "points": 45
+      },
+      {
+        "rank": 14,
+        "name": "RUKH eSports",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 9,
+        "eliminations": 33,
+        "points": 42
+      },
+      {
+        "rank": 15,
+        "name": "Team Spirit",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 12,
+        "eliminations": 27,
+        "points": 39
+      },
+      {
+        "rank": 16,
+        "name": "iNCO Gaming",
+        "matchesPlayed": 12,
+        "wins": 0,
+        "placementPoints": 15,
+        "eliminations": 23,
+        "points": 38
+      }
+    ]
+  },
+  {
+    "stage": "Grand Finals",
+    "standings": [
+      {
+        "rank": 1,
+        "name": "Alpha7 Esports",
+        "matchesPlayed": 18,
+        "wins": 5,
+        "placementPoints": 71,
+        "eliminations": 82,
+        "points": 153
+      },
+      {
+        "rank": 2,
+        "name": "Reject",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 40,
+        "eliminations": 84,
+        "points": 124
+      },
+      {
+        "rank": 3,
+        "name": "Tianba",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 97,
+        "points": 124
+      },
+      {
+        "rank": 4,
+        "name": "DRX",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 48,
+        "eliminations": 63,
+        "points": 111
+      },
+      {
+        "rank": 5,
+        "name": "BOOM Esports",
+        "matchesPlayed": 18,
+        "wins": 2,
+        "placementPoints": 38,
+        "eliminations": 70,
+        "points": 108
+      },
+      {
+        "rank": 6,
+        "name": "Talon Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 33,
+        "eliminations": 73,
+        "points": 106
+      },
+      {
+        "rank": 7,
+        "name": "Vampire Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 45,
+        "eliminations": 59,
+        "points": 104
+      },
+      {
+        "rank": 8,
+        "name": "Team Liquid",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 35,
+        "eliminations": 66,
+        "points": 101
+      },
+      {
+        "rank": 9,
+        "name": "D'Xavier",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 38,
+        "eliminations": 59,
+        "points": 97
+      },
+      {
+        "rank": 10,
+        "name": "TJB Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 41,
+        "eliminations": 53,
+        "points": 94
+      },
+      {
+        "rank": 11,
+        "name": "Al Ula x IHC Esports",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 35,
+        "eliminations": 58,
+        "points": 93
+      },
+      {
+        "rank": 12,
+        "name": "4Merical Vibes",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 27,
+        "eliminations": 63,
+        "points": 90
+      },
+      {
+        "rank": 13,
+        "name": "Twisted Minds",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 28,
+        "eliminations": 60,
+        "points": 88
+      },
+      {
+        "rank": 14,
+        "name": "IW NRX",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 20,
+        "eliminations": 65,
+        "points": 85
+      },
+      {
+        "rank": 15,
+        "name": "Yoodo Alliance",
+        "matchesPlayed": 18,
+        "wins": 1,
+        "placementPoints": 32,
+        "eliminations": 50,
+        "points": 82
+      },
+      {
+        "rank": 16,
+        "name": "POWR Esports",
+        "matchesPlayed": 18,
+        "wins": 0,
+        "placementPoints": 18,
+        "eliminations": 47,
+        "points": 65
+      }
+    ]
+  }
+];
+tournamentStandings["bmps-2023"] = [
+  {
+    "rank": 1,
+    "name": "Blind Esports",
+    "matchesPlayed": 18,
+    "wins": 3,
+    "placementPoints": 128,
+    "eliminations": 121,
+    "points": 249
+  },
+  {
+    "rank": 2,
+    "name": "Gladiators Esports",
+    "matchesPlayed": 18,
+    "wins": 3,
+    "placementPoints": 101,
+    "eliminations": 120,
+    "points": 221
+  },
+  {
+    "rank": 3,
+    "name": "Team iNSANE",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 83,
+    "eliminations": 93,
+    "points": 176
+  },
+  {
+    "rank": 4,
+    "name": "Entity",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 103,
+    "eliminations": 64,
+    "points": 167
+  },
+  {
+    "rank": 5,
+    "name": "Team SouL",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 81,
+    "eliminations": 77,
+    "points": 158
+  },
+  {
+    "rank": 6,
+    "name": "8Bit x CS Esports",
+    "matchesPlayed": 18,
+    "wins": 2,
+    "placementPoints": 104,
+    "eliminations": 36,
+    "points": 140
+  },
+  {
+    "rank": 7,
+    "name": "GlitchXReborn",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 66,
+    "eliminations": 68,
+    "points": 134
+  },
+  {
+    "rank": 8,
+    "name": "Revenant Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 62,
+    "eliminations": 69,
+    "points": 131
+  },
+  {
+    "rank": 9,
+    "name": "Numen Esports",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 51,
+    "eliminations": 79,
+    "points": 130
+  },
+  {
+    "rank": 10,
+    "name": "Hydra Official",
+    "matchesPlayed": 18,
+    "wins": 3,
+    "placementPoints": 69,
+    "eliminations": 55,
+    "points": 124
+  },
+  {
+    "rank": 11,
+    "name": "Team XSpark",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 56,
+    "eliminations": 68,
+    "points": 124
+  },
+  {
+    "rank": 12,
+    "name": "GENxFM Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 53,
+    "eliminations": 51,
+    "points": 104
+  },
+  {
+    "rank": 13,
+    "name": "Team Together Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 71,
+    "eliminations": 29,
+    "points": 100
+  },
+  {
+    "rank": 14,
+    "name": "Growing Strong",
+    "matchesPlayed": 18,
+    "wins": 1,
+    "placementPoints": 35,
+    "eliminations": 35,
+    "points": 70
+  },
+  {
+    "rank": 15,
+    "name": "Autobotz Esports",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 27,
+    "eliminations": 41,
+    "points": 68
+  },
+  {
+    "rank": 16,
+    "name": "Team Psyche",
+    "matchesPlayed": 18,
+    "wins": 0,
+    "placementPoints": 33,
+    "eliminations": 28,
+    "points": 61
+  }
+];

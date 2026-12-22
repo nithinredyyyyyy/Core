@@ -21,12 +21,19 @@
 * {
   box-sizing: border-box;
 }
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
+  max-width: 100%;
   min-height: 100vh;
   background: var(--canvas);
   overflow-x: hidden;
+  overflow-x: clip;
 }
 button,
 input {

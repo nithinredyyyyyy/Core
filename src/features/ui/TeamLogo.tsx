@@ -73,6 +73,7 @@ export const countryFlags: Record<string, string> = {
   Pakistan: "🇵🇰",
   Philippines: "🇵🇭",
   Romania: "🇷🇴",
+  Sweden: "🇸🇪",
   Russia: "🇷🇺",
   "South Africa": "🇿🇦",
   "Saudi Arabia": "🇸🇦",

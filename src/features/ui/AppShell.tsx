@@ -46,6 +46,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [navigate]);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  useEffect(() => {
     const path = location.pathname;
     const detailId = decodeURIComponent(path.split("/")[2] ?? "");
     const tournamentPage = path.startsWith("/tournaments/")
