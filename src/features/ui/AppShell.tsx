@@ -47,6 +47,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    document.querySelectorAll(".app-shell, .main-content").forEach((el) => {
+      el.scrollTop = 0;
+    });
+    const raf = requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document.querySelectorAll(".app-shell, .main-content").forEach((el) => {
+        el.scrollTop = 0;
+      });
+    });
+    return () => cancelAnimationFrame(raf);
   }, [location.pathname]);
 
   useEffect(() => {
