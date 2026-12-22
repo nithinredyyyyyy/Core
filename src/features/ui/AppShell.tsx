@@ -46,19 +46,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [navigate]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    document.querySelectorAll(".app-shell, .main-content").forEach((el) => {
-      el.scrollTop = 0;
-    });
-    const raf = requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
+    const resetScroll = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
       document.querySelectorAll(".app-shell, .main-content").forEach((el) => {
         el.scrollTop = 0;
       });
-    });
-    return () => cancelAnimationFrame(raf);
+    };
+    resetScroll();
+    const raf = requestAnimationFrame(resetScroll);
+    const timer = window.setTimeout(resetScroll, 50);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, [location.pathname]);
 
   useEffect(() => {

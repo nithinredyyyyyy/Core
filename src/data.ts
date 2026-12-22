@@ -11172,3 +11172,9 @@ tournamentStandings["bmps-2023"] = [
     "points": 61
   }
 ];
+
+tournamentStageStandings["bmsd-2022"] = [{ stage: "Grand Finals", standings: tournamentStandings["bmsd-2022"] }];
+tournamentStageStandings["cegc-2025"] = [{ stage: "Grand Finals", standings: tournamentStandings["cegc-2025"] }];
+tournamentStageStandings["bgis-2024"] = [{ stage: "Grand Finals", standings: tournamentStandings["bgis-2024"] }];
+tournamentStageStandings["bmps-2024"] = [{ stage: "Grand Finals", standings: tournamentStandings["bmps-2024"] }];
+tournamentStageStandings["bmps-2023"] = [{ stage: "Grand Finals", standings: tournamentStandings["bmps-2023"] }];
