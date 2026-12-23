@@ -180,13 +180,16 @@ const zipTournaments: Tournament[] = [
     sourceLabel: "eSportsAmaze",
     teams: 39,
     tier: "S-Tier",
-    stages: 6,
+    stages: 5,
     matches: 62,
     season: "2026",
     competitionMode: "Squads TPP",
     eventType: "LAN",
+    winner: "Dplus KIA",
+    runnerUp: "Gaming Stars Esports",
+    thirdPlace: "Alpha7 Esports",
     description:
-      "The premier global PUBG Mobile championship brings 39 teams together in Istanbul to compete for a $3 million prize pool. Nov 26 – Dec 13, 2026 at Turkcell Basketbol Gelişim Merkezi. Gauntlet Stage and Group Green completed with top teams advancing to Grand Finals.",
+      "The premier global PUBG Mobile championship brings 39 teams together in Istanbul to compete for a $3 million prize pool. Nov 26 – Dec 13, 2026 at Turkcell Basketbol Gelişim Merkezi. The Gauntlet, Group Green, Group Red, Last Chance and Grand Finals are complete; Dplus KIA won the title after the Smash Rule Grand Finals.",
   },
   {
     id: "battlin-open-track-1",
