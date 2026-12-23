@@ -6574,6 +6574,48 @@ body,
   margin-top: 12px;
   max-width: 100%;
 }
+/* Desktop: keep the compact single-row table look; mobile gets the stacked block */
+@media (min-width: 721px) {
+  .standings-block-list .standing-team {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    min-height: 42px;
+    border-bottom: 1px solid #f0f1f3;
+  }
+  .standings-block-list .standing-team:last-child {
+    border-bottom: 0;
+  }
+  .standings-block-list .standing-team-top {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .standings-block-list .standing-team-top .team-logo {
+    width: 25px;
+    height: 25px;
+  }
+  .standings-block-list .standing-team-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .standings-block-list .standing-team-stats {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+    margin-top: 0;
+  }
+  .standings-block-list .standing-stat {
+    flex-direction: row;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+  .standings-block-list .standing-stat b {
+    display: none;
+  }
+}
 .standing-team {
   border-bottom: 1px solid #f0f1f3;
   padding: 10px 0;
