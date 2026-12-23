@@ -3885,11 +3885,9 @@ function ArticleDetail() {
 
   useEffect(() => {
     if (staticArticle || !id) {
-      setLoadingRemote(false);
       return;
     }
     let cancelled = false;
-    setLoadingRemote(true);
     fetch(`/api/news?published=true&limit=100`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { articles?: Array<Record<string, unknown>> } | null) => {
