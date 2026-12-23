@@ -53,6 +53,7 @@ interface StandingRow {
   matches?: number;
   matchesPlayed?: number;
   wwcd?: number;
+  wins?: number;
   placementPoints?: number;
   eliminations?: number;
   bonusPoints?: number;
@@ -108,7 +109,7 @@ export function StandingsTable({ rows, teams }: StandingsTableProps) {
             {detailed && (
               <div className="standing-team-stats">
                 <StandingStat label="MP" value={row.matches ?? row.matchesPlayed ?? "—"} />
-                <StandingStat label="WWCD" value={row.wwcd ?? "—"} />
+                <StandingStat label="WWCD" value={row.wins ?? row.wwcd ?? "—"} />
                 <StandingStat label="Place" value={row.placementPoints ?? "—"} />
                 <StandingStat label="Elims" value={row.eliminations ?? "—"} />
                 {rows.some((entry) => entry.bonusPoints !== undefined) && (
