@@ -49,7 +49,6 @@ import {
 } from "lucide-react";
 import {
   articles,
-  dataCheckedAt,
   events,
   teams,
   tournaments,
@@ -106,6 +105,7 @@ import {
   localTeamLogo,
   resolveTeamCountry,
 } from "./features/ui/TeamLogo";
+import { StandingsTable } from "./features/ui/Standings";
 import { TournamentDataNotice } from "./features/ui/TournamentDataNotice";
 
 const TeamCompareSelector = lazy(() =>
@@ -1039,138 +1039,10 @@ function TournamentCard({
 }
 function TournamentStandings({
   rows,
-  matchesPlayed,
 }: {
   rows: TournamentStanding[];
-  matchesPlayed?: number;
 }) {
-  const detailed = rows.some(
-    (row) =>
-      row.placementPoints !== undefined ||
-      row.eliminations !== undefined ||
-      row.bonusPoints !== undefined,
-  );
-  return (
-    <div
-      className={`source-standings${detailed ? " detailed-standings" : ""}`}
-      data-horizontal-scroll="true"
-    >
-      <table aria-label="Tournament standings">
-        <thead>
-          <tr>
-            <th scope="col" className="standing-rank-col">
-              #
-            </th>
-            <th scope="col" className="standing-team-col">
-              Team
-            </th>
-            {detailed && (
-              <th scope="col" className="standing-matches-col">
-                MP
-              </th>
-            )}
-            <th scope="col" className="standing-wins-col">
-              WWCD
-            </th>
-            {detailed && (
-              <>
-                <th scope="col" className="standing-place-col">
-                  Place
-                </th>
-                <th scope="col" className="standing-elims-col">
-                  Elims
-                </th>
-                {rows.some((row) => row.bonusPoints !== undefined) && (
-                  <th scope="col" className="standing-place-col">
-                    Bonus
-                  </th>
-                )}
-              </>
-            )}
-            <th scope="col" className="standing-points-col">
-              Pts
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => {
-            const team = findKnownTeam(row.name);
-            const participant = tournamentParticipants["cegc-2026"]?.find(
-              (entry) =>
-                entry.name === row.name ||
-                (row.name === "Team Tamilas" &&
-                  entry.name === "iQOO Team Tamilas") ||
-                (row.name === "Revenant XSpark" &&
-                  entry.name === "iQOO Revenant XSpark") ||
-                (row.name === "Orangutan" && entry.name === "iQOO Orangutan") ||
-                (row.name === "Epigrotive Gaming" &&
-                  entry.name === "GoSolo Epigrotive Gaming") ||
-                (row.name === "Rapid Chaos Esports" &&
-                  entry.name === "GoSolo Rapid Chaos") ||
-                (row.name === "Higgboson Esports" &&
-                  entry.name === "GoSolo Higgboson") ||
-                (row.name === "8Bit" && entry.name === "iQOO 8Bit"),
-            );
-            const blockedExternalLogos = new Set<string>([]);
-            const logoUrl = blockedExternalLogos.has(row.name)
-              ? undefined
-              : (team?.logoUrl ?? participant?.logoUrl ?? row.logoUrl);
-            const initials = row.name
-              .split(/\s+/)
-              .map((part) => part[0])
-              .join("")
-              .slice(0, 2);
-            const name = (
-              <>
-                <TeamLogoBadge
-                  name={row.name}
-                  logoUrl={logoUrl}
-                  initials={initials}
-                  country={team?.country}
-                  size="small"
-                />
-                <b>{row.name}</b>
-              </>
-            );
-            return (
-              <tr key={`${row.rank}-${row.name}`}>
-                <td className="standing-rank-cell">{row.rank}</td>
-                <td className="standing-team-cell">
-                  {team ? (
-                    <Link to={`/teams/${team.id}`}>{name}</Link>
-                  ) : (
-                    <span>{name}</span>
-                  )}
-                </td>
-                {detailed && (
-                  <td className="standing-number-cell">
-                    {row.matchesPlayed ?? matchesPlayed ?? "—"}
-                  </td>
-                )}
-                <td className="standing-number-cell">{row.wins ?? "—"}</td>
-                {detailed && (
-                  <>
-                    <td className="standing-number-cell">
-                      {row.placementPoints ?? "—"}
-                    </td>
-                    <td className="standing-number-cell">
-                      {row.eliminations ?? "—"}
-                    </td>
-                    {rows.some((entry) => entry.bonusPoints !== undefined) && (
-                      <td className="standing-number-cell">
-                        {row.bonusPoints ?? "—"}
-                      </td>
-                    )}
-                  </>
-                )}
-                <td className="standing-points-cell">{row.points ?? "—"}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
+  return <StandingsTable rows={rows} teams={teams} />;
 }
 
 function findKnownTeam(name: string) {

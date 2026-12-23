@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
-import { Heart, ArrowUpRight, CalendarDays, ArrowRight } from "lucide-react";
+import { Heart, ArrowUpRight, CalendarDays, ArrowRight, Trophy } from "lucide-react";
 import { type Tournament } from "../../data";
 import { Card } from "./Card";
 import { TournamentLogo } from "./TournamentLogo";
 import { archiveSeriesFullNames } from "../../data/archive-series";
+import {
+  getTournamentSeriesMark,
+  getTournamentSeriesTheme,
+} from "../../utils/tournamentLogo";
 
 interface TournamentCardProps {
   item: Tournament;
@@ -25,7 +29,10 @@ export function TournamentCard({
       : undefined;
   return (
     <Card className="tournament-card">
-      <div className={`game-banner ${item.color}`}>
+      <div
+        className={`game-banner ${getTournamentSeriesTheme(item)}`}
+        data-watermark={getTournamentSeriesMark(item)}
+      >
         <TournamentLogo item={item} size="normal" />
         <span>{item.game}</span>
         <button
@@ -55,6 +62,14 @@ export function TournamentCard({
           <CalendarDays size={13} />
           {item.date}
         </div>
+        {item.winner && (
+          <div className="meta-line tournament-winner-line">
+            <Trophy size={13} />
+            <span>
+              Winner: <b>{item.winner}</b>
+            </span>
+          </div>
+        )}
         <div className="tournament-footer">
           <span
             className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}

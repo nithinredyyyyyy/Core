@@ -37,6 +37,7 @@ import {
   DataNotice,
   EmptyPage,
   PageLoading,
+  StandingsTable,
   TeamLogoBadge,
   TournamentLogo,
 } from "../ui";
@@ -281,33 +282,7 @@ function TournamentStageResults({ stages }: { stages: StageResult[] }) {
             >
               <h4>{view.label}</h4>
               {view.rows.length > 0 && (
-                <div
-                  className="stage-results-table-wrap"
-                  data-horizontal-scroll="true"
-                >
-                  <table className="stage-results-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">#</th>
-                        <th scope="col">Team</th>
-                        <th scope="col">Matches</th>
-                        <th scope="col">WWCD</th>
-                        <th scope="col">Points</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {view.rows.map((row) => (
-                        <tr key={`${row.rank}-${row.name}`}>
-                          <td>{row.rank}</td>
-                          <td>{row.name}</td>
-                          <td>{row.matchesPlayed ?? "—"}</td>
-                          <td>{row.wins ?? "—"}</td>
-                          <td>{row.points ?? "—"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <StandingsTable rows={view.rows} teams={teams} />
               )}
               {view.note && <p>{view.note}</p>}
             </div>

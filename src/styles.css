@@ -6556,3 +6556,93 @@ body,
     max-width: 100%;
   }
 }
+
+/* Event cards: full width on mobile, status stacked above prize when tight */
+@media (max-width: 520px) {
+  .tournament-card .tournament-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .tournament-card .tournament-footer .prize-value {
+    text-align: left;
+  }
+}
+
+/* Shared standings: one block per team, divider only between teams */
+.standings-block-list {
+  margin-top: 12px;
+  max-width: 100%;
+}
+.standing-team {
+  border-bottom: 1px solid #f0f1f3;
+  padding: 10px 0;
+}
+.standing-team:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.standing-team-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.standing-rank {
+  flex: none;
+  width: 22px;
+  color: #6c6f77;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+.standing-team-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2e3440;
+}
+.standing-team-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.standing-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+.standing-stat b {
+  color: #6c6f76;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.standing-stat i {
+  color: #4b515c;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.standing-stat.is-bold i {
+  color: #20262f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 520px) {
+  .standing-team-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 8px;
+  }
+}
