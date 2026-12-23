@@ -6569,60 +6569,28 @@ body,
   }
 }
 
-/* Shared standings: one block per team, divider only between teams */
+/* Shared standings: table on desktop, stacked blocks on mobile */
 .standings-block-list {
   margin-top: 12px;
   max-width: 100%;
+  border: 1px solid #eceef1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
 }
-/* Desktop: keep the compact single-row table look; mobile gets the stacked block */
-@media (min-width: 721px) {
-  .standings-block-list .standing-team {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 0;
-    min-height: 42px;
-    border-bottom: 1px solid #f0f1f3;
-  }
-  .standings-block-list .standing-team:last-child {
-    border-bottom: 0;
-  }
-  .standings-block-list .standing-team-top {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-  .standings-block-list .standing-team-top .team-logo {
-    width: 25px;
-    height: 25px;
-  }
-  .standings-block-list .standing-team-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .standings-block-list .standing-team-stats {
-    flex: 1 1 auto;
-    display: flex;
-    justify-content: flex-end;
-    gap: 18px;
-    margin-top: 0;
-  }
-  .standings-block-list .standing-stat {
-    flex-direction: row;
-    gap: 4px;
-    justify-content: flex-end;
-  }
-  .standings-block-list .standing-stat b {
-    display: none;
-  }
+
+/* Header (desktop only) */
+.standings-head {
+  display: none;
 }
+
+/* Team row: stacked block (mobile-first) */
 .standing-team {
   border-bottom: 1px solid #f0f1f3;
-  padding: 10px 0;
+  padding: 10px 12px;
 }
 .standing-team:last-child {
   border-bottom: 0;
-  padding-bottom: 0;
 }
 .standing-team-top {
   display: flex;
@@ -6632,11 +6600,12 @@ body,
 }
 .standing-rank {
   flex: none;
-  width: 22px;
+  width: 20px;
   color: #6c6f77;
   font-size: 10px;
   font-weight: 700;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 .standing-team-name {
   flex: 1 1 auto;
@@ -6644,13 +6613,13 @@ body,
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #2e3440;
 }
 .standing-team-stats {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin-top: 8px;
 }
@@ -6659,32 +6628,143 @@ body,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
   text-align: center;
+  padding: 3px 0;
+  border-radius: 6px;
+  background: #f7f8fa;
 }
 .standing-stat b {
-  color: #6c6f76;
+  color: #7a7f88;
   font-size: 7px;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
 }
 .standing-stat i {
-  color: #4b515c;
-  font-size: 11px;
+  color: #3b4150;
+  font-size: 12px;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .standing-stat.is-bold i {
-  color: #20262f;
-  font-size: 12px;
+  color: #1b2029;
+  font-size: 13px;
   font-weight: 800;
 }
 
-@media (max-width: 520px) {
+/* Desktop: table-like flex rows with an aligned header */
+@media (min-width: 721px) {
+  .standings-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #f7f8fa;
+    border-bottom: 1px solid #eceef1;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #7a7f88;
+  }
+  .standings-head-team {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+  .standings-head-team b {
+    color: #3b4150;
+    margin-right: 5px;
+  }
+  .standings-head-stat {
+    flex: 0 0 56px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .standings-head-stat:nth-of-type(2) {
+    flex-basis: 64px;
+  }
+  .standings-head-stat:nth-of-type(3) {
+    flex-basis: 72px;
+  }
+  .standings-head-stat:nth-of-type(4) {
+    flex-basis: 72px;
+  }
+  .standings-head-pts {
+    flex: 0 0 64px;
+    color: #3b4150;
+  }
+
+  .standing-team {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    min-height: 42px;
+    border-bottom: 1px solid #f0f1f3;
+  }
+  .standing-team:last-child {
+    border-bottom: 0;
+  }
+  .standing-team-top {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .standing-team-top .team-logo {
+    width: 26px;
+    height: 26px;
+    flex: none;
+  }
+  .standing-team-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .standing-team-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px 8px;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 0;
+  }
+  .standing-stat {
+    flex: 0 0 56px;
+    flex-direction: row;
+    gap: 0;
+    justify-content: flex-end;
+    padding: 0;
+    background: none;
+  }
+  .standing-stat:nth-of-type(2) {
+    flex-basis: 64px;
+  }
+  .standing-stat:nth-of-type(3) {
+    flex-basis: 72px;
+  }
+  .standing-stat:nth-of-type(4) {
+    flex-basis: 72px;
+  }
+  .standing-stat b {
+    display: none;
+  }
+  .standing-stat i {
+    font-size: 12px;
+  }
+  .standing-stat.is-bold {
+    flex: 0 0 64px;
+  }
+  .standing-stat.is-bold i {
+    font-size: 13px;
   }
 }

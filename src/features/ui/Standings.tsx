@@ -82,7 +82,19 @@ export function StandingsTable({ rows, teams }: StandingsTableProps) {
     <div
       className={`standings-block-list${detailed ? " detailed-standings" : ""}`}
       data-horizontal-scroll="true"
+      role="region"
+      aria-label="Tournament standings"
     >
+      <div className="standings-head" aria-hidden="true">
+        <span className="standings-head-team">
+          <b>#</b> Team
+        </span>
+        <span className="standings-head-stat">MP</span>
+        <span className="standings-head-stat">WWCD</span>
+        <span className="standings-head-stat">Place</span>
+        <span className="standings-head-stat">Elims</span>
+        <span className="standings-head-stat standings-head-pts">Pts</span>
+      </div>
       {rows.map((row) => {
         const team = findKnownTeam(row.name, teams);
         const initials = row.name
