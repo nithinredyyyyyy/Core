@@ -6797,3 +6797,34 @@ body,
     padding: 10px 2px 0;
   }
 }
+
+/* Mobile: single full-width column for all tournament grids + aligned heart */
+@media (max-width: 720px) {
+  .tournament-grid,
+  .page-tournament-grid,
+  .tournament-grid-modern {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .tournament-grid .tournament-card,
+  .page-tournament-grid .tournament-card {
+    padding: 8px;
+  }
+  .tournament-grid .game-banner,
+  .page-tournament-grid .game-banner {
+    height: 96px;
+  }
+  /* keep the favourite heart clear of the banner content on narrow cards */
+  .heart-button {
+    width: 30px;
+    height: 30px;
+    right: 6px;
+    top: 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    z-index: 2;
+  }
+}
