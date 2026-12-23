@@ -43,25 +43,27 @@ function getTeamVsTeamPaths(): string[] {
 }
 
 export function getSitemapPaths(): string[] {
-  return [
-    "/",
-    "/tournaments",
-    "/teams",
-    "/rankings",
-    "/news",
-    "/calendar",
-    "/search",
-    "/favorites",
-    "/pickems",
-    "/teams/compare",
-    ...tournaments.map((item) => `/tournaments/${item.id}`),
-    ...tournaments.map((item) => `/tournaments/${item.id}/analytics`),
-    ...teams.map((item) => `/teams/${item.id}`),
-    ...getTeamVsTeamPaths(),
-    ...getMatchIds().map((id) => `/matches/${id}`),
-    ...playerProfiles.map((item) => `/players/${playerRouteSlug(item.name)}`),
-    ...articles.map((item) => `/news/${item.id}`),
-  ];
+  return Array.from(
+    new Set([
+      "/",
+      "/tournaments",
+      "/teams",
+      "/rankings",
+      "/news",
+      "/calendar",
+      "/search",
+      "/favorites",
+      "/pickems",
+      "/teams/compare",
+      ...tournaments.map((item) => `/tournaments/${item.id}`),
+      ...tournaments.map((item) => `/tournaments/${item.id}/analytics`),
+      ...teams.map((item) => `/teams/${item.id}`),
+      ...getTeamVsTeamPaths(),
+      ...getMatchIds().map((id) => `/matches/${id}`),
+      ...playerProfiles.map((item) => `/players/${playerRouteSlug(item.name)}`),
+      ...articles.map((item) => `/news/${item.id}`),
+    ]),
+  );
 }
 
 export function sitemapRouteExists(path: string): boolean {
