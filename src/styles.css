@@ -6768,3 +6768,32 @@ body,
     font-size: 13px;
   }
 }
+
+/* Live & Upcoming: single column of full-width cards on phones */
+@media (max-width: 720px) {
+  .tournament-grid-modern {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1023px) {
+  .tournament-grid-modern {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .tournament-grid-modern {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .tournament-grid-modern .tournament-card {
+    padding: 8px;
+  }
+  .tournament-grid-modern .game-banner {
+    height: 96px;
+  }
+  .tournament-grid-modern .tournament-card-body {
+    padding: 10px 2px 0;
+  }
+}
