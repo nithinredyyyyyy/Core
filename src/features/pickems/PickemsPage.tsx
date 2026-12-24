@@ -12,13 +12,23 @@ export function PickemsPage() {
       item.status === "Live now" &&
       (tournamentParticipants[item.id]?.length ?? 0) > 0,
   );
-  const [eventId, setEventId] = useState(() => liveTournaments[0]?.id ?? "");
+  // Fall back to the most recent tournament with participants so predictions
+  // stay available when no event is flagged "Live now" (e.g. between seasons).
+  const recentTournaments = tournaments
+    .filter((item) => (tournamentParticipants[item.id]?.length ?? 0) > 0)
+    .slice()
+    .sort((a, b) => (b.endDate ?? "").localeCompare(a.endDate ?? ""));
+  const availableTournaments = liveTournaments.length
+    ? liveTournaments
+    : recentTournaments.slice(0, 1);
+  const [eventId, setEventId] = useState(() => availableTournaments[0]?.id ?? "");
   const [storedState, setStoredState] = useState(getPickemState);
   const { picks, submittedEvents } = storedState;
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const event =
-    liveTournaments.find((item) => item.id === eventId) ?? liveTournaments[0];
+    availableTournaments.find((item) => item.id === eventId) ??
+    availableTournaments[0];
   const participants = event ? (tournamentParticipants[event.id] ?? []) : [];
   const groupLabels = [
     ...new Set(

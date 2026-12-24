@@ -1,5 +1,5 @@
 node_modules
-.playwright-browsers//
+.playwright-browsers/
 dist/
 .wrangler/
 .capacitor/

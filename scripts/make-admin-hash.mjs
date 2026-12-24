@@ -4,6 +4,7 @@
 // Prints the hash and a ready-to-run SQL INSERT. Then run it with:
 //   npx wrangler d1 execute core-esports --remote --file=<sql>
 // (or --local for local dev). Never commit the plaintext password.
+/* global process, console */
 import { randomBytes, pbkdf2Sync } from "node:crypto";
 
 const password = process.argv[2];

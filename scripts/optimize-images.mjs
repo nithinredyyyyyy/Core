@@ -1,3 +1,4 @@
+/* global console */
 import { readdir, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";

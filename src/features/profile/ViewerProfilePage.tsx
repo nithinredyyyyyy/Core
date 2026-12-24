@@ -154,6 +154,8 @@ export function ViewerProfilePage({
     try {
       localStorage.setItem(profilePrefsKey, JSON.stringify(preferences));
     } catch {
+      // Persisting preferences can fail in private/constrained storage.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMessage("Could not save profile preferences on this device.");
     }
   }, [preferences]);

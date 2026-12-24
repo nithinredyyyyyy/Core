@@ -70,6 +70,8 @@ export function AdminNewsReview() {
   }, [selectedId]);
 
   useEffect(() => {
+    // Intentionally loads drafts on mount/selection change.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

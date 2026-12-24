@@ -44,6 +44,8 @@ export function AdminMatches() {
     finally { setLoading(false); }
   }, [id]);
 
+  // Intentionally fetches tournament data on mount/id change.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); }, [load]);
 
   const match = matches.find((item) => item.id === selectedMatch);
