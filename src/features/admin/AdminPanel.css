@@ -3103,3 +3103,40 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+/* ============ Mobile hardening (admin) ============ */
+/* Single full-width column on small screens; mobile header/content never
+   overflow the viewport even if duplicate rules set a desktop margin. */
+@media (max-width: 1024px) {
+  .admin-main,
+  .admin-main.full-width {
+    margin-left: 0 !important;
+    width: 100%;
+    max-width: 100%;
+  }
+  .admin-mobile-header,
+  .admin-desktop-header {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .admin-content {
+    max-width: 100%;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .admin-stat-grid,
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .admin-card,
+  .admin-panel,
+  .automation-review-layout,
+  .admin-form-row {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .admin-table-wrap,
+  .admin-match-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
