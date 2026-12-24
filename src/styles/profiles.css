@@ -2531,12 +2531,9 @@
     font-size: 9px;
   }
   .vp-edit-profile {
-    position: absolute;
-    top: 16px;
-    right: 14px;
-    margin: 0;
-    padding: 7px 8px;
-    font-size: 8px;
+    margin: 8px 0 0 auto;
+    padding: 7px 10px;
+    font-size: 10px;
   }
   .vp-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -2582,8 +2579,9 @@
     padding-right: 0;
   }
   .vp-edit-profile {
-    top: auto;
-    bottom: 12px;
+    margin: 10px 0 0 auto;
+    padding: 9px 12px;
+    font-size: 11px;
   }
   .vp-followed-grid {
     grid-template-columns: minmax(0, 1fr);
