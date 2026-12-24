@@ -93,6 +93,8 @@ export function AdminNewsReview() {
       const response = await fetch("/api/admin/automation", {
         method: "POST",
         credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
       });
       const data = await response.json() as { error?: string; insertedDrafts?: number };
       if (!response.ok) throw new Error(data.error || "News scan failed");
