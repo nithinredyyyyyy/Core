@@ -139058,14 +139058,14 @@
       "mark": "SKY",
       "sourceUrl": "https://skyesports.in/",
       "sourceLabel": "Skyesports",
-      "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
-      "dataStatus": "pending_verification",
-      "dataNotes": "Stage dates supplied by the user. Venue, teams, prize pool and results are not yet confirmed.",
+      "lastVerifiedAt": "2026-12-25T00:00:00.000Z",
+      "dataStatus": "format_revealed",
+      "dataNotes": "Format and 28-team field revealed by Skyesports (Dec 25, 2026). Six matches per day. The Gauntlet (Dec 27-30): 16 invited teams, top 12 to The Conquest and bottom 4 to The Vanguard. The Vanguard (Jan 2-3) adds 12 invited teams, top 4 to The Conquest and the rest to The Final Survival. The Conquest (Jan 4-6): top 12 to Grand Finals, bottom 4 to The Final Survival (Jan 7) for the last four spots. Grand Finals (Jan 11-14): 16 teams under the Smash Rule.",
       "organizer": "Skyesports",
-      "format": "Five stages · BGMI",
-      "formatDetail": "The Gauntlet runs Dec 27–30, 2026. The Vanguard runs Jan 2–3, The Conquest Jan 4–6, Final Survival Jan 7, and the Grand Finale Jan 11–14, 2027.",
+      "format": "28 BGMI teams · six matches/day · five stages · Smash Rule Grand Finals",
+      "formatDetail": "The Gauntlet (Dec 27-30, 2026): 16 invited teams compete; the top 12 advance to The Conquest and the bottom four drop to The Vanguard. The Vanguard (Jan 2-3, 2027) adds 12 invited teams; the top four move to The Conquest and the other 12 to The Final Survival. In The Conquest (Jan 4-6, 2027) the top 12 qualify for the Grand Finals while the bottom four get another chance in The Final Survival (Jan 7), where the top four claim the last Grand Finals places. The Grand Finals (Jan 11-14, 2027) feature 16 teams under the Smash Rule. Six matches are played per day across the event.",
       "broadcast": "Skyesports",
-      "description": "Skyesports Championship 2026 runs across five stages from December 27, 2026 to January 14, 2027.",
+      "description": "Skyesports has revealed the format and 28-team field for the Skyesports Championship 2026 (Dec 27, 2026 - Jan 14, 2027), with six matches a day. The Gauntlet (Dec 27-30) features 16 invited teams; The Vanguard (Jan 2-3) adds 12; The Conquest (Jan 4-6) and The Final Survival (Jan 7) feed the Grand Finals (Jan 11-14), where 16 teams compete under the Smash Rule.",
       "logoUrl": "/images/Skyesports Championship 2026.png"
     },
     "schedule": [
@@ -139094,7 +139094,7 @@
         "dateLabel": "Jan 7, 2027"
       },
       {
-        "stage": "The Grand Finale",
+        "stage": "The Grand Finals",
         "startDate": "2027-01-11",
         "endDate": "2027-01-14",
         "dateLabel": "Jan 11–14, 2027"
