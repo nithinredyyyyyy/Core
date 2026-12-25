@@ -139073,31 +139073,36 @@
         "stage": "The Gauntlet",
         "startDate": "2026-12-27",
         "endDate": "2026-12-30",
-        "dateLabel": "Dec 27–30, 2026"
+        "dateLabel": "Dec 27–30, 2026",
+        "detail": "16 invited teams (including iQOO SouL, GodLike, iQOO Orangutan, iQOO 8Bit, Genesis and Team Apex Gaming). Six matches per day. Top 12 advance to The Conquest; the bottom four drop to The Vanguard."
       },
       {
         "stage": "The Vanguard",
         "startDate": "2027-01-02",
         "endDate": "2027-01-03",
-        "dateLabel": "Jan 2–3, 2027"
+        "dateLabel": "Jan 2–3, 2027",
+        "detail": "Adds 12 invited teams (including K9, Myth, Blitz and GG). Six matches per day. The top four move to The Conquest; the other 12 go to The Final Survival."
       },
       {
         "stage": "The Conquest",
         "startDate": "2027-01-04",
         "endDate": "2027-01-06",
-        "dateLabel": "Jan 4–6, 2027"
+        "dateLabel": "Jan 4–6, 2027",
+        "detail": "Six matches per day. The top 12 qualify for the Grand Finals; the bottom four get another chance in The Final Survival."
       },
       {
         "stage": "The Final Survival",
         "startDate": "2027-01-07",
         "endDate": "2027-01-07",
-        "dateLabel": "Jan 7, 2027"
+        "dateLabel": "Jan 7, 2027",
+        "detail": "The bottom four from The Conquest compete for the last four Grand Finals places; the top four claim them."
       },
       {
         "stage": "The Grand Finale",
         "startDate": "2027-01-11",
         "endDate": "2027-01-14",
-        "dateLabel": "Jan 11–14, 2027"
+        "dateLabel": "Jan 11–14, 2027",
+        "detail": "16 teams compete under the Smash Rule. Six matches per day across the event."
       }
     ]
   }
