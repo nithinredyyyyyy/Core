@@ -139052,7 +139052,7 @@
       "startDate": "2026-12-27",
       "endDate": "2027-01-14",
       "location": "India",
-      "prize": "Not announced",
+      "prize": "₹30,00,000",
       "status": "Upcoming",
       "color": "rose",
       "mark": "SKY",
@@ -139063,12 +139063,16 @@
       "dataNotes": "Format and 28-team field revealed by Skyesports (Dec 25, 2026). Six matches per day. The Gauntlet (Dec 27-30): 16 invited teams, top 12 to The Conquest and bottom 4 to The Vanguard. The Vanguard (Jan 2-3) adds 12 invited teams, top 4 to The Conquest and the rest to The Final Survival. The Conquest (Jan 4-6): top 12 to Grand Finals, bottom 4 to The Final Survival (Jan 7) for the last four spots. Grand Finals (Jan 11-14): 16 teams under the Smash Rule.",
       "organizer": "Skyesports",
       "format": "28 BGMI teams · six matches/day · five stages · Smash Rule Grand Finals",
-      "formatDetail": "The Gauntlet (Dec 27-30, 2026): 16 invited teams compete; the top 12 advance to The Conquest and the bottom four drop to The Vanguard. The Vanguard (Jan 2-3, 2027) adds 12 invited teams; the top four move to The Conquest and the other 12 to The Final Survival. In The Conquest (Jan 4-6, 2027) the top 12 qualify for the Grand Finals while the bottom four get another chance in The Final Survival (Jan 7), where the top four claim the last Grand Finals places. The Grand Finals (Jan 11-14, 2027) feature 16 teams under the Smash Rule. Six matches are played per day across the event.",
-      "broadcast": "Skyesports",
-      "description": "Skyesports has revealed the format and 28-team field for the Skyesports Championship 2026 (Dec 27, 2026 - Jan 14, 2027), with six matches a day. The Gauntlet (Dec 27-30) features 16 invited teams; The Vanguard (Jan 2-3) adds 12; The Conquest (Jan 4-6) and The Final Survival (Jan 7) feed the Grand Finals (Jan 11-14), where 16 teams compete under the Smash Rule.",
+      "formatDetail": "Skyesports Championship 2026 features five competitive stages. The 28 invited teams are divided into two initial entry groups, with 16 teams competing in The Gauntlet and 12 additional teams entering The Vanguard. 1. The Gauntlet (December 27–30, 2026): 16 invited teams over four matchdays; 6 matches per day; 24 total matches. Top 12 advance to The Conquest; bottom four move to The Vanguard. 2. The Vanguard (January 2–3, 2027): 16 teams (12 additional invited plus the bottom four from The Gauntlet); 2 matchdays; 6 matches per day; 12 total matches. Top four advance to The Conquest; remaining 12 move to The Final Survival. 3. The Conquest (January 4–6, 2027): 16 teams (top 12 from The Gauntlet and top four from The Vanguard); 3 matchdays; 6 matches per day; 18 total matches. Top 12 qualify directly for the Grand Finale; bottom four move to The Final Survival. 4. The Final Survival (January 7, 2027): 16 teams (12 from The Vanguard and bottom four from The Conquest); 1 matchday; 6 matches per day; 6 total matches. Top four qualify for the Grand Finale; remaining 12 are eliminated. 5. The Grand Finale (January 11–14, 2027): 16 teams; 4 matchdays; 6 matches per day; 24 total matches; Smash Rule. Qualification distribution: 12 teams from The Conquest and four from The Final Survival. The Grand Finale uses the Smash Rule, under which teams must meet the tournament's designated match-point threshold and subsequently secure a WWCD to become eligible for the championship victory.",
+      "broadcast": "To be announced",
+      "description": "Skyesports Championship 2026, also known as Skyesports Championship 7.0, is the seventh edition of Skyesports' flagship esports tournament. The BGMI competition is scheduled to take place from December 27, 2026, to January 14, 2027, featuring 28 invited teams competing across five stages. The tournament will follow a multi-stage qualification format, beginning with The Gauntlet and The Vanguard before progressing to The Conquest and The Final Survival. The competition will conclude with a 16-team Grand Finale, where teams will compete for the championship title under the Smash Rule format. With a total prize pool of ₹30,00,000 (₹30 Lakhs), the tournament brings together established BGMI organisations and emerging competitive teams for the 2026–27 competitive season.",
       "logoUrl": "/images/Skyesports Championship 2026.png",
-      "_deployChecked": "2026-12-25 redeploy",
-      "deployNote": "2026-12-25 redeploy"
+      "editionLabel": "7th Edition",
+      "teams": 28,
+      "matches": 84,
+      "competitionMode": "BGMI Squads",
+      "eventType": "Invitational Tournament",
+      "stages": 5
     },
     "schedule": [
       {
@@ -139105,6 +139109,178 @@
         "endDate": "2027-01-14",
         "dateLabel": "Jan 11–14, 2027",
         "detail": "16 teams compete under the Smash Rule. Six matches per day across the event."
+      }
+    ],
+    "participants": [
+      {
+        "name": "iQOO SOUL",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "GODL",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "iQOO OG",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "OR",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "GENS",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "TAG",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "NBE",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "iQOO RNTX",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "VE",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "GOSOLO EG",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "WELT",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "iQOO TT",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "WF",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "USG",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "TH",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "8BIT",
+        "region": "India",
+        "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "NAQSH",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "MYTH",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "4TR",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "ASTRIX",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "ZA",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "SNT",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "AX",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "K9",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "LEFP",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "BLITZ",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "GOSOLO HB",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "GG",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      }
+    ],
+    "prizes": [
+      {
+        "place": "Champions",
+        "amount": "TBA"
+      },
+      {
+        "place": "Runner-up",
+        "amount": "TBA"
+      },
+      {
+        "place": "3rd Place",
+        "amount": "TBA"
+      },
+      {
+        "place": "4th Place",
+        "amount": "TBA"
+      },
+      {
+        "place": "Other Placements",
+        "amount": "TBA"
+      },
+      {
+        "place": "Individual Awards",
+        "amount": "TBA"
+      },
+      {
+        "place": "Total Prize Pool",
+        "amount": "₹30,00,000"
       }
     ]
   }

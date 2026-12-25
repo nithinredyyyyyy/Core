@@ -60,6 +60,15 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // Parse JSON fields
     const result = {
       ...tournament,
+      // camelCase aliases so clients reading the Tournament type get the
+      // same values whether the data comes from the bundle or this API.
+      editionLabel: tournament.edition_label ?? undefined,
+      teams: tournament.teams_count ?? undefined,
+      matches: tournament.matches_count ?? undefined,
+      stages: tournament.stages_count ?? undefined,
+      competitionMode: tournament.competition_mode ?? undefined,
+      eventType: tournament.event_type ?? undefined,
+      lastVerifiedAt: tournament.last_verified_at ?? undefined,
       reference_urls: tournament.reference_urls ? JSON.parse(tournament.reference_urls) : [],
       stages: stages.results,
       groups: groups.results,
