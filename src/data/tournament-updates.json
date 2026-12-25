@@ -139059,7 +139059,7 @@
       "sourceUrl": "https://skyesports.in/",
       "sourceLabel": "Skyesports",
       "lastVerifiedAt": "2026-12-25T00:00:00.000Z",
-      "dataStatus": "format_revealed",
+      "dataStatus": "partially_verified",
       "dataNotes": "Format and 28-team field revealed by Skyesports (Dec 25, 2026). Six matches per day. The Gauntlet (Dec 27-30): 16 invited teams, top 12 to The Conquest and bottom 4 to The Vanguard. The Vanguard (Jan 2-3) adds 12 invited teams, top 4 to The Conquest and the rest to The Final Survival. The Conquest (Jan 4-6): top 12 to Grand Finals, bottom 4 to The Final Survival (Jan 7) for the last four spots. Grand Finals (Jan 11-14): 16 teams under the Smash Rule.",
       "organizer": "Skyesports",
       "format": "28 BGMI teams · six matches/day · five stages · Smash Rule Grand Finals",
@@ -139094,7 +139094,7 @@
         "dateLabel": "Jan 7, 2027"
       },
       {
-        "stage": "The Grand Finals",
+        "stage": "The Grand Finale",
         "startDate": "2027-01-11",
         "endDate": "2027-01-14",
         "dateLabel": "Jan 11–14, 2027"
