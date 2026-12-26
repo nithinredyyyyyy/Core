@@ -129,7 +129,7 @@ test("mobile navigation exposes More and follows a screen destination", async ({
     .getByRole("link", { name: "Pick'ems" })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Live Pick’ems" }),
+    page.getByRole("heading", { name: "Pick'ems", exact: true }),
   ).toBeVisible();
 });
 
@@ -141,6 +141,11 @@ test("search page uses its main search field without the header duplicate", asyn
   await page.goto("/search", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".global-search")).toHaveCount(0);
   await expect(page.locator("#search-page-input")).toBeFocused();
+  expect(
+    await page
+      .locator(".search-hero")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  ).toBe(true);
 });
 
 test("core mobile pages stay within narrow viewports", async ({ page }) => {

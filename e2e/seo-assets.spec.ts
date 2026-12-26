@@ -1,3 +1,4 @@
+import { getSitemapPaths } from "../src/sitemap";
 import { expect, test } from "@playwright/test";
 
 test("SEO files are emitted as valid static content with all intended routes", async ({
@@ -19,9 +20,12 @@ test("SEO files are emitted as valid static content with all intended routes", a
   expect(xml).toContain("<urlset");
   expect(xml).not.toContain('<div id="root"');
   const routes = [
-    ...xml.matchAll(/<loc>https:\/\/core\.nithinsurkanti\.workers\.dev([^<]+)<\/loc>/g),
+    ...xml.matchAll(
+      /<loc>https:\/\/core\.nithinsurkanti\.workers\.dev([^<]+)<\/loc>/g,
+    ),
   ].map((match) => match[1]);
-  expect(routes).toHaveLength(112);
+  expect(routes).toContain("/tournaments/skyesports-championship-2026");
+  expect(routes.sort()).toEqual(getSitemapPaths().sort());
   expect(new Set(routes).size).toBe(routes.length);
 });
 
@@ -42,23 +46,15 @@ test("CEGC standings use fallbacks for the two blocked external logos", async ({
       name: "Chennai Esports Global Championship 2026",
     }),
   ).toBeVisible();
-  const snapshotNote = page.locator(".results-snapshot-note");
-  await expect(snapshotNote).toContainText(/20 matches per team/);
-  await expect(snapshotNote).toContainText(
-    /Match 40 is reported completed on Nov 10/i,
-  );
-  await expect(snapshotNote).toContainText(
-    /calendar lists Group Stage 1 through Nov 13/i,
-  );
-  await expect(snapshotNote).toContainText(
-    /final scheduled total and later-date status are unverified/i,
-  );
+  // The event now has published finals in place of the November snapshot.
+  await expect(page.locator("small:text-is('MATCHES') + b")).toHaveText("166");
+  const finals = page.locator("#result-finals");
   await expect(
-    page.getByRole("heading", { name: "Overall Stage 1 standings · 32 teams" }),
+    finals.getByRole("heading", { name: "Final standings" }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("row", { name: /Team Outrage/ }).getByText("169"),
-  ).toBeVisible();
+  await expect(finals).toContainText(
+    /GodLike Esports[\s\S]*170[\s\S]*Team Outrage[\s\S]*165/,
+  );
   expect(blockedLogoRequests).toEqual([]);
 });
 

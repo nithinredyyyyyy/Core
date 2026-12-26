@@ -1,0 +1,29 @@
+.hero-command-right.stale .status-text {
+  color: #8a5100;
+}
+
+.search-discovery-heading > span,
+.search-discovery-heading > small,
+.detailed-standings .standings-head .standings-head-team,
+.detailed-standings .standings-head .standings-head-stat,
+.tournament-detail-page .award-count {
+  color: #60646d;
+}
+
+/* Keep the search decoration inside its own box at narrow widths. */
+.search-hero::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  border: 0;
+  box-shadow: none;
+  background: linear-gradient(
+    135deg,
+    transparent calc(100% - 214px),
+    #ffffff06 calc(100% - 214px),
+    #ffffff08 calc(100% - 186px),
+    #ffffff20 calc(100% - 158px),
+    transparent calc(100% - 157px)
+  );
+}

@@ -649,14 +649,8 @@ function AppShell() {
             </label>
           )}
           <div className="top-actions">
-            <Link
-              to="/profile"
-              className="profile-account-link"
-              aria-label="Open your profile"
-            >
-              <span className="profile-avatar" aria-hidden="true">
-                CE
-              </span>
+            <Link to="/profile" className="profile-account-link">
+              <span className="profile-avatar">CE</span>{" "}
               <span className="profile-name">Profile</span>
             </Link>
           </div>
