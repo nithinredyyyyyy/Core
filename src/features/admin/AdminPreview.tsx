@@ -11,39 +11,21 @@ import {
 interface Stage { id: string; stage_name: string; display_order?: number }
 interface Group { id: string; group_name: string; stage_id?: string; display_order?: number }
 interface Team { id: string; name: string; logo_url?: string; accent?: string }
-interface ProgressionRule {
-  id: string;
-  from_stage_id: string;
-  to_stage_id: string;
-  advance_count: number;
-  condition_type: string;
-  group_id: string | null;
-  wildcard_count: number | null;
-  tie_breakers: { key: string; direction: "asc" | "desc" }[] | null;
-  sources: any[] | null;
-}
-interface AdvanceResult {
-  rule_id: string;
-  from_stage: string;
-  to_stage: string;
-  group: string | null;
-  condition_type: string;
-  teams: { team_id: string; team_name: string; rank: number; points: number }[];
-  pool: { team_id: string; team_name: string; rank: number; points: number; advanced: boolean }[];
-}
+import type { AdvanceResult, MatchResult, ProgressionRule, TeamStageStat } from "../../lib/seeding/types";
+import { computeTeamStats, previewQualification, rankTeams, hasUnresolvedCutoff } from "../../lib/seeding/advancement";
 
 export function AdminPreview() {
   const { id } = useParams<{ id: string }>();
-  const [tournamentId] = useState(id ?? "");
+  const tournamentId = id ?? "";
 
   const [stages, setStages] = useState<Stage[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
   const [teams, setTeams] = useState<Team[]>([]);
   const [rules, setRules] = useState<ProgressionRule[]>([]);
-  const [matchResults, setMatchResults] = useState<any[]>([]);
+  const [matchResults, setMatchResults] = useState<MatchResult[]>([]);
   const [selectedStage, setSelectedStage] = useState<string>("");
   const [previewResults, setPreviewResults] = useState<AdvanceResult[] | null>(null);
-  const [stageStats, setStageStats] = useState<Record<string, any[]>>({});
+  const [stageStats, setStageStats] = useState<Record<string, TeamStageStat[]>>({});
   const [loading, setLoading] = useState(true);
   const [previewing, setPreviewing] = useState(false);
   const [error, setError] = useState("");
@@ -60,7 +42,7 @@ export function AdminPreview() {
         fetch(`/api/admin/tournaments/${tournamentId}/match-results?status=published`, { credentials: "include" }),
       ]);
 
-      if (!stagesRes.ok || !groupsRes.ok || !teamsRes.ok || !rulesRes.ok) {
+      if (!stagesRes.ok || !groupsRes.ok || !teamsRes.ok || !rulesRes.ok || !resultsRes.ok) {
         throw new Error("Failed to load preview data");
       }
 
@@ -68,17 +50,20 @@ export function AdminPreview() {
       const groupsData = await groupsRes.json();
       const teamsData = await teamsRes.json();
       const rulesData = await rulesRes.json();
-      const resultsData = await resultsRes.json().catch(() => ({ results: [] }));
+      const resultsData = await resultsRes.json();
 
       setStages((stagesData.stages ?? []).sort((a: Stage, b: Stage) => (a.display_order ?? 0) - (b.display_order ?? 0)));
       setGroups((groupsData.groups ?? []).sort((a: Group, b: Group) => (a.display_order ?? 0) - (b.display_order ?? 0)));
-      setTeams((teamsData.teams ?? []).map((t: any) => ({ id: t.id, name: t.name, logo_url: t.logo_url, accent: t.accent })));
-      setRules((rulesData.rules ?? []).map((r: any) => ({
-        ...r,
-        tie_breakers: r.tie_breakers ? JSON.parse(r.tie_breakers) : null,
-        sources: r.sources ? JSON.parse(r.sources) : null,
-      })));
-      setMatchResults(resultsData.results ?? []);
+      const names = new Map<string, Team>();
+      for (const team of teamsData.teams ?? []) names.set(team.id, team);
+      for (const row of resultsData.match_results ?? []) {
+        if (row.team_name) names.set(row.team_id, { id: row.team_id, name: row.team_name });
+      }
+      setTeams([...names.values()]);
+      setRules(rulesData.progression_rules ?? rulesData.rules ?? []);
+      setMatchResults(resultsData.match_results ?? resultsData.results ?? []);
+      setPreviewResults(null);
+      setStageStats({});
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load preview data");
     } finally {
@@ -91,47 +76,12 @@ export function AdminPreview() {
     loadData();
   }, [tournamentId, loadData]);
 
-  const computeStatsForStage = (stageId: string) => {
-    const stageResults = matchResults.filter(r => r.stage_id === stageId && r.status === "published");
-    const byTeam = new Map<string, any>();
-    const nameById = new Map(teams.map(t => [t.id, t.name]));
-
-    for (const result of stageResults) {
-      const existing = byTeam.get(result.team_id) || {
-        team_id: result.team_id,
-        team_name: nameById.get(result.team_id) ?? result.team_id,
-        group_id: result.group_id ?? null,
-        matches_played: 0,
-        placement_points_total: 0,
-        eliminations_total: 0,
-        best_placement: Infinity,
-        wwcd_count: 0,
-        total_points: 0,
-      };
-
-      existing.matches_played += 1;
-      existing.placement_points_total += result.placement_points || 0;
-      existing.eliminations_total += result.eliminations || 0;
-      existing.total_points += result.total_points || 0;
-      if (result.placement < existing.best_placement) {
-        existing.best_placement = result.placement;
-      }
-      if (result.wwcd) existing.wwcd_count += 1;
-      byTeam.set(result.team_id, existing);
-    }
-
-    return Array.from(byTeam.values()).map(s => ({
-      ...s,
-      best_placement: s.best_placement === Infinity ? 0 : s.best_placement,
-    }));
-  };
-
-  const runPreview = async () => {
+  const runPreview = () => {
     if (!selectedStage) return;
     setError("");
     setPreviewing(true);
     try {
-      const stats = computeStatsForStage(selectedStage);
+      const stats = computeTeamStats({ results: matchResults, teams, stageId: selectedStage });
       setStageStats(prev => ({ ...prev, [selectedStage]: stats }));
 
       const stageRules = rules.filter(r => r.from_stage_id === selectedStage);
@@ -140,19 +90,13 @@ export function AdminPreview() {
         return;
       }
 
-      const response = await fetch(`/api/admin/tournaments/${tournamentId}/preview`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          stage_id: selectedStage,
-          stats,
-          rules: stageRules,
-        }),
-      });
-      if (!response.ok) throw new Error("Preview failed");
-      const data = await response.json();
-      setPreviewResults(data);
+      const runs = previewQualification({ stats, rules: stageRules });
+      if (runs.some((run, i) => hasUnresolvedCutoff(run, stats, stageRules[i]))) {
+        setPreviewResults(null);
+        setError("Qualification cutoff is tied. Review tie-breakers before recording advancement.");
+        return;
+      }
+      setPreviewResults(runs);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Preview failed");
     } finally {
@@ -202,8 +146,8 @@ export function AdminPreview() {
         <div className="admin-card-body">
           <div className="admin-form-row">
             <div className="admin-form-group">
-              <label className="admin-label">Stage *</label>
-              <select className="admin-select" value={selectedStage} onChange={(e) => { setSelectedStage(e.target.value); setPreviewResults(null); }}>
+              <label htmlFor="preview-stage" className="admin-label">Stage *</label>
+              <select id="preview-stage" className="admin-select" value={selectedStage} onChange={(e) => { setSelectedStage(e.target.value); setPreviewResults(null); }}>
                 <option value="">Select stage</option>
                 {stages.map(s => <option key={s.id} value={s.id}>{s.stage_name}</option>)}
               </select>
@@ -217,7 +161,7 @@ export function AdminPreview() {
             <div className="admin-form-group">
               <label className="admin-label">Published Matches</label>
               <span className="admin-form-value">
-                {matchResults.filter(r => r.stage_id === selectedStage && r.status === "published").length}
+                {new Set(matchResults.filter(r => r.stage_id === selectedStage && r.status === "published").map(r => r.match_id)).size}
               </span>
             </div>
             <div className="admin-form-group">
@@ -254,7 +198,7 @@ export function AdminPreview() {
                   </tr>
                 </thead>
                 <tbody>
-                  {currentStats.sort((a, b) => b.total_points - a.total_points).map((s, index) => (
+                  {rankTeams(currentStats).map((s, index) => (
                     <tr key={s.team_id}>
                       <td>{index + 1}</td>
                       <td>{s.team_name}</td>
@@ -366,7 +310,7 @@ export function AdminPreview() {
             </div>
             <div className="admin-preview-ref-item">
               <h4>Tie-Breakers</h4>
-              <p>Applied in order: Placement Points → Eliminations → Best Placement → Matches Played → WWCD → Total Points. Customizable per rule.</p>
+              <p>Total points first. Default tie-breakers: Placement Points → Eliminations → Best Placement → Matches Played. Customizable per rule.</p>
             </div>
             <div className="admin-preview-ref-item">
               <h4>Multi-Rule Processing</h4>

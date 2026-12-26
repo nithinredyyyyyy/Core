@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeCatalog } from "./api";
+import { mapTournamentRow, mergeCatalog } from "./api";
 
 describe("mergeCatalog", () => {
   it("replaces seed records with fresh API fields while preserving catalog order", () => {
@@ -48,5 +48,35 @@ describe("mergeCatalog", () => {
     );
 
     expect(merged.map(({ id }) => id)).toEqual(["seed-id", "new-id"]);
+  });
+});
+
+describe("tournament counts", () => {
+  it("preserves published totals on sparse updates and accepts a real zero", () => {
+    const published = mapTournamentRow({
+      id: "cup",
+      teams: 28,
+      stages: 5,
+      matches: 84,
+    });
+    const sparse = mapTournamentRow({
+      id: "cup",
+      teams: null,
+      stages: "",
+      matches: "TBA",
+    });
+    expect(
+      mapTournamentRow({ teams_count: 12, stages_count: 2, matches_count: 0 }),
+    ).toMatchObject({ teams: 12, stages: 2, matches: 0 });
+    expect(sparse.matches).toBeUndefined();
+    expect(mergeCatalog([published], [sparse])[0]).toMatchObject({
+      teams: 28,
+      stages: 5,
+      matches: 84,
+    });
+    expect(mapTournamentRow({ max_teams: "16", matches: "0" })).toMatchObject({
+      teams: 16,
+      matches: 0,
+    });
   });
 });

@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { indexPlayers } from "../../utils/playerIdentity";
 import { useParams, Link } from "react-router-dom";
 import {
   ChevronLeft,
@@ -17,20 +19,19 @@ import {
 } from "../../data";
 import { Card, SectionHeading, EmptyPage, PageLoading } from "../ui";
 import { usePlayerProfiles } from "../../hooks/usePlayerProfiles";
-import { findKnownTeam, normalizedName, playerSlug } from "../../utils/teamLookup";
+import { findKnownTeam, normalizedName } from "../../utils/teamLookup";
 import { PlayerAvatar } from "../../components/PlayerAvatar";
 import { TeamLogo } from "../ui";
 
 function playerLineups(
-  playerName: string,
-  aliases: string[] = [],
+  matches: (name: string) => boolean,
 ): Array<{
   event: Tournament;
   teamName: string;
   position: string;
   roster: { players: string[]; captain?: string };
 }> {
-  const names = [playerName, ...aliases].map((n) => normalizedName(n));
+
   const res: Array<{
     event: Tournament;
     teamName: string;
@@ -42,37 +43,28 @@ function playerLineups(
       tournamentRosters[event.id] ?? {},
     )) {
       if (
-        roster.players.some((player) => names.includes(normalizedName(player)))
+        roster.players.some(matches)
       ) {
         res.push({ event, teamName, position: "Starter", roster });
-      }
-      if (
-        (roster.substitutes ?? []).some((player) =>
-          names.includes(normalizedName(player)),
-        )
-      ) {
+      } else if ((roster.substitutes ?? []).some(matches)) {
         res.push({ event, teamName, position: "Substitute", roster });
       }
     }
   }
   return res.sort(
     (a, b) =>
-      new Date(b.event.date).getTime() - new Date(a.event.date).getTime(),
+      (Date.parse(b.event.startDate ?? b.event.date) || 0) - (Date.parse(a.event.startDate ?? a.event.date) || 0),
   );
 }
 
 export function PlayerProfilePage() {
   const { id = "" } = useParams();
   const { profiles, loaded } = usePlayerProfiles();
-  const profile = profiles.find((entry) =>
-    [entry.id, entry.name, ...entry.aliases].some(
-      (alias) => playerSlug(alias) === id,
-    ),
-  );
-  const lineups = playerLineups(
-    profile?.name ?? id.replaceAll("-", " "),
-    profile?.aliases,
-  );
+  const index = useMemo(() => indexPlayers(profiles), [profiles]);
+  const profile = index.route(id);
+  const lineups = useMemo(() => !loaded || profile === null ? [] : playerLineups(
+    (name) => profile ? index.name(name) === profile : index.link(name) === id,
+  ), [id, index, loaded, profile]);
   const playerName = profile?.name ?? id.replaceAll("-", " ").toUpperCase();
   const currentTeam = profile?.currentTeam ?? lineups[0]?.teamName;
   const team =
@@ -82,6 +74,8 @@ export function PlayerProfilePage() {
         currentTeam && normalizedName(entry.name) === normalizedName(currentTeam),
     );
   if (!loaded) return <PageLoading />;
+  if (profile === null)
+    return <EmptyPage title="Multiple players share this name" description="Open a player from the search results to select a specific profile." />;
   if (!profile && !lineups.length)
     return (
       <EmptyPage

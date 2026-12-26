@@ -21,6 +21,7 @@ interface ProgressionRun {
   preview: number;
   created_by: string | null;
   created_by_name?: string;
+  user_name?: string;
   rule_condition_type?: string;
   rule_from_stage?: string;
   rule_to_stage?: string;
@@ -59,7 +60,7 @@ export function AdminHistory() {
       const runsData = await runsRes.json();
 
       setStages((stagesData.stages ?? []).sort((a: Stage, b: Stage) => (a.display_order ?? 0) - (b.display_order ?? 0)));
-      setRuns(runsData.runs ?? []);
+      setRuns(runsData.progression_runs ?? runsData.runs ?? []);
       setTotalCount(runsData.total ?? 0);
       setTotalPages(Math.ceil((runsData.total ?? 0) / ITEMS_PER_PAGE));
     } catch (err) {
@@ -80,7 +81,7 @@ export function AdminHistory() {
       const res = await fetch(`/api/admin/tournaments/${tournamentId}/progression-runs/${run.id}`, { credentials: "include" });
       if (!res.ok) throw new Error("Failed to load run details");
       const data = await res.json();
-      setRunDetails(data);
+      setRunDetails(data.progression_run ?? data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load run details");
     }
@@ -188,7 +189,7 @@ export function AdminHistory() {
                             </span>
                           </td>
                           <td>{formatDate(run.advanced_at)}</td>
-                          <td>{run.created_by_name || run.created_by || "System"}</td>
+                          <td>{run.created_by_name || run.user_name || run.created_by || "System"}</td>
                           <td>
                             <div className="admin-actions">
                               <button
@@ -304,7 +305,7 @@ export function AdminHistory() {
                 </div>
                 <div className="admin-form-group">
                   <label className="admin-label">Created By</label>
-                  <span className="admin-form-value">{selectedRun.created_by_name || selectedRun.created_by || "System"}</span>
+                  <span className="admin-form-value">{selectedRun.created_by_name || selectedRun.user_name || selectedRun.created_by || "System"}</span>
                 </div>
               </div>
 

@@ -25,6 +25,9 @@ export function aggregateTournamentStandings(
       total.placementPoints =
         (total.placementPoints ?? 0) + row.placementPoints;
       total.eliminations = (total.eliminations ?? 0) + row.eliminations;
+      if (row.bonusPoints != null) {
+        total.bonusPoints = (total.bonusPoints ?? 0) + row.bonusPoints;
+      }
       total.matchesPlayed = (total.matchesPlayed ?? 0) + 1;
       totals.set(row.teamName, total);
     }

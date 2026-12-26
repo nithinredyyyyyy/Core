@@ -204,3 +204,10 @@ describe("positiveInteger helper", () => {
     expect(positiveInteger("1", "n")?.message).toContain("number");
   });
 });
+
+it("reports invalid rows without losing the remaining import", () => {
+  expect(validateSeedInputs([null, baseSeed], stageIds, groupIds, teamIds))
+    .toEqual([{ field: "seeds[0]", message: "Seed must be an object" }]);
+  expect(validateRuleInputs([baseRule, null], stageIds, groupIds))
+    .toEqual([{ field: "rules[1]", message: "Rule must be an object" }]);
+});

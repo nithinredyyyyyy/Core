@@ -172,10 +172,20 @@ export function mapTeamRow(row: Row, index = 0): Team {
   };
 }
 
+function countField(key: "teams" | "stages" | "matches", raw: unknown) {
+  if (
+    typeof raw !== "number" &&
+    (typeof raw !== "string" || !/^\d+$/.test(raw.trim()))
+  )
+    return {};
+  const count = Number(raw);
+  return Number.isSafeInteger(count) && count >= 0 ? { [key]: count } : {};
+}
+
 export function mapTournamentRow(row: Row, index = 0): Tournament {
   const name = text(row.name, "Untitled tournament");
-  const startDate = text(row.start_date);
-  const endDate = text(row.end_date);
+  const startDate = text(row.start_date ?? row.startDate);
+  const endDate = text(row.end_date ?? row.endDate);
   const date =
     startDate && endDate
       ? `${formatDate(startDate)} – ${formatDate(endDate)}`
@@ -190,8 +200,8 @@ export function mapTournamentRow(row: Row, index = 0): Tournament {
     name,
     game: text(row.game, "BGMI"),
     date,
-    startDate: startDate || undefined,
-    endDate: endDate || undefined,
+    ...(startDate && { startDate }),
+    ...(endDate && { endDate }),
     location: text(row.location, "India"),
     prize: text(row.prize_pool ?? row.prize, "Not announced"),
     status: toStatus(row.status),
@@ -201,7 +211,7 @@ export function mapTournamentRow(row: Row, index = 0): Tournament {
     organizer: text(row.organizer, "CORE Esports"),
     format: text(row.format_overview ?? row.format, "Tournament"),
     formatDetail: text(
-      row.format_overview ?? row.format_detail,
+      row.format_detail ?? row.formatDetail ?? row.format_overview,
       text(row.description),
     ),
     broadcast: text(row.broadcast, "Details to be announced"),
@@ -220,20 +230,23 @@ export function mapTournamentRow(row: Row, index = 0): Tournament {
     asOf: text(row.as_of ?? row.asOf) || undefined,
     description: text(row.description, name),
     referenceUrls,
-    teams: row.max_teams != null ? number(row.max_teams) : undefined,
+    ...countField("teams", row.teams ?? row.teams_count ?? row.max_teams),
     tier: text(row.tier) || undefined,
     season: startDate ? startDate.slice(0, 4) : undefined,
-    stages: row.stages != null ? number(row.stages) : undefined,
-    matches: row.matches != null ? number(row.matches) : undefined,
+    ...countField("stages", row.stages ?? row.stages_count),
+    ...countField("matches", row.matches ?? row.matches_count),
     winner: text(row.winner) || undefined,
     runnerUp: text(row.runner_up ?? row.runnerUp) || undefined,
     thirdPlace: text(row.third_place ?? row.thirdPlace) || undefined,
     points: row.points != null ? number(row.points) : undefined,
-    archiveSeries: text(row.archive_series) || undefined,
-    editionLabel: text(row.edition_label) || undefined,
-    archiveYear: text(row.archive_year) || undefined,
-    isArchiveEdition:
-      row.is_archive_edition === 1 || row.is_archive_edition === true,
+    // Legacy D1 rows default to zero even when edition metadata is absent.
+    ...((row.archive_series || row.archiveSeries || row.archive_year || row.archiveYear ||
+      row.is_archive_edition === 1 || row.is_archive_edition === true || row.isArchiveEdition != null) ? {
+      archiveSeries: text(row.archive_series ?? row.archiveSeries) || undefined,
+      editionLabel: text(row.edition_label ?? row.editionLabel) || undefined,
+      archiveYear: String(row.archive_year ?? row.archiveYear ?? "") || undefined,
+      isArchiveEdition: [1, true].includes((row.is_archive_edition ?? row.isArchiveEdition) as number | boolean),
+    } : {}),
   };
 }
 
@@ -284,7 +297,7 @@ export async function fetchTournamentStandings(
     points: number(row.total_points),
     wins: number(row.wwcd_count),
     placementPoints: number(row.placement_points_total),
-    eliminations: number(row.elimination_points_total),
+    eliminations: row.eliminations_total == null ? undefined : number(row.eliminations_total),
     matchesPlayed: number(row.matches_played),
   }));
 }

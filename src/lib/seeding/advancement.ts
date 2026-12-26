@@ -28,7 +28,7 @@ export function computeTeamStats({
 
   for (const result of results) {
     if (result.status !== "published") continue;
-    if (result.stage_id && result.stage_id !== stageId) continue;
+    if (result.stage_id !== stageId) continue;
 
     const existing = byTeam.get(result.team_id) || {
       team_id: result.team_id,
@@ -43,6 +43,7 @@ export function computeTeamStats({
     };
 
     existing.matches_played += 1;
+    if (result.placement === 1) existing.wwcd_count += 1;
     existing.placement_points_total += result.placement_points;
     existing.eliminations_total += result.eliminations;
     existing.total_points += result.total_points;
@@ -59,6 +60,10 @@ export function computeTeamStats({
 }
 
 function compareStats(a: TeamStageStat, b: TeamStageStat, tieBreakers: { key: string; direction: string }[]): number {
+  // A custom total-points ordering is explicit. Otherwise break only points ties.
+  if (!tieBreakers.some((tb) => tb.key === "total_points") && a.total_points !== b.total_points) {
+    return b.total_points - a.total_points;
+  }
   for (const tb of tieBreakers) {
     let av: number;
     let bv: number;
@@ -95,14 +100,14 @@ function compareStats(a: TeamStageStat, b: TeamStageStat, tieBreakers: { key: st
       return tb.direction === "asc" ? av - bv : bv - av;
     }
   }
-  return a.team_id.localeCompare(b.team_id);
+  return 0;
 }
 
 export function rankTeams(
   stats: TeamStageStat[],
   tieBreakers: { key: string; direction: string }[] = DEFAULT_TIE_BREAKERS,
 ): TeamStageStat[] {
-  return [...stats].sort((a, b) => compareStats(a, b, tieBreakers));
+  return [...stats].sort((a, b) => compareStats(a, b, tieBreakers) || a.team_id.localeCompare(b.team_id));
 }
 
 export function filterStatsByGroup(
@@ -137,40 +142,21 @@ export function computeAdvancement({
       continue;
     }
 
-    const tieBreakers = rule.tie_breakers ?? DEFAULT_TIE_BREAKERS;
-    let pool: TeamStageStat[];
-
-    if (rule.condition_type === "top_n") {
-      pool = rankTeams(stats, tieBreakers);
-    } else if (rule.condition_type === "cross_group_wildcards") {
-      pool = rankTeams(stats, tieBreakers);
-    } else if (rule.condition_type === "top_n_by_group") {
-      pool = rankTeams(filterStatsByGroup(stats, rule.group_id), tieBreakers);
-    } else if (rule.condition_type === "top_n_by_group_plus_wildcards") {
-      // Top N per group, then top M wildcards from the remaining pool across
-      // all groups. advance_count applies per group; wildcard_count is extra.
-      const perGroup = rankTeams(filterStatsByGroup(stats, rule.group_id), tieBreakers);
-      const direct = perGroup.slice(0, rule.advance_count);
-      const directIds = new Set(direct.map((s) => s.team_id));
-      const remainder = rankTeams(
-        stats.filter((s) => !directIds.has(s.team_id)),
-        tieBreakers,
-      );
-      const wildcardCount = rule.wildcard_count ?? 0;
-      pool = [...direct, ...remainder.slice(0, wildcardCount)];
-    } else {
-      pool = rankTeams(stats, tieBreakers);
-    }
-
-    // Exclude teams already advanced from this from_stage via another rule,
-    // then take the requested number from the remaining eligible pool.
-    const previouslyAdvanced = new Set(
-      Array.from(advancedTeamStage)
-        .filter((k) => k.endsWith(`|${rule.from_stage_id}`))
-        .map((k) => k.split("|")[0]),
+    const tieBreakers = rule.tie_breakers?.length ? rule.tie_breakers : DEFAULT_TIE_BREAKERS;
+    const eligible = stats.filter((team) =>
+      !advancedTeamStage.has(team.team_id + "|" + rule.from_stage_id),
     );
-    const eligible = pool.filter((s) => !previouslyAdvanced.has(s.team_id));
-    const selected = eligible.slice(0, rule.advance_count);
+    const ranked = rankTeams(eligible, tieBreakers);
+    const grouped = rule.condition_type === "top_n_by_group" ||
+      rule.condition_type === "top_n_by_group_plus_wildcards";
+    const pool = grouped ? filterStatsByGroup(ranked, rule.group_id) : ranked;
+    const selected = pool.slice(0, rule.advance_count);
+    const combined = rule.condition_type === "top_n_by_group_plus_wildcards";
+    if (combined) {
+      const directIds = new Set(selected.map((team) => team.team_id));
+      const remainder = ranked.filter((team) => !directIds.has(team.team_id));
+      selected.push(...remainder.slice(0, rule.wildcard_count ?? 0));
+    }
 
     for (const s of selected) {
       advancedTeamStage.add(`${s.team_id}|${rule.from_stage_id}`);
@@ -183,7 +169,7 @@ export function computeAdvancement({
       points: s.total_points,
     }));
 
-    const fullPool = rankTeams(stats, tieBreakers).map((s, i) => ({
+    const fullPool = (combined ? ranked : pool).map((s, i) => ({
       team_id: s.team_id,
       team_name: s.team_name,
       rank: i + 1,
@@ -203,6 +189,23 @@ export function computeAdvancement({
   }
 
   return results;
+}
+
+// Team IDs stabilize display order but cannot decide a qualification boundary.
+export function hasUnresolvedCutoff(
+  run: AdvanceResult,
+  stats: TeamStageStat[],
+  rule: ProgressionRule,
+): boolean {
+  const byId = new Map(stats.map(team => [team.team_id, team]));
+  const order = rule.tie_breakers?.length ? rule.tie_breakers : DEFAULT_TIE_BREAKERS;
+  return run.teams.some(team => {
+    const selected = byId.get(team.team_id);
+    return selected && run.pool.some(other => {
+      const excluded = byId.get(other.team_id);
+      return !other.advanced && excluded && compareStats(selected, excluded, order) === 0;
+    });
+  });
 }
 
 export function previewQualification({
@@ -266,7 +269,7 @@ export function stageParticipantsFromSources({
     }
 
     // Deduplicate by team_id, keeping first source occurrence.
-    const seen = new Set<string>();
+    const seen = new Set((participants[rule.to_stage_id] ?? []).map((team) => team.team_id));
     const deduped = list.filter((e) => {
       if (seen.has(e.team_id)) return false;
       seen.add(e.team_id);

@@ -14,7 +14,7 @@ export function EventList({ items }: EventListProps) {
         <Link
           to={`/tournaments/${event.id}`}
           className="event-row-main event-row"
-          key={event.id}
+          key={event.id + event.title + event.day + event.month}
         >
           <div className="event-date">
             <b>{event.day}</b>

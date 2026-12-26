@@ -65,7 +65,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       editionLabel: tournament.edition_label ?? undefined,
       teams: tournament.teams_count ?? undefined,
       matches: tournament.matches_count ?? undefined,
-      stages: tournament.stages_count ?? undefined,
+      stagesCount: tournament.stages_count ?? undefined,
       competitionMode: tournament.competition_mode ?? undefined,
       eventType: tournament.event_type ?? undefined,
       lastVerifiedAt: tournament.last_verified_at ?? undefined,

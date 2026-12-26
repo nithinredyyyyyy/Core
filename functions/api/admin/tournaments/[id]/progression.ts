@@ -1,7 +1,13 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../../../_utils";
-import { jsonResponse, errorResponse, requireAuth, logAudit, generateId } from "../../../../_utils";
-import { requireTournament } from "../../../../validation";
+import {
+  jsonResponse,
+  errorResponse,
+  requireAuth,
+  logAudit,
+  generateId,
+} from "../../../../_utils";
+import { requireTournament, validateRuleInputs } from "../../../../validation";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env, params } = context;
@@ -12,19 +18,22 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   try {
     const rules = await env.DB.prepare(
-      'SELECT * FROM tournament_progression_rules WHERE tournament_id = ? ORDER BY from_stage_id, to_stage_id'
-    ).bind(tournamentId).all();
+      "SELECT * FROM tournament_progression_rules WHERE tournament_id = ? ORDER BY from_stage_id, to_stage_id, created_at, id",
+    )
+      .bind(tournamentId)
+      .all();
 
     return jsonResponse({
       progression_rules: rules.results.map((r: any) => ({
         ...r,
+        condition_type: r.wildcard_mode ?? r.condition_type,
         tie_breakers: r.tie_breakers ? JSON.parse(r.tie_breakers) : [],
-        sources: []
-      }))
+        sources: [],
+      })),
     });
   } catch (e) {
-    console.error('Get progression rules error:', e);
-    return errorResponse('Failed to fetch progression rules', 500);
+    console.error("Get progression rules error:", e);
+    return errorResponse("Failed to fetch progression rules", 500);
   }
 };
 
@@ -41,24 +50,263 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
   try {
     const body = await request.json();
-    const { from_stage_id, to_stage_id, advance_count, condition_type, group_id, wildcard_count, tie_breakers } = body;
+    if (Array.isArray(body.rules)) {
+      const db = env.DB;
+      const stages = await db
+        .prepare("SELECT id FROM tournament_stages WHERE tournament_id=?")
+        .bind(tournamentId)
+        .all<{ id: string }>();
+      const groups = await db
+        .prepare(
+          "SELECT id, stage_id FROM tournament_groups WHERE tournament_id=?",
+        )
+        .bind(tournamentId)
+        .all<{ id: string; stage_id: string }>();
+      const problems = validateRuleInputs(
+        body.rules,
+        new Set(stages.results.map((s) => s.id)),
+        new Set(groups.results.map((g) => g.id)),
+      );
+      if (problems.length) return errorResponse(problems[0].message, 400);
+      const current = await db
+        .prepare(
+          "SELECT * FROM tournament_progression_rules WHERE tournament_id=?",
+        )
+        .bind(tournamentId)
+        .all();
+      const existing = new Map(
+        current.results.map((row) => [
+          row.id,
+          {
+            ...row,
+            condition_type: row.wildcard_mode ?? row.condition_type,
+          } as Record<string, unknown>,
+        ]),
+      );
+      const advancedModes = [
+        "top_n_by_group_plus_wildcards",
+        "cross_group_wildcards",
+      ];
+      if (
+        body.rules.some((rule: any) =>
+          advancedModes.includes(rule.condition_type),
+        )
+      ) {
+        const columns = await db
+          .prepare("PRAGMA table_info(tournament_progression_rules)")
+          .all();
+        if (!columns.results.some((column) => column.name === "wildcard_mode"))
+          return errorResponse("Wildcard rules require migration 0007", 409);
+      }
+      const removed = new Set<string>(body.removed_rule_ids ?? []);
+      const retained = new Set(
+        body.rules.map((rule: any) => rule.id).filter(Boolean),
+      );
+      if (
+        [...existing.keys()].some(
+          (id) => !retained.has(id) && !removed.has(String(id)),
+        ) ||
+        [...removed].some((id) => !existing.has(id) || retained.has(id))
+      ) {
+        return errorResponse(
+          "Rules changed. Reload the editor before saving.",
+          409,
+        );
+      }
+      const now = Math.floor(Date.now() / 1000);
+      const statements = [];
+      for (const id of removed) {
+        const linked = await db
+          .prepare(
+            "SELECT id FROM tournament_progression_runs WHERE rule_id=? UNION ALL SELECT id FROM tournament_stage_sources WHERE rule_id=? LIMIT 1",
+          )
+          .bind(id, id)
+          .first();
+        if (linked)
+          return errorResponse(
+            "A rule with saved history or sources cannot be removed",
+            409,
+          );
+        statements.push(
+          db
+            .prepare(
+              "DELETE FROM tournament_progression_rules WHERE id=? AND tournament_id=?",
+            )
+            .bind(id, tournamentId),
+        );
+      }
+      for (const rule of body.rules) {
+        const wildcard = advancedModes.includes(rule.condition_type);
+        if (rule.condition_type === "cross_group_wildcards" && rule.group_id)
+          return errorResponse(
+            "Cross-group rules must not specify a group",
+            400,
+          );
+        if (rule.id) {
+          const saved = existing.get(rule.id);
+          if (
+            !saved ||
+            [
+              "from_stage_id",
+              "to_stage_id",
+              "group_id",
+              "condition_type",
+              ...(rule.condition_type === "cross_group_wildcards"
+                ? []
+                : ["advance_count"]),
+            ].some((key) => saved[key] !== rule[key])
+          )
+            return errorResponse("Reload changed rules before saving", 409);
+          if (
+            wildcard &&
+            (saved.advance_count !== rule.advance_count ||
+              (rule.wildcard_count != null &&
+                saved.wildcard_count !== rule.wildcard_count))
+          ) {
+            const run = await db
+              .prepare(
+                "SELECT id FROM tournament_progression_runs WHERE rule_id=? LIMIT 1",
+              )
+              .bind(rule.id)
+              .first();
+            if (run)
+              return errorResponse(
+                "Cannot edit wildcards after recorded advancement",
+                409,
+              );
+            statements.push(
+              db
+                .prepare(
+                  "UPDATE tournament_progression_rules SET advance_count=?,wildcard_count=?,updated_at=?,updated_by=? WHERE tournament_id=? AND id=?",
+                )
+                .bind(
+                  rule.advance_count,
+                  rule.wildcard_count ?? saved.wildcard_count,
+                  now,
+                  user.id,
+                  tournamentId,
+                  rule.id,
+                ),
+            );
+          }
+          continue;
+        }
+        if (
+          rule.group_id &&
+          !groups.results.some(
+            (g) => g.id === rule.group_id && g.stage_id === rule.from_stage_id,
+          )
+        )
+          return errorResponse("Group must belong to the source stage", 400);
+        const ruleId = generateId();
+        statements.push(
+          db
+            .prepare(
+              "INSERT INTO tournament_progression_rules (id,tournament_id,from_stage_id,to_stage_id,advance_count,condition_type,group_id,created_at,updated_at,created_by,updated_by,tie_breakers) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            )
+            .bind(
+              ruleId,
+              tournamentId,
+              rule.from_stage_id,
+              rule.to_stage_id,
+              rule.advance_count,
+              wildcard ? "manual" : rule.condition_type,
+              rule.group_id ?? null,
+              now,
+              now,
+              user.id,
+              user.id,
+              rule.tie_breakers ? JSON.stringify(rule.tie_breakers) : null,
+            ),
+        );
+        if (wildcard)
+          statements.push(
+            db
+              .prepare(
+                "UPDATE tournament_progression_rules SET wildcard_mode=?,wildcard_count=? WHERE id=? AND tournament_id=?",
+              )
+              .bind(
+                rule.condition_type,
+                rule.wildcard_count ?? 0,
+                ruleId,
+                tournamentId,
+              ),
+          );
+      }
+      if (statements.length) {
+        statements.push(
+          db
+            .prepare(
+              "INSERT INTO audit_logs(id,entity_type,entity_id,action,new_values,user_id) VALUES (?,'tournament_progression_rule',?,'save',?,?)",
+            )
+            .bind(generateId(), tournamentId, JSON.stringify(body), user.id),
+        );
+        await db.batch(statements);
+      }
+      return jsonResponse({ success: true });
+    }
+    const {
+      from_stage_id,
+      to_stage_id,
+      advance_count,
+      condition_type,
+      group_id,
+      wildcard_count,
+      tie_breakers,
+    } = body;
 
     if (!from_stage_id || !to_stage_id || !advance_count || !condition_type) {
-      return errorResponse('from_stage_id, to_stage_id, advance_count and condition_type are required', 400);
+      return errorResponse(
+        "from_stage_id, to_stage_id, advance_count and condition_type are required",
+        400,
+      );
     }
 
+    if (
+      ["top_n_by_group_plus_wildcards", "cross_group_wildcards"].includes(
+        condition_type,
+      )
+    )
+      return errorResponse("Save wildcard rules through the rules editor", 400);
     const id = generateId();
     const now = Math.floor(Date.now() / 1000);
 
-    await env.DB.prepare(`
+    await env.DB.prepare(
+      `
       INSERT INTO tournament_progression_rules (id, tournament_id, from_stage_id, to_stage_id, advance_count, condition_type, group_id, wildcard_count, tie_breakers, created_at, updated_at, created_by, updated_by)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).bind(id, tournamentId, from_stage_id, to_stage_id, advance_count, condition_type, group_id || null, wildcard_count || 0, tie_breakers ? JSON.stringify(tie_breakers) : null, now, now, user.id, user.id).run();
+    `,
+    )
+      .bind(
+        id,
+        tournamentId,
+        from_stage_id,
+        to_stage_id,
+        advance_count,
+        condition_type,
+        group_id || null,
+        wildcard_count || 0,
+        tie_breakers ? JSON.stringify(tie_breakers) : null,
+        now,
+        now,
+        user.id,
+        user.id,
+      )
+      .run();
 
-    await logAudit(env.DB, 'tournament_progression_rule', id, 'create', null, body, user.id, request);
+    await logAudit(
+      env.DB,
+      "tournament_progression_rule",
+      id,
+      "create",
+      null,
+      body,
+      user.id,
+      request,
+    );
     return jsonResponse({ success: true, id });
   } catch (e) {
-    console.error('Create progression rule error:', e);
-    return errorResponse('Failed to create progression rule', 500);
+    console.error("Create progression rule error:", e);
+    return errorResponse("Failed to create progression rule", 500);
   }
 };

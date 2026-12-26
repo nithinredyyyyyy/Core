@@ -1,12 +1,15 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { teams, tournaments } from "./data";
 import { playerProfiles } from "./data/players";
 import { getSitemapPaths, sitemapRouteExists } from "./sitemap";
 
-afterEach(cleanup);
+afterEach(() => {
+  vi.useRealTimers();
+  cleanup();
+});
 
 describe("CORE ESPORTS navigation and workflows", () => {
   it("supports Ctrl/Cmd+K on desktop while leaving other fields alone", async () => {
@@ -176,6 +179,8 @@ describe("CORE ESPORTS navigation and workflows", () => {
   });
 
   it("changes calendar month and filters the selected date", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 10, 1));
     const user = userEvent.setup();
     render(<App />);
     await user.click(
@@ -191,10 +196,10 @@ describe("CORE ESPORTS navigation and workflows", () => {
       screen.getByRole("heading", { name: "December 2026" }),
     ).toBeInTheDocument();
     await user.click(
-      screen.getByRole("button", { name: "December 11, scheduled events" }),
+      screen.getByRole("button", { name: "December 27, scheduled events" }),
     );
     expect(
-      screen.getByRole("heading", { name: "Events on December 11" }),
+      screen.getByRole("heading", { name: "Events on December 27" }),
     ).toBeInTheDocument();
   });
 

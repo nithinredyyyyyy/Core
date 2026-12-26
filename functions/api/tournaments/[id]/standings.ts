@@ -19,6 +19,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
     const { results } = await env.DB.prepare(`
       SELECT os.rank, os.matches_played, os.wwcd_count,
              os.placement_points_total, os.elimination_points_total,
+             (SELECT SUM(mr.eliminations) FROM match_results mr
+              JOIN matches m ON m.id = mr.match_id
+              WHERE mr.team_id = os.team_id AND m.tournament_id = os.tournament_id
+                AND mr.status = 'published') AS eliminations_total,
              os.total_points, os.recent_form, os.rank_movement,
              os.calculated_at, t.id AS team_id, t.name AS team_name,
              t.initials, t.accent, t.logo_url, t.region

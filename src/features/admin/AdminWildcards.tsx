@@ -55,7 +55,7 @@ export function AdminWildcards() {
 
       setStages((stagesData.stages ?? []).sort((a: Stage, b: Stage) => (a.display_order ?? 0) - (b.display_order ?? 0)));
       setGroups((groupsData.groups ?? []).sort((a: Group, b: Group) => (a.display_order ?? 0) - (b.display_order ?? 0)));
-      setRules((rulesData.rules ?? []).map((r: any) => ({
+      setRules((rulesData.progression_rules ?? rulesData.rules ?? []).map((r: any) => ({
         ...r,
         wildcard_count: r.wildcard_count ?? 0,
       })));
@@ -72,7 +72,7 @@ export function AdminWildcards() {
   }, [tournamentId, loadData]);
 
   const updateWildcardCount = (ruleId: string, count: number) => {
-    setRules(prev => prev.map(r => r.id === ruleId ? { ...r, wildcard_count: Math.max(0, count) } : r));
+    setRules(prev => prev.map(r => r.id !== ruleId ? r : r.condition_type === "cross_group_wildcards" ? { ...r, advance_count: Math.max(1, count) } : { ...r, wildcard_count: Math.max(0, count) }));
   };
 
   const handleSave = async () => {
@@ -84,6 +84,7 @@ export function AdminWildcards() {
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ rules: rules.map(r => ({
+          id: r.id,
           from_stage_id: r.from_stage_id,
           to_stage_id: r.to_stage_id,
           advance_count: r.advance_count,
@@ -94,7 +95,7 @@ export function AdminWildcards() {
           sources: r.sources,
         })) }),
       });
-      if (!response.ok) throw new Error("Failed to save wildcards");
+      if (!response.ok) throw new Error((await response.json()).error ?? "Failed to save wildcards");
       setSuccess("Wildcard configuration saved");
       setTimeout(() => { loadData(); setSuccess(""); }, 800);
     } catch (err) {
@@ -184,7 +185,7 @@ export function AdminWildcards() {
                     const to = stages.find(s => s.id === r.to_stage_id);
                     const group = groups.find(g => g.id === r.group_id);
                     const direct = r.condition_type === "top_n_by_group_plus_wildcards" ? r.advance_count : 0;
-                    const wildcards = r.wildcard_count ?? 0;
+                    const wildcards = r.condition_type === "cross_group_wildcards" ? r.advance_count : r.wildcard_count ?? 0;
                     const total = direct + wildcards;
                     return (
                       <tr key={r.id}>
@@ -199,7 +200,8 @@ export function AdminWildcards() {
                         <td>
                           <input
                             type="number"
-                            min="0"
+                            aria-label={"Wildcards from " + (group?.group_name ?? from?.stage_name ?? r.from_stage_id)}
+                            min={r.condition_type === "cross_group_wildcards" ? 1 : 0}
                             max="64"
                             className="admin-select"
                             style={{ width: "100px" }}

@@ -173,6 +173,10 @@ export function validateSeedInputs(
 
   seeds.forEach((seed, index) => {
     const prefix = `seeds[${index}]`;
+    if (!seed || typeof seed !== "object" || Array.isArray(seed)) {
+      errors.push({ field: prefix, message: "Seed must be an object" });
+      return;
+    }
     const s = seed as Record<string, unknown>;
 
     const teamErr = requiredString(s.team_id, `${prefix}.team_id`);
@@ -230,6 +234,10 @@ export function validateRuleInputs(
 
   rules.forEach((rule, index) => {
     const prefix = `rules[${index}]`;
+    if (!rule || typeof rule !== "object" || Array.isArray(rule)) {
+      errors.push({ field: prefix, message: "Rule must be an object" });
+      return;
+    }
     const r = rule as Record<string, unknown>;
 
     const fromErr = requiredString(r.from_stage_id, `${prefix}.from_stage_id`);

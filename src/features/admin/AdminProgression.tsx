@@ -20,22 +20,25 @@ interface Advancement {
 
 export function AdminProgression() {
   const { id } = useParams<{ id: string }>();
-  const [tournamentId] = useState(id ?? "");
+  const tournamentId = id ?? "";
 
   const [stages, setStages] = useState<Stage[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
+  const [removedIds, setRemovedIds] = useState<string[]>([]);
   const [draftRules, setDraftRules] = useState<{
+    id?: string;
+    wildcard_count?: number;
     from_stage_id: string;
     to_stage_id: string;
     advance_count: number;
-    condition_type: "top_n" | "top_n_by_group" | "manual";
+    condition_type: "top_n" | "top_n_by_group" | "manual" | "top_n_by_group_plus_wildcards" | "cross_group_wildcards";
     group_id: string | null;
   }[]>([]);
   const [newRule, setNewRule] = useState({
     from_stage_id: "",
     to_stage_id: "",
     advance_count: 1,
-    condition_type: "top_n" as "top_n" | "top_n_by_group" | "manual",
+    condition_type: "top_n" as "top_n" | "top_n_by_group" | "manual" | "top_n_by_group_plus_wildcards" | "cross_group_wildcards",
     group_id: null as string | null,
   });
   const [running, setRunning] = useState<string | null>(null);
@@ -65,7 +68,10 @@ export function AdminProgression() {
 
       setStages((stagesData.stages ?? []).sort((a: Stage, b: Stage) => (a.display_order ?? 0) - (b.display_order ?? 0)));
       setGroups((groupsData.groups ?? []).sort((a: Group, b: Group) => (a.display_order ?? 0) - (b.display_order ?? 0)));
-      setDraftRules((rulesData.rules ?? []).map((r: any) => ({
+      setRemovedIds([]);
+      setDraftRules((rulesData.progression_rules ?? rulesData.rules ?? []).map((r: any) => ({
+        id: r.id,
+        wildcard_count: r.wildcard_count,
         from_stage_id: r.from_stage_id,
         to_stage_id: r.to_stage_id,
         advance_count: r.advance_count,
@@ -85,7 +91,7 @@ export function AdminProgression() {
   }, [tournamentId, loadData]);
 
   const updateNewRule = (field: string, value: any) => {
-    setNewRule(prev => ({ ...prev, [field]: value }));
+    setNewRule(prev => ({ ...prev, [field]: value, ...(["from_stage_id", "condition_type"].includes(field) ? { group_id: null } : {}) }));
   };
 
   const addRule = () => {
@@ -101,7 +107,7 @@ export function AdminProgression() {
       setError("Advance count must be positive");
       return;
     }
-    if (newRule.condition_type === "top_n_by_group" && !newRule.group_id) {
+    if (["top_n_by_group","top_n_by_group_plus_wildcards"].includes(newRule.condition_type) && !newRule.group_id) {
       setError("Select a group for top_n_by_group");
       return;
     }
@@ -126,6 +132,8 @@ export function AdminProgression() {
   };
 
   const removeDraftRule = (index: number) => {
+    const savedId = draftRules[index]?.id;
+    if (savedId) setRemovedIds(ids => [...ids, savedId]);
     setDraftRules(prev => prev.filter((_, i) => i !== index));
   };
 
@@ -137,14 +145,14 @@ export function AdminProgression() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ rules: draftRules }),
+        body: JSON.stringify({ rules: draftRules, removed_rule_ids: removedIds }),
       });
       if (!res.ok) {
         const err = await res.json();
         throw new Error(err.error || "Failed to save progression rules");
       }
       setSuccess("Progression rules saved");
-      setTimeout(() => { loadData(); setSuccess(""); }, 800);
+      await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to save progression rules");
     } finally {
@@ -153,6 +161,10 @@ export function AdminProgression() {
   };
 
   const runAdvancement = async (stageId: string) => {
+    if (removedIds.length || draftRules.some(rule => !rule.id)) {
+      setError("Save pending rule changes before computing advancement");
+      return;
+    }
     setRunning(stageId);
     try {
       const res = await fetch(`/api/admin/tournaments/${tournamentId}/advance`, {
@@ -225,8 +237,9 @@ export function AdminProgression() {
         <div className="admin-card-body">
           <div className="admin-form-row">
             <div className="admin-form-group">
-              <label className="admin-label">From Stage</label>
+              <label htmlFor="progression-from-stage" className="admin-label">From Stage</label>
               <select
+                id="progression-from-stage"
                 className="admin-select"
                 value={newRule.from_stage_id}
                 onChange={(e) => updateNewRule("from_stage_id", e.target.value)}
@@ -238,8 +251,9 @@ export function AdminProgression() {
               </select>
             </div>
             <div className="admin-form-group">
-              <label className="admin-label">To Stage</label>
+              <label htmlFor="progression-to-stage" className="admin-label">To Stage</label>
               <select
+                id="progression-to-stage"
                 className="admin-select"
                 value={newRule.to_stage_id}
                 onChange={(e) => updateNewRule("to_stage_id", e.target.value)}
@@ -251,8 +265,9 @@ export function AdminProgression() {
               </select>
             </div>
             <div className="admin-form-group">
-              <label className="admin-label">Advance Count</label>
+              <label htmlFor="progression-advance-count" className="admin-label">Advance Count</label>
               <input
+                id="progression-advance-count"
                 type="number"
                 min="1"
                 className="admin-select"
@@ -261,27 +276,31 @@ export function AdminProgression() {
               />
             </div>
             <div className="admin-form-group">
-              <label className="admin-label">Condition</label>
+              <label htmlFor="progression-condition" className="admin-label">Condition</label>
               <select
+                id="progression-condition"
                 className="admin-select"
                 value={newRule.condition_type}
                 onChange={(e) => updateNewRule("condition_type", e.target.value)}
               >
                 <option value="top_n">Top N (stage standings)</option>
-                <option value="top_n_by_group">Top N per group</option>
+                <option value="top_n_by_group">Top N from selected group</option>
+                <option value="top_n_by_group_plus_wildcards">Selected group + extra wildcards</option>
+                <option value="cross_group_wildcards">Cross-group wildcards</option>
                 <option value="manual">Manual</option>
               </select>
             </div>
-            {newRule.condition_type === "top_n_by_group" && (
+            {["top_n_by_group","top_n_by_group_plus_wildcards"].includes(newRule.condition_type) && (
               <div className="admin-form-group">
-                <label className="admin-label">Group</label>
+                <label htmlFor="progression-group" className="admin-label">Group</label>
                 <select
+                  id="progression-group"
                   className="admin-select"
                   value={newRule.group_id ?? ""}
                   onChange={(e) => updateNewRule("group_id", e.target.value || null)}
                 >
                   <option value="">Select group</option>
-                  {groups.map(g => (
+                  {groups.filter(g => g.stage_id === newRule.from_stage_id).map(g => (
                     <option key={g.id} value={g.id}>{g.group_name}</option>
                   ))}
                 </select>
@@ -381,6 +400,7 @@ export function AdminProgression() {
                         <button
                           type="button"
                           className="admin-btn admin-btn-primary"
+                          aria-label={"Compute advancement for " + s.stage_name}
                           onClick={() => runAdvancement(s.id)}
                           disabled={running === s.id || saving}
                         >

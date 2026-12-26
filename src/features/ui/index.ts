@@ -18,6 +18,6 @@ export {
 } from "./TeamLogo";
 export { TournamentLogo } from "./TournamentLogo";
 export { TournamentCard } from "./TournamentCard";
-export { Standings, TournamentStandings } from "./Standings";
+export { Standings, StandingsTable, TournamentStandings } from "./Standings";
 export { ArticleRow } from "./ArticleRow";
 export { EventList } from "./EventList";

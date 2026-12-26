@@ -8948,12 +8948,14 @@ tournamentStandings["cegc-2025"] = [
 ];
 tournamentAwards["cegc-2025"] = [
   {
-    "title": "Finals MVP",
-    "recipient": "Hydro (True Rippers)"
+    "award": "Finals MVP",
+    "player": "Hydro",
+    "team": "True Rippers"
   },
   {
-    "title": "Best IGL",
-    "recipient": "NakuL (Team SouL)"
+    "award": "Best IGL",
+    "player": "NakuL",
+    "team": "Team SouL"
   }
 ];
 tournamentStandings["bgis-2024"] = [

@@ -1,3 +1,4 @@
+import { canonicalBaseUrl } from "../src/seo-config";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -42,7 +43,7 @@ test("route metadata updates canonical/title and clears not-found noindex", asyn
   await expect(page).toHaveTitle(/Chennai Esports Global Championship 2026/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://ludex-cmn.pages.dev/tournaments/cegc-2026",
+    canonicalBaseUrl + "/tournaments/cegc-2026",
   );
   await page.goto("/not-a-route");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(

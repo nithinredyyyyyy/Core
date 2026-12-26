@@ -68,55 +68,38 @@ function useIntersectionObserver(options = {}) {
 }
 
 function StatCounter({
-  value: endValue,
-  suffix = "",
-  duration = 1200,
-  className = "",
-  isVisible = true,
+  value,
+  className,
+  loading = false,
+  error,
 }: {
   value: number;
-  suffix?: string;
-  duration?: number;
-  className?: string;
-  isVisible?: boolean;
+  className: string;
+  loading?: boolean;
+  error?: string | null;
 }) {
-  const [count, setCount] = useState(0);
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    if (!isVisible || hasAnimated.current) return;
-    hasAnimated.current = true;
-
-    const startTime = performance.now();
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easedProgress = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(easedProgress * endValue);
-      setCount(current);
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        setCount(endValue);
-      }
-    };
-    requestAnimationFrame(animate);
-  }, [isVisible, endValue, duration]);
-
   return (
-    <b className={className}>
-      {count.toLocaleString()}
-      {suffix}
+    <b
+      className={className}
+      aria-busy={loading}
+      title={error ? "Live count unavailable" : undefined}
+    >
+      {loading ? "…" : error ? "—" : value.toLocaleString()}
     </b>
   );
 }
 
 export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
-  const { data: teamList } = useApiResource(fetchTeams, teams);
-  const { data: tournamentList } = useApiResource(
-    fetchTournaments,
-    tournaments,
-  );
+  const {
+    data: teamList,
+    loading: teamsLoading,
+    error: teamsError,
+  } = useApiResource(fetchTeams, teams);
+  const {
+    data: tournamentList,
+    loading: eventsLoading,
+    error: eventsError,
+  } = useApiResource(fetchTournaments, tournaments);
   const { data: articleList } = useApiResource(fetchArticles, articles);
 
   const [heroVisible, setHeroVisible] = useState(false);
@@ -268,9 +251,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             <div>
               <StatCounter
                 value={totalTeams}
-                suffix="+"
+                loading={teamsLoading}
+                error={teamsError}
                 className="hero-stat-value"
-                isVisible={kpiIntersecting}
               />
               <span className="hero-stat-label">Tracked Teams</span>
             </div>
@@ -284,8 +267,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             <div>
               <StatCounter
                 value={liveEvents}
+                loading={eventsLoading}
+                error={eventsError}
                 className="hero-stat-value"
-                isVisible={kpiIntersecting}
               />
               <span className="hero-stat-label">Live Events</span>
             </div>
@@ -299,8 +283,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             <div>
               <StatCounter
                 value={upcomingEvents}
+                loading={eventsLoading}
+                error={eventsError}
                 className="hero-stat-value"
-                isVisible={kpiIntersecting}
               />
               <span className="hero-stat-label">Upcoming</span>
             </div>
@@ -314,8 +299,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
             <div>
               <StatCounter
                 value={totalTournaments}
+                loading={eventsLoading}
+                error={eventsError}
                 className="hero-stat-value"
-                isVisible={kpiIntersecting}
               />
               <span className="hero-stat-label">Tournaments</span>
             </div>
@@ -509,7 +495,6 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                 <StatCounter
                   value={kieRankingsSnapshot.teamsTotal}
                   className="snapshot-number"
-                  isVisible={kpiIntersecting}
                 />
                 <span className="snapshot-unit">Ranked Teams</span>
               </div>

@@ -62,9 +62,32 @@ export function StoryExportModal({
     return () => observer.disconnect();
   }, [isOpen, layout]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLButtonElement>(".story-modal-close")?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+    };
+  }, [isOpen]);
   const handleEsc = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const controls = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+        'button:enabled, select:enabled, input:enabled, a[href], [tabindex="0"]',
+      )).filter((control) => control.getClientRects().length);
+      const first = controls[0], last = controls.at(-1);
+      if (!first || !last) return;
+      if (!dialogRef.current.contains(document.activeElement) ||
+          document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     },
     [onClose],
   );
@@ -72,11 +95,9 @@ export function StoryExportModal({
   useEffect(() => {
     if (isOpen) {
       document.addEventListener("keydown", handleEsc);
-      document.body.style.overflow = "hidden";
     }
     return () => {
       document.removeEventListener("keydown", handleEsc);
-      document.body.style.overflow = "";
     };
   }, [isOpen, handleEsc, onClose]);
 
@@ -196,7 +217,7 @@ export function StoryExportModal({
   if (stages.length === 0) {
     return (
       <div
-        className="story-modal-backdrop"
+        ref={dialogRef} className="story-modal-backdrop"
         onClick={handleBackdropClick}
         role="dialog"
         aria-modal="true"
@@ -237,7 +258,7 @@ export function StoryExportModal({
 
   return (
     <div
-      className="story-modal-backdrop"
+      ref={dialogRef} className="story-modal-backdrop"
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
@@ -261,8 +282,9 @@ export function StoryExportModal({
 
         <div className="story-modal-body">
           <div className="story-control-row">
-            <label className="story-control-label">Standings up to</label>
+            <label htmlFor="story-stage" className="story-control-label">Standings up to</label>
             <select
+              id="story-stage"
               className="story-control-select"
               value={selectedIndex}
               onChange={(e) => setSelectedIndex(Number(e.target.value))}

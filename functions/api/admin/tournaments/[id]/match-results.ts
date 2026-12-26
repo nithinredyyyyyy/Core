@@ -1,6 +1,6 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../../../_utils";
-import { jsonResponse, errorResponse, requireAuth, logAudit } from "../../../../_utils";
+import { jsonResponse, errorResponse, requireAuth, generateId, getClientIP } from "../../../../_utils";
 import { requireTournament } from "../../../../validation";
 
 type MatchResultInput = {
@@ -27,10 +27,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   try {
     let query = `
-      SELECT mr.*, t.name as team_name, t.initials, t.accent, t.logo_url
+      SELECT mr.*, m.stage_id, m.group_id, t.name as team_name, t.initials, t.accent, t.logo_url
       FROM match_results mr
       JOIN teams t ON mr.team_id = t.id
-      WHERE mr.match_id IN (SELECT id FROM matches WHERE tournament_id = ?)
+      JOIN matches m ON m.id = mr.match_id
+      WHERE m.tournament_id = ?
     `;
     const params2: unknown[] = [tournamentId];
 
@@ -71,7 +72,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (!match) return errorResponse("Match not found in this tournament", 404);
 
     const scoringRules = await env.DB.prepare(
-      "SELECT elimination_points_per_finish, placement_points_by_rank FROM tournament_scoring_rules WHERE tournament_id = ?",
+      "SELECT elimination_points_per_finish, placement_points_by_rank, tie_breakers FROM tournament_scoring_rules WHERE tournament_id = ?",
     ).bind(tournamentId).first();
     if (!scoringRules) return errorResponse("Configure this tournament’s scoring rules before publishing match results", 400);
     let placementPointsByRank: Record<string, number>;
@@ -85,6 +86,19 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return errorResponse("Tournament elimination scoring rules are invalid", 500);
     }
 
+    const ordering = new Map([
+      ["wins", "wwcd_count DESC"],
+      ["placementPoints", "placement_points_total DESC"],
+      ["eliminations", "eliminations_total DESC"],
+      ["lastMatchHeadToHead", "last_placement ASC"],
+    ]);
+    const configured = scoringRules.tie_breakers == null
+      ? ["wins","placementPoints","eliminations"]
+      : JSON.parse(String(scoringRules.tie_breakers));
+    if (!Array.isArray(configured) || configured.some(key => !ordering.has(key))) {
+      return errorResponse("Invalid tournament tie-breakers", 400);
+    }
+    const sort = ["total_points DESC", ...configured.map(key => ordering.get(key)), "team_id ASC"].join(", ");
     const results = body.results as MatchResultInput[];
     const seenTeams = new Set<string>();
     const normalized = [] as Array<{
@@ -92,11 +106,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       placementPoints: number; eliminationPoints: number; bonusPoints: number; totalPoints: number;
     }>;
     for (const row of results) {
+      if (!row || typeof row !== "object" || Array.isArray(row)) return errorResponse("Each result must be an object", 400);
       const teamId = typeof row.team_id === "string" ? row.team_id.trim() : "";
       const placement = Number(row.placement);
       const eliminations = Number(row.eliminations ?? 0);
       const bonusPoints = Number(row.bonus_points ?? 0);
-      if (!teamId || seenTeams.has(teamId) || !Number.isInteger(placement) || placement < 1 || placement > 128 ||
+      if (!Number.isInteger(eliminations) || !teamId || seenTeams.has(teamId) || !Number.isInteger(placement) || placement < 1 || placement > 128 ||
           [eliminations, bonusPoints].some((value) => !Number.isFinite(value) || value < 0)) {
         return errorResponse("Each result needs a unique team, valid placement, and non-negative points", 400);
       }
@@ -118,10 +133,6 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (teamRows.results.length !== normalized.length) return errorResponse("One or more teams were not found", 400);
 
     const timestamp = Math.floor(Date.now() / 1000);
-    const priorRows = await env.DB.prepare(
-      "SELECT team_id, rank FROM overall_standings WHERE tournament_id = ?",
-    ).bind(tournamentId).all();
-    const oldRanks = new Map(priorRows.results.map((row) => [String((row as Record<string, unknown>).team_id), Number((row as Record<string, unknown>).rank)]));
     const statements = [env.DB.prepare(
       `DELETE FROM match_results WHERE match_id = ? AND team_id NOT IN (${normalized.map(() => "?").join(",")})`,
     ).bind(matchId, ...normalized.map((row) => row.teamId)), ...normalized.map((row) => env.DB.prepare(`
@@ -140,45 +151,48 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     statements.push(env.DB.prepare(
       "UPDATE matches SET status = 'completed', published = 1, updated_at = ?, updated_by = ? WHERE id = ?",
     ).bind(timestamp, user.id, matchId));
+    // Apply the correction, standings and audit as one D1 transaction.
+    // Only fixed, allow-listed expressions enter the window ordering.
+    statements.push(env.DB.prepare(`
+      WITH published AS (
+        SELECT mr.*, DENSE_RANK() OVER (ORDER BY m.date DESC,m.match_number DESC) AS recency
+        FROM match_results mr JOIN matches m ON m.id=mr.match_id
+        WHERE m.tournament_id=? AND mr.status='published'
+      ), totals AS (
+        SELECT team_id, COUNT(*) AS matches_played, SUM(wwcd) AS wwcd_count,
+          SUM(placement_points) AS placement_points_total,
+          SUM(elimination_points) AS elimination_points_total,
+          SUM(eliminations) AS eliminations_total,
+          SUM(total_points) AS total_points,
+          MAX(CASE WHEN recency=1 THEN placement END) AS latest
+        FROM published GROUP BY team_id
+      ), comparable AS (
+        SELECT *, CASE WHEN COUNT(latest) OVER (PARTITION BY total_points) = COUNT(*) OVER (PARTITION BY total_points)
+          AND (SELECT COUNT(DISTINCT match_id) FROM published WHERE recency=1)=1 THEN latest END AS last_placement
+        FROM totals
+      )
+      INSERT INTO overall_standings(id,tournament_id,team_id,rank,matches_played,wwcd_count,placement_points_total,elimination_points_total,total_points,rank_movement,calculated_at)
+      SELECT 'os-' || ? || '-' || team_id, ?, team_id, ROW_NUMBER() OVER (ORDER BY ${sort}),
+        matches_played,wwcd_count,placement_points_total,elimination_points_total,total_points,0,?
+      FROM comparable WHERE 1
+      ON CONFLICT(tournament_id,team_id) DO UPDATE SET
+        rank_movement=overall_standings.rank-excluded.rank, rank=excluded.rank,
+        matches_played=excluded.matches_played, wwcd_count=excluded.wwcd_count,
+        placement_points_total=excluded.placement_points_total,
+        elimination_points_total=excluded.elimination_points_total,
+        total_points=excluded.total_points, calculated_at=excluded.calculated_at
+    `).bind(tournamentId,tournamentId,tournamentId,timestamp));
+    statements.push(env.DB.prepare(
+      "DELETE FROM overall_standings WHERE tournament_id = ? AND team_id NOT IN (SELECT mr.team_id FROM match_results mr JOIN matches m ON m.id = mr.match_id WHERE m.tournament_id = ? AND mr.status = 'published')"
+    ).bind(tournamentId,tournamentId));
+    statements.push(env.DB.prepare(`
+      INSERT INTO audit_logs(id,entity_type,entity_id,action,new_values,user_id,ip_address,user_agent)
+      SELECT ?, 'match_results', ?, 'publish_and_recalculate', json_object('rows', ?, 'standings', COUNT(*)), ?, ?, ?
+      FROM overall_standings WHERE tournament_id=?
+    `).bind(generateId(),matchId,normalized.length,user.id,getClientIP(request),request.headers.get("User-Agent"),tournamentId));
     await env.DB.batch(statements);
-
-    const aggregate = await env.DB.prepare(`
-      SELECT mr.team_id, COUNT(DISTINCT mr.match_id) AS matches_played,
-             SUM(mr.wwcd) AS wwcd_count,
-             SUM(mr.placement_points) AS placement_points_total,
-             SUM(mr.elimination_points) AS elimination_points_total,
-             SUM(mr.total_points) AS total_points
-      FROM match_results mr JOIN matches m ON m.id = mr.match_id
-      WHERE m.tournament_id = ? AND mr.status = 'published'
-      GROUP BY mr.team_id
-      ORDER BY total_points DESC, wwcd_count DESC, placement_points_total DESC, elimination_points_total DESC, mr.team_id ASC
-    `).bind(tournamentId).all();
-    const standingRows = aggregate.results.map((raw, index) => {
-      const row = raw as Record<string, unknown>;
-      const teamId = String(row.team_id);
-      const rank = index + 1;
-      return env.DB.prepare(`
-        INSERT INTO overall_standings (id, tournament_id, team_id, rank, matches_played, wwcd_count, placement_points_total, elimination_points_total, total_points, rank_movement, calculated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(tournament_id, team_id) DO UPDATE SET
-          rank = excluded.rank, matches_played = excluded.matches_played,
-          wwcd_count = excluded.wwcd_count, placement_points_total = excluded.placement_points_total,
-          elimination_points_total = excluded.elimination_points_total, total_points = excluded.total_points,
-          rank_movement = excluded.rank_movement, calculated_at = excluded.calculated_at
-      `).bind(
-        `os-${tournamentId}-${teamId}`, tournamentId, teamId, rank,
-        Number(row.matches_played ?? 0), Number(row.wwcd_count ?? 0),
-        Number(row.placement_points_total ?? 0), Number(row.elimination_points_total ?? 0),
-        Number(row.total_points ?? 0), oldRanks.has(teamId) ? oldRanks.get(teamId)! - rank : 0, timestamp,
-      );
-    });
-    await env.DB.batch([
-      env.DB.prepare("DELETE FROM overall_standings WHERE tournament_id = ? AND team_id NOT IN (SELECT DISTINCT mr.team_id FROM match_results mr JOIN matches m ON m.id = mr.match_id WHERE m.tournament_id = ? AND mr.status = 'published')").bind(tournamentId, tournamentId),
-      ...standingRows,
-    ]);
-
-    await logAudit(env.DB, "match_results", matchId, "publish_and_recalculate", null, { rows: normalized.length, standings: standingRows.length }, user.id, request);
-    return jsonResponse({ success: true, results_saved: normalized.length, standings_updated: standingRows.length, updated_at: timestamp });
+    const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM overall_standings WHERE tournament_id=?").bind(tournamentId).first<{n:number}>();
+    return jsonResponse({ success:true, results_saved:normalized.length, standings_updated:count?.n ?? 0, updated_at:timestamp });
   } catch (error) {
     console.error("Publish match results error:", error);
     return errorResponse("Failed to publish match results and update standings", 500);

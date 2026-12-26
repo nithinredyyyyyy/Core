@@ -6855,3 +6855,28 @@ body,
     z-index: 2;
   }
 }
+
+.stage-match-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+
+.stage-match-choice select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.55rem;
+  font: inherit;
+  color: inherit;
+  background: inherit;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+
+.stage-results-tabs button:focus-visible,
+.stage-match-choice select:focus-visible,
+.story-modal button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
