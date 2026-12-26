@@ -48,3 +48,68 @@ for (const width of [375, 1440]) {
     ).toBeVisible();
   });
 }
+
+test("kickoff keeps stage navigation, search and predictions in sync", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 27, 12));
+  await page.route("https://**/*", (r) => r.abort());
+  await page.route("**/api/**", (r) => r.abort());
+  const id = "skyesports-championship-2026";
+  let status = "Upcoming";
+  await page.route("**/api/tournaments?*", (r) =>
+    r.fulfill({
+      json: {
+        tournaments: [{ id, status, name: "Skyesports Championship 2026" }],
+      },
+    }),
+  );
+  await page.goto("/");
+  await expect(page.locator(".event-list")).toContainText("The Gauntlet");
+  await page.goto("/pickems");
+  await expect(page.locator("#pickems-event option:checked")).toContainText(
+    "Skyesports",
+  );
+  await expect(page.locator(".pickems-page")).not.toContainText("live now");
+  status = "Live now";
+  await page.goto("/pickems");
+  await expect(page.locator(".pickems-page .status-label")).toHaveText(
+    "Live now",
+    { timeout: 20000 },
+  );
+  await page.goto("/search");
+  await page.locator("input:visible").first().fill("Gauntlet");
+  await page
+    .locator('a[href="/tournaments/' + id + '"]')
+    .first()
+    .click();
+  await expect(page.locator("#schedule")).toContainText(
+    "Rondo / Erangel / Erangel / Erangel / Miramar / Miramar",
+  );
+  await expect(
+    page.getByRole("link", { name: "KICK /skyesports" }),
+  ).toHaveAttribute("href", "https://kick.com/skyesports");
+  for (const tag of ["AX", "IQOORNTX", "GOSOLOEG", "GOSOLO HB"])
+    await expect(
+      page
+        .locator(".participant-roster summary")
+        .getByText(tag, { exact: true }),
+    ).toBeVisible();
+  for (const team of [
+    "Godlike Esports",
+    "Team Apex Gaming",
+    "Orangutan",
+    "Team Tamilas",
+    "Revenant XSpark",
+  ]) {
+    await expect(
+      page
+        .locator(".participant-roster")
+        .getByAltText(team + " logo", { exact: true }),
+    ).toBeVisible();
+  }
+  await expect(page.locator(".event-identity")).toContainText("Live now");
+  await expect(
+    page.getByRole("tablist", { name: "Tournament stages" }).getByRole("tab"),
+  ).toHaveCount(5);
+});

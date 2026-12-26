@@ -14,7 +14,7 @@
     "test:e2e": "playwright test",
     "data:import": "node scripts/import-tournament.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
-    "ci": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
+    "ci": "npm run typecheck && npm run lint && node scripts/check-format.mjs && npm test && npm run build",
     "cap:sync": "cap sync",
     "android": "cap run android",
     "ios": "cap run ios"

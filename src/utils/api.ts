@@ -126,8 +126,9 @@ const mark = (name: string): string =>
     .toUpperCase();
 
 const toStatus = (value: unknown): TournamentStatus => {
-  const status = text(value).toLowerCase();
-  if (status === "ongoing" || status === "live") return "Live now";
+  const status = text(value).trim().toLowerCase();
+  if (status === "live now" || status === "ongoing" || status === "live")
+    return "Live now";
   if (status === "upcoming") return "Upcoming";
   return "Completed";
 };
@@ -240,13 +241,26 @@ export function mapTournamentRow(row: Row, index = 0): Tournament {
     thirdPlace: text(row.third_place ?? row.thirdPlace) || undefined,
     points: row.points != null ? number(row.points) : undefined,
     // Legacy D1 rows default to zero even when edition metadata is absent.
-    ...((row.archive_series || row.archiveSeries || row.archive_year || row.archiveYear ||
-      row.is_archive_edition === 1 || row.is_archive_edition === true || row.isArchiveEdition != null) ? {
-      archiveSeries: text(row.archive_series ?? row.archiveSeries) || undefined,
-      editionLabel: text(row.edition_label ?? row.editionLabel) || undefined,
-      archiveYear: String(row.archive_year ?? row.archiveYear ?? "") || undefined,
-      isArchiveEdition: [1, true].includes((row.is_archive_edition ?? row.isArchiveEdition) as number | boolean),
-    } : {}),
+    ...(row.archive_series ||
+    row.archiveSeries ||
+    row.archive_year ||
+    row.archiveYear ||
+    row.is_archive_edition === 1 ||
+    row.is_archive_edition === true ||
+    row.isArchiveEdition != null
+      ? {
+          archiveSeries:
+            text(row.archive_series ?? row.archiveSeries) || undefined,
+          editionLabel:
+            text(row.edition_label ?? row.editionLabel) || undefined,
+          archiveYear:
+            String(row.archive_year ?? row.archiveYear ?? "") || undefined,
+          isArchiveEdition: [1, true].includes(
+            (row.is_archive_edition ?? row.isArchiveEdition) as
+              number | boolean,
+          ),
+        }
+      : {}),
   };
 }
 
@@ -297,7 +311,10 @@ export async function fetchTournamentStandings(
     points: number(row.total_points),
     wins: number(row.wwcd_count),
     placementPoints: number(row.placement_points_total),
-    eliminations: row.eliminations_total == null ? undefined : number(row.eliminations_total),
+    eliminations:
+      row.eliminations_total == null
+        ? undefined
+        : number(row.eliminations_total),
     matchesPlayed: number(row.matches_played),
   }));
 }
@@ -312,6 +329,9 @@ export async function fetchArticles(): Promise<Article[]> {
   return mergeCatalog(seedArticles, liveArticles).sort((left, right) => {
     const leftDate = Date.parse(left.date);
     const rightDate = Date.parse(right.date);
-    return (Number.isFinite(rightDate) ? rightDate : 0) - (Number.isFinite(leftDate) ? leftDate : 0);
+    return (
+      (Number.isFinite(rightDate) ? rightDate : 0) -
+      (Number.isFinite(leftDate) ? leftDate : 0)
+    );
   });
 }

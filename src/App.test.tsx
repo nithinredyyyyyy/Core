@@ -146,7 +146,9 @@ describe("CORE ESPORTS navigation and workflows", () => {
     expect(await screen.findByText("No favorites yet")).toBeInTheDocument();
   });
 
-  it("rejects incomplete live pick’ems and persists a complete set of picks", async () => {
+  it("rejects incomplete upcoming pick’ems and persists a complete set of picks", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 26));
     const user = userEvent.setup();
     const { unmount } = render(<App />);
     await user.click(

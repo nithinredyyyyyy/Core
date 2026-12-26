@@ -1,3 +1,5 @@
+import { officialStage } from "../src/data/skyesports2026";
+import { onRequestGet as publicDetail } from "../functions/api/tournaments/[id]";
 import { onRequestGet as listRules } from "../functions/api/admin/tournaments/[id]/progression";
 import { onRequestGet as publicStandings } from "../functions/api/tournaments/[id]/standings";
 import { onRequestPost as saveRules } from "../functions/api/admin/tournaments/[id]/progression";
@@ -61,6 +63,7 @@ beforeEach(() => {
   db = new DatabaseSync(":memory:");
   for (const name of [
     "0001_initial_schema",
+    "0003_tournament_tabs",
     "0004_seeding_progression",
     "0005_progression_engine_extensions",
   ]) {
@@ -355,5 +358,62 @@ it("uses the saved cross-group quota after a reload", async () => {
   expect(persisted[0]).toMatchObject({
     condition_type: rule.condition_type,
     advance_count: 2,
+  });
+});
+
+it("prepares all five Skyesports stages once without changing a draft match", () => {
+  const id = "skyesports-championship-2026";
+  const sql = readFileSync("scripts/prepare-skyesports-stages.sql", "utf8");
+  db.prepare(
+    "INSERT INTO tournaments(id,name,game,date,location,prize,status,color,source_url,source_label,description,mark,organizer,format,format_detail,broadcast,stages_count) SELECT ?,name,game,date,location,prize,status,color,source_url,source_label,description,mark,organizer,format,format_detail,broadcast,5 FROM tournaments WHERE id='cup'",
+  ).run(id);
+  db.prepare(
+    "INSERT INTO matches(id,tournament_id,match_number,date,map) VALUES ('draft',?,1,'2026-12-27','Map')",
+  ).run(id);
+  db.exec(sql);
+  db.exec(sql);
+  const expected = JSON.parse(
+    readFileSync("src/data/tournament-updates.json", "utf8"),
+  ).find(
+    (t: { tournament: { id: string } }) => t.tournament.id === id,
+  ).schedule;
+  const stages = db
+    .prepare(
+      "SELECT stage_name AS stage,start_date AS startDate,end_date AS endDate FROM tournament_stages WHERE tournament_id=? ORDER BY display_order",
+    )
+    .all(id);
+  expect(stages).toHaveLength(5);
+  expect(
+    expected.map((s: { stage: string }) => ({
+      ...s,
+      stage: officialStage(id, s.stage),
+    })),
+  ).toMatchObject(stages);
+  expect(stages[4].stage).toBe("The Grand Finals");
+  expect(
+    db.prepare("SELECT stage_id,published FROM matches WHERE id='draft'").get(),
+  ).toMatchObject({ stage_id: null, published: 0 });
+});
+
+it("keeps draft match links separate from published participants", async () => {
+  db.exec(
+    "UPDATE tournaments SET published=1,teams_count=2,stages_count=1 WHERE id='cup'; INSERT INTO match_teams(id,match_id,team_id) VALUES ('link','m1','a'); UPDATE teams SET published=1 WHERE id='a'",
+  );
+  const read = async () =>
+    (
+      (await (await publicDetail(context())).json()) as {
+        tournament: Record<string, unknown>;
+      }
+    ).tournament;
+  expect(await read()).toMatchObject({
+    teams: 2,
+    stagesCount: 1,
+    matchLinkedParticipantCount: 0,
+    participants: [],
+  });
+  db.exec("UPDATE matches SET published=1 WHERE id='m1'");
+  expect(await read()).toMatchObject({
+    teams: 2,
+    matchLinkedParticipantCount: 1,
   });
 });

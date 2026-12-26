@@ -1,4 +1,12 @@
 import {
+  championshipId,
+  officialStage,
+  championshipFormat,
+  rotation,
+  entrantTeam,
+  entrantLabel,
+} from "./data/skyesports2026";
+import {
   lazy,
   Suspense,
   useEffect,
@@ -99,7 +107,9 @@ import "./styles/pickems.css";
 import "./styles/layout-fixes.css";
 import "./components/StoryExport.css";
 const StoryExportModal = lazy(() =>
-  import("./components/StoryExportModal").then(({ StoryExportModal }) => ({ default: StoryExportModal })),
+  import("./components/StoryExportModal").then(({ StoryExportModal }) => ({
+    default: StoryExportModal,
+  })),
 );
 import { PlayerAvatar } from "./components/PlayerAvatar";
 import { canonicalBaseUrl } from "./seo-config";
@@ -391,7 +401,9 @@ function AppShell() {
                 : (articlePage?.summary ??
                   descriptions[path] ??
                   `Explore CORE ESPORTS ${title.toLowerCase()}, tournament schedules, teams, rankings and stories.`));
-    const canonicalPath = teamPage ? "/teams/" + encodeURIComponent(teamPage.id) : path;
+    const canonicalPath = teamPage
+      ? "/teams/" + encodeURIComponent(teamPage.id)
+      : path;
     const absoluteUrl = canonicalBaseUrl + canonicalPath;
     const setMeta = (selector: string, attribute: string, value: string) => {
       const meta = document.querySelector<HTMLMetaElement>(selector);
@@ -438,15 +450,29 @@ function AppShell() {
       const script = document.createElement("script");
       script.type = "application/ld+json";
       script.dataset.routeJsonld = "true";
-      script.textContent = JSON.stringify({ "@context": "https://schema.org", ...value });
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        ...value,
+      });
       document.head.append(script);
     };
     if (tournamentPage && tournamentPage.startDate) {
-      addSchema({ "@type": "SportsEvent", name: tournamentPage.name, url: absoluteUrl,
-        startDate: tournamentPage.startDate, endDate: tournamentPage.endDate,
-        sport: tournamentPage.game, description: tournamentPage.description });
+      addSchema({
+        "@type": "SportsEvent",
+        name: tournamentPage.name,
+        url: absoluteUrl,
+        startDate: tournamentPage.startDate,
+        endDate: tournamentPage.endDate,
+        sport: tournamentPage.game,
+        description: tournamentPage.description,
+      });
     } else if (teamPage) {
-      addSchema({ "@type": "SportsTeam", name: teamPage.name, url: absoluteUrl, sport: teamPage.game });
+      addSchema({
+        "@type": "SportsTeam",
+        name: teamPage.name,
+        url: absoluteUrl,
+        sport: teamPage.game,
+      });
     }
     if (articlePage && Number.isFinite(Date.parse(articlePage.date))) {
       const jsonLd = document.createElement("script");
@@ -468,10 +494,15 @@ function AppShell() {
         if (!active) return;
         const playerPage = indexPlayers(playerProfiles).route(detailId);
         if (playerPage) {
-          const playerUrl = canonicalBaseUrl + "/players/" + encodeURIComponent(playerPage.id);
+          const playerUrl =
+            canonicalBaseUrl + "/players/" + encodeURIComponent(playerPage.id);
           canonical?.setAttribute("href", playerUrl);
           setMeta('meta[property="og:url"]', "content", playerUrl);
-          addSchema({ "@type": "Person", name: playerPage.name, url: playerUrl });
+          addSchema({
+            "@type": "Person",
+            name: playerPage.name,
+            url: playerUrl,
+          });
           const playerTitle = `${playerPage.name} profile | CORE ESPORTS`;
           const playerDescription = `${playerPage.name} player profile with career hitboard statistics, tournament achievements and registered lineups.`;
           document.title = playerTitle;
@@ -497,7 +528,9 @@ function AppShell() {
         }
       });
     }
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [location.pathname]);
   useEffect(() => {
     if (!toast) return;
@@ -724,7 +757,11 @@ function AppShell() {
             <Route
               path="/admin/tournaments/:id"
               element={
-                <Suspense fallback={<div className="admin-loading-panel">Loading...</div>}>
+                <Suspense
+                  fallback={
+                    <div className="admin-loading-panel">Loading...</div>
+                  }
+                >
                   <AdminTournamentForm />
                 </Suspense>
               }
@@ -1046,11 +1083,7 @@ function TournamentCard({
     </Card>
   );
 }
-function TournamentStandings({
-  rows,
-}: {
-  rows: TournamentStanding[];
-}) {
+function TournamentStandings({ rows }: { rows: TournamentStanding[] }) {
   return <StandingsTable rows={rows} teams={teams} />;
 }
 
@@ -1212,7 +1245,10 @@ function TournamentParticipantList({
 }) {
   const groups = entries.reduce<Record<string, TournamentParticipant[]>>(
     (all, entry) => {
-      const key = entry.route ?? "Participants";
+      const key =
+        entry.route ??
+        (tournamentId === championshipId ? entry.qualifier : undefined) ??
+        "Participants";
       (all[key] ??= []).push(entry);
       return all;
     },
@@ -1241,8 +1277,12 @@ function TournamentParticipantList({
             </h3>
             <div className="tournament-participant-grid">
               {group.map(({ name, logoUrl }) => {
-                const team = findKnownTeam(name);
-                const displayName = displayTournamentTeamName(name);
+                const teamName = entrantTeam(tournamentId, name);
+                const team = findKnownTeam(teamName);
+                const displayName =
+                  tournamentId === championshipId
+                    ? entrantLabel(tournamentId, name)
+                    : displayTournamentTeamName(name);
                 const initials = displayName
                   .split(/\s+/)
                   .map((word) => word[0])
@@ -1253,7 +1293,7 @@ function TournamentParticipantList({
                 const content = (
                   <>
                     <TeamLogoBadge
-                      name={name}
+                      name={teamName}
                       logoUrl={logoUrl ?? team?.logoUrl}
                       initials={initials}
                       country={team?.country}
@@ -1375,11 +1415,17 @@ function TournamentStageResults({
   }, [stages.length]);
   if (!stages.length) return null;
   const navigateTabs = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const tabs = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+    );
     const current = tabs.findIndex((tab) => tab === document.activeElement);
     if (current < 0) return;
-    const next = { ArrowRight: (current + 1) % tabs.length,
-      ArrowLeft: (current + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+    const next = {
+      ArrowRight: (current + 1) % tabs.length,
+      ArrowLeft: (current + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
     if (next == null) return;
     event.preventDefault();
     tabs[next].focus();
@@ -1440,13 +1486,17 @@ function TournamentStageResults({
           </div>
         )}
       </div>
-      <div id="standings-panel" role="tabpanel" aria-labelledby={"stage-results-stage-" + stageIndex}>
-      <StageMatchView
-        key={stage.title + "/" + view.label}
-        tournamentId={tournamentId}
-        title={stage.title}
-        view={view}
-      />
+      <div
+        id="standings-panel"
+        role="tabpanel"
+        aria-labelledby={"stage-results-stage-" + stageIndex}
+      >
+        <StageMatchView
+          key={stage.title + "/" + view.label}
+          tournamentId={tournamentId}
+          title={stage.title}
+          view={view}
+        />
       </div>
     </div>
   );
@@ -1502,7 +1552,9 @@ function StageMatchView({
         </label>
       )}
       <ResultSubsection
-        title={selected ? title + " / Match " + selected.matchNumber : view.label}
+        title={
+          selected ? title + " / Match " + selected.matchNumber : view.label
+        }
         id="stage-results-current"
         rows={rows ?? view.rows}
         note={view.note}
@@ -2094,11 +2146,15 @@ function TournamentDetail({
     ...liveStandings.map((row) => row.matchesPlayed ?? 0),
   );
   // A points-only feed cannot supersede published championship placements.
-  const hasOfficialFinish = item.status === "Completed" &&
+  const hasOfficialFinish =
+    item.status === "Completed" &&
     seedStandings.length > 0 &&
-    (Boolean(item.winner) || Boolean(tournaments.find((entry) => entry.id === id)?.winner));
+    (Boolean(item.winner) ||
+      Boolean(tournaments.find((entry) => entry.id === id)?.winner));
   const liveStandingsAreCurrent =
-    !hasOfficialFinish && liveStandings.length > 0 && liveMatchCount >= seedMatchCount;
+    !hasOfficialFinish &&
+    liveStandings.length > 0 &&
+    liveMatchCount >= seedMatchCount;
   const standings: TournamentStanding[] = liveStandingsAreCurrent
     ? liveStandings
     : seedStandings;
@@ -2317,10 +2373,10 @@ function TournamentDetail({
                     : [[item.name, item.date, item.formatDetail]];
   const schedule: [string, string, string][] = tournamentSchedules[item.id]
     ? tournamentSchedules[item.id].map((stage) => [
-        stage.stage,
+        officialStage(item.id, stage.stage),
         stage.dateLabel ??
           formatTournamentDateRange(stage.startDate, stage.endDate),
-        stage.detail ?? "",
+        officialStage(item.id, stage.detail ?? ""),
       ])
     : defaultSchedule;
   const stageResults: Array<{
@@ -2332,30 +2388,50 @@ function TournamentDetail({
       note: string;
     }>;
   }> = buildStageResultsFromSeed(item.id);
-  if (!stageResults.length && !standings.length && item.status === "Upcoming" && tournamentSchedules[item.id]?.length) {
+  if (
+    !stageResults.length &&
+    item.status !== "Completed" &&
+    tournamentSchedules[item.id]?.length
+  ) {
     for (const [title, date] of schedule) {
       const entrants = participants.filter((team) => team.qualifier === title);
       stageResults.push({
-        title, date,
-        views: [{
-          label: title + " standings",
-          rows: [],
-          note: (entrants.length ? entrants.length + " confirmed entrants. " : "") +
-            "Standings will appear after results are published.",
-        }],
+        title,
+        date,
+        views: [
+          {
+            label: title + " standings",
+            rows: [],
+            note:
+              (entrants.length
+                ? entrants.length + " confirmed entrants. "
+                : "") + "Standings will appear after results are published.",
+          },
+        ],
       });
     }
   }
-  const overallLabel = hasOfficialFinish ? "Final standings" : "Overall standings";
+  const overallLabel = hasOfficialFinish
+    ? "Final standings"
+    : "Overall standings";
   const sameStageIndex = stageResults.findIndex(({ views }) => {
     const rows = views[0]?.rows;
-    return rows?.length === standings.length && standings.every((entry, index) => {
-      const row = rows[index];
-      return row.name === entry.name && row.rank === entry.rank &&
-        row.points === entry.points && row.matchesPlayed === entry.matchesPlayed &&
-        row.wins === entry.wins && row.eliminations === entry.eliminations &&
-        row.placementPoints === entry.placementPoints && row.bonusPoints === entry.bonusPoints;
-    });
+    return (
+      rows?.length === standings.length &&
+      standings.every((entry, index) => {
+        const row = rows[index];
+        return (
+          row.name === entry.name &&
+          row.rank === entry.rank &&
+          row.points === entry.points &&
+          row.matchesPlayed === entry.matchesPlayed &&
+          row.wins === entry.wins &&
+          row.eliminations === entry.eliminations &&
+          row.placementPoints === entry.placementPoints &&
+          row.bonusPoints === entry.bonusPoints
+        );
+      })
+    );
   });
   const showOverall = standings.length > 0 && sameStageIndex < 0;
   const resultIndexForStage = (name: string) =>
@@ -2363,13 +2439,13 @@ function TournamentDetail({
       ({ title }) => title === name || title.startsWith(name + " \u00b7 "),
     );
   const exportStages = [
-    ...stageResults.filter((stage) => stage.views[0]?.rows.length).map((stage) => ({
-      label: stage.title,
-      standings: stage.views[0]?.rows ?? [],
-    })),
-    ...(showOverall
-      ? [{ label: overallLabel, standings }]
-      : []),
+    ...stageResults
+      .filter((stage) => stage.views[0]?.rows.length)
+      .map((stage) => ({
+        label: stage.title,
+        standings: stage.views[0]?.rows ?? [],
+      })),
+    ...(showOverall ? [{ label: overallLabel, standings }] : []),
   ];
   return (
     <div className="page-content tournament-detail-page">
@@ -2490,7 +2566,11 @@ function TournamentDetail({
                 <b>{item.eventType ?? "—"}</b>
               </div>
             </div>
-            <p className="body-copy">{item.formatDetail} </p>
+            <p className="body-copy">
+              {item.id === championshipId
+                ? championshipFormat
+                : item.formatDetail}{" "}
+            </p>
             {tournamentScoringRules[item.id] && (
               <details className="format-scoring-card">
                 <summary>
@@ -2554,12 +2634,23 @@ function TournamentDetail({
               </span>
               <span>
                 <small>LIVE COVERAGE</small>
-                <b>{item.broadcast}</b>
+                <b>
+                  {item.id === championshipId ? (
+                    <a href="https://kick.com/skyesports">KICK /skyesports</a>
+                  ) : (
+                    item.broadcast
+                  )}
+                </b>
               </span>
             </div>
           </Card>
           <Card className="detail-main wiki-section" id="schedule">
             <h2 className="wiki-heading">Tournament schedule</h2>
+            {item.id === championshipId && (
+              <p className="body-copy">
+                Daily rotation (M1 to M6) &middot; {rotation}
+              </p>
+            )}
             {schedule.length > 0 ? (
               <div className="event-timeline">
                 {schedule.map(([stage, date, detail], index) => (
@@ -2797,7 +2888,13 @@ function TournamentDetail({
             <a href="#awards">Awards</a>
             <a href="#tournament-news">Tournament news</a>
             {standings.length > 0 && (
-              <a href={showOverall ? "#result-finals" : "#stage-results-stage-" + sameStageIndex}>
+              <a
+                href={
+                  showOverall
+                    ? "#result-finals"
+                    : "#stage-results-stage-" + sameStageIndex
+                }
+              >
                 {overallLabel}
               </a>
             )}
@@ -2861,13 +2958,19 @@ function TournamentDetail({
       {storyExportOpen && (
         <Suspense fallback={<span role="status">Loading export...</span>}>
           <StoryExportModal
-        key={`${item.id}-${storyExportOpen}-${exportStages.length}`}
-        isOpen={storyExportOpen}
-        onClose={() => setStoryExportOpen(false)}
-        tournamentId={item.id}
-        tournamentName={item.name}
-        stages={exportStages.length > 0 ? exportStages : standings.length > 0 ? [{ label: "Overall standings", standings }] : []}
-        logoUrl={getTournamentLogoUrl(item)}
+            key={`${item.id}-${storyExportOpen}-${exportStages.length}`}
+            isOpen={storyExportOpen}
+            onClose={() => setStoryExportOpen(false)}
+            tournamentId={item.id}
+            tournamentName={item.name}
+            stages={
+              exportStages.length > 0
+                ? exportStages
+                : standings.length > 0
+                  ? [{ label: "Overall standings", standings }]
+                  : []
+            }
+            logoUrl={getTournamentLogoUrl(item)}
           />
         </Suspense>
       )}
@@ -2932,7 +3035,8 @@ function TeamCard({ team, rank }: { team: Team; rank?: number }) {
         <span className="team-card-rank">
           {team.kieRanked
             ? `#${String(rank ?? team.rank).padStart(2, "0")}`
-            : "—"} <small>{team.kieRanked ? "KIE" : "NO KIE RANK"}</small>
+            : "—"}{" "}
+          <small>{team.kieRanked ? "KIE" : "NO KIE RANK"}</small>
         </span>
       </div>
       <Link to={`/teams/${team.id}`} className="team-card-title">
@@ -2945,7 +3049,9 @@ function TeamCard({ team, rank }: { team: Team; rank?: number }) {
       <div className="team-card-footer">
         <span>
           <Trophy size={14} />
-          {team.kieRanked ? `${team.points.toLocaleString()} KIE pts` : "Not on KIE leaderboard"}
+          {team.kieRanked
+            ? `${team.points.toLocaleString()} KIE pts`
+            : "Not on KIE leaderboard"}
         </span>
         {team.kieRanked && (
           <span className="roster-status">{team.trend} ranking trend</span>
@@ -3029,11 +3135,15 @@ function teamRosters(team: Team) {
 let rosterNames: Set<string> | undefined;
 function hasRecordedLineup(name: string) {
   if (!rosterNames) {
-    rosterNames = new Set(Object.values(tournamentRosters).flatMap((event) =>
-      Object.values(event).flatMap((roster) =>
-        [...roster.players, ...(roster.substitutes ?? [])].map((entry) => entry.trim().toLowerCase()),
+    rosterNames = new Set(
+      Object.values(tournamentRosters).flatMap((event) =>
+        Object.values(event).flatMap((roster) =>
+          [...roster.players, ...(roster.substitutes ?? [])].map((entry) =>
+            entry.trim().toLowerCase(),
+          ),
+        ),
       ),
-    ));
+    );
   }
   return rosterNames.has(name.trim().toLowerCase());
 }
@@ -3156,30 +3266,43 @@ function TeamDetail() {
   const rosters = teamRosters(team);
   const activeRoster = rosters[0];
   // Prefer a source ID. Only use a unique exact team name to bridge older catalogues.
-  const exactTeams = currentTeams.filter((entry) =>
-    entry.name.trim().toLowerCase() === team.name.trim().toLowerCase(),
+  const exactTeams = currentTeams.filter(
+    (entry) =>
+      entry.name.trim().toLowerCase() === team.name.trim().toLowerCase(),
   );
-  const currentTeam = currentTeams.find((entry) => entry.id === team.id)
-    ?? (exactTeams.length === 1 ? exactTeams[0] : undefined);
+  const currentTeam =
+    currentTeams.find((entry) => entry.id === team.id) ??
+    (exactTeams.length === 1 ? exactTeams[0] : undefined);
   const connectedPlayers = currentPlayers.filter(
     (player) => player.teamId === (currentTeam?.id ?? team.id),
   );
   const activeRosterPlayers = connectedPlayers.length
-    ? connectedPlayers.map((player) => ({ name: player.ign, sourceId: "current-" + player.id }))
-    : (activeRoster?.roster.players ?? []).map((name) => ({ name, sourceId: "" }));
+    ? connectedPlayers.map((player) => ({
+        name: player.ign,
+        sourceId: "current-" + player.id,
+      }))
+    : (activeRoster?.roster.players ?? []).map((name) => ({
+        name,
+        sourceId: "",
+      }));
   const ranked = results.filter(
-    ({ event, rank }) => event.status === "Completed" && rank != null && rank > 0,
+    ({ event, rank }) =>
+      event.status === "Completed" && rank != null && rank > 0,
   );
   const titles = ranked.filter(({ rank }) => rank === 1).length;
   const topFive = ranked.filter(({ rank }) => rank != null && rank <= 5).length;
   const rate = (count: number) =>
     ranked.length ? Math.round((count / ranked.length) * 100) + "%" : "N/A";
   const scored = ranked
-    .flatMap((row) => row.points == null ? [] : [{ ...row, points: row.points }])
+    .flatMap((row) =>
+      row.points == null ? [] : [{ ...row, points: row.points }],
+    )
     .sort((a, b) => eventTimestamp(b.event) - eventTimestamp(a.event));
   const average = (entries: typeof scored) =>
     entries.length
-      ? Math.round(entries.reduce((sum, row) => sum + row.points, 0) / entries.length)
+      ? Math.round(
+          entries.reduce((sum, row) => sum + row.points, 0) / entries.length,
+        )
       : "N/A";
   const last20 = scored.slice(0, 20);
   const recentForm = last20.slice(0, 10).reverse();
@@ -3277,7 +3400,9 @@ function TeamDetail() {
             <div className="team-stat-card">
               <small>TITLE RATE</small>
               <b>{rate(titles)}</b>
-              <span>{titles} titles in {ranked.length} events</span>
+              <span>
+                {titles} titles in {ranked.length} events
+              </span>
             </div>
             <div className="team-stat-card">
               <small>TOP-5 RATE</small>
@@ -3334,7 +3459,9 @@ function TeamDetail() {
             <h2 className="team-section-title">Recent form</h2>
             <p className="team-form-note">
               {recentForm.length
-                ? "Points from the last " + recentForm.length + " scored tournaments, oldest to newest."
+                ? "Points from the last " +
+                  recentForm.length +
+                  " scored tournaments, oldest to newest."
                 : "No completed tournament scores recorded."}
             </p>
             <div className="team-form-chart">
@@ -3447,28 +3574,45 @@ function TeamDetail() {
                 </span>
               </div>
               <div className="profile-player-grid">
-                {activeRosterPlayers.map(({name, sourceId}) => {
-                  const exact = sourceId ? identities.route(sourceId) : undefined;
-                  const target = exact?.id === sourceId ? encodeURIComponent(sourceId) : loaded ? identities.link(name) : null;
-                  if (!target) return <span className="profile-player-card" key={sourceId || name}>{name}</span>;
-                  return <Link
-                    className="profile-player-card"
-                    to={`/players/${target}`}
-                    key={sourceId || name}
-                  >
-                    <PlayerAvatar name={name} size="medium" />
-                    <span>
-                      <b>{name}</b>
-                      <small>
-                        {name.trim().toLowerCase() ===
-                        activeRoster?.roster.captain?.trim().toLowerCase()
-                          ? "Captain · "
-                          : ""}
-                        Player profile
-                      </small>
-                    </span>
-                    <ArrowUpRight size={14} />
-                  </Link>;
+                {activeRosterPlayers.map(({ name, sourceId }) => {
+                  const exact = sourceId
+                    ? identities.route(sourceId)
+                    : undefined;
+                  const target =
+                    exact?.id === sourceId
+                      ? encodeURIComponent(sourceId)
+                      : loaded
+                        ? identities.link(name)
+                        : null;
+                  if (!target)
+                    return (
+                      <span
+                        className="profile-player-card"
+                        key={sourceId || name}
+                      >
+                        {name}
+                      </span>
+                    );
+                  return (
+                    <Link
+                      className="profile-player-card"
+                      to={`/players/${target}`}
+                      key={sourceId || name}
+                    >
+                      <PlayerAvatar name={name} size="medium" />
+                      <span>
+                        <b>{name}</b>
+                        <small>
+                          {name.trim().toLowerCase() ===
+                          activeRoster?.roster.captain?.trim().toLowerCase()
+                            ? "Captain · "
+                            : ""}
+                          Player profile
+                        </small>
+                      </span>
+                      <ArrowUpRight size={14} />
+                    </Link>
+                  );
                 })}
               </div>
             </Card>
@@ -3720,8 +3864,12 @@ function RankingsPage() {
   const [query, setQuery] = useState("");
   const isTeams = board === "teams";
   const term = query.trim().toLowerCase();
-  const { profiles: playerProfiles, loaded: profilesLoaded } = usePlayerProfiles();
-  const identities = useMemo(() => indexPlayers(playerProfiles), [playerProfiles]);
+  const { profiles: playerProfiles, loaded: profilesLoaded } =
+    usePlayerProfiles();
+  const identities = useMemo(
+    () => indexPlayers(playerProfiles),
+    [playerProfiles],
+  );
   const teamRows = teamRankingRows
     .filter((row) => {
       if (term && !row.name.toLowerCase().includes(term)) return false;
@@ -3932,7 +4080,11 @@ function RankingsPage() {
               </thead>
               <tbody>
                 {playerRows.map((row) => {
-                  const target = profilesLoaded && (identities.name(row.name) || hasRecordedLineup(row.name)) ? identities.link(row.name) : null;
+                  const target =
+                    profilesLoaded &&
+                    (identities.name(row.name) || hasRecordedLineup(row.name))
+                      ? identities.link(row.name)
+                      : null;
                   const name = (
                     <span className="player-ranking-cell">
                       <PlayerAvatar name={row.name} size="small" />
@@ -4090,7 +4242,9 @@ function NewsPage() {
 function ArticleDetail() {
   const { id = "" } = useParams();
   const staticArticle = articles.find((entry) => entry.id === id);
-  const [remoteArticle, setRemoteArticle] = useState<(typeof articles)[number] | null>(null);
+  const [remoteArticle, setRemoteArticle] = useState<
+    (typeof articles)[number] | null
+  >(null);
   const [loadingRemote, setLoadingRemote] = useState(!staticArticle);
 
   useEffect(() => {
@@ -4111,9 +4265,12 @@ function ArticleDetail() {
             title: String(found.title ?? ""),
             summary: String(found.summary ?? ""),
             date: String(found.date ?? ""),
-            sourceLabel: String(found.source_label ?? found.sourceLabel ?? "CORE"),
+            sourceLabel: String(
+              found.source_label ?? found.sourceLabel ?? "CORE",
+            ),
             sourceUrl: String(found.source_url ?? found.sourceUrl ?? ""),
-            content: typeof found.content === "string" ? found.content : undefined,
+            content:
+              typeof found.content === "string" ? found.content : undefined,
           });
         }
       })
@@ -4267,10 +4424,17 @@ function ArticleDetail() {
                 const trimmed = block.trim();
                 if (!trimmed) return [];
                 if (trimmed.length <= 320) return [trimmed];
-                const sentences = trimmed.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [trimmed];
+                const sentences = trimmed.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [
+                  trimmed,
+                ];
                 const chunks: string[] = [];
                 for (let i = 0; i < sentences.length; i += 2) {
-                  chunks.push(sentences.slice(i, i + 2).join(" ").trim());
+                  chunks.push(
+                    sentences
+                      .slice(i, i + 2)
+                      .join(" ")
+                      .trim(),
+                  );
                 }
                 return chunks.filter(Boolean);
               })
@@ -4322,14 +4486,23 @@ function SearchPage({
     usePlayerProfiles();
   const [gameFilter, setGameFilter] = useState<string>("All games");
   const [regionFilter, setRegionFilter] = useState<string>("All regions");
-  const gameOptions = useMemo(() => [...new Set(tournaments.map((t) => t.game).filter(Boolean))].sort(), []);
-  const regionOptions = useMemo(() => [...new Set(teams.map((t) => t.region).filter(Boolean))].sort(), []);
+  const gameOptions = useMemo(
+    () => [...new Set(tournaments.map((t) => t.game).filter(Boolean))].sort(),
+    [],
+  );
+  const regionOptions = useMemo(
+    () => [...new Set(teams.map((t) => t.region).filter(Boolean))].sort(),
+    [],
+  );
   const [filtersOpen, setFiltersOpen] = useState(false);
   const playerIndex = useMemo(
-    () => playerProfiles.map((item) => ({
-      item,
-      text: [item.id, item.name, ...item.aliases, item.currentTeam, item.role].join(" ").toLowerCase(),
-    })),
+    () =>
+      playerProfiles.map((item) => ({
+        item,
+        text: [item.id, item.name, ...item.aliases, item.currentTeam, item.role]
+          .join(" ")
+          .toLowerCase(),
+      })),
     [playerProfiles],
   );
   const result = useMemo(() => {
@@ -4338,7 +4511,7 @@ function SearchPage({
       tournamentResults: tournaments.filter((item) => {
         if (gameFilter !== "All games" && item.game !== gameFilter)
           return false;
-        return `${item.id} ${item.name} ${item.editionLabel ?? ""} ${item.archiveSeries ?? ""} ${item.game} ${item.date} ${item.location}`
+        return `${item.id} ${item.name} ${item.editionLabel ?? ""} ${item.archiveSeries ?? ""} ${item.game} ${item.date} ${item.location} ${tournamentSchedules[item.id]?.map((entry) => officialStage(item.id, entry.stage)).join(" ") ?? ""}`
           .toLowerCase()
           .includes(value);
       }),

@@ -120,6 +120,8 @@ export function getCountryFlag(country?: string): string | undefined {
   return countryFlags[country] ?? countryFlags[aliases[country] ?? ""];
 }
 
+const logoIndex = new WeakMap<Team[], Map<string, string>>();
+
 export function localTeamLogo(name: string, teams: Team[]): string | undefined {
   const suppliedTeamLogos: Record<string, string> = {
     "mahi clutchers": "Mahi Clutchers.png",
@@ -131,24 +133,20 @@ export function localTeamLogo(name: string, teams: Team[]): string | undefined {
     return `/images/team-logos/${encodeURIComponent(suppliedLogo)}`;
   }
 
-  const localTeamLogoFiles: Record<string, string> = (() => {
-    const map: Record<string, string> = {};
+  let index = logoIndex.get(teams);
+  if (!index) {
+    index = new Map();
     for (const team of teams) {
-      if (team.logoUrl && !team.logoUrl.startsWith("http")) {
-        const match = team.logoUrl.match(/^\/images\/team-logos\/(.+)$/);
-        if (match) {
-          map[team.name] = match[1];
-        }
+      const file = team.logoUrl?.match(/^\/images\/team-logos\/(.+)$/)?.[1];
+      if (file) {
+        index.set(team.name, file);
+        const lower = team.name.toLowerCase();
+        if (!index.has(lower)) index.set(lower, file);
       }
     }
-    return map;
-  })();
-
-  const mappedFilename =
-    localTeamLogoFiles[name] ??
-    Object.entries(localTeamLogoFiles).find(
-      ([key]) => key.toLowerCase() === name.toLowerCase(),
-    )?.[1];
+    logoIndex.set(teams, index);
+  }
+  const mappedFilename = index.get(name) ?? index.get(name.toLowerCase());
   const filename =
     suppliedTeamLogos[name.trim().toLowerCase()] ??
     (mappedFilename && teamLogoFileSet.has(mappedFilename)

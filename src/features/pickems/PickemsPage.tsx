@@ -1,27 +1,49 @@
+import { entrantLabel, entrantTeam } from "../../data/skyesports2026";
+import { useApiResource } from "../../hooks/useApiResource";
+import { fetchTournaments } from "../../utils/api";
+import { dateKey } from "../../utils/eventSchedule";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Target, Trophy, CheckCircle2, CircleHelp, ArrowRight } from "lucide-react";
+import {
+  Target,
+  Trophy,
+  CheckCircle2,
+  CircleHelp,
+  ArrowRight,
+} from "lucide-react";
 import { tournaments, teams, tournamentParticipants } from "../../data";
-import { PageHeader, SectionHeading, Card, TeamLogoBadge, EmptyPage } from "../ui";
+import {
+  PageHeader,
+  SectionHeading,
+  Card,
+  TeamLogoBadge,
+  EmptyPage,
+} from "../ui";
 import { normalizedName } from "../../utils/teamLookup";
-import { getPickemState, savePickemState, clearPickemEvent } from "../../pickems-storage";
+import {
+  getPickemState,
+  savePickemState,
+  clearPickemEvent,
+} from "../../pickems-storage";
 
 export function PickemsPage() {
-  const liveTournaments = tournaments.filter(
-    (item) =>
-      item.status === "Live now" &&
-      (tournamentParticipants[item.id]?.length ?? 0) > 0,
+  const { data } = useApiResource(fetchTournaments, tournaments);
+  const today = dateKey(new Date());
+  const availableTournaments = data
+    .filter(
+      (item) =>
+        item.status !== "Completed" &&
+        (!item.endDate || item.endDate.slice(0, 10) >= today) &&
+        tournamentParticipants[item.id]?.length,
+    )
+    .sort(
+      (a, b) =>
+        Number(b.status === "Live now") - Number(a.status === "Live now") ||
+        (a.startDate ?? "").localeCompare(b.startDate ?? ""),
+    );
+  const [eventId, setEventId] = useState(
+    () => availableTournaments[0]?.id ?? "",
   );
-  // Fall back to the most recent tournament with participants so predictions
-  // stay available when no event is flagged "Live now" (e.g. between seasons).
-  const recentTournaments = tournaments
-    .filter((item) => (tournamentParticipants[item.id]?.length ?? 0) > 0)
-    .slice()
-    .sort((a, b) => (b.endDate ?? "").localeCompare(a.endDate ?? ""));
-  const availableTournaments = liveTournaments.length
-    ? liveTournaments
-    : recentTournaments.slice(0, 1);
-  const [eventId, setEventId] = useState(() => availableTournaments[0]?.id ?? "");
   const [storedState, setStoredState] = useState(getPickemState);
   const { picks, submittedEvents } = storedState;
   const [message, setMessage] = useState("");
@@ -88,7 +110,7 @@ export function PickemsPage() {
       savePickemState(nextState);
       setStoredState(nextState);
       setError("");
-      setMessage("Your live tournament picks are saved on this device.");
+      setMessage("Your tournament picks are saved on this device.");
     } catch {
       setError("Could not save picks on this device. Please try again.");
       setMessage("");
@@ -112,17 +134,17 @@ export function PickemsPage() {
     return (
       <div className="page-content">
         <EmptyPage
-          title="No live tournament"
-          description="Live tournament picks will appear here when an event is marked live and its participants are available."
+          title="No eligible tournament"
+          description="Picks open when an upcoming or tournament has confirmed participants."
         />
       </div>
     );
   return (
     <div className="page-content pickems-page">
       <PageHeader
-        eyebrow="LIVE TOURNAMENT PREDICTIONS"
-        title="Live Pick'ems"
-        description="Make your predictions for the tournament that's live now."
+        eyebrow="TOURNAMENT PREDICTIONS"
+        title="Pick'ems"
+        description={event.name + " / " + event.status}
         action={
           <Link
             className="button button-secondary"
@@ -144,13 +166,13 @@ export function PickemsPage() {
       <div className="pickems-layout">
         <div className="pickems-main">
           <Card className="pickems-event-select">
-            <label htmlFor="pickems-event">Live tournament</label>
+            <label htmlFor="pickems-event">Tournament</label>
             <select
               id="pickems-event"
-              value={eventId}
+              value={event.id}
               onChange={(e) => changeEvent(e.target.value)}
             >
-              {liveTournaments.map((item) => (
+              {availableTournaments.map((item) => (
                 <option value={item.id} key={item.id}>
                   {item.name}
                 </option>
@@ -221,14 +243,14 @@ export function PickemsPage() {
                             }}
                           >
                             <TeamLogoBadge
-                              name={option.name}
+                              name={entrantTeam(event.id, option.name)}
                               logoUrl={option.logoUrl ?? matchedTeam?.logoUrl}
                               initials={initials}
                               country={matchedTeam?.country}
                               size="small"
                               teams={teams}
                             />
-                            <span>{option.name}</span>
+                            <span>{entrantLabel(event.id, option.name)}</span>
                             {selected && <CheckCircle2 size={16} />}
                           </button>
                         );
@@ -264,7 +286,7 @@ export function PickemsPage() {
             </>
           ) : (
             <Card className="empty-state">
-              <b>Live event participant data is unavailable</b>
+              <b>Event participant data is unavailable</b>
               <p>Open the tournament page for its current event information.</p>
               <Link className="text-link" to={`/tournaments/${event.id}`}>
                 View event details <ArrowRight size={14} />
@@ -282,7 +304,7 @@ export function PickemsPage() {
             <p>
               {submitted
                 ? "Your predictions are locked in on this device."
-                : "Complete each live tournament pick and lock them in."}
+                : "Complete each tournament pick and lock them in."}
             </p>
             <div className="pickems-progress">
               <i
@@ -299,7 +321,7 @@ export function PickemsPage() {
           <Card className="pickems-how">
             <span className="card-overline">HOW TO PLAY</span>
             <ol>
-              <li>Choose the live tournament question.</li>
+              <li>Choose the tournament question.</li>
               <li>Pick a team from that event's participant list.</li>
               <li>Lock in your predictions on this device.</li>
             </ol>

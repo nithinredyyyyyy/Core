@@ -1,3 +1,4 @@
+import { upcomingSchedule } from "../../utils/eventSchedule";
 import { Link } from "react-router-dom";
 import {
   getTournamentSeriesMark,
@@ -14,7 +15,7 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import { tournaments, teams, articles, events, type Team } from "../../data";
+import { tournaments, teams, articles, type Team } from "../../data";
 import { kieRankingsSnapshot } from "../../data/rankings-summary";
 import {
   DataNotice,
@@ -184,7 +185,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
       >
         <div className="hero-command-left">
           <div className="hero-brand">
-            <span className="eyebrow">SEASON 2026 OVERVIEW</span>
+            <span className="eyebrow">
+              SEASON {new Date().getFullYear()} OVERVIEW
+            </span>
             <h1
               style={{
                 display: "flex",
@@ -473,7 +476,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
               </Link>
             }
           />
-          <EventList items={events.slice(0, 3)} />
+          <EventList items={upcomingSchedule(tournamentList)} />
         </main>
 
         <aside className="dashboard-aside event-info-card">

@@ -38,7 +38,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       FROM match_teams mt
       JOIN teams t ON mt.team_id = t.id
       JOIN matches m ON mt.match_id = m.id
-      WHERE m.tournament_id = ? AND t.published = 1
+      WHERE m.tournament_id = ? AND m.published = 1 AND t.published = 1
       GROUP BY mt.team_id
     `).bind(tournamentId).all();
 
@@ -77,6 +77,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         placement_points_by_rank: JSON.parse(scoringRules.placement_points_by_rank),
         tie_breakers: scoringRules.tie_breakers ? JSON.parse(scoringRules.tie_breakers) : []
       } : null,
+      // Match links are separate from the announced registration total.
+      matchLinkedParticipantCount: participants.results.length,
       participants: participants.results,
       prizes: prizes.results,
       awards: awards.results,

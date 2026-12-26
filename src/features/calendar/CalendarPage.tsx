@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { tournaments, tournamentSchedules, type Event } from "../../data";
+import { tournaments, type Event } from "../../data";
 import { PageHeader, DataNotice, SectionHeading, EventList, Card } from "../ui";
 
+import { eventRanges } from "../../utils/eventSchedule";
 import { fetchTournaments } from "../../utils/api";
 import { useApiResource } from "../../hooks/useApiResource";
 
@@ -26,13 +27,7 @@ export function CalendarPage() {
   const offset = (cursor.getDay() + 6) % 7;
   const monthEvents = data
     .flatMap((item) => {
-      const stages = tournamentSchedules[item.id]?.filter(
-        (stage) => stage.startDate,
-      );
-      const ranges = stages?.length
-        ? stages
-        : [{ stage: "", startDate: item.startDate, endDate: item.endDate }];
-      return ranges.flatMap(({ stage, startDate, endDate }) => {
+      return eventRanges(item).flatMap(({ stage, startDate, endDate }) => {
         if (!startDate) return [];
         const end = endDate || startDate;
         if (startDate > prefix + lastDay || end < prefix + "01") return [];

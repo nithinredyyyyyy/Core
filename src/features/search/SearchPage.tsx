@@ -1,8 +1,17 @@
+import { officialStage } from "../../data/skyesports2026";
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Search } from "lucide-react";
-import { tournaments, teams, articles } from "../../data";
-import { PageHeader, Card, SectionHeading, TournamentCard, ArticleRow, EmptyPage, PageLoading } from "../ui";
+import { tournaments, tournamentSchedules, teams, articles } from "../../data";
+import {
+  PageHeader,
+  Card,
+  SectionHeading,
+  TournamentCard,
+  ArticleRow,
+  EmptyPage,
+  PageLoading,
+} from "../ui";
 import { TeamCard } from "../../features/teams";
 import { usePlayerProfiles } from "../../hooks/usePlayerProfiles";
 import { PlayerAvatar } from "../../components/PlayerAvatar";
@@ -36,7 +45,7 @@ export function SearchPage({
       tournamentResults: tournaments.filter((item) => {
         if (gameFilter !== "All games" && item.game !== gameFilter)
           return false;
-        return `${item.name} ${item.editionLabel ?? ""} ${item.archiveSeries ?? ""} ${item.game} ${item.date} ${item.location}`
+        return `${item.name} ${item.editionLabel ?? ""} ${item.archiveSeries ?? ""} ${item.game} ${item.date} ${item.location} ${tournamentSchedules[item.id]?.map((entry) => officialStage(item.id, entry.stage)).join(" ") ?? ""}`
           .toLowerCase()
           .includes(value);
       }),

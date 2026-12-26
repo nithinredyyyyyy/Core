@@ -80,3 +80,10 @@ describe("tournament counts", () => {
     });
   });
 });
+
+it.each(["Live now", " LIVE NOW ", "ongoing", "live"])(
+  "recognizes %s as live",
+  (status) => {
+    expect(mapTournamentRow({ status }).status).toBe("Live now");
+  },
+);
