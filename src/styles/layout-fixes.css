@@ -664,3 +664,21 @@
     min-width: 0;
   }
 }
+
+/* Keep wide action tables inside their own scroll container. */
+.admin-main,
+.admin-main .admin-content {
+  min-width: 0;
+}
+.admin-main .admin-table .admin-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 36px);
+  width: max-content;
+}
+
+.featured-tournament-actions .hero-cta {
+  width: 96%;
+  justify-self: center;
+  min-width: 0;
+  white-space: normal;
+}
