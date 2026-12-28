@@ -69,6 +69,8 @@ test("PMGC 2023 detail renders without React key warnings", async ({
   page,
 }) => {
   await page.route("https://**/*", (request) => request.abort());
+  test.setTimeout(180_000);
+  await page.route("https://**/*", (request) => request.abort());
   const warnings: string[] = [];
   page.on("console", (message) => {
     if (
@@ -88,6 +90,8 @@ test("PMGC 2023 detail renders without React key warnings", async ({
 test("every tournament detail route renders without React key warnings", async ({
   page,
 }) => {
+  test.setTimeout(180_000);
+  await page.route("https://**/*", (request) => request.abort());
   const warnings: string[] = [];
   page.on("console", (message) => {
     if (

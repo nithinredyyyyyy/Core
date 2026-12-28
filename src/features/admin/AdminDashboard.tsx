@@ -42,7 +42,7 @@ export function AdminDashboard() {
   async function fetchDashboardData() {
     try {
       const res = await fetch("/api/admin/dashboard", {
-        credentials: "include"
+        credentials: "include",
       });
       if (!res.ok) throw new Error("Failed to fetch dashboard data");
       const data = await res.json();
@@ -121,7 +121,7 @@ export function AdminDashboard() {
     },
     {
       label: "News drafts",
-      value: stats.pending_news,
+      value: stats.pending_news ?? 0,
       icon: Newspaper,
       color: stats.pending_news > 0 ? "amber" : "green",
       subLabel: "Awaiting detailed reports",
@@ -160,17 +160,25 @@ export function AdminDashboard() {
                 <stat.icon size={24} aria-hidden="true" />
               </div>
               <div className="admin-stat-content">
-                <div className="admin-stat-value">{stat.value.toLocaleString()}</div>
+                <div className="admin-stat-value">
+                  {stat.value.toLocaleString()}
+                </div>
                 <div className="admin-stat-label">{stat.label}</div>
                 <div className="admin-stat-sublabel">{stat.subLabel}</div>
               </div>
             </div>
           );
           return stat.link ? (
-            <Link key={stat.label} to={stat.link} className="admin-stat-card-link">
+            <Link
+              key={stat.label}
+              to={stat.link}
+              className="admin-stat-card-link"
+            >
               {card}
             </Link>
-          ) : card;
+          ) : (
+            card
+          );
         })}
       </div>
 
@@ -180,14 +188,22 @@ export function AdminDashboard() {
             <h2 className="admin-card-title">Tournament Status</h2>
           </div>
           <div className="admin-card-body">
-            <div className="admin-stats-grid" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+            <div
+              className="admin-stats-grid"
+              style={{ gridTemplateColumns: "repeat(3, 1fr)" }}
+            >
               {tournamentStatusCards.map((stat) => (
                 <div key={stat.label} className="admin-stat-card status-card">
                   <div className={`admin-stat-icon ${stat.color} small`}>
                     <stat.icon size={20} aria-hidden="true" />
                   </div>
                   <div className="admin-stat-content">
-                    <div className="admin-stat-value" style={{ fontSize: "24px" }}>{stat.value}</div>
+                    <div
+                      className="admin-stat-value"
+                      style={{ fontSize: "24px" }}
+                    >
+                      {stat.value}
+                    </div>
                     <div className="admin-stat-label">{stat.label}</div>
                   </div>
                 </div>
@@ -216,8 +232,12 @@ export function AdminDashboard() {
                     </div>
                     <div className="admin-activity-content">
                       <div className="admin-activity-row">
-                        <span className="admin-activity-action">{formatAction(log.action)}</span>
-                        <span className="admin-activity-entity">{log.entity_type}: {log.entity_id}</span>
+                        <span className="admin-activity-action">
+                          {formatAction(log.action)}
+                        </span>
+                        <span className="admin-activity-entity">
+                          {log.entity_type}: {log.entity_id}
+                        </span>
                       </div>
                       <div className="admin-activity-meta">
                         <span>{log.user_name || "System"}</span>
@@ -247,18 +267,25 @@ export function AdminDashboard() {
               <span>Review News & Automation</span>
             </Link>
           </div>
-        </div>\n      </div>
+        </div>
+        \n{" "}
+      </div>
     </div>
   );
 }
 
 function getActionIcon(action: string) {
   switch (action) {
-    case "create": return <CheckCircle size={16} className="green" />;
-    case "update": return <Activity size={16} className="blue" />;
-    case "delete": return <XCircle size={16} className="red" />;
-    case "publish": return <TrendingUp size={16} className="green" />;
-    default: return <Activity size={16} />;
+    case "create":
+      return <CheckCircle size={16} className="green" />;
+    case "update":
+      return <Activity size={16} className="blue" />;
+    case "delete":
+      return <XCircle size={16} className="red" />;
+    case "publish":
+      return <TrendingUp size={16} className="green" />;
+    default:
+      return <Activity size={16} />;
   }
 }
 

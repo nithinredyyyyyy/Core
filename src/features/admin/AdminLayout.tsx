@@ -44,44 +44,68 @@ export function AdminLayout() {
     <div className="admin-shell">
       {/* Mobile menu backdrop */}
       {mobileMenuOpen && (
-        <div 
-          className="admin-mobile-backdrop" 
+        <div
+          className="admin-mobile-backdrop"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
       {/* Sidebar */}
-      <aside className={`admin-sidebar ${sidebarOpen ? 'open' : 'collapsed'} ${mobileMenuOpen ? 'mobile-open' : ''}`}>
+      <aside
+        className={`admin-sidebar ${sidebarOpen ? "open" : "collapsed"} ${mobileMenuOpen ? "mobile-open" : ""}`}
+      >
         <div className="admin-sidebar-header">
           <Link to="/admin" className="admin-brand">
             <span className="admin-brand-mark">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
                 <path d="M12 2L2 7l10 5 10-5-10-5z" />
                 <path d="M2 17l10 5 10-5" />
                 <path d="M2 12l10 5 10-5" />
               </svg>
             </span>
-            {sidebarOpen && <span className="admin-brand-text">CORE ADMIN</span>}
+            {sidebarOpen && (
+              <span className="admin-brand-text">CORE ADMIN</span>
+            )}
           </Link>
-          <button 
+          <button
             className="admin-sidebar-toggle"
             onClick={() => setSidebarOpen(!sidebarOpen)}
             aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
           >
-            {sidebarOpen ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
+            {sidebarOpen ? (
+              <ChevronLeft size={20} />
+            ) : (
+              <ChevronRight size={20} />
+            )}
           </button>
         </div>
 
-        <nav className="admin-nav" role="navigation" aria-label="Admin navigation">
+        <nav
+          className="admin-nav"
+          role="navigation"
+          aria-label="Admin navigation"
+        >
           <ul>
             {adminNav.map((item) => {
-              const isActive = location.pathname === item.to || location.pathname.startsWith(item.to + "/");
+              const isActive =
+                location.pathname === item.to ||
+                (item.to !== "/admin" &&
+                  location.pathname.startsWith(item.to + "/"));
               return (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
-                    className={`admin-nav-link ${isActive ? 'active' : ''}`}
+                    end={item.to === "/admin"}
+                    aria-label={item.label}
+                    className={`admin-nav-link ${isActive ? "active" : ""}`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <item.icon size={20} aria-hidden="true" />
@@ -105,7 +129,7 @@ export function AdminLayout() {
               </div>
             </div>
           )}
-          <button 
+          <button
             className="admin-logout-btn"
             onClick={logout}
             aria-label="Logout"
@@ -117,10 +141,12 @@ export function AdminLayout() {
       </aside>
 
       {/* Main content */}
-      <main className={`admin-main ${sidebarOpen ? 'with-sidebar' : 'full-width'} ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}>
+      <main
+        className={`admin-main ${sidebarOpen ? "with-sidebar" : "full-width"} ${mobileMenuOpen ? "mobile-menu-open" : ""}`}
+      >
         {/* Mobile header */}
         <header className="admin-mobile-header">
-          <button 
+          <button
             className="admin-mobile-menu-btn"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open menu"
@@ -133,10 +159,20 @@ export function AdminLayout() {
         {/* Desktop header */}
         <header className="admin-desktop-header">
           <h1 className="admin-page-title">
-            {adminNav.find(item => location.pathname === item.to || location.pathname.startsWith(item.to + "/"))?.label || "Admin"}
+            {adminNav.find(
+              (item) =>
+                location.pathname === item.to ||
+                (item.to !== "/admin" &&
+                  location.pathname.startsWith(item.to + "/")),
+            )?.label || "Admin"}
           </h1>
           <div className="admin-header-actions">
-            <Link to="/" target="_blank" className="admin-view-site" aria-label="View site">
+            <Link
+              to="/"
+              target="_blank"
+              className="admin-view-site"
+              aria-label="View site"
+            >
               <Eye size={20} />
               <span>View Site</span>
             </Link>
@@ -168,7 +204,7 @@ export function AdminLoginPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
-        credentials: "include"
+        credentials: "include",
       });
 
       const data = await res.json();
@@ -191,7 +227,14 @@ export function AdminLoginPage() {
       <div className="admin-login-card">
         <div className="admin-login-header">
           <div className="admin-login-brand">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <path d="M12 2L2 7l10 5 10-5-10-5z" />
               <path d="M2 17l10 5 10-5" />
               <path d="M2 12l10 5 10-5" />
@@ -233,7 +276,11 @@ export function AdminLoginPage() {
               disabled={loading}
             />
           </div>
-          <button type="submit" className="admin-btn admin-btn-primary" disabled={loading}>
+          <button
+            type="submit"
+            className="admin-btn admin-btn-primary"
+            disabled={loading}
+          >
             {loading ? <Loader2 className="spin" size={20} /> : <>Sign In</>}
           </button>
         </form>

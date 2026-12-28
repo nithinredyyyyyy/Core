@@ -15,6 +15,7 @@ for (const [name, path] of pages) {
   test(`${name} has no automated axe WCAG A/AA violations`, async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

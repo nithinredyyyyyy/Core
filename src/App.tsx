@@ -623,7 +623,7 @@ function AppShell() {
           <p>Stay close to the game.</p>
         </div>
       </aside>
-      <main className="main-area">
+      <main className="main-area" data-path={location.pathname}>
         <header className="topbar">
           <div className="mobile-brand">
             <Brand />
@@ -741,6 +741,14 @@ function AppShell() {
           {/* Admin Panel Routes */}
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route
+              path="/admin/tournaments/:id/results"
+              element={<AdminMatches />}
+            />
+            <Route
+              path="/admin/tournaments/:id/stages"
+              element={<AdminAllocation />}
+            />
             <Route path="/admin/automation" element={<AdminNewsReview />} />
             <Route
               path="/admin/tournaments"

@@ -49,7 +49,10 @@ test("admin navigation only links to implemented pages", async ({ page }) => {
 
   await page.goto("/admin");
   const navigation = page.getByRole("navigation", { name: "Admin navigation" });
-  await expect(navigation.getByRole("link")).toHaveCount(2);
+  await expect(navigation.getByRole("link")).toHaveCount(3);
+  await expect(
+    navigation.getByRole("link", { name: "Automation & News" }),
+  ).toHaveAttribute("href", "/admin/automation");
   await expect(
     navigation.getByRole("link", { name: "Dashboard" }),
   ).toHaveAttribute("href", "/admin");

@@ -577,7 +577,6 @@
   }
 }
 
-
 @media (max-width: 720px) {
   html,
   body,
@@ -610,5 +609,58 @@
     min-width: 0;
     max-width: 100%;
     overflow-wrap: anywhere;
+  }
+}
+
+.distribution-row > span,
+.dashboard-page .hero-stat-item > div,
+.dashboard-page .home-team-card-modern .stat-mini {
+  min-width: 0;
+}
+.distribution-row > span,
+.dashboard-page .hero-stat-label,
+.dashboard-page .home-team-card-modern .stat-label-mini {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dashboard-page .hero-stat-label {
+  color: #555963;
+}
+.dashboard-page .hero-stat-item {
+  flex-wrap: wrap;
+}
+
+.comparison-title {
+  font: 800 24px/1.2 var(--serif);
+  margin: 0 0 16px;
+}
+.compare-page,
+.compare-selector-page,
+.compare-page .team-side,
+.compare-page .team-info,
+.compare-page .stat-values,
+.featured-tournament-actions {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.featured-tournament-actions {
+  grid-template-columns: minmax(0, 1fr);
+}
+.game-banner::after {
+  max-width: calc(100% - 28px);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+  .search-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare-selector .team-slots,
+  .compare-page .compare-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .compare-selector .team-slot {
+    min-width: 0;
   }
 }
