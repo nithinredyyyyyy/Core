@@ -7,6 +7,7 @@ import { StandingsStoryCard4x5 } from "./StandingsStoryCard4x5";
 type Standing = {
   rank: number;
   name: string;
+  logoUrl?: string;
   points?: number;
   wins?: number;
   placementPoints?: number;
@@ -37,6 +38,7 @@ export function StoryExportModal({
     Math.max(0, stages.length - 1),
   );
   const [layout, setLayout] = useState<LayoutType>("9:16");
+  const [pageIndex, setPageIndex] = useState(0);
   const [isExporting, setIsExporting] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied">("idle");
   const [exportError, setExportError] = useState<string | null>(null);
@@ -54,7 +56,9 @@ export function StoryExportModal({
     const measure = () => {
       const width = layout === "9:16" ? 1080 : 1080;
       const height = layout === "9:16" ? 1920 : 1350;
-      setPreviewScale(Math.min(node.clientWidth / width, node.clientHeight / height));
+      setPreviewScale(
+        Math.min(node.clientWidth / width, node.clientHeight / height),
+      );
     };
     const observer = new ResizeObserver(measure);
     observer.observe(node);
@@ -68,23 +72,31 @@ export function StoryExportModal({
     const previous = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    dialogRef.current?.querySelector<HTMLButtonElement>(".story-modal-close")?.focus();
+    dialogRef.current
+      ?.querySelector<HTMLButtonElement>(".story-modal-close")
+      ?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+      if (previous instanceof HTMLElement && previous.isConnected)
+        previous.focus();
     };
   }, [isOpen]);
   const handleEsc = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key !== "Tab" || !dialogRef.current) return;
-      const controls = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
-        'button:enabled, select:enabled, input:enabled, a[href], [tabindex="0"]',
-      )).filter((control) => control.getClientRects().length);
-      const first = controls[0], last = controls.at(-1);
+      const controls = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:enabled, select:enabled, input:enabled, a[href], [tabindex="0"]',
+        ),
+      ).filter((control) => control.getClientRects().length);
+      const first = controls[0],
+        last = controls.at(-1);
       if (!first || !last) return;
-      if (!dialogRef.current.contains(document.activeElement) ||
-          document.activeElement === (e.shiftKey ? first : last)) {
+      if (
+        !dialogRef.current.contains(document.activeElement) ||
+        document.activeElement === (e.shiftKey ? first : last)
+      ) {
         e.preventDefault();
         (e.shiftKey ? last : first).focus();
       }
@@ -114,27 +126,26 @@ export function StoryExportModal({
     try {
       if ("fonts" in document) await document.fonts.ready;
       await Promise.all(
-        Array.from(card.querySelectorAll("img")).map(
-          (image) =>
-            new Promise<void>((resolve) => {
-              if (image.complete) {
-                resolve();
-                return;
-              }
-              const finish = () => {
-                window.clearTimeout(timeoutId);
-                image.removeEventListener("load", finish);
-                image.removeEventListener("error", finish);
-                resolve();
-              };
-              const timeoutId = window.setTimeout(finish, 10000);
-              image.addEventListener("load", finish, { once: true });
-              image.addEventListener("error", finish, { once: true });
-            }).then(async () => {
-              if (image instanceof HTMLImageElement && image.naturalWidth > 0) {
-                await image.decode().catch(() => undefined);
-              }
-            }),
+        Array.from(card.querySelectorAll("img")).map((image) =>
+          new Promise<void>((resolve) => {
+            if (image.complete) {
+              resolve();
+              return;
+            }
+            const finish = () => {
+              window.clearTimeout(timeoutId);
+              image.removeEventListener("load", finish);
+              image.removeEventListener("error", finish);
+              resolve();
+            };
+            const timeoutId = window.setTimeout(finish, 10000);
+            image.addEventListener("load", finish, { once: true });
+            image.addEventListener("error", finish, { once: true });
+          }).then(async () => {
+            if (image instanceof HTMLImageElement && image.naturalWidth > 0) {
+              await image.decode().catch(() => undefined);
+            }
+          }),
         ),
       );
       await new Promise<void>((resolve) =>
@@ -153,7 +164,11 @@ export function StoryExportModal({
           width,
           height,
           pixelRatio: 1,
-          style: { transform: "none", transformOrigin: "top left", opacity: "1" },
+          style: {
+            transform: "none",
+            transformOrigin: "top left",
+            opacity: "1",
+          },
         });
       } finally {
         card.style.transform = originalTransform;
@@ -170,7 +185,9 @@ export function StoryExportModal({
       } else if (type === "download") {
         const link = document.createElement("a");
         const safeName = tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase();
-        const layoutTag = layout === "9:16" ? "story" : "post";
+        const layoutTag =
+          (layout === "9:16" ? "story" : "post") +
+          (pageCount > 1 ? `-page-${activePage + 1}` : "");
         link.download = `core-esports-${safeName}-${layoutTag}.png`;
         link.href = dataUrl;
         link.click();
@@ -213,11 +230,29 @@ export function StoryExportModal({
 
   const activeIndex = Math.max(0, Math.min(selectedIndex, latestIndex));
   const currentStage = stages[activeIndex];
+  const pageCount = Math.max(
+    1,
+    Math.ceil((currentStage?.standings.length ?? 0) / 16),
+  );
+  const activePage = Math.min(pageIndex, pageCount - 1);
+  const pageRows =
+    currentStage?.standings.slice(activePage * 16, (activePage + 1) * 16) ?? [];
+  const pageLabel =
+    pageCount > 1 ? `Page ${activePage + 1} of ${pageCount}` : undefined;
+  const matches = new Set(
+    currentStage?.standings.map((row) => row.matchesPlayed) ?? [],
+  );
+  const matchCount = matches.size === 1 ? [...matches][0] : undefined;
+  const stageCaption =
+    matchCount === undefined
+      ? "Standings"
+      : `${matchCount} ${matchCount === 1 ? "match" : "matches"} played`;
 
   if (stages.length === 0) {
     return (
       <div
-        ref={dialogRef} className="story-modal-backdrop"
+        ref={dialogRef}
+        className="story-modal-backdrop"
         onClick={handleBackdropClick}
         role="dialog"
         aria-modal="true"
@@ -258,7 +293,8 @@ export function StoryExportModal({
 
   return (
     <div
-      ref={dialogRef} className="story-modal-backdrop"
+      ref={dialogRef}
+      className="story-modal-backdrop"
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
@@ -282,16 +318,21 @@ export function StoryExportModal({
 
         <div className="story-modal-body">
           <div className="story-control-row">
-            <label htmlFor="story-stage" className="story-control-label">Standings up to</label>
+            <label htmlFor="story-stage" className="story-control-label">
+              Standings up to
+            </label>
             <select
               id="story-stage"
               className="story-control-select"
-              value={selectedIndex}
-              onChange={(e) => setSelectedIndex(Number(e.target.value))}
+              value={activeIndex}
+              onChange={(e) => {
+                setSelectedIndex(Number(e.target.value));
+                setPageIndex(0);
+              }}
             >
               {stages.map((s, i) => (
                 <option key={i} value={i}>
-                  {i === latestIndex ? "Latest match" : s.label}
+                  {s.label}
                 </option>
               ))}
             </select>
@@ -317,33 +358,56 @@ export function StoryExportModal({
             </div>
           </div>
 
+          {pageCount > 1 && (
+            <div className="story-control-row">
+              <label htmlFor="story-page" className="story-control-label">
+                Poster page
+              </label>
+              <select
+                id="story-page"
+                className="story-control-select"
+                value={activePage}
+                onChange={(e) => setPageIndex(Number(e.target.value))}
+              >
+                {Array.from({ length: pageCount }, (_, index) => (
+                  <option key={index} value={index}>
+                    Page {index + 1} of {pageCount}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <div className="story-preview-wrap">
-            <div className={`story-preview-backdrop ${layout === "9:16" ? "preview-story" : "preview-post"}`}>
-              <div ref={previewRef} className="story-preview-card-container" style={{ "--story-preview-scale": previewScale } as React.CSSProperties}>
+            <div
+              className={`story-preview-backdrop ${layout === "9:16" ? "preview-story" : "preview-post"}`}
+            >
+              <div
+                ref={previewRef}
+                className="story-preview-card-container"
+                style={
+                  {
+                    "--story-preview-scale": previewScale,
+                  } as React.CSSProperties
+                }
+              >
                 {layout === "9:16" ? (
                   <StandingsStoryCard
                     ref={card916Ref}
-                    standings={currentStage.standings}
+                    standings={pageRows}
                     tournamentName={tournamentName}
                     groupTitle={currentStage.label}
-                    stageLabel={
-                      activeIndex === latestIndex
-                        ? "Final standings"
-                        : `Match ${selectedIndex + 1}`
-                    }
+                    stageLabel={stageCaption}
+                    pageLabel={pageLabel}
                     logoUrl={logoUrl}
                   />
                 ) : (
                   <StandingsStoryCard4x5
                     ref={card4x5Ref}
-                    standings={currentStage.standings}
+                    standings={pageRows}
                     tournamentName={tournamentName}
                     groupTitle={currentStage.label}
-                    stageLabel={
-                      activeIndex === latestIndex
-                        ? "Final standings"
-                        : `Match ${selectedIndex + 1}`
-                    }
+                    stageLabel={stageCaption}
+                    pageLabel={pageLabel}
                     logoUrl={logoUrl}
                   />
                 )}

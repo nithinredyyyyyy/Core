@@ -1536,3 +1536,105 @@
 
 
 
+
+
+/* CORE editorial standings poster; fixed-size print canvas across viewports. */
+.story-card.story-poster,
+.story-card-4x5.story-poster {
+  --poster-blue: #006fb8;
+  --poster-ink: #0c1018;
+  min-width: 1080px;
+  max-width: none;
+  flex: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 1080px;
+  height: 1920px;
+  padding: 110px 34px 130px;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  background: #fff;
+  background-image: repeating-linear-gradient(135deg, transparent 0 52px, #f2f3f5 52px 66px, transparent 66px 110px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--poster-ink);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+.story-card-4x5.story-poster {
+  height: 1350px;
+  padding: 32px 34px 28px;
+}
+.story-poster .poster-masthead {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 0 22px;
+  padding: 2px 145px 12px;
+}
+.story-poster.poster-post .poster-masthead { margin-bottom: 14px; padding-bottom: 5px; }
+.story-poster .poster-kicker {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  font-size: 12px;
+  text-align: left;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.4px;
+}
+.story-poster .poster-kicker span { display: inline-block; height: 9px; width: 9px; margin-right: 5px; background: var(--poster-blue); }
+.story-poster .poster-brand { position: absolute; top: 0; right: 0; width: 154px; height: 42px; object-fit: contain; object-position: right top; }
+.story-poster .poster-event-logo, .story-poster .poster-event-fallback { width: 220px; height: 132px; object-fit: contain; display:flex; justify-content:center; align-items:center; color: var(--poster-blue); }
+.story-poster.poster-post .poster-event-logo, .story-poster.poster-post .poster-event-fallback { width: 200px; height: 96px; }
+.story-poster .poster-event-name { margin: 0; font: 800 38px/1.05 "Montserrat", Arial, sans-serif; color: #111; text-transform: uppercase; overflow-wrap: anywhere; }
+.story-poster .poster-stage-title { margin: 4px -120px 0; max-width: 986px; color: #08090a; font: 900 62px/1.02 "Montserrat", Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; overflow-wrap: anywhere; }
+.story-poster.poster-post .poster-stage-title { font-size: 49px; letter-spacing: 1px; }
+.story-poster.poster-post .poster-event-name { font-size: 32px; }
+.story-poster .poster-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; color: #142b54; font-size: 22px; font-weight: 800; text-transform: uppercase; }
+.story-poster.poster-post .poster-meta { font-size: 18px; }
+.story-poster .poster-table-wrap { flex: 0 0 auto; width: 100%; border-radius: 13px; overflow: hidden; background: #fff; }
+.story-poster .poster-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; color: var(--poster-ink); font-family: inherit; }
+.story-poster .poster-col-rank { width: 56px; }
+.story-poster .poster-col-team { width: 446px; }
+.story-poster .poster-col-stat { width: 99px; }
+.story-poster .poster-col-total { width: 114px; }
+.story-poster .poster-table thead th { height: 58px; padding: 0 5px; color: white; background: #090b0e; font-size: 17px; font-weight: 800; text-align: center; white-space: nowrap; }
+.story-poster.poster-post .poster-table thead th { height: 48px; font-size: 15px; }
+.story-poster .poster-table thead th:nth-child(2) { text-align: left; padding-left: 11px; }
+.story-poster .poster-table thead th:last-child { background:#005b96; }
+.story-poster .poster-table tbody td { height: 73px; box-sizing: border-box; border-bottom: 5px solid var(--poster-blue); background: #fff; padding: 4px 5px; text-align: center; vertical-align: middle; font-size: 25px; font-weight: 700; }
+.story-poster.poster-post .poster-table tbody td { height: 53px; border-bottom-width: 4px; font-size: 20px; }
+.story-poster .poster-table tbody tr:last-child td { border-bottom-width: 7px; }
+.story-poster .poster-table .poster-rank { color: #182233; font-weight: 900; }
+.story-poster .poster-table .poster-total { color: #080b11; background: #eef7ff; font-size: 29px; font-weight: 900; }
+.story-poster.poster-post .poster-table .poster-total { font-size: 23px; }
+.story-poster .poster-table .poster-team { text-align: left; padding-left: 10px; }
+.story-poster .poster-team-content { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.story-poster .poster-team-content > span:last-child { min-width: 0; font-size: 21px; font-weight: 800; text-transform: uppercase; line-height: 1.08; overflow-wrap: anywhere; }
+.story-poster.poster-post .poster-team-content > span:last-child { font-size: 18px; }
+.story-poster .poster-team-mark { flex: 0 0 53px; width: 53px; height: 53px; object-fit: contain; }
+.story-poster.poster-post .poster-team-mark { flex-basis: 37px; width: 37px; height: 37px; }
+.story-poster .poster-initials { display: inline-flex; justify-content: center; align-items:center; background:#eef2f6; color:#142b54; border-radius: 8px; font-weight: 900; font-size: 15px; }
+.story-poster .poster-footer { margin-top: auto; padding-top: 15px; display: flex; gap: 9px; align-items: center; border-top: 2px solid #1b283a; color: #172238; font-weight: 800; font-size: 20px; }
+.story-poster .poster-footer-symbol { width: 36px; height: 36px; object-fit: contain; }
+.story-poster .poster-footer-right { margin-left: auto; font-size: 14px; letter-spacing: .5px; }
+.story-poster.poster-post .poster-footer { padding-top: 10px; font-size: 16px; }
+.story-poster.poster-post .poster-footer-symbol { width: 28px; height: 28px; }
+.story-poster.poster-post .poster-footer-right { font-size: 12px; }
+
+
+.story-preview-card-container > .story-poster { position: absolute; top: 0; left: 0; }
+/* Set each header width directly; html-to-image does not preserve col span geometry. */
+.story-poster .poster-table th:nth-child(1) { width: 56px; }
+.story-poster .poster-table th:nth-child(2) { width: 446px; }
+.story-poster .poster-table th:nth-child(3), .story-poster .poster-table th:nth-child(4), .story-poster .poster-table th:nth-child(5), .story-poster .poster-table th:nth-child(6) { width: 99px; }
+.story-poster .poster-table th:nth-child(7) { width: 114px; }
+.story-poster .poster-table tbody td { color: #101010; }
