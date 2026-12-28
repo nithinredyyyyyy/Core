@@ -127,6 +127,10 @@ export function localTeamLogo(name: string, teams: Team[]): string | undefined {
     "mahi clutchers": "Mahi Clutchers.png",
     "team ok": "Team OK.png",
     "thunder hawks": "Thunder Hawks.png",
+    "8bit": "8bit.png",
+    "team 8bit": "8bit.png",
+    "iqoo 8bit": "8bit.png",
+    "unsigned esports": "Unsigned Esports.png",
   };
   const suppliedLogo = suppliedTeamLogos[name.trim().toLowerCase()];
   if (suppliedLogo) {
