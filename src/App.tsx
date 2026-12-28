@@ -1,3 +1,4 @@
+import { stagePoints, type PublishedMatch } from "./utils/publishedMatches";
 import {
   championshipId,
   officialStage,
@@ -93,6 +94,7 @@ import {
   fetchArticles,
   fetchTeams,
   fetchTournamentStandings,
+  fetchPublishedMatches,
   fetchTournaments,
 } from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
@@ -1506,12 +1508,51 @@ function StageMatchView({
   view: { label: string; rows: TournamentStanding[]; note: string };
 }) {
   const [matchId, setMatchId] = useState("");
-  const matches = (tournamentMatches[tournamentId] ?? []).filter(
+  const [feed, setFeed] = useState<{
+    matches: PublishedMatch[];
+    failed: boolean;
+  }>({ matches: [], failed: false });
+  const useFeed = !view.rows.length;
+  useEffect(() => {
+    if (!useFeed) return;
+    const controller = new AbortController();
+    let timer: number | undefined;
+    async function refresh() {
+      try {
+        const matches = await fetchPublishedMatches(
+          tournamentId,
+          controller.signal,
+        );
+        if (!controller.signal.aborted) setFeed({ matches, failed: false });
+      } catch {
+        if (!controller.signal.aborted)
+          setFeed((previous) => ({ ...previous, failed: true }));
+      }
+      if (!controller.signal.aborted) timer = window.setTimeout(refresh, 30000);
+    }
+    void refresh();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [tournamentId, useFeed]);
+  const published = feed.matches.filter((m) => m.stage_name === title);
+  const recorded = (tournamentMatches[tournamentId] ?? []).filter(
     (match) =>
       match.teamResults.length > 0 &&
       (match.stage === title ||
         (match.group && match.stage + " \u00b7 " + match.group === title)),
   );
+  const matches = published.length
+    ? published.map((m) => ({
+        id: m.id,
+        matchNumber: m.match_number,
+        map: m.map,
+        date: m.date,
+        group: m.group_name,
+        teamResults: m.teamResults,
+      }))
+    : recorded;
   const selected = matches.find((match) => match.id === matchId);
   const rows = selected?.teamResults
     .map((result) => ({
@@ -1532,7 +1573,7 @@ function StageMatchView({
         <label className="stage-match-choice">
           Results
           <select
-            value={matchId}
+            value={selected?.id ?? ""}
             onChange={(event) => setMatchId(event.target.value)}
           >
             <option value="">Stage standings</option>
@@ -1545,12 +1586,23 @@ function StageMatchView({
           </select>
         </label>
       )}
+      {feed.failed && (
+        <p role="status">
+          Match updates unavailable. Showing the last available information.
+        </p>
+      )}
+      {!!published.length && !selected && (
+        <p className="body-copy">
+          Provisional stage points from published matches. Equal scores share a
+          rank.
+        </p>
+      )}
       <ResultSubsection
         title={
           selected ? title + " / Match " + selected.matchNumber : view.label
         }
         id="stage-results-current"
-        rows={rows ?? view.rows}
+        rows={rows ?? (published.length ? stagePoints(published) : view.rows)}
         note={view.note}
       />
     </>
@@ -2642,7 +2694,7 @@ function TournamentDetail({
             <h2 className="wiki-heading">Tournament schedule</h2>
             {item.id === championshipId && (
               <p className="body-copy">
-                Daily rotation (M1 to M6) &middot; {rotation}
+                Announced rotation (M1 to M6) &middot; {rotation}
               </p>
             )}
             {schedule.length > 0 ? (

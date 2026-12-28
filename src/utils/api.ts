@@ -298,6 +298,24 @@ export async function fetchTournaments(): Promise<Tournament[]> {
   return mergeCatalog(seedTournaments, liveTournaments);
 }
 
+export async function fetchPublishedMatches(id: string, signal: AbortSignal) {
+  const matches: import("./publishedMatches").PublishedMatch[] = [];
+  for (let offset = 0; ; offset += 200) {
+    const data = await request<{ matches: typeof matches }>(
+      `/api/tournaments/${encodeURIComponent(id)}/matches?status=completed&include_results=1&limit=200&offset=${offset}`,
+      { signal },
+    );
+    if (!Array.isArray(data.matches)) throw new ApiError("Missing matches");
+    matches.push(
+      ...data.matches.filter(
+        (m) => m.stage_id && m.stage_name && m.teamResults?.length,
+      ),
+    );
+    if (data.matches.length < 200) return matches;
+    if (offset >= 100000) throw new ApiError("Incomplete match list");
+  }
+}
+
 export async function fetchTournamentStandings(
   tournamentId: string,
 ): Promise<TournamentStanding[]> {
