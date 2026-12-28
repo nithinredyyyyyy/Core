@@ -11,6 +11,7 @@ Use an authenticated CORE admin account on a deployment of this branch. No datab
        beta,2,9,0
 
    A JSON array of objects with the same keys also works. Optional total_points must match configured scoring. The importer supports up to 90 teams. Invalid or unknown rows stay in the local editor until corrected. Changing matches or reloading discards the preview. There is no persistent queue.
+
 4. Check every row, aggregate eliminations, points, date, stage and map before confirming review and publishing. The API validates the roster against scoped seeds where present. Without seeds, verify participation manually against the organizer. Replaying an identical board for the same match ID does nothing. A different board cannot replace existing results via import. The separate standard editor is still for intentional corrections. Verify standings and match results after refreshing the public detail. A duplicate fixture with a different ID is a separate record.
 5. For a backfill, repeat in played order and reconcile cumulative standings after each match. Require full official scorecards, source links and timestamps, canonical mappings, and authorization before changing live data.
 
