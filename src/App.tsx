@@ -1155,13 +1155,7 @@ function TeamLogoBadge({
         />
       ) : null}
       {!resolvedLogoUrl || failed || !loaded ? (
-        <b
-          style={{
-            visibility: resolvedLogoUrl && !failed ? "hidden" : undefined,
-          }}
-        >
-          {initials}
-        </b>
+        <b aria-hidden={Boolean(resolvedLogoUrl && !failed)}>{initials}</b>
       ) : null}
     </span>
   );
@@ -1443,6 +1437,7 @@ function TournamentStageResults({
       <div className="stage-results-controls">
         <div
           className="stage-results-tabs"
+          data-horizontal-scroll="true"
           role="tablist"
           onKeyDown={navigateTabs}
           aria-label="Tournament stages"
@@ -1469,6 +1464,7 @@ function TournamentStageResults({
         {stage.views.length > 1 && (
           <div
             className="stage-results-tabs stage-results-tabs-secondary"
+            data-horizontal-scroll="true"
             role="tablist"
             onKeyDown={navigateTabs}
             aria-label={`${stage.title} standings views`}
@@ -3432,7 +3428,7 @@ function TeamDetail() {
           </div>
         </div>
       </div>
-      <div className="team-tabs">
+      <div className="team-tabs" data-horizontal-scroll="true">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -3518,7 +3514,7 @@ function TeamDetail() {
                   " scored tournaments, oldest to newest."
                 : "No completed tournament scores recorded."}
             </p>
-            <div className="team-form-chart">
+            <div className="team-form-chart" data-horizontal-scroll="true">
               {recentForm.map(({ event, rank, points }) => {
                 const pct = Math.max(
                   10,

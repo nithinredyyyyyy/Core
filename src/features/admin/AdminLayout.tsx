@@ -158,14 +158,18 @@ export function AdminLayout() {
 
         {/* Desktop header */}
         <header className="admin-desktop-header">
-          <h1 className="admin-page-title">
-            {adminNav.find(
-              (item) =>
-                location.pathname === item.to ||
-                (item.to !== "/admin" &&
-                  location.pathname.startsWith(item.to + "/")),
-            )?.label || "Admin"}
-          </h1>
+          {location.pathname === "/admin/tournaments" ? (
+            <span className="admin-page-title">Tournaments</span>
+          ) : (
+            <h1 className="admin-page-title">
+              {adminNav.find(
+                (item) =>
+                  location.pathname === item.to ||
+                  (item.to !== "/admin" &&
+                    location.pathname.startsWith(item.to + "/")),
+              )?.label || "Admin"}
+            </h1>
+          )}
           <div className="admin-header-actions">
             <Link
               to="/"

@@ -168,8 +168,24 @@ function TournamentAnalytics() {
     });
   }, [stages]);
 
-  if (!tournamentData) {
-    return (
+  if (!tournamentData?.length) {
+    return tournament ? (
+      <div className="page-content analytics-page">
+        <Link to={`/tournaments/${id}`} className="back-link">
+          <ChevronLeft size={16} />
+          Back to tournament
+        </Link>
+        <PageHeader
+          eyebrow="TOURNAMENT ANALYTICS"
+          title={`${tournament.name} — Analytics`}
+          description="Analytics will be available when standings are published."
+        />
+        <Card className="empty-state">
+          <b>No standings available yet</b>
+          <p>Check back after the tournament results have been published.</p>
+        </Card>
+      </div>
+    ) : (
       <EmptyPage
         title="Tournament not found"
         description="Analytics not available for this tournament."

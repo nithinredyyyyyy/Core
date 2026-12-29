@@ -622,7 +622,10 @@ button {
   display: flex;
   flex-direction: column;
   border-radius: 14px;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
 }
 .tournament-card:hover {
   transform: translateY(-2px);
@@ -649,7 +652,11 @@ button {
   inset: 0;
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 86% 24%, rgba(255, 255, 255, 0.28) 0%, transparent 52%);
+    radial-gradient(
+      circle at 86% 24%,
+      rgba(255, 255, 255, 0.28) 0%,
+      transparent 52%
+    );
   pointer-events: none;
 }
 .game-banner::after {
@@ -3565,6 +3572,7 @@ tbody tr:last-child td {
   justify-content: center;
   flex: none;
   overflow: hidden;
+  position: relative;
   background: #fff;
   border: 1px solid #eceef1;
   border-radius: 11px;
@@ -3591,6 +3599,12 @@ tbody tr:last-child td {
   box-sizing: border-box;
   object-fit: contain;
   padding: 5px;
+  /* The text fallback is rendered by the badge, not overflowing image alt text. */
+  font-size: 0;
+}
+.team-logo img {
+  position: absolute;
+  inset: 0;
 }
 .tournament-logo b,
 .team-logo b {
@@ -4362,7 +4376,9 @@ body,
   font: 800 14px/1.1 var(--serif);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   position: relative;
   z-index: 1;
 }
