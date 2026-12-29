@@ -1935,6 +1935,10 @@
 .story-card-4x5.story-poster {
   --poster-blue: #006fb8;
   --poster-ink: #0c1018;
+  --poster-header: #090b0e;
+  --poster-total-header: #005b96;
+  --poster-total-tint: #eef7ff;
+  --poster-meta: #142b54;
   min-width: 1080px;
   max-width: none;
   flex: none;
@@ -1965,7 +1969,7 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  opacity: 0.72;
+  opacity: 0.78;
   pointer-events: none;
 }
 .story-poster .poster-masthead {
@@ -1976,7 +1980,7 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   min-height: 360px;
   margin: 0 0 14px;
@@ -2008,24 +2012,19 @@
   position: absolute;
   top: 0;
   right: 0;
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  height: 34px;
-  color: #172238;
-  font-size: 20px;
-  font-weight: 800;
-  white-space: nowrap;
+  width: 112px;
+  height: 112px;
 }
 .story-poster .poster-brand img {
-  width: 32px;
-  height: 32px;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 .story-poster .poster-event-logo,
 .story-poster .poster-event-fallback {
   width: 340px;
-  height: 172px;
+  height: 160px;
   object-fit: contain;
   display: flex;
   justify-content: center;
@@ -2035,49 +2034,62 @@
 .story-poster.poster-post .poster-event-logo,
 .story-poster.poster-post .poster-event-fallback {
   width: 340px;
-  height: 155px;
+  height: 147px;
 }
 .story-poster .poster-event-name {
   margin: 0;
   font:
-    800 38px/1.05 "Montserrat",
+    800 35px/1.08 "Montserrat",
     Arial,
     sans-serif;
-  color: #111;
+  color: var(--poster-meta);
+  letter-spacing: 0.7px;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .story-poster .poster-stage-title {
-  margin: 4px -120px 0;
+  margin: 2px -120px 0;
   max-width: 986px;
-  color: #08090a;
+  color: var(--poster-header);
   font:
-    900 65px/1.02 "Montserrat",
+    900 69px/1.02 "Montserrat",
     Arial,
     sans-serif;
-  letter-spacing: 2px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .story-poster.poster-post .poster-stage-title {
-  font-size: 56px;
-  letter-spacing: 1.2px;
+  font-size: 60px;
+  letter-spacing: 0.9px;
 }
 .story-poster.poster-post .poster-event-name {
-  font-size: 32px;
+  font-size: 31px;
 }
 .story-poster .poster-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 20px;
-  color: #142b54;
-  font-size: 22px;
+  gap: 6px 12px;
+  color: var(--poster-meta);
+  font-size: 20px;
   font-weight: 800;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
 }
+.story-poster .poster-meta span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px 5px 10px;
+  background: var(--poster-total-tint);
+  border-left: 4px solid var(--poster-blue);
+  border-radius: 3px;
+}
 .story-poster.poster-post .poster-meta {
-  font-size: 18px;
+  font-size: 17px;
+}
+.story-poster.poster-post .poster-meta span {
+  padding: 4px 10px 4px 8px;
 }
 .story-poster .poster-table-wrap {
   flex: 0 0 auto;
@@ -2118,8 +2130,10 @@
   height: 58px;
   padding: 0 5px;
   color: white;
-  background: #090b0e;
+  background: var(--poster-header);
+  box-shadow: inset 0 3px 0 var(--poster-blue);
   font-size: 17px;
+  letter-spacing: 0.3px;
   font-weight: 800;
   text-align: center;
   white-space: nowrap;
@@ -2136,7 +2150,7 @@
   padding-left: 60px;
 }
 .story-poster .poster-table thead th:last-child {
-  background: #005b96;
+  background: var(--poster-total-header);
 }
 .story-poster .poster-table tbody td {
   height: 73px;
@@ -2165,8 +2179,8 @@
   font-weight: 900;
 }
 .story-poster .poster-table .poster-total {
-  color: #080b11;
-  background: #eef7ff;
+  color: var(--poster-header);
+  background: var(--poster-total-tint);
   font-size: 29px;
   font-weight: 900;
 }
@@ -2210,7 +2224,7 @@
   justify-content: center;
   align-items: center;
   background: #eef2f6;
-  color: #142b54;
+  color: var(--poster-meta);
   border-radius: 8px;
   font-weight: 900;
   font-size: 15px;
@@ -2222,7 +2236,7 @@
   display: flex;
   gap: 9px;
   align-items: center;
-  border-top: 2px solid #1b283a;
+  border-top: 2px solid var(--poster-header);
   color: #172238;
   font-weight: 800;
   font-size: 20px;
@@ -2279,4 +2293,30 @@
 }
 .story-poster .poster-table tbody td {
   color: #101010;
+}
+
+/* Keep the automatic theme selector compact on short phone screens. */
+.story-theme-row {
+  margin-bottom: 4px;
+}
+.story-theme-row .story-control-select {
+  min-width: 0;
+  max-width: none;
+}
+@media (max-width: 720px) {
+  .story-theme-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  .story-theme-row .story-control-label {
+    font-size: 12px;
+    flex: 0 0 auto;
+  }
+  .story-theme-row .story-control-select {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 12px;
+  }
 }

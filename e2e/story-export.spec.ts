@@ -8,7 +8,7 @@ test("story export keeps rankings, both PNG dimensions and every row", async ({
   page,
 }, testInfo) => {
   // Downloading both full-size PNGs can take longer on a cold browser.
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await page.route("**/api/**", (route) =>
     route.fulfill({
       json: {
@@ -65,6 +65,13 @@ test("story export keeps rankings, both PNG dimensions and every row", async ({
   const dialog = page.getByRole("dialog", { name: "Story export" });
   await expect(dialog).toBeVisible();
   const card = dialog.locator(".story-poster");
+  const themeSelect = dialog.getByLabel("Theme", { exact: true });
+  await expect(themeSelect).toHaveValue("auto");
+  await expect(card).toHaveAttribute("data-poster-theme", "skyesports");
+  await expect(card.locator(".poster-background")).toHaveAttribute(
+    "data-poster-motif",
+    "ice-shards",
+  );
   await expect(card.locator("tbody tr")).toHaveCount(16);
   await expect(card.locator(".poster-meta")).toContainText("8 matches played");
   await expect(card.locator(".poster-meta")).toContainText("Page 1 of 2");
@@ -106,6 +113,16 @@ test("story export keeps rankings, both PNG dimensions and every row", async ({
     expect(geometry.footerGap).toBeGreaterThanOrEqual(0);
     expect(geometry.footerGap).toBeLessThanOrEqual(16);
     await expect(card.locator(".poster-background path")).toHaveCount(14);
+    const stamp = card.getByAltText("CORE Esports stamp");
+    await expect(stamp).toHaveAttribute("src", "/images/core-wordmark-red.png");
+    await expect(card.locator(".poster-footer-symbol")).toHaveAttribute(
+      "src",
+      "/images/core-symbol-red.png",
+    );
+    await expect(stamp).toBeVisible();
+    await expect
+      .poll(() => stamp.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
     const pending = page.waitForEvent("download");
     await dialog.getByRole("button", { name: "Download", exact: true }).click();
     const download = await pending;
@@ -126,6 +143,52 @@ test("story export keeps rankings, both PNG dimensions and every row", async ({
       .toBuffer();
     expect([...pixel]).toEqual([0, 91, 150]);
   }
+  // Every manual choice preserves the same rows and changes the actual theme.
+  const motifSignatures = new Set<string>();
+  const motif = card.locator(".poster-background");
+  motifSignatures.add(await motif.evaluate((svg) => svg.innerHTML));
+  for (const [theme, expectedMotif] of [
+    ["core", "diamond-grid"],
+    ["bgis", "championship-ribbons"],
+    ["bgms", "circuit-pulse"],
+    ["bmps", "arena-speed"],
+    ["bmsd", "hex-field"],
+    ["global", "art-deco-crown"],
+  ]) {
+    await themeSelect.selectOption(theme);
+    await expect(card).toHaveAttribute("data-poster-theme", theme);
+    await expect(motif).toHaveAttribute("data-poster-motif", expectedMotif);
+    await expect(card.locator("tbody tr")).toHaveCount(16);
+    expect(await motif.locator("path").count()).toBeGreaterThan(5);
+    motifSignatures.add(await motif.evaluate((svg) => svg.innerHTML));
+  }
+  expect(motifSignatures.size).toBe(7);
+  // Verify the downloaded raster, not just the on-screen preview, uses gold.
+  await themeSelect.selectOption("bgis");
+  const themeHeader = await card.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    const total = el
+      .querySelector("thead th:last-child")!
+      .getBoundingClientRect();
+    const scale = rect.width / 1080;
+    return {
+      x: Math.round((total.left - rect.left) / scale + 8),
+      y: Math.round((total.top - rect.top) / scale + 8),
+    };
+  });
+  const goldDownload = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Download", exact: true }).click();
+  const goldImage = await goldDownload;
+  const goldPath = testInfo.outputPath("poster-bgis-gold.png");
+  await goldImage.saveAs(goldPath);
+  const goldPixel = await sharp(goldPath)
+    .extract({ left: themeHeader.x, top: themeHeader.y, width: 1, height: 1 })
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  expect([...goldPixel]).toEqual([128, 82, 0]);
+  await themeSelect.selectOption("auto");
+  await expect(card).toHaveAttribute("data-poster-theme", "skyesports");
   await dialog.getByLabel("Poster page").selectOption("1");
   await expect(card.locator("tbody tr")).toHaveCount(1);
   await expect(card.locator("tbody")).toContainText("Test team 17");

@@ -3,6 +3,11 @@ import { toPng } from "html-to-image";
 import { Download, Layout, Send, X } from "lucide-react";
 import { StandingsStoryCard } from "./StandingsStoryCard";
 import { StandingsStoryCard4x5 } from "./StandingsStoryCard4x5";
+import {
+  posterThemes,
+  resolvePosterTheme,
+  type PosterThemeId,
+} from "./storyPosterThemes";
 
 type Standing = {
   rank: number;
@@ -38,6 +43,11 @@ export function StoryExportModal({
     Math.max(0, stages.length - 1),
   );
   const [layout, setLayout] = useState<LayoutType>("9:16");
+  const [themeChoice, setThemeChoice] = useState<"auto" | PosterThemeId>(
+    "auto",
+  );
+  const automaticTheme = resolvePosterTheme(tournamentName, tournamentId);
+  const activeTheme = themeChoice === "auto" ? automaticTheme : themeChoice;
   const [pageIndex, setPageIndex] = useState(0);
   const [isExporting, setIsExporting] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied">("idle");
@@ -358,6 +368,30 @@ export function StoryExportModal({
             </div>
           </div>
 
+          <div className="story-control-row story-theme-row">
+            <label htmlFor="story-theme" className="story-control-label">
+              Theme
+            </label>
+            <select
+              id="story-theme"
+              className="story-control-select"
+              value={themeChoice}
+              disabled={isExporting}
+              onChange={(e) =>
+                setThemeChoice(e.target.value as "auto" | PosterThemeId)
+              }
+            >
+              <option value="auto">
+                Automatic · {posterThemes[automaticTheme].label}
+              </option>
+              {Object.entries(posterThemes).map(([id, theme]) => (
+                <option key={id} value={id}>
+                  {theme.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
           {pageCount > 1 && (
             <div className="story-control-row">
               <label htmlFor="story-page" className="story-control-label">
@@ -398,6 +432,7 @@ export function StoryExportModal({
                     groupTitle={currentStage.label}
                     stageLabel={stageCaption}
                     pageLabel={pageLabel}
+                    themeId={activeTheme}
                     logoUrl={logoUrl}
                   />
                 ) : (
@@ -408,6 +443,7 @@ export function StoryExportModal({
                     groupTitle={currentStage.label}
                     stageLabel={stageCaption}
                     pageLabel={pageLabel}
+                    themeId={activeTheme}
                     logoUrl={logoUrl}
                   />
                 )}
