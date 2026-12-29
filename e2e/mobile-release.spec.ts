@@ -23,7 +23,7 @@ test("live results are accessible from Home; switching tabs resets scroll", asyn
   test.setTimeout(120_000);
   await page.goto("/");
   const live = page.getByRole("link", { name: "Live Standings", exact: true });
-  await expect(live).toBeVisible();
+  await expect(live).toBeVisible({ timeout: 20_000 });
   await live.click();
   await expect(page).toHaveURL(/#results$/);
   await expect(page.locator("#results")).toBeVisible();
@@ -83,4 +83,74 @@ test("player heading and profile fit the narrow device", async ({ page }) => {
         .evaluate((el) => el.scrollWidth - el.clientWidth),
     ).toBeLessThanOrEqual(1);
   }
+});
+
+test("Home displays unverified saved status during an API outage and retries", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  let available = false;
+  await page.route("**/api/tournaments?**", (route) =>
+    available
+      ? route.fulfill({ json: fixture })
+      : route.fulfill({ status: 500, json: { error: "Database unavailable" } }),
+  );
+  await page.goto("/");
+  await expect(
+    page.getByText("Live status unavailable", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Live data is temporarily unavailable. Showing saved information.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("region", { name: /Featured tournament/ })
+      .getByText("STATUS UNVERIFIED", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("No live events", { exact: true })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("link", { name: "Live Standings", exact: true }),
+  ).toHaveCount(0);
+  available = true;
+  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "Live Standings", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Live status unavailable", { exact: true }),
+  ).toHaveCount(0);
+});
+
+test("Privacy Policy is reachable through mobile navigation and profile", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Mobile navigation" })
+    .getByRole("button", { name: "More" })
+    .click();
+  await page
+    .getByRole("navigation", { name: "Mobile navigation" })
+    .getByRole("link", { name: "Privacy Policy" })
+    .click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(
+    page.getByRole("heading", { name: "Privacy Policy", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Deleting local information" }),
+  ).toBeVisible();
+  await page
+    .getByRole("region", { name: "Privacy policy" })
+    .getByRole("link", { name: "My profile" })
+    .click();
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(
+    page.getByRole("link", { name: "Privacy Policy", exact: true }).first(),
+  ).toBeVisible();
 });

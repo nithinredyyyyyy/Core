@@ -6906,3 +6906,43 @@ body,
   outline: 3px solid currentColor;
   outline-offset: 2px;
 }
+
+/* Offline/failed live status must stay distinct from a verified no-event state. */
+.home-data-notice {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #554a35;
+  justify-content: space-between;
+}
+.home-data-notice .button {
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.status-label.status-unverified {
+  color: #765418;
+}
+.live-indicator.unverified {
+  color: #765418;
+  background: #fff4d8;
+  border-color: #efcf87;
+}
+
+.privacy-card {
+  max-width: 840px;
+  padding: clamp(16px, 4vw, 32px);
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+.privacy-card h2 {
+  font-size: 18px;
+  margin: 20px 0 8px;
+}
+.privacy-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 16px;
+}
+.privacy-card a {
+  color: var(--accent, #bd0028);
+  text-decoration: underline;
+}

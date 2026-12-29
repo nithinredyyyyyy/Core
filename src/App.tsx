@@ -136,6 +136,7 @@ const TeamCompareSelector = lazy(() =>
 );
 import { CalendarPage } from "./features/calendar/CalendarPage";
 import { HomePage } from "./features/home/HomePage";
+import { PrivacyPage } from "./features/legal/PrivacyPage";
 import { PickemsPage } from "./features/pickems/PickemsPage";
 import { PlayerProfilePage } from "./features/player/PlayerProfilePage";
 import { ViewerProfilePage } from "./features/profile/ViewerProfilePage";
@@ -373,6 +374,7 @@ function AppShell() {
       "/search": "Search",
       "/favorites": "Favorites",
       "/profile": "Your profile",
+      "/privacy": "Privacy Policy",
       "/pickems": "Pick'ems",
       "/teams/compare": "Compare Teams",
     };
@@ -412,6 +414,8 @@ function AppShell() {
       "/favorites": "Your saved CORE ESPORTS tournaments, teams and stories.",
       "/profile":
         "Manage your local CORE ESPORTS profile and saved esports on this device.",
+      "/privacy":
+        "Read how CORE ESPORTS handles and stores viewer information.",
       "/pickems": "Make picks for currently live CORE ESPORTS tournaments.",
       "/teams/compare":
         "Select two teams to compare their tournament history, stats, and achievements side by side.",
@@ -469,7 +473,8 @@ function AppShell() {
     const robots = document.querySelector<HTMLMetaElement>(
       'meta[name="robots"]',
     );
-    if (notFound) {
+    if (notFound || path === "/privacy") {
+      // Keep the release-draft policy out of search until owner review.
       const robotsTag = robots ?? document.createElement("meta");
       robotsTag.name = "robots";
       robotsTag.content = "noindex";
@@ -737,6 +742,7 @@ function AppShell() {
             }
           />
           <Route path="/matches/:id" element={<MatchDetail />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/rankings" element={<RankingsPage />} />
           <Route path="/pickems" element={<PickemsPage />} />
           <Route path="/news" element={<NewsPage />} />
@@ -852,6 +858,7 @@ function AppShell() {
               </Link>
             ))}
             <Link to="/favorites">Favorites</Link>
+            <Link to="/privacy">Privacy Policy</Link>
           </nav>
           <span>© {new Date().getFullYear()} CORE ESPORTS</span>
         </footer>
@@ -901,6 +908,7 @@ function AppShell() {
                 { label: "Search", to: "/search", icon: Search },
                 { label: "Favorites", to: "/favorites", icon: Heart },
                 { label: "My profile", to: "/profile", icon: Users },
+                { label: "Privacy Policy", to: "/privacy", icon: Shield },
               ].map(({ label, to, icon: Icon }) => (
                 <NavLink key={to} to={to} onClick={() => setMoreOpen(false)}>
                   <Icon size={18} />

@@ -561,6 +561,9 @@ export function ViewerProfilePage({
               These controls apply to this browser. Profile details and saved
               items aren’t public in the current app.
             </p>
+            <Link className="text-link" to="/privacy">
+              Privacy Policy <ArrowRight size={14} />
+            </Link>
             <label className="vp-preference-row">
               <span>
                 <b>Show profile details</b>
