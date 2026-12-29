@@ -1,4 +1,5 @@
 import { getSitemapPaths } from "../src/sitemap";
+import { canonicalBaseUrl } from "../src/seo-config";
 import { expect, test } from "@playwright/test";
 
 test("SEO files are emitted as valid static content with all intended routes", async ({
@@ -7,9 +8,7 @@ test("SEO files are emitted as valid static content with all intended routes", a
   const robots = await request.get("/robots.txt");
   expect(robots.ok()).toBe(true);
   expect(robots.headers()["content-type"]).toContain("text/plain");
-  expect(await robots.text()).toContain(
-    "https://core.nithinsurkanti.workers.dev/sitemap.xml",
-  );
+  expect(await robots.text()).toContain(canonicalBaseUrl + "/sitemap.xml");
 
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBe(true);
@@ -19,11 +18,11 @@ test("SEO files are emitted as valid static content with all intended routes", a
   const xml = await sitemap.text();
   expect(xml).toContain("<urlset");
   expect(xml).not.toContain('<div id="root"');
-  const routes = [
-    ...xml.matchAll(
-      /<loc>https:\/\/core\.nithinsurkanti\.workers\.dev([^<]+)<\/loc>/g,
-    ),
-  ].map((match) => match[1]);
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => new URL(match[1]),
+  );
+  expect(urls.every((url) => url.origin === canonicalBaseUrl)).toBe(true);
+  const routes = urls.map((url) => url.pathname + url.search);
   expect(routes).toContain("/tournaments/skyesports-championship-2026");
   expect(routes.sort()).toEqual(getSitemapPaths().sort());
   expect(new Set(routes).size).toBe(routes.length);
@@ -68,7 +67,7 @@ test("article metadata includes the canonical and NewsArticle JSON-LD", async ({
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://core.nithinsurkanti.workers.dev/news/google-play-arena-launch",
+    canonicalBaseUrl + "/news/google-play-arena-launch",
   );
   const jsonLd = await page
     .locator('script[type="application/ld+json"]')

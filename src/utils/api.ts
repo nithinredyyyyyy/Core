@@ -10,6 +10,7 @@ import {
 } from "../data";
 import { getTeamCountry } from "../data/current.ts";
 import type { TournamentStatus } from "../data/tournament-types";
+import { isNativePublicApi, readNativePublicApi } from "./nativePublicApi";
 
 type Row = Record<string, unknown>;
 
@@ -27,6 +28,19 @@ function apiUrl(path: string): string {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (isNativePublicApi()) {
+    if (init?.method && init.method.toUpperCase() !== "GET") {
+      throw new ApiError("Native public API is read-only");
+    }
+    try {
+      return await readNativePublicApi<T>(path, init?.signal);
+    } catch (error) {
+      if (init?.signal?.aborted) throw error;
+      throw new ApiError(
+        error instanceof Error ? error.message : "Network request failed",
+      );
+    }
+  }
   let response: Response;
   try {
     response = await fetch(apiUrl(path), {
@@ -272,11 +286,14 @@ export function mapArticleRow(row: Row, index = 0): Article {
     title: text(row.title, "CORE Esports update"),
     category,
     date: text(row.date ?? row.created_date).slice(0, 10),
-    readTime: text(row.read_time, "3 min read"),
+    readTime: text(row.read_time ?? row.readTime, "3 min read"),
     summary: text(row.summary) || content.slice(0, 180),
     content: content || undefined,
-    sourceUrl: text(row.source_url),
-    sourceLabel: text(row.source_name, "CORE Esports"),
+    sourceUrl: text(row.source_url ?? row.sourceUrl),
+    sourceLabel: text(
+      row.source_name ?? row.source_label ?? row.sourceLabel,
+      "CORE Esports",
+    ),
   };
 }
 

@@ -3,7 +3,7 @@
 The app sets a canonical URL, title, description, Open Graph fields, Twitter
 card fields, and `og:url` after client-side navigation. The canonical base is
 defined once as `canonicalBaseUrl` in `src/seo-config.ts` and imported by the
-sitemap generator.
+sitemap generator. The primary origin is `https://core-7es.pages.dev`.
 
 Route metadata is client-side only. Non-JavaScript crawlers and social preview
 scrapers receive the default metadata in `index.html`; prerendering or
@@ -14,10 +14,7 @@ again after navigation.
 
 The Vite build emits `dist/sitemap.xml` from the tournament, team, player, news,
 and static route data. `public/robots.txt` points crawlers to that sitemap.
-Event JSON-LD is omitted because the current event date fields do not provide
-reliable machine-readable start and end timestamps. NewsArticle JSON-LD is
+Event JSON-LD is emitted when a tournament has a structured start date. NewsArticle JSON-LD is
 added only for article routes with a parseable publication date.
 
-Cloudflare Pages receives a `Content-Security-Policy-Report-Only` header. It is
-report-only and does not block app resources. Review reports before considering
-an enforced policy.
+Cloudflare Pages uses the enforced Content-Security-Policy in `public/_headers`. Verify allowed fonts, images and networking against the deployed app.

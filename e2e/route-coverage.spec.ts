@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { canonicalBaseUrl } from "../src/seo-config";
 
 const widths = [360, 375, 390, 430, 768, 1024, 1366, 1920];
 
@@ -44,11 +45,11 @@ for (const width of widths)
       const sitemapResponse = await page.request.get("/sitemap.xml");
       expect(sitemapResponse.ok()).toBe(true);
       const sitemap = await sitemapResponse.text();
-      const routes = [
-        ...sitemap.matchAll(
-          /<loc>https:\/\/core\.nithinsurkanti\.workers\.dev([^<]+)<\/loc>/g,
-        ),
-      ].map((match) => match[1]);
+      const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+        (match) => new URL(match[1]),
+      );
+      expect(urls.every((url) => url.origin === canonicalBaseUrl)).toBe(true);
+      const routes = urls.map((url) => url.pathname + url.search);
       expect(routes.length).toBeGreaterThan(100);
       expect(new Set(routes).size).toBe(routes.length);
 

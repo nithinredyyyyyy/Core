@@ -10,11 +10,30 @@ export const onRequest: PagesFunction<Env> = async ({ request, next }) => {
   const limit = url.searchParams.get("limit");
   const offset = url.searchParams.get("offset");
 
-  if (limit !== null && (!/^\d+$/.test(limit) || Number(limit) < 1 || Number(limit) > 200)) {
+  if (
+    limit !== null &&
+    (!/^\d+$/.test(limit) || Number(limit) < 1 || Number(limit) > 200)
+  ) {
     return errorResponse("limit must be an integer from 1 to 200", 400);
   }
   if (offset !== null && (!/^\d+$/.test(offset) || Number(offset) > 100_000)) {
-    return errorResponse("offset must be a non-negative integer up to 100000", 400);
+    return errorResponse(
+      "offset must be a non-negative integer up to 100000",
+      400,
+    );
+  }
+
+  const isMutation = !["GET", "HEAD", "OPTIONS"].includes(request.method);
+  // SameSite protects cookies, and an explicit Origin check also rejects
+  // cross-origin mutations from related hosts or embedded webviews.
+  if (isMutation) {
+    const origin = request.headers.get("Origin");
+    if (
+      (origin && origin !== url.origin) ||
+      request.headers.get("Sec-Fetch-Site") === "cross-site"
+    ) {
+      return errorResponse("Forbidden origin", 403);
+    }
   }
 
   if (["POST", "PUT", "PATCH"].includes(request.method)) {

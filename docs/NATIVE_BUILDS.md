@@ -63,8 +63,12 @@ Select a simulator/device and run from Xcode. `npm run ios` invokes `cap run ios
 
 ## Existing Capacitor identity
 
-`capacitor.config.ts` sets `appName: "LUDEX"`, `webDir: "dist"`, Android's HTTPS scheme, and iOS automatic content inset. The application identifier remains `com.coreesports.app` across native project files to preserve the existing app identity. Changing it would create a different native app identity and should be planned separately.
+`capacitor.config.ts` sets `appName: "CORE ESPORTS"`, `webDir: "dist"`, Android's HTTPS scheme, and iOS automatic content inset. The application identifier remains `com.coreesports.app` across native project files to preserve the existing app identity. Changing it would create a different native app identity and should be planned separately.
+
+## Public data connection
+
+The native build is configured to read published tournament, match, standings, team and news data from the canonical Pages API using the native HTTP bridge. It never sends admin credentials through that bridge. Admin management stays in the authenticated web interface; offline/native network failures use the existing local catalogue fallback, with clear error handling. This must still be verified on real Android and iOS devices, including sharing and image downloads.
 
 ## Verification status in this environment
 
-The web build passes. Android compilation was attempted but could not start because Java/JDK is not installed (`JAVA_HOME` unset and `java` missing). Android SDK environment variables were also absent. This Windows environment has no `xcodebuild`, so iOS compilation and device testing were unavailable. No native build or device pass is claimed.
+The Dec 29 Windows inventory shows Android Studio and its bundled JDK, Android SDK build-tools 36.0.0, and SDK platform 37.0. The project requires platform API 36, which was not installed, and JAVA_HOME/ANDROID_HOME were unset. ADB reported no connected device. Install the matching platform using Android Studio SDK Manager (with required licence acceptance), then set temporary environment variables for the build and test a connected device. iOS needs a Mac with Xcode. No native build or device pass is claimed.

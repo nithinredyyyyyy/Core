@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import {
   ArrowRight,
   Bell,
@@ -21,10 +27,14 @@ import { Link } from "react-router-dom";
 import { articles, teams, tournaments } from "../../data";
 import { TeamLogo } from "../ui/TeamLogo";
 import { getTournamentLogoUrl } from "../../utils/tournamentLogo";
+import {
+  clearViewerLocalData,
+  viewerStorageKeys,
+} from "../../utils/viewerStorage";
 
-const profileStorageKey = "core-viewer-profile";
-const profilePrefsKey = "core-viewer-preferences";
-const profileAlertSnapshotKey = "core-viewer-alert-snapshot";
+const profileStorageKey = viewerStorageKeys.profile;
+const profilePrefsKey = viewerStorageKeys.preferences;
+const profileAlertSnapshotKey = viewerStorageKeys.alerts;
 const games = ["BGMI", "PUBG Mobile", "Free Fire MAX", "Other"];
 const regions = [
   "India",
@@ -59,7 +69,9 @@ const defaultPreferences: ViewerPreferences = {
 
 function readPreferences(): ViewerPreferences {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(profilePrefsKey) ?? "{}");
+    const raw: unknown = JSON.parse(
+      localStorage.getItem(profilePrefsKey) ?? "{}",
+    );
     if (!raw || typeof raw !== "object") return defaultPreferences;
     const values = raw as Partial<ViewerPreferences>;
     return {
@@ -128,8 +140,12 @@ export function ViewerProfilePage({
   const [message, setMessage] = useState("");
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [preferences, setPreferences] = useState(readPreferences);
-  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | "unsupported">(
-    typeof Notification === "undefined" ? "unsupported" : Notification.permission,
+  const [notificationPermission, setNotificationPermission] = useState<
+    NotificationPermission | "unsupported"
+  >(
+    typeof Notification === "undefined"
+      ? "unsupported"
+      : Notification.permission,
   );
   const [teamQuery, setTeamQuery] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
@@ -152,7 +168,17 @@ export function ViewerProfilePage({
 
   useEffect(() => {
     try {
-      localStorage.setItem(profilePrefsKey, JSON.stringify(preferences));
+      if (
+        Object.keys(defaultPreferences).every(
+          (key) =>
+            preferences[key as keyof ViewerPreferences] ===
+            defaultPreferences[key as keyof ViewerPreferences],
+        )
+      ) {
+        localStorage.removeItem(profilePrefsKey);
+      } else {
+        localStorage.setItem(profilePrefsKey, JSON.stringify(preferences));
+      }
     } catch {
       // Persisting preferences can fail in private/constrained storage.
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -179,24 +205,37 @@ export function ViewerProfilePage({
         const previous = JSON.parse(previousRaw) as typeof snapshot;
         const changedTeams = preferences.teamAlerts
           ? teams.filter(
-              (team) => team.kieRanked && favorites.includes(team.id) && previous.teams?.[team.id] !== undefined && previous.teams[team.id] !== team.points,
+              (team) =>
+                team.kieRanked &&
+                favorites.includes(team.id) &&
+                previous.teams?.[team.id] !== undefined &&
+                previous.teams[team.id] !== team.points,
             )
           : [];
         const changedEvents = preferences.tournamentAlerts
           ? tournaments.filter(
-              (event) => favorites.includes(event.id) && previous.tournaments?.[event.id] !== undefined && previous.tournaments[event.id] !== event.status,
+              (event) =>
+                favorites.includes(event.id) &&
+                previous.tournaments?.[event.id] !== undefined &&
+                previous.tournaments[event.id] !== event.status,
             )
           : [];
         if (changedTeams.length) {
           new Notification("Followed team update", {
-            body: `${changedTeams.slice(0, 3).map((team) => team.name).join(", ")} had a KIE points update.`,
-            icon: "/favicon.ico",
+            body: `${changedTeams
+              .slice(0, 3)
+              .map((team) => team.name)
+              .join(", ")} had a KIE points update.`,
+            icon: "/favicon.png",
           });
         }
         if (changedEvents.length) {
           new Notification("Tournament update", {
-            body: `${changedEvents.slice(0, 3).map((event) => event.name).join(", ")} changed status.`,
-            icon: "/favicon.ico",
+            body: `${changedEvents
+              .slice(0, 3)
+              .map((event) => event.name)
+              .join(", ")} changed status.`,
+            icon: "/favicon.png",
           });
         }
       }
@@ -204,20 +243,44 @@ export function ViewerProfilePage({
     } catch {
       // Alerts are optional; profile usage continues if browser storage is blocked.
     }
-  }, [favorites, notificationPermission, preferences.teamAlerts, preferences.tournamentAlerts]);
+  }, [
+    favorites,
+    notificationPermission,
+    preferences.teamAlerts,
+    preferences.tournamentAlerts,
+  ]);
 
-  async function enableAlerts(key: "teamAlerts" | "tournamentAlerts", enabled: boolean) {
-    if (enabled && typeof Notification !== "undefined" && Notification.permission === "default") {
-      const permission = await Notification.requestPermission();
+  async function enableAlerts(
+    key: "teamAlerts" | "tournamentAlerts",
+    enabled: boolean,
+  ) {
+    if (
+      enabled &&
+      typeof Notification !== "undefined" &&
+      Notification.permission === "default"
+    ) {
+      let permission: NotificationPermission;
+      try {
+        permission = await Notification.requestPermission();
+      } catch {
+        setMessage("Browser notifications are unavailable on this device.");
+        return;
+      }
       setNotificationPermission(permission);
       if (permission !== "granted") {
         setMessage("Allow browser notifications to turn on alerts.");
         return;
       }
     }
-    if (enabled && typeof Notification !== "undefined" && Notification.permission === "denied") {
+    if (
+      enabled &&
+      typeof Notification !== "undefined" &&
+      Notification.permission === "denied"
+    ) {
       setNotificationPermission("denied");
-      setMessage("Allow browser notifications in browser settings to turn on alerts.");
+      setMessage(
+        "Allow browser notifications in browser settings to turn on alerts.",
+      );
       return;
     }
     setPreferences((current) => ({ ...current, [key]: enabled }));
@@ -271,20 +334,20 @@ export function ViewerProfilePage({
 
   function signOutOnDevice() {
     try {
-      localStorage.removeItem(profileStorageKey);
-      localStorage.removeItem(profilePrefsKey);
-      localStorage.removeItem(profileAlertSnapshotKey);
+      clearViewerLocalData();
       clearFavorites();
       setProfile(defaultProfile);
       setDraft(defaultProfile);
       setSaved(false);
-      setMessage("Signed out on this device. Your local profile and saved items were cleared.");
+      setMessage(
+        "Signed out on this device. Your profile, saved items, preferences and picks were cleared.",
+      );
       setConfirmSignOut(false);
       setTeamQuery("");
       setPreferences(defaultPreferences);
       if (fileInput.current) fileInput.current.value = "";
     } catch {
-      setMessage("Could not clear this device’s profile. Please try again.");
+      setMessage("Could not clear all local viewer data. Please try again.");
       setConfirmSignOut(false);
     }
   }
@@ -331,14 +394,21 @@ export function ViewerProfilePage({
             <h1>{profile.displayName}</h1>
             <p>
               {preferences.showProfileDetails
-                ? profile.bio || "Your home for the teams and tournaments you follow."
+                ? profile.bio ||
+                  "Your home for the teams and tournaments you follow."
                 : "Profile details are hidden on this device."}
             </p>
             <div className="vp-tags">
-              {preferences.showProfileDetails && <>
-                <span><MapPin size={12} /> {profile.region}</span>
-                <span><Gamepad2 size={12} /> {profile.favoriteGame}</span>
-              </>}
+              {preferences.showProfileDetails && (
+                <>
+                  <span>
+                    <MapPin size={12} /> {profile.region}
+                  </span>
+                  <span>
+                    <Gamepad2 size={12} /> {profile.favoriteGame}
+                  </span>
+                </>
+              )}
               <span>
                 <ShieldCheck size={12} /> Saved on this device
               </span>
@@ -479,28 +549,97 @@ export function ViewerProfilePage({
 
           <section className="vp-panel vp-preferences-panel">
             <div className="vp-panel-head">
-              <div className="vp-panel-icon"><LockKeyhole size={17} /></div>
-              <div><span>PERSONAL CONTROLS</span><h2>Privacy & alerts</h2></div>
+              <div className="vp-panel-icon">
+                <LockKeyhole size={17} />
+              </div>
+              <div>
+                <span>PERSONAL CONTROLS</span>
+                <h2>Privacy & alerts</h2>
+              </div>
             </div>
-            <p className="vp-preferences-note">These controls apply to this browser. Profile details and saved items aren’t public in the current app.</p>
+            <p className="vp-preferences-note">
+              These controls apply to this browser. Profile details and saved
+              items aren’t public in the current app.
+            </p>
             <label className="vp-preference-row">
-              <span><b>Show profile details</b><small>Display your bio, region, and favorite game here</small></span>
-              <input type="checkbox" checked={preferences.showProfileDetails} onChange={(event) => setPreferences((current) => ({ ...current, showProfileDetails: event.target.checked }))} />
+              <span>
+                <b>Show profile details</b>
+                <small>Display your bio, region, and favorite game here</small>
+              </span>
+              <input
+                type="checkbox"
+                checked={preferences.showProfileDetails}
+                onChange={(event) =>
+                  setPreferences((current) => ({
+                    ...current,
+                    showProfileDetails: event.target.checked,
+                  }))
+                }
+              />
             </label>
             <label className="vp-preference-row">
-              <span><b>Show saved items</b><small>Display followed teams and saved events here</small></span>
-              <input type="checkbox" checked={preferences.showSavedItems} onChange={(event) => setPreferences((current) => ({ ...current, showSavedItems: event.target.checked }))} />
+              <span>
+                <b>Show saved items</b>
+                <small>Display followed teams and saved events here</small>
+              </span>
+              <input
+                type="checkbox"
+                checked={preferences.showSavedItems}
+                onChange={(event) =>
+                  setPreferences((current) => ({
+                    ...current,
+                    showSavedItems: event.target.checked,
+                  }))
+                }
+              />
             </label>
             <label className="vp-preference-row">
-              <span><b>Followed team alerts</b><small>Notify when a followed team’s KIE points change</small></span>
-              <input type="checkbox" checked={preferences.teamAlerts} disabled={notificationPermission === "unsupported" || notificationPermission === "denied"} onChange={(event) => void enableAlerts("teamAlerts", event.target.checked)} />
+              <span>
+                <b>Followed team alerts</b>
+                <small>Notify when a followed team’s KIE points change</small>
+              </span>
+              <input
+                type="checkbox"
+                checked={preferences.teamAlerts}
+                disabled={
+                  notificationPermission === "unsupported" ||
+                  notificationPermission === "denied"
+                }
+                onChange={(event) =>
+                  void enableAlerts("teamAlerts", event.target.checked)
+                }
+              />
             </label>
             <label className="vp-preference-row">
-              <span><b>Tournament alerts</b><small>Notify when a saved event changes status</small></span>
-              <input type="checkbox" checked={preferences.tournamentAlerts} disabled={notificationPermission === "unsupported" || notificationPermission === "denied"} onChange={(event) => void enableAlerts("tournamentAlerts", event.target.checked)} />
+              <span>
+                <b>Tournament alerts</b>
+                <small>Notify when a saved event changes status</small>
+              </span>
+              <input
+                type="checkbox"
+                checked={preferences.tournamentAlerts}
+                disabled={
+                  notificationPermission === "unsupported" ||
+                  notificationPermission === "denied"
+                }
+                onChange={(event) =>
+                  void enableAlerts("tournamentAlerts", event.target.checked)
+                }
+              />
             </label>
-            {(notificationPermission === "denied" || notificationPermission === "unsupported") && <small className="vp-alert-note">Browser notifications are unavailable or blocked. You can change permission in your browser settings.</small>}
-            {(preferences.teamAlerts || preferences.tournamentAlerts) && <small className="vp-alert-note">Alerts are checked when CORE ESPORTS is open. They don’t run in the background.</small>}
+            {(notificationPermission === "denied" ||
+              notificationPermission === "unsupported") && (
+              <small className="vp-alert-note">
+                Browser notifications are unavailable or blocked. You can change
+                permission in your browser settings.
+              </small>
+            )}
+            {(preferences.teamAlerts || preferences.tournamentAlerts) && (
+              <small className="vp-alert-note">
+                Alerts are checked when CORE ESPORTS is open. They don’t run in
+                the background.
+              </small>
+            )}
           </section>
 
           <section className="vp-panel">
@@ -512,7 +651,11 @@ export function ViewerProfilePage({
                 <span>YOUR TEAMS</span>
                 <h2>Follow teams</h2>
               </div>
-              <span className="vp-count">{preferences.showSavedItems ? `${followedTeams.length} followed` : "Hidden"}</span>
+              <span className="vp-count">
+                {preferences.showSavedItems
+                  ? `${followedTeams.length} followed`
+                  : "Hidden"}
+              </span>
             </div>
             <label className="vp-team-search">
               <Users size={15} />
@@ -543,7 +686,10 @@ export function ViewerProfilePage({
               </div>
             )}
             {!preferences.showSavedItems ? (
-              <div className="vp-empty"><LockKeyhole size={19} /><span>Followed teams are hidden on this profile.</span></div>
+              <div className="vp-empty">
+                <LockKeyhole size={19} />
+                <span>Followed teams are hidden on this profile.</span>
+              </div>
             ) : followedTeams.length > 0 ? (
               <div className="vp-followed-grid">
                 {followedTeams.slice(0, 8).map((team) => (
@@ -553,7 +699,10 @@ export function ViewerProfilePage({
                       <span>
                         <b>{team.name}</b>
                         <small>
-                          {team.region} · {team.kieRanked ? `#${team.rank} KIE` : "Not KIE ranked"}
+                          {team.region} ·{" "}
+                          {team.kieRanked
+                            ? `#${team.rank} KIE`
+                            : "Not KIE ranked"}
                         </small>
                       </span>
                     </Link>
@@ -575,62 +724,64 @@ export function ViewerProfilePage({
             )}
           </section>
 
-          {preferences.showSavedItems && <section className="vp-panel">
-            <div className="vp-panel-head">
-              <div className="vp-panel-icon vp-icon-gold">
-                <Trophy size={17} />
-              </div>
-              <div>
-                <span>YOUR WATCHLIST</span>
-                <h2>Saved tournaments</h2>
-              </div>
-              <Link to="/favorites" className="vp-panel-link">
-                View all <ArrowRight size={14} />
-              </Link>
-            </div>
-            {savedTournaments.length ? (
-              <div className="vp-event-list">
-                {savedTournaments.slice(0, 5).map((item) => (
-                  <article className="vp-event-row" key={item.id}>
-                    <Link
-                      className="vp-event-logo"
-                      to={`/tournaments/${item.id}`}
-                    >
-                      {getTournamentLogoUrl(item) ? (
-                        <img src={getTournamentLogoUrl(item)} alt="" />
-                      ) : (
-                        <span>{item.mark || item.name.slice(0, 2)}</span>
-                      )}
-                    </Link>
-                    <Link
-                      className="vp-event-copy"
-                      to={`/tournaments/${item.id}`}
-                    >
-                      <b>{item.name}</b>
-                      <small>
-                        {item.status} · {item.date}
-                      </small>
-                    </Link>
-                    <button
-                      type="button"
-                      aria-label={`Remove ${item.name} from saved tournaments`}
-                      onClick={() => toggleFavorite(item.id)}
-                    >
-                      <Heart size={15} fill="currentColor" />
-                    </button>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="vp-empty">
-                <Trophy size={19} />
-                <span>Your watchlist is empty.</span>
-                <Link to="/tournaments">
-                  Discover tournaments <ArrowRight size={13} />
+          {preferences.showSavedItems && (
+            <section className="vp-panel">
+              <div className="vp-panel-head">
+                <div className="vp-panel-icon vp-icon-gold">
+                  <Trophy size={17} />
+                </div>
+                <div>
+                  <span>YOUR WATCHLIST</span>
+                  <h2>Saved tournaments</h2>
+                </div>
+                <Link to="/favorites" className="vp-panel-link">
+                  View all <ArrowRight size={14} />
                 </Link>
               </div>
-            )}
-          </section>}
+              {savedTournaments.length ? (
+                <div className="vp-event-list">
+                  {savedTournaments.slice(0, 5).map((item) => (
+                    <article className="vp-event-row" key={item.id}>
+                      <Link
+                        className="vp-event-logo"
+                        to={`/tournaments/${item.id}`}
+                      >
+                        {getTournamentLogoUrl(item) ? (
+                          <img src={getTournamentLogoUrl(item)} alt="" />
+                        ) : (
+                          <span>{item.mark || item.name.slice(0, 2)}</span>
+                        )}
+                      </Link>
+                      <Link
+                        className="vp-event-copy"
+                        to={`/tournaments/${item.id}`}
+                      >
+                        <b>{item.name}</b>
+                        <small>
+                          {item.status} · {item.date}
+                        </small>
+                      </Link>
+                      <button
+                        type="button"
+                        aria-label={`Remove ${item.name} from saved tournaments`}
+                        onClick={() => toggleFavorite(item.id)}
+                      >
+                        <Heart size={15} fill="currentColor" />
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="vp-empty">
+                  <Trophy size={19} />
+                  <span>Your watchlist is empty.</span>
+                  <Link to="/tournaments">
+                    Discover tournaments <ArrowRight size={13} />
+                  </Link>
+                </div>
+              )}
+            </section>
+          )}
         </main>
 
         <aside className="vp-sidebar">
@@ -646,21 +797,34 @@ export function ViewerProfilePage({
               </div>
               <div>
                 <b>{profile.displayName}</b>
-                <small>{preferences.showProfileDetails ? `${profile.favoriteGame} fan` : "Esports fan"}</small>
+                <small>
+                  {preferences.showProfileDetails
+                    ? `${profile.favoriteGame} fan`
+                    : "Esports fan"}
+                </small>
               </div>
             </div>
-            {preferences.showProfileDetails && <p>
-              {profile.bio || "A fan profile for your personal esports space."}
-            </p>}
-            {preferences.showProfileDetails && <div className="vp-about-detail">
-              <MapPin size={14} />
-              <span>Region</span>
-              <b>{profile.region}</b>
-            </div>}
+            {preferences.showProfileDetails && (
+              <p>
+                {profile.bio ||
+                  "A fan profile for your personal esports space."}
+              </p>
+            )}
+            {preferences.showProfileDetails && (
+              <div className="vp-about-detail">
+                <MapPin size={14} />
+                <span>Region</span>
+                <b>{profile.region}</b>
+              </div>
+            )}
             <div className="vp-about-detail">
               <Gamepad2 size={14} />
               <span>Following</span>
-              <b>{preferences.showSavedItems ? `${followedTeams.length} teams` : "Hidden"}</b>
+              <b>
+                {preferences.showSavedItems
+                  ? `${followedTeams.length} teams`
+                  : "Hidden"}
+              </b>
             </div>
           </section>
           <section className="vp-panel vp-shortcuts">
@@ -704,7 +868,10 @@ export function ViewerProfilePage({
           <section className="vp-signout-card">
             <div>
               <b>Sign out on this device</b>
-              <p>Clear this browser’s profile, photo, and saved items.</p>
+              <p>
+                Clear this device’s profile, photo, preferences, saved items and
+                Pick’ems.
+              </p>
             </div>
             <button type="button" onClick={() => setConfirmSignOut(true)}>
               <LogOut size={14} /> Sign out
@@ -713,16 +880,43 @@ export function ViewerProfilePage({
         </aside>
       </div>
       {confirmSignOut && (
-        <div className="vp-confirm-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setConfirmSignOut(false);
-        }}>
-          <section className="vp-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="vp-signout-title">
-            <span className="vp-confirm-icon"><LogOut size={19} /></span>
+        <div
+          className="vp-confirm-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setConfirmSignOut(false);
+          }}
+        >
+          <section
+            className="vp-confirm-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="vp-signout-title"
+          >
+            <span className="vp-confirm-icon">
+              <LogOut size={19} />
+            </span>
             <h2 id="vp-signout-title">Sign out on this device?</h2>
-            <p>This clears the profile and saved items stored in this browser. CORE ESPORTS doesn’t currently use a server account session.</p>
+            <p>
+              This clears the viewer profile, photo, favorites, Pick’ems and
+              preferences stored on this device. It cannot be undone. CORE
+              ESPORTS does not use a server account for public viewers.
+            </p>
             <div>
-              <button type="button" className="vp-confirm-cancel" onClick={() => setConfirmSignOut(false)}>Cancel</button>
-              <button type="button" className="vp-confirm-submit" onClick={signOutOnDevice}>Clear and sign out</button>
+              <button
+                type="button"
+                className="vp-confirm-cancel"
+                onClick={() => setConfirmSignOut(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="vp-confirm-submit"
+                onClick={signOutOnDevice}
+              >
+                Clear and sign out
+              </button>
             </div>
           </section>
         </div>

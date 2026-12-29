@@ -98,6 +98,7 @@ import {
   fetchTournaments,
 } from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
+import { viewerStorageKeys } from "./utils/viewerStorage";
 import {
   getTournamentLogoUrl,
   getTournamentSeriesMark,
@@ -277,7 +278,7 @@ function AppShell() {
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
       const saved: unknown = JSON.parse(
-        localStorage.getItem("core-favorites") ?? "[]",
+        localStorage.getItem(viewerStorageKeys.favorites) ?? "[]",
       );
       return Array.isArray(saved)
         ? saved.filter((item): item is string => typeof item === "string")
@@ -545,7 +546,7 @@ function AppShell() {
       : [...favorites, id];
     setFavorites(next);
     try {
-      localStorage.setItem("core-favorites", JSON.stringify(next));
+      localStorage.setItem(viewerStorageKeys.favorites, JSON.stringify(next));
       setToast({
         message: next.includes(id)
           ? "Added to favorites"
@@ -558,14 +559,8 @@ function AppShell() {
       });
     }
   };
-  const clearFavorites = () => {
-    setFavorites([]);
-    try {
-      localStorage.removeItem("core-favorites");
-    } catch {
-      // The profile page reports the sign-out result; state is still cleared for this session.
-    }
-  };
+  // ViewerProfile clears the persisted keys after explicit confirmation.
+  const clearFavorites = () => setFavorites([]);
   const runSearch = (value: string) => setQuery(value);
 
   useEffect(() => {
@@ -4292,48 +4287,36 @@ function NewsPage() {
 function ArticleDetail() {
   const { id = "" } = useParams();
   const staticArticle = articles.find((entry) => entry.id === id);
-  const [remoteArticle, setRemoteArticle] = useState<
-    (typeof articles)[number] | null
-  >(null);
-  const [loadingRemote, setLoadingRemote] = useState(!staticArticle);
+  const [remoteResult, setRemoteResult] = useState<{
+    id: string;
+    article: Article | null;
+  } | null>(null);
 
   useEffect(() => {
-    if (staticArticle || !id) {
-      return;
-    }
+    if (staticArticle || !id) return;
     let cancelled = false;
-    fetch(`/api/news?published=true&limit=100`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { articles?: Array<Record<string, unknown>> } | null) => {
-        if (cancelled) return;
-        const found = data?.articles?.find((a) => a.id === id);
-        if (found) {
-          setRemoteArticle({
-            id: String(found.id ?? id),
-            category: String(found.category ?? found.tag ?? "News"),
-            readTime: String(found.readTime ?? found.read_time ?? ""),
-            title: String(found.title ?? ""),
-            summary: String(found.summary ?? ""),
-            date: String(found.date ?? ""),
-            sourceLabel: String(
-              found.source_label ?? found.sourceLabel ?? "CORE",
-            ),
-            sourceUrl: String(found.source_url ?? found.sourceUrl ?? ""),
-            content:
-              typeof found.content === "string" ? found.content : undefined,
+    fetchArticles()
+      .then((result) => {
+        if (!cancelled)
+          setRemoteResult({
+            id,
+            article: result.find((entry) => entry.id === id) ?? null,
           });
-        }
       })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) setLoadingRemote(false);
+      .catch(() => {
+        if (!cancelled) setRemoteResult({ id, article: null });
       });
     return () => {
       cancelled = true;
     };
   }, [id, staticArticle]);
 
-  const article = staticArticle ?? remoteArticle;
+  // A prior story must never be shown while navigating to another story.
+  const article =
+    staticArticle ?? (remoteResult?.id === id ? remoteResult.article : null);
+  const loadingRemote = Boolean(
+    id && !staticArticle && remoteResult?.id !== id,
+  );
   if (loadingRemote) {
     return (
       <div className="page-shell">
