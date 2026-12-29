@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
+import { Capacitor } from "@capacitor/core";
+import { exportNativePoster } from "../utils/nativePosterExport";
+import { nativeBackEvent } from "../utils/nativeBack";
 import { Download, Layout, Send, X } from "lucide-react";
 import { StandingsStoryCard } from "./StandingsStoryCard";
 import { StandingsStoryCard4x5 } from "./StandingsStoryCard4x5";
@@ -49,7 +52,17 @@ export function StoryExportModal({
   const automaticTheme = resolvePosterTheme(tournamentName, tournamentId);
   const activeTheme = themeChoice === "auto" ? automaticTheme : themeChoice;
   const [pageIndex, setPageIndex] = useState(0);
-  const [isExporting, setIsExporting] = useState(false);
+  const [exportAction, setExportAction] = useState<
+    "share" | "download" | "copy" | null
+  >(null);
+  const isExporting = exportAction !== null;
+  const native = Capacitor.isNativePlatform();
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const exportGeneration = useRef(0);
+  const close = useCallback(() => {
+    exportGeneration.current += 1;
+    onClose();
+  }, [onClose]);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied">("idle");
   const [exportError, setExportError] = useState<string | null>(null);
   const card916Ref = useRef<HTMLDivElement>(null);
@@ -93,7 +106,7 @@ export function StoryExportModal({
   }, [isOpen]);
   const handleEsc = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") close();
       if (e.key !== "Tab" || !dialogRef.current) return;
       const controls = Array.from(
         dialogRef.current.querySelectorAll<HTMLElement>(
@@ -111,7 +124,7 @@ export function StoryExportModal({
         (e.shiftKey ? last : first).focus();
       }
     },
-    [onClose],
+    [close],
   );
 
   useEffect(() => {
@@ -123,15 +136,35 @@ export function StoryExportModal({
     };
   }, [isOpen, handleEsc, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onNativeBack = (event: Event) => {
+      event.preventDefault();
+      close();
+    };
+    document.addEventListener(nativeBackEvent, onNativeBack);
+    return () => document.removeEventListener(nativeBackEvent, onNativeBack);
+  }, [isOpen, close]);
+
+  useEffect(
+    () => () => {
+      exportGeneration.current += 1;
+    },
+    [],
+  );
+
   const handleBackdropClick = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget) onClose();
+    if (e.target === e.currentTarget) close();
   };
 
   const handleExport = async (type: "share" | "download" | "copy") => {
     const card = cardRef.current;
     if (!card || isExporting) return;
-    setIsExporting(true);
+    const generation = ++exportGeneration.current;
+    const stillOpen = () => generation === exportGeneration.current;
+    setExportAction(type);
     setExportError(null);
+    setExportStatus(null);
 
     try {
       if ("fonts" in document) await document.fonts.ready;
@@ -163,26 +196,32 @@ export function StoryExportModal({
       );
       const width = layout === "9:16" ? 1080 : 1080;
       const height = layout === "9:16" ? 1920 : 1350;
-      const originalTransform = card.style.transform;
-      const originalOpacity = card.style.opacity;
-      card.style.transform = "none";
-      card.style.opacity = "1";
-      let dataUrl: string;
-      try {
-        dataUrl = await toPng(card, {
-          cacheBust: true,
-          width,
-          height,
-          pixelRatio: 1,
-          style: {
-            transform: "none",
-            transformOrigin: "top left",
-            opacity: "1",
-          },
-        });
-      } finally {
-        card.style.transform = originalTransform;
-        card.style.opacity = originalOpacity;
+      // html-to-image applies these dimensions and styles to its cloned node.
+      // Never unscale the on-screen preview, which caused a zoomed/clipped
+      // poster while rendering on Android.
+      const dataUrl = await toPng(card, {
+        cacheBust: true,
+        preferredFontFormat: "woff2",
+        width,
+        height,
+        pixelRatio: 1,
+        style: { transform: "none", transformOrigin: "top left", opacity: "1" },
+      });
+      if (!stillOpen()) return;
+      const safeName = tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase();
+      const layoutTag =
+        (layout === "9:16" ? "story" : "post") +
+        (pageCount > 1 ? `-page-${activePage + 1}` : "");
+      const fileName = `core-esports-${safeName}-${layoutTag}.png`;
+      if (native && type !== "copy") {
+        const result = await exportNativePoster(
+          type,
+          dataUrl,
+          fileName,
+          tournamentName + " - Standings",
+        );
+        if (stillOpen() && result) setExportStatus(result);
+        return;
       }
 
       if (type === "copy") {
@@ -194,20 +233,13 @@ export function StoryExportModal({
         setTimeout(() => setCopyStatus("idle"), 2000);
       } else if (type === "download") {
         const link = document.createElement("a");
-        const safeName = tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase();
-        const layoutTag =
-          (layout === "9:16" ? "story" : "post") +
-          (pageCount > 1 ? `-page-${activePage + 1}` : "");
-        link.download = `core-esports-${safeName}-${layoutTag}.png`;
+        link.download = fileName;
         link.href = dataUrl;
         link.click();
+        setExportStatus("Download requested. Check your browser downloads.");
       } else if (type === "share") {
         const blob = await (await fetch(dataUrl)).blob();
-        const file = new File(
-          [blob],
-          `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`,
-          { type: blob.type },
-        );
+        const file = new File([blob], fileName, { type: blob.type });
         if (
           navigator.share &&
           (!navigator.canShare || navigator.canShare({ files: [file] }))
@@ -219,20 +251,23 @@ export function StoryExportModal({
           });
         } else {
           const link = document.createElement("a");
-          link.download = `core-esports-${tournamentId.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-standings.png`;
+          link.download = fileName;
           link.href = dataUrl;
           link.click();
         }
       }
     } catch (err) {
       console.error("Export failed:", err);
-      if (!(err instanceof DOMException && err.name === "AbortError")) {
+      if (
+        stillOpen() &&
+        !(err instanceof DOMException && err.name === "AbortError")
+      ) {
         setExportError(
           "The image could not be exported. Try Download again or switch layouts.",
         );
       }
     } finally {
-      setIsExporting(false);
+      if (stillOpen()) setExportAction(null);
     }
   };
 
@@ -276,7 +311,7 @@ export function StoryExportModal({
             </div>
             <button
               className="story-modal-close"
-              onClick={onClose}
+              onClick={close}
               aria-label="Close"
             >
               <X size={20} />
@@ -292,7 +327,7 @@ export function StoryExportModal({
             </div>
           </div>
           <div className="story-modal-footer">
-            <button className="story-btn story-btn-share" onClick={onClose}>
+            <button className="story-btn story-btn-share" onClick={close}>
               Close
             </button>
           </div>
@@ -318,7 +353,7 @@ export function StoryExportModal({
           </div>
           <button
             className="story-modal-close"
-            onClick={onClose}
+            onClick={close}
             aria-label="Close"
           >
             <X size={20} />
@@ -335,6 +370,7 @@ export function StoryExportModal({
               id="story-stage"
               className="story-control-select"
               value={activeIndex}
+              disabled={isExporting}
               onChange={(e) => {
                 setSelectedIndex(Number(e.target.value));
                 setPageIndex(0);
@@ -354,6 +390,8 @@ export function StoryExportModal({
               <button
                 className={`story-layout-btn ${layout === "9:16" ? "story-layout-active" : ""}`}
                 onClick={() => setLayout("9:16")}
+                disabled={isExporting}
+                aria-pressed={layout === "9:16"}
                 title="9:16 Story"
               >
                 9:16
@@ -361,6 +399,8 @@ export function StoryExportModal({
               <button
                 className={`story-layout-btn ${layout === "4:5" ? "story-layout-active" : ""}`}
                 onClick={() => setLayout("4:5")}
+                disabled={isExporting}
+                aria-pressed={layout === "4:5"}
                 title="4:5 Post"
               >
                 4:5
@@ -401,6 +441,7 @@ export function StoryExportModal({
                 id="story-page"
                 className="story-control-select"
                 value={activePage}
+                disabled={isExporting}
                 onChange={(e) => setPageIndex(Number(e.target.value))}
               >
                 {Array.from({ length: pageCount }, (_, index) => (
@@ -458,8 +499,8 @@ export function StoryExportModal({
             onClick={() => handleExport("share")}
             disabled={isExporting}
           >
-            {isExporting ? (
-              "Sharing…"
+            {exportAction === "share" ? (
+              "Preparing…"
             ) : (
               <>
                 <Send size={18} /> Share
@@ -471,16 +512,30 @@ export function StoryExportModal({
             onClick={() => handleExport("download")}
             disabled={isExporting}
           >
-            <Download size={18} /> Download
+            <Download size={18} />{" "}
+            {exportAction === "download" ? "Preparing…" : "Download"}
           </button>
-          <button
-            className="story-btn story-btn-copy"
-            onClick={() => handleExport("copy")}
-            disabled={isExporting || copyStatus === "copied"}
-          >
-            {copyStatus === "copied" ? "Copied" : <span>Copy</span>}
-          </button>
+          {!native && (
+            <button
+              className="story-btn story-btn-copy"
+              onClick={() => handleExport("copy")}
+              disabled={isExporting || copyStatus === "copied"}
+            >
+              {copyStatus === "copied" ? (
+                "Copied"
+              ) : exportAction === "copy" ? (
+                "Preparing…"
+              ) : (
+                <span>Copy</span>
+              )}
+            </button>
+          )}
         </div>
+        {exportStatus && (
+          <p className="story-export-status" role="status">
+            {exportStatus}
+          </p>
+        )}
         {exportError && (
           <p className="story-export-error" role="alert">
             {exportError}

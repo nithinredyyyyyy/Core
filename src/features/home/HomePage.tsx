@@ -237,6 +237,77 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
 
       <DataNotice />
 
+      {/* Featured Live Tournament Hero - first, before season statistics */}
+      {liveTournament && (
+        <section
+          className={`hero-card featured-tournament ${getTournamentSeriesTheme(liveTournament)} fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
+          data-watermark={getTournamentSeriesMark(liveTournament)}
+          aria-label={`Featured tournament ${liveTournament.name}`}
+        >
+          <div className="hero-background">
+            <div className="hero-gradient" />
+          </div>
+          <div className="featured-tournament-content">
+            <div className="featured-tournament-status">
+              <span
+                className={`live-indicator ${liveTournament.status === "Live now" ? "" : "upcoming"}`}
+              >
+                <span
+                  className={`pulse-dot ${liveTournament.status !== "Live now" ? "amber" : ""}`}
+                />
+                {liveTournament.status === "Live now"
+                  ? "LIVE NOW"
+                  : liveTournament.status.toUpperCase()}
+              </span>
+              <span className="tournament-tier">{liveTournament.tier}</span>
+            </div>
+            <div className="featured-tournament-heading">
+              <TournamentLogo item={liveTournament} size="large" />
+              <div>
+                <h2 id="featured-tournament-title">{liveTournament.name}</h2>
+                <p>
+                  {liveTournament.location} · {liveTournament.date}
+                </p>
+              </div>
+            </div>
+            <div className="featured-tournament-prize">
+              <span className="prize-label">Prize Pool</span>
+              <b className="prize-amount">{liveTournament.prize}</b>
+            </div>
+            <div className="featured-tournament-actions">
+              <Link
+                to={`/tournaments/${liveTournament.id}${liveTournament.status === "Live now" ? "#results" : ""}`}
+                className="button button-primary hero-cta"
+              >
+                <Zap size={16} />
+                {liveTournament.status === "Live now"
+                  ? "Live Standings"
+                  : "View Tournament"}
+                <ArrowRight size={15} />
+              </Link>
+              {liveTournament.status === "Live now" && (
+                <Link
+                  className="featured-event-overview"
+                  to={`/tournaments/${liveTournament.id}`}
+                >
+                  Tournament overview <ArrowRight size={14} />
+                </Link>
+              )}
+              <div className="featured-tournament-stats">
+                <div className="hero-stat-mini">
+                  <span className="stat-value">{liveTournament.game}</span>
+                  <span className="stat-label">Title</span>
+                </div>
+                <div className="hero-stat-mini">
+                  <span className="stat-value">{liveTournament.tier}</span>
+                  <span className="stat-label">Tier</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* KPI Stat Ribbon - with horizontal scroll on mobile */}
       <div
         className="hero-stats-bar"
@@ -316,71 +387,6 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         className={`dashboard-grid fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
       >
         <main className="dashboard-primary">
-          {/* Featured Live Tournament Hero */}
-          {liveTournament && (
-            <section
-              className={`hero-card featured-tournament ${getTournamentSeriesTheme(liveTournament)} fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
-              data-watermark={getTournamentSeriesMark(liveTournament)}
-              aria-label={`Featured tournament ${liveTournament.name}`}
-            >
-              <div className="hero-background">
-                <div className="hero-gradient" />
-              </div>
-              <div className="featured-tournament-content">
-                <div className="featured-tournament-status">
-                  <span
-                    className={`live-indicator ${liveTournament.status === "Live now" ? "" : "upcoming"}`}
-                  >
-                    <span
-                      className={`pulse-dot ${liveTournament.status !== "Live now" ? "amber" : ""}`}
-                    />
-                    {liveTournament.status === "Live now"
-                      ? "LIVE NOW"
-                      : liveTournament.status.toUpperCase()}
-                  </span>
-                  <span className="tournament-tier">{liveTournament.tier}</span>
-                </div>
-                <div className="featured-tournament-heading">
-                  <TournamentLogo item={liveTournament} size="large" />
-                  <div>
-                    <h2 id="featured-tournament-title">
-                      {liveTournament.name}
-                    </h2>
-                    <p>
-                      {liveTournament.location} · {liveTournament.date}
-                    </p>
-                  </div>
-                </div>
-                <div className="featured-tournament-prize">
-                  <span className="prize-label">Prize Pool</span>
-                  <b className="prize-amount">{liveTournament.prize}</b>
-                </div>
-                <div className="featured-tournament-actions">
-                  <Link
-                    to={`/tournaments/${liveTournament.id}`}
-                    className="button button-primary hero-cta"
-                  >
-                    <Zap size={16} />
-                    {liveTournament.status === "Live now"
-                      ? "Follow Live"
-                      : "View Tournament"}
-                    <ArrowRight size={15} />
-                  </Link>
-                  <div className="featured-tournament-stats">
-                    <div className="hero-stat-mini">
-                      <span className="stat-value">{liveTournament.game}</span>
-                      <span className="stat-label">Title</span>
-                    </div>
-                    <div className="hero-stat-mini">
-                      <span className="stat-value">{liveTournament.tier}</span>
-                      <span className="stat-label">Tier</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
-
           {/* Top Teams */}
           <SectionHeading
             title="Top KIE Teams"

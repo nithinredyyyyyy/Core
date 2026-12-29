@@ -323,6 +323,11 @@ export async function fetchPublishedMatches(id: string, signal: AbortSignal) {
       { signal },
     );
     if (!Array.isArray(data.matches)) throw new ApiError("Missing matches");
+    if (data.matches.some((match) => !Array.isArray(match.teamResults))) {
+      throw new ApiError(
+        "Published match details are not available from this API",
+      );
+    }
     matches.push(
       ...data.matches.filter(
         (m) => m.stage_id && m.stage_name && m.teamResults?.length,
@@ -333,13 +338,14 @@ export async function fetchPublishedMatches(id: string, signal: AbortSignal) {
   }
 }
 
-export async function fetchTournamentStandings(
+export async function fetchTournamentStandingsSnapshot(
   tournamentId: string,
-): Promise<TournamentStanding[]> {
+): Promise<{ rows: TournamentStanding[]; calculatedAt?: string }> {
   const data = await request<{ standings?: Row[] }>(
     `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200`,
   );
-  return (data.standings ?? []).map((row, index) => ({
+  const returned = data.standings ?? [];
+  const rows = returned.map((row, index) => ({
     rank: number(row.rank, index + 1),
     name: text(row.team_name, "Unknown team"),
     logoUrl: text(row.logo_url) || undefined,
@@ -352,6 +358,35 @@ export async function fetchTournamentStandings(
         : number(row.eliminations_total),
     matchesPlayed: number(row.matches_played),
   }));
+  const timestamps = returned
+    .map((row) => row.calculated_at)
+    .map((value) => {
+      // D1 stores Unix seconds, while some compatible feeds use ISO dates.
+      if (
+        typeof value === "number" ||
+        (typeof value === "string" && /^\d{10,13}$/.test(value))
+      ) {
+        const epoch = Number(value);
+        return epoch < 1e12 ? epoch * 1000 : epoch;
+      }
+      if (typeof value !== "string" || !value) return NaN;
+      return Date.parse(
+        /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)
+          ? value.replace(" ", "T") + "Z"
+          : value,
+      );
+    })
+    .filter((value) => Number.isFinite(value) && value > 0 && value < 8.64e15);
+  const calculatedAt = timestamps.length
+    ? new Date(Math.max(...timestamps)).toISOString()
+    : undefined;
+  return { rows, calculatedAt };
+}
+
+export async function fetchTournamentStandings(
+  tournamentId: string,
+): Promise<TournamentStanding[]> {
+  return (await fetchTournamentStandingsSnapshot(tournamentId)).rows;
 }
 
 export async function fetchArticles(): Promise<Article[]> {

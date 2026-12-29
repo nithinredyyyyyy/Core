@@ -1,19 +1,10 @@
-import { useEffect, useState } from "react";
-import type { PlayerProfileRecord } from "../data/players";
+import { playerProfiles } from "../data/players";
 
+/**
+ * The local indexed player catalog is bundled with the app. Returning it
+ * synchronously removes the blank loading screen on first player-route visits
+ * and works offline; the module is shared for every consumer.
+ */
 export function usePlayerProfiles() {
-  const [profiles, setProfiles] = useState<PlayerProfileRecord[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    let active = true;
-    void import("../data/players").then(({ playerProfiles }) => {
-      if (!active) return;
-      setProfiles(playerProfiles);
-      setLoaded(true);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-  return { profiles, loaded };
+  return { profiles: playerProfiles, loaded: true };
 }

@@ -4,6 +4,14 @@ const config: CapacitorConfig = {
   appName: "CORE ESPORTS",
   webDir: "dist",
   server: { androidScheme: "https" },
-  ios: { contentInset: "automatic" },
+  ios: { contentInset: "never" },
+  plugins: {
+    SystemBars: {
+      insetsHandling: "css",
+      initialViewportFitValueHint: "cover",
+      style: "LIGHT",
+      hidden: false,
+    },
+  },
 };
 export default config;

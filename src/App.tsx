@@ -1,4 +1,8 @@
 import { stagePoints, type PublishedMatch } from "./utils/publishedMatches";
+import { App as NativeApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
+import { useRouteScroll } from "./hooks/useRouteScroll";
+import { dismissNativeOverlay } from "./utils/nativeBack";
 import {
   championshipId,
   officialStage,
@@ -93,7 +97,7 @@ import { teamLocationLabel } from "./utils/teamLocation";
 import {
   fetchArticles,
   fetchTeams,
-  fetchTournamentStandings,
+  fetchTournamentStandingsSnapshot,
   fetchPublishedMatches,
   fetchTournaments,
 } from "./utils/api";
@@ -109,6 +113,7 @@ import "./styles/profiles.css";
 import "./styles/pickems.css";
 import "./styles/layout-fixes.css";
 import "./components/StoryExport.css";
+import "./styles/mobile-release.css";
 const StoryExportModal = lazy(() =>
   import("./components/StoryExportModal").then(({ StoryExportModal }) => ({
     default: StoryExportModal,
@@ -269,6 +274,7 @@ function Brand() {
 function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
+  useRouteScroll();
   const [query, setQuery] = useState("");
   const [moreOpen, setMoreOpen] = useState(false);
   const [toast, setToast] = useState<{
@@ -288,6 +294,29 @@ function AppShell() {
     }
   });
   const searchInputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== "android") return;
+    let active = true;
+    const listener = NativeApp.addListener("backButton", ({ canGoBack }) => {
+      if (!active || dismissNativeOverlay()) return;
+      if (moreOpen) {
+        setMoreOpen(false);
+        return;
+      }
+      if (canGoBack && (window.history.state?.idx ?? 0) > 0) {
+        navigate(-1);
+      } else if (location.pathname !== "/") {
+        navigate("/", { replace: true });
+      } else {
+        void NativeApp.minimizeApp();
+      }
+    });
+    return () => {
+      active = false;
+      void listener.then((handle) => handle.remove()).catch(() => undefined);
+    };
+  }, [navigate, location.pathname, moreOpen]);
+
   useEffect(() => {
     const isTouch =
       window.matchMedia("(pointer: coarse)").matches ||
@@ -634,7 +663,7 @@ function AppShell() {
                   navigate("/search");
                 }}
                 onFocus={() => navigate("/search")}
-                placeholder="Search tournaments, teams, news..."
+                placeholder="Search CORE"
                 aria-label="Search CORE ESPORTS"
               />
               {query && (
@@ -1602,7 +1631,11 @@ function StageMatchView({
         }
         id="stage-results-current"
         rows={rows ?? (published.length ? stagePoints(published) : view.rows)}
-        note={view.note}
+        note={
+          feed.failed && !view.rows.length && !matches.length
+            ? "Match-wise results temporarily unavailable. Check overall standings."
+            : view.note
+        }
       />
     </>
   );
@@ -2154,16 +2187,22 @@ function TournamentDetail({
   const [snapshot, setSnapshot] = useState<{
     id: string;
     rows: TournamentStanding[];
+    calculatedAt?: string;
   }>();
+  const [standingsError, setStandingsError] = useState(false);
   const liveStandings = snapshot?.id === id ? snapshot.rows : [];
   useEffect(() => {
     let active = true;
     const refresh = async () => {
       try {
-        const latest = await fetchTournamentStandings(id);
-        if (active) setSnapshot({ id, rows: latest });
+        const latest = await fetchTournamentStandingsSnapshot(id);
+        if (active) {
+          setSnapshot({ id, ...latest });
+          setStandingsError(false);
+        }
       } catch {
-        // Keep the bundled standings visible if the live standings API is unavailable.
+        if (active) setStandingsError(true);
+        // Keep the last verified snapshot if the API is temporarily unavailable.
       }
     };
     void refresh();
@@ -2531,6 +2570,30 @@ function TournamentDetail({
           {favorites.includes(item.id) ? "Saved" : "Save event"}
         </button>
       </div>
+      <nav
+        className="event-quick-nav"
+        aria-label="Tournament sections"
+        data-horizontal-scroll="true"
+      >
+        {[
+          ["Overview", "about"],
+          ["Live standings", "results"],
+          ["Match results", "stage-results"],
+          ["Schedule", "schedule"],
+          ["Teams", "participants"],
+          ["Format", "format"],
+          ["Prize pool", "prize-pool"],
+        ]
+          .filter(
+            ([, section]) =>
+              section !== "stage-results" || stageResults.length > 0,
+          )
+          .map(([label, section]) => (
+            <Link key={section} to={`/tournaments/${item.id}#${section}`}>
+              {label}
+            </Link>
+          ))}
+      </nav>
       <TournamentDataNotice item={item} />
       <DataSyncNotice loading={tournamentsLoading} error={tournamentsError} />
       <div className="event-stats-grid">
@@ -2813,8 +2876,8 @@ function TournamentDetail({
                 className="button button-secondary story-export-btn"
                 onClick={() => {
                   setStoryExportOpen(true);
-                  void fetchTournamentStandings(item.id)
-                    .then((rows) => setSnapshot({ id: item.id, rows }))
+                  void fetchTournamentStandingsSnapshot(item.id)
+                    .then((latest) => setSnapshot({ id: item.id, ...latest }))
                     .catch(() => undefined);
                 }}
               >
@@ -2827,6 +2890,25 @@ function TournamentDetail({
                 <BarChart2 size={16} /> Analytics
               </Link>
             </div>
+            {standings.length > 0 && (
+              <p className="standings-freshness" role="status">
+                {standingsError
+                  ? "Score update unavailable · showing last available standings"
+                  : liveStandingsAreCurrent &&
+                      snapshot?.id === id &&
+                      snapshot.calculatedAt
+                    ? "Standings calculated " +
+                      new Intl.DateTimeFormat("en-IN", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                        timeZone: "Asia/Kolkata",
+                      }).format(new Date(snapshot.calculatedAt)) +
+                      " IST"
+                    : liveStandingsAreCurrent
+                      ? "Published standings · calculation time unavailable"
+                      : "Reference standings"}
+              </p>
+            )}
             {showOverall && (
               <ResultSubsection
                 title={overallLabel}

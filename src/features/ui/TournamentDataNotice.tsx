@@ -19,16 +19,18 @@ function formatVerifiedDate(value?: string): string | undefined {
 
 export function TournamentDataNotice({ item }: { item: Tournament }) {
   const date = formatVerifiedDate(item.lastVerifiedAt);
-  const status = item.dataStatus ? verificationCopy[item.dataStatus] : "Tournament data";
+  const status = item.dataStatus
+    ? verificationCopy[item.dataStatus]
+    : "Tournament data";
 
   return (
     <div className="data-notice tournament-data-notice" role="note">
       <Sparkles size={15} aria-hidden="true" />
       <div className="tournament-data-copy">
-        <strong>
-          {date ? `Updated ${date}` : status}
-        </strong>
-        <span>{item.status} · {item.name}</span>
+        <strong>{date ? `Event details verified ${date}` : status}</strong>
+        <span>
+          {item.status} · {item.name}
+        </span>
       </div>
     </div>
   );

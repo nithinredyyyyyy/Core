@@ -296,7 +296,9 @@
   }
   .pickems-actions {
     position: sticky;
-    bottom: calc(67px + env(safe-area-inset-bottom));
+    bottom: calc(
+      67px + var(--core-safe-bottom, env(safe-area-inset-bottom, 0px))
+    );
     z-index: 5;
     padding: 8px 0;
     background: linear-gradient(to bottom, transparent, #f5f6f8 25%);

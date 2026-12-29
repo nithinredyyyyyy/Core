@@ -5,7 +5,10 @@ import {
   nativePublicUrl,
   readNativePublicApi,
 } from "./nativePublicApi";
-import { fetchTournamentStandings } from "./api";
+import {
+  fetchTournamentStandings,
+  fetchTournamentStandingsSnapshot,
+} from "./api";
 
 vi.mock("@capacitor/core", () => ({
   Capacitor: { isNativePlatform: vi.fn() },
@@ -61,6 +64,23 @@ describe("native public CORE API", () => {
         headers: { Accept: "application/json" },
       }),
     );
+  });
+  it("reads the actual D1 Unix-second calculation time rather than event metadata", async () => {
+    vi.mocked(Capacitor.isNativePlatform).mockReturnValue(true);
+    get.mockResolvedValueOnce(
+      response({
+        standings: [
+          {
+            team_name: "Unsigned Esports",
+            calculated_at: 1798480963,
+            total_points: 79,
+          },
+        ],
+      }),
+    );
+    const snapshot = await fetchTournamentStandingsSnapshot("cup");
+    expect(snapshot.calculatedAt).toBe(new Date(1798480963000).toISOString());
+    expect(snapshot.rows[0].points).toBe(79);
   });
   it("does not use the native bridge in a web browser", async () => {
     vi.mocked(Capacitor.isNativePlatform).mockReturnValue(false);
