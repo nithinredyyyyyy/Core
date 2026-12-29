@@ -1,3 +1,5 @@
+import console from "node:console";
+import { Buffer } from "node:buffer";
 import sharp from "sharp";
 import path from "node:path";
 import fs from "node:fs/promises";
