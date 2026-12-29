@@ -213,6 +213,31 @@ jobs:
           test -s "$RUNNER_TEMP/core-native-evidence/ios-simulator.png"
           xcrun simctl spawn "$device" launchctl list | grep -F com.coreesports.app
           cp "$app/PrivacyInfo.xcprivacy" "$RUNNER_TEMP/core-native-evidence/PrivacyInfo.xcprivacy"
+      - name: Package the tested iOS simulator app for Appetize
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/core-simulator/Build/Products/Debug-iphonesimulator/App.app"
+          executable="$(plutil -extract CFBundleExecutable raw -o - "$app/Info.plist")"
+          test -s "$app/$executable"
+          # Appetize recommends ARM simulator binaries, not signed device IPAs.
+          lipo -archs "$app/$executable" | tr ' ' '\n' | grep -Fx arm64
+          xcrun vtool -arch arm64 -show-build "$app/$executable" | grep -i IOSSIMULATOR
+          test "$(plutil -extract CFBundleIdentifier raw -o - "$app/Info.plist")" = com.coreesports.app
+          test ! -e "$app/embedded.mobileprovision"
+          archive="$RUNNER_TEMP/core-esports-ios-simulator.zip"
+          ditto -c -k --keepParent "$app" "$archive"
+          unzip -tq "$archive"
+          unzip -Z1 "$archive" | grep -Fx "App.app/Info.plist"
+          unzip -Z1 "$archive" | grep -Fx "App.app/$executable"
+          shasum -a 256 "$archive"
+      - name: Upload installable simulator ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-esports-ios-simulator
+          path: ${{ runner.temp }}/core-esports-ios-simulator.zip
+          retention-days: 7
+          if-no-files-found: error
       - name: Save iOS build smoke evidence
         if: always()
         uses: actions/upload-artifact@v4
