@@ -88,9 +88,20 @@ jobs:
           set -euo pipefail
           test -e /dev/kvm
           sudo chmod 666 /dev/kvm
-          echo no | avdmanager create avd --force --name core-ci --package "system-images;android-36;google_apis;x86_64"
-          mkdir -p "$RUNNER_TEMP/core-native-evidence"
+          # Keep the command-line tools and emulator on the same AVD home,
+          # regardless of the runner image's existing global SDK settings.
+          export ANDROID_SDK_HOME="$RUNNER_TEMP/core-android-home"
+          export ANDROID_USER_HOME="$ANDROID_SDK_HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME" "$RUNNER_TEMP/core-native-evidence"
           emulator_log="$RUNNER_TEMP/core-native-evidence/emulator.log"
+          printf 'no\n' | avdmanager create avd --force --name core-ci --package "system-images;android-36;google_apis;x86_64" --path "$ANDROID_AVD_HOME/core-ci.avd"
+          avdmanager list avd | tee "$RUNNER_TEMP/core-native-evidence/avd-list.log"
+          test -s "$ANDROID_AVD_HOME/core-ci.ini"
+          test -s "$ANDROID_AVD_HOME/core-ci.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee "$RUNNER_TEMP/core-native-evidence/emulator-avds.log"
+          grep -Fxq core-ci "$RUNNER_TEMP/core-native-evidence/emulator-avds.log"
           adb start-server
           "$ANDROID_HOME/emulator/emulator" -version
           "$ANDROID_HOME/emulator/emulator" -accel-check
