@@ -43,6 +43,15 @@ jobs:
           test -x "$sdkmanager_path"
           printf '%s\n' "$(dirname "$sdkmanager_path")" "$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           "$sdkmanager_path" "platforms;android-36" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
+      - name: Install Android emulator runtime dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The headless emulator still links PulseAudio even with -no-audio.
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0
+          mkdir -p "$RUNNER_TEMP/core-native-evidence"
+          "$ANDROID_HOME/emulator/emulator" -version 2>&1 | tee "$RUNNER_TEMP/core-native-evidence/emulator-version.log"
       - name: Compile, lint and package (no release signing)
         working-directory: android
         run: bash gradlew --no-daemon :app:lintRelease :app:assembleDebug :app:bundleRelease
