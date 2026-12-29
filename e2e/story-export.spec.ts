@@ -7,6 +7,22 @@ const tournament = "skyesports-championship-2026";
 test("story export keeps rankings, both PNG dimensions and every row", async ({
   page,
 }, testInfo) => {
+  // Downloading both full-size PNGs can take longer on a cold browser.
+  test.setTimeout(120_000);
+  await page.route("**/api/**", (route) =>
+    route.fulfill({
+      json: {
+        tournaments: [],
+        teams: [],
+        players: [],
+        matches: [],
+        standings: [],
+        articles: [],
+        news: [],
+      },
+    }),
+  );
+  await page.route("https://**/*", (route) => route.abort());
   const names = [
     "Unsigned Esports",
     "Vasista Esports",
@@ -81,11 +97,15 @@ test("story export keeps rankings, both PNG dimensions and every row", async ({
         },
         width: (el as HTMLElement).offsetWidth,
         height: (el as HTMLElement).offsetHeight,
+        footerGap: (footer.top - last.bottom) / scale,
         complete:
           last.bottom <= footer.top + 1 && footer.bottom <= rect.bottom + 1,
       };
     });
     expect(geometry).toMatchObject({ width: 1080, height, complete: true });
+    expect(geometry.footerGap).toBeGreaterThanOrEqual(0);
+    expect(geometry.footerGap).toBeLessThanOrEqual(16);
+    await expect(card.locator(".poster-background path")).toHaveCount(14);
     const pending = page.waitForEvent("download");
     await dialog.getByRole("button", { name: "Download", exact: true }).click();
     const download = await pending;
@@ -109,4 +129,15 @@ test("story export keeps rankings, both PNG dimensions and every row", async ({
   await dialog.getByLabel("Poster page").selectOption("1");
   await expect(card.locator("tbody tr")).toHaveCount(1);
   await expect(card.locator("tbody")).toContainText("Test team 17");
+  const compactGap = await card.evaluate((el) => {
+    const scale = el.getBoundingClientRect().width / 1080;
+    return (
+      (el.querySelector(".poster-footer")!.getBoundingClientRect().top -
+        el.querySelector("tbody tr:last-child")!.getBoundingClientRect()
+          .bottom) /
+      scale
+    );
+  });
+  expect(compactGap).toBeGreaterThanOrEqual(0);
+  expect(compactGap).toBeLessThanOrEqual(16);
 });
