@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   platform: "android",
   save: vi.fn(),
   writeFile: vi.fn(),
+  deleteFile: vi.fn(),
   canShare: vi.fn(),
   share: vi.fn(),
 }));
@@ -13,7 +14,7 @@ vi.mock("@capacitor/core", () => ({
 }));
 vi.mock("@capacitor/filesystem", () => ({
   Directory: { Documents: "DOCUMENTS", Cache: "CACHE" },
-  Filesystem: { writeFile: mocks.writeFile },
+  Filesystem: { writeFile: mocks.writeFile, deleteFile: mocks.deleteFile },
 }));
 vi.mock("@capacitor/share", () => ({
   Share: { canShare: mocks.canShare, share: mocks.share },
@@ -26,6 +27,7 @@ beforeEach(() => {
   mocks.platform = "android";
   mocks.save.mockResolvedValue({ saved: true });
   mocks.writeFile.mockResolvedValue({ uri: "file:///cache/fixture.png" });
+  mocks.deleteFile.mockResolvedValue(undefined);
   mocks.canShare.mockResolvedValue({ value: true });
   mocks.share.mockResolvedValue({});
 });
@@ -88,6 +90,28 @@ describe("native poster export", () => {
     expect(mocks.share).toHaveBeenCalledWith(
       expect.objectContaining({ files: ["file:///cache/fixture.png"] }),
     );
+  });
+  it.each(["ios", "android"])(
+    "treats %s share cancellation as neutral and cleans up the temporary PNG",
+    async (platform) => {
+      mocks.platform = platform;
+      mocks.share.mockRejectedValue({ message: "Share canceled" });
+      await expect(
+        exportNativePoster("share", png, "cup.png", "Cup"),
+      ).resolves.toBeNull();
+      expect(mocks.deleteFile).toHaveBeenCalledWith({
+        path: expect.stringMatching(/^poster-exports\/cup-\d+\.png$/),
+        directory: "CACHE",
+      });
+    },
+  );
+  it("still rejects real share errors", async () => {
+    mocks.platform = "ios";
+    mocks.share.mockRejectedValue(new Error("Error sharing item"));
+    await expect(
+      exportNativePoster("share", png, "cup.png", "Cup"),
+    ).rejects.toThrow("Error sharing item");
+    expect(mocks.deleteFile).not.toHaveBeenCalled();
   });
   it("fails clearly when share is unavailable and rejects invalid images", async () => {
     mocks.canShare.mockResolvedValue({ value: false });

@@ -69,17 +69,33 @@ export async function exportNativePoster(
 
   const { value: canShare } = await Share.canShare();
   if (!canShare) throw new Error("Sharing is unavailable on this device");
+  const cachePath = `poster-exports/${uniqueName(name)}`;
   const { uri } = await Filesystem.writeFile({
-    path: `poster-exports/${uniqueName(name)}`,
+    path: cachePath,
     data,
     directory: Directory.Cache,
     recursive: true,
   });
-  // Keep the cache file available for the receiving app after the chooser closes.
-  await Share.share({
-    title,
-    files: [uri],
-    dialogTitle: "Share CORE standings",
-  });
+  // Keep the cache file available to an app that actually receives it.
+  // Capacitor's native Share plugin explicitly rejects a dismissed sheet with
+  // "Share canceled" on both iOS and Android. That is not an export failure.
+  try {
+    await Share.share({
+      title,
+      files: [uri],
+      dialogTitle: "Share CORE standings",
+    });
+  } catch (error) {
+    const message =
+      typeof error === "object" && error !== null && "message" in error
+        ? error.message
+        : error;
+    if (message !== "Share canceled") throw error;
+    await Filesystem.deleteFile({
+      path: cachePath,
+      directory: Directory.Cache,
+    }).catch(() => undefined);
+    return null;
+  }
   return null;
 }

@@ -322,7 +322,8 @@ export function StoryExportModal({
             <div className="story-empty-state">
               <p>No stage standings data available for this tournament.</p>
               <p>
-                Story export will be available once match results are published.
+                Story export is available when standings data can be loaded.
+                Check again after refreshing the tournament.
               </p>
             </div>
           </div>

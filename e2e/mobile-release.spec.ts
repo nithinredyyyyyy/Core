@@ -157,3 +157,47 @@ test("Privacy Policy is reachable through mobile navigation and profile", async 
     page.getByRole("link", { name: "Privacy Policy", exact: true }).first(),
   ).toBeVisible();
 });
+
+test("iOS native text inputs stay at least 16px without removing user zoom", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    document.documentElement.dataset.nativePlatform = "ios";
+  });
+  const headerSearch = page.getByRole("textbox", {
+    name: "Search CORE ESPORTS",
+  });
+  await expect(headerSearch).toBeVisible();
+  expect(
+    await headerSearch.evaluate((element) =>
+      parseFloat(getComputedStyle(element).fontSize),
+    ),
+  ).toBeGreaterThanOrEqual(16);
+  await page.goto("/search");
+  await page.evaluate(() => {
+    document.documentElement.dataset.nativePlatform = "ios";
+  });
+  const search = page.getByRole("textbox", {
+    name: "Search tournaments, teams, players, and news",
+  });
+  await expect(search).toBeVisible();
+  expect(
+    await search.evaluate((element) =>
+      parseFloat(getComputedStyle(element).fontSize),
+    ),
+  ).toBeGreaterThanOrEqual(16);
+  await search.fill("PMGC");
+  await expect(search).toHaveValue("PMGC");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+  const viewport = await page
+    .locator('meta[name="viewport"]')
+    .getAttribute("content");
+  expect(viewport).not.toMatch(/user-scalable=no|maximum-scale=1(?:[, ]|$)/);
+});

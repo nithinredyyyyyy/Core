@@ -419,3 +419,22 @@
     color: #535d6b;
   }
 }
+
+/* iOS WKWebView automatically zooms text-entry fields smaller than 16 CSS px.
+   Keep the minimum on the native iOS app only, without disabling user zoom. */
+:root[data-native-platform="ios"]
+  :is(
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select
+  ) {
+  font-size: max(16px, 1rem) !important;
+  min-width: 0;
+}
