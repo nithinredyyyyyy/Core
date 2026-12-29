@@ -145,6 +145,9 @@ test("Privacy Policy is reachable through mobile navigation and profile", async 
   await expect(
     page.getByRole("heading", { name: "Deleting local information" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "coreesports@zohomail.in", exact: true }),
+  ).toHaveAttribute("href", "mailto:coreesports@zohomail.in");
   await page
     .getByRole("region", { name: "Privacy policy" })
     .getByRole("link", { name: "My profile" })

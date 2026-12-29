@@ -12,8 +12,8 @@ export function PrivacyPage() {
       </header>
       <section className="card privacy-card" aria-label="Privacy policy">
         <div className="data-notice home-data-notice" role="status">
-          Release draft: public support contact and hosting log retention must
-          be confirmed before publication.
+          Release draft: hosting log retention and service-provider disclosures
+          must be confirmed before publication.
         </div>
         <h2>Viewer information</h2>
         <p>
@@ -52,11 +52,12 @@ export function PrivacyPage() {
           separately remain until you delete them. There is no public viewer
           account to delete from a server in the current app.
         </p>
-        <h2>Support and rights requests</h2>
+        <h2 id="support">Support and rights requests</h2>
         <p>
-          A monitored public contact address will be added here before the
-          public app release for privacy questions, corrections and rights
-          requests.
+          Contact CORE ESPORTS at{" "}
+          <a href="mailto:coreesports@zohomail.in">coreesports@zohomail.in</a>{" "}
+          for app support, privacy questions, corrections and copyright or other
+          rights requests.
         </p>
         <h2>Independent esports coverage</h2>
         <p>
