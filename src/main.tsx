@@ -1,5 +1,5 @@
 import React from "react";
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "@fontsource/dm-sans/400.css";
@@ -17,9 +17,23 @@ import "@fontsource/montserrat/800.css";
 import "@fontsource/playfair-display/900.css";
 import "./styles.css";
 import "./styles/contrast.css";
+import "./styles/ios-accessibility.css";
 
 if (Capacitor.isNativePlatform()) {
-  document.documentElement.dataset.nativePlatform = Capacitor.getPlatform();
+  const platform = Capacitor.getPlatform();
+  document.documentElement.dataset.nativePlatform = platform;
+  if (platform === "ios") {
+    const appearance = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateSystemBars = () => {
+      void SystemBars.setStyle({
+        style: appearance.matches
+          ? SystemBarsStyle.Dark
+          : SystemBarsStyle.Light,
+      }).catch(() => undefined);
+    };
+    updateSystemBars();
+    appearance.addEventListener("change", updateSystemBars);
+  }
 }
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

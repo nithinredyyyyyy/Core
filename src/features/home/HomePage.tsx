@@ -211,7 +211,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                 alignItems: "center",
                 gap: 10,
                 font: "800 clamp(24px, 4vw, 36px)/1.1 var(--serif)",
-                color: "#0a0a0a",
+                color: "var(--ink)",
                 margin: "0 0 6px",
                 letterSpacing: "-1px",
               }}

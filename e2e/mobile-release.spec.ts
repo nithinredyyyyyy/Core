@@ -201,3 +201,61 @@ test("iOS native text inputs stay at least 16px without removing user zoom", asy
     .getAttribute("content");
   expect(viewport).not.toMatch(/user-scalable=no|maximum-scale=1(?:[, ]|$)/);
 });
+
+test("iOS system appearance changes preserve readable dashboard and web colors", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.emulateMedia({ colorScheme: "dark" });
+  const body = page.locator("body");
+  const lightBackground = await body.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  await page.evaluate(() => {
+    document.documentElement.dataset.nativePlatform = "ios";
+  });
+  await expect(body).toHaveCSS("background-color", "rgb(16, 23, 34)");
+  await expect(
+    page.getByRole("heading", { name: "CORE ESPORTS", exact: true }),
+  ).toHaveCSS("color", "rgb(232, 237, 244)");
+  await expect(page.locator(".featured-tournament-heading h2")).toHaveCSS(
+    "color",
+    "rgb(232, 237, 244)",
+  );
+  await expect(page.locator(".mobile-nav")).toHaveCSS(
+    "background-color",
+    "rgb(23, 32, 44)",
+  );
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(body).toHaveCSS("background-color", lightBackground);
+});
+
+test("iOS enlarged page keeps mobile navigation and privacy accessible", async ({
+  page,
+}) => {
+  for (const width of [375, 430]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => {
+      const root = document.documentElement;
+      root.dataset.nativePlatform = "ios";
+      root.setAttribute("data-ios-large-text", "");
+      // Apple describes pageZoom as equivalent to CSS zoom.
+      root.style.zoom = "2";
+    });
+    const nav = page.getByRole("navigation", { name: "Mobile navigation" });
+    await expect(nav).toHaveCSS("display", "grid");
+    await nav.getByRole("button", { name: "More" }).click();
+    await nav.getByRole("link", { name: "Privacy Policy" }).click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await expect(
+      page.getByRole("heading", { name: "Privacy Policy", exact: true }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+  }
+});
