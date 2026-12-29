@@ -5,6 +5,7 @@ import App from "./App";
 import { teams, tournaments } from "./data";
 import { playerProfiles } from "./data/players";
 import { getSitemapPaths, sitemapRouteExists } from "./sitemap";
+import { indexPlayers } from "./utils/playerIdentity";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -264,6 +265,19 @@ describe("mock data integrity", () => {
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths.every(sitemapRouteExists)).toBe(true);
   });
+  it("publishes one unambiguous sitemap URL per player record", () => {
+    const index = indexPlayers(playerProfiles);
+    const playerPaths = getSitemapPaths().filter((path) =>
+      path.startsWith("/players/"),
+    );
+    const resolved = playerPaths.map((path) =>
+      index.route(decodeURIComponent(path.slice("/players/".length))),
+    );
+    expect(resolved.every(Boolean)).toBe(true);
+    expect(new Set(resolved).size).toBe(playerProfiles.length);
+    expect(sitemapRouteExists("/players/owais")).toBe(false);
+  });
+
   it("has unique tournament, team, and player route identifiers", () => {
     for (const [label, ids] of [
       ["tournament", tournaments.map((item) => item.id)],
