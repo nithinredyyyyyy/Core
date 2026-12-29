@@ -1425,6 +1425,7 @@ function TournamentStageResults({
       label: string;
       rows: TournamentStanding[];
       note: string;
+      confirmedEntrants?: number;
     }>;
   }>;
 }) {
@@ -1541,7 +1542,12 @@ function StageMatchView({
 }: {
   tournamentId: string;
   title: string;
-  view: { label: string; rows: TournamentStanding[]; note: string };
+  view: {
+    label: string;
+    rows: TournamentStanding[];
+    note: string;
+    confirmedEntrants?: number;
+  };
 }) {
   const [matchId, setMatchId] = useState("");
   const [feed, setFeed] = useState<{
@@ -1641,7 +1647,10 @@ function StageMatchView({
         rows={rows ?? (published.length ? stagePoints(published) : view.rows)}
         note={
           feed.failed && !view.rows.length && !matches.length
-            ? "Match-wise results temporarily unavailable. Check overall standings."
+            ? (view.confirmedEntrants
+                ? `${view.confirmedEntrants} confirmed entrants. `
+                : "") +
+              "Match-wise results temporarily unavailable. Check overall standings."
             : view.note
         }
       />
@@ -2479,6 +2488,7 @@ function TournamentDetail({
       label: string;
       rows: TournamentStanding[];
       note: string;
+      confirmedEntrants?: number;
     }>;
   }> = buildStageResultsFromSeed(item.id);
   if (
@@ -2495,6 +2505,7 @@ function TournamentDetail({
           {
             label: title + " standings",
             rows: [],
+            confirmedEntrants: entrants.length || undefined,
             note:
               (entrants.length
                 ? entrants.length + " confirmed entrants. "
