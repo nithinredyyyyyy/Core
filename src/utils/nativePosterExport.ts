@@ -5,7 +5,7 @@ import { Share } from "@capacitor/share";
 interface PosterSavePlugin {
   save(options: {
     fileName: string;
-    base64: string;
+    cachePath: string;
   }): Promise<{ saved: boolean; fileName?: string }>;
 }
 
@@ -43,7 +43,15 @@ export async function exportNativePoster(
     if (platform === "android") {
       // The native Android document picker lets the user choose an external
       // destination without asking for broad storage permissions.
-      const result = await PosterSave.save({ fileName: name, base64: data });
+      const cachePath = `poster-exports/${uniqueName(name)}`;
+      // Only the small relative path is retained when Android saves activity state.
+      await Filesystem.writeFile({
+        path: cachePath,
+        data,
+        directory: Directory.Cache,
+        recursive: true,
+      });
+      const result = await PosterSave.save({ fileName: name, cachePath });
       return result.saved ? "PNG saved successfully." : null;
     }
     if (platform === "ios") {

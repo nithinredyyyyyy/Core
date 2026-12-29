@@ -19,7 +19,7 @@ permissions:
 jobs:
   android-release:
     name: Android unsigned release and API 36 smoke
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +36,13 @@ jobs:
       - run: npm run build
       - run: npx cap sync android
       - name: Install required Android SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager_path="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' -type f -print -quit)"
+          test -x "$sdkmanager_path"
+          printf '%s\n' "$(dirname "$sdkmanager_path")" "$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          "$sdkmanager_path" "platforms;android-36" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
       - name: Compile, lint and package (no release signing)
         working-directory: android
         run: bash gradlew --no-daemon :app:lintRelease :app:assembleDebug :app:bundleRelease

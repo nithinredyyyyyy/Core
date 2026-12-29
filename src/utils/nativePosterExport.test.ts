@@ -37,9 +37,29 @@ describe("native poster export", () => {
     ).resolves.toContain("saved");
     expect(mocks.save).toHaveBeenCalledWith({
       fileName: "cup-9x16.png",
-      base64: "iVBORw0KGgo=",
+      cachePath: expect.stringMatching(/^poster-exports\/cup-9x16-\d+\.png$/),
     });
-    expect(mocks.writeFile).not.toHaveBeenCalled();
+    expect(mocks.writeFile).toHaveBeenCalledWith({
+      path: expect.stringMatching(/^poster-exports\/cup-9x16-\d+\.png$/),
+      data: "iVBORw0KGgo=",
+      directory: "CACHE",
+      recursive: true,
+    });
+  });
+  it("keeps the persisted activity arguments small even for a large poster", async () => {
+    const data = "iVBOR" + "A".repeat(2_400_000);
+    await exportNativePoster(
+      "download",
+      "data:image/png;base64," + data,
+      "cup.png",
+      "Cup",
+    );
+    expect(mocks.writeFile).toHaveBeenCalledWith(
+      expect.objectContaining({ data }),
+    );
+    expect(JSON.stringify(mocks.save.mock.calls[0][0]).length).toBeLessThan(
+      250,
+    );
   });
   it("does not report success when the Android picker is cancelled", async () => {
     mocks.save.mockResolvedValue({ saved: false });

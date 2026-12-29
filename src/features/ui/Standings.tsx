@@ -61,84 +61,91 @@ export function StandingsTable({ rows, teams }: StandingsTableProps) {
   );
   const bonus = rows.some((row) => row.bonusPoints !== undefined);
   return (
-    <div
-      className="compact-standings-scroll"
-      data-horizontal-scroll="true"
-      role="region"
-      aria-label="Tournament standings"
-      tabIndex={0}
-    >
-      <table className="compact-standings-table">
-        <thead>
-          <tr>
-            <th scope="col" className="compact-standings-team">
-              # / Team
-            </th>
-            {detailed && (
-              <>
-                <th scope="col" title="Matches played">
-                  MP
-                </th>
-                <th scope="col" title="Chicken dinners / wins">
-                  WWCD
-                </th>
-                <th scope="col">Place</th>
-                <th scope="col">Elims</th>
-                {bonus && <th scope="col">Bonus</th>}
-              </>
-            )}
-            <th scope="col" className="compact-standings-points">
-              Pts
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => {
-            const team = findKnownTeam(row.name, teams);
-            const initials = row.name
-              .split(/\s+/)
-              .map((part) => part[0])
-              .join("")
-              .slice(0, 2);
-            return (
-              <tr className="standing-team" key={row.name}>
-                <th scope="row" className="compact-standings-team">
-                  <div className="compact-team-identity">
-                    <span className="standing-rank">
-                      {String(row.placement ?? row.rank ?? "—").padStart(
-                        2,
-                        "0",
-                      )}
-                    </span>
-                    <TeamLogoBadge
-                      name={row.name}
-                      logoUrl={team?.logoUrl ?? row.logoUrl}
-                      initials={initials}
-                      country={team?.country}
-                      size="small"
-                      teams={teams}
-                    />
-                    <b className="standing-team-name">{row.name}</b>
-                  </div>
-                </th>
-                {detailed && (
-                  <>
-                    <td>{row.matches ?? row.matchesPlayed ?? "—"}</td>
-                    <td>{row.wins ?? row.wwcd ?? "—"}</td>
-                    <td>{row.placementPoints ?? "—"}</td>
-                    <td>{row.eliminations ?? "—"}</td>
-                    {bonus && <td>{row.bonusPoints ?? "—"}</td>}
-                  </>
-                )}
-                <td className="compact-standings-points">
-                  {row.points ?? "—"}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+    <>
+      {detailed && (
+        <p className="compact-standings-hint">
+          Swipe for placement and eliminations. Points stay visible.
+        </p>
+      )}
+      <div
+        className="compact-standings-scroll"
+        data-horizontal-scroll="true"
+        role="region"
+        aria-label="Tournament standings"
+        tabIndex={0}
+      >
+        <table className="compact-standings-table">
+          <thead>
+            <tr>
+              <th scope="col" className="compact-standings-team">
+                # / Team
+              </th>
+              {detailed && (
+                <>
+                  <th scope="col" title="Matches played">
+                    MP
+                  </th>
+                  <th scope="col" title="Chicken dinners / wins">
+                    WWCD
+                  </th>
+                  <th scope="col">Place</th>
+                  <th scope="col">Elims</th>
+                  {bonus && <th scope="col">Bonus</th>}
+                </>
+              )}
+              <th scope="col" className="compact-standings-points">
+                Pts
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const team = findKnownTeam(row.name, teams);
+              const initials = row.name
+                .split(/\s+/)
+                .map((part) => part[0])
+                .join("")
+                .slice(0, 2);
+              return (
+                <tr className="standing-team" key={row.name}>
+                  <th scope="row" className="compact-standings-team">
+                    <div className="compact-team-identity">
+                      <span className="standing-rank">
+                        {String(row.placement ?? row.rank ?? "—").padStart(
+                          2,
+                          "0",
+                        )}
+                      </span>
+                      <TeamLogoBadge
+                        name={row.name}
+                        logoUrl={team?.logoUrl ?? row.logoUrl}
+                        initials={initials}
+                        country={team?.country}
+                        size="small"
+                        teams={teams}
+                      />
+                      <b className="standing-team-name">{row.name}</b>
+                    </div>
+                  </th>
+                  {detailed && (
+                    <>
+                      <td>{row.matches ?? row.matchesPlayed ?? "—"}</td>
+                      <td>{row.wins ?? row.wwcd ?? "—"}</td>
+                      <td>{row.placementPoints ?? "—"}</td>
+                      <td>{row.eliminations ?? "—"}</td>
+                      {bonus && <td>{row.bonusPoints ?? "—"}</td>}
+                    </>
+                  )}
+                  <td className="compact-standings-points">
+                    {row.points ?? "—"}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 

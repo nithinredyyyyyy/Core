@@ -2176,6 +2176,7 @@ function TournamentDetail({
   toggleFavorite: (id: string) => void;
 }) {
   const [storyExportOpen, setStoryExportOpen] = useState(false);
+  const location = useLocation();
 
   const { id = "" } = useParams();
   const {
@@ -2589,7 +2590,15 @@ function TournamentDetail({
               section !== "stage-results" || stageResults.length > 0,
           )
           .map(([label, section]) => (
-            <Link key={section} to={`/tournaments/${item.id}#${section}`}>
+            <Link
+              key={section}
+              to={`/tournaments/${item.id}#${section}`}
+              aria-current={
+                (location.hash || "#about") === `#${section}`
+                  ? "location"
+                  : undefined
+              }
+            >
               {label}
             </Link>
           ))}

@@ -62,7 +62,8 @@
   color: #373f4b;
 }
 .event-quick-nav a:hover,
-.event-quick-nav a:focus-visible {
+.event-quick-nav a:focus-visible,
+.event-quick-nav a[aria-current="location"] {
   color: #a70d28;
   background: #fbecef;
 }
@@ -403,5 +404,18 @@
   :root[data-native-platform] .app-footer nav,
   :root[data-native-platform] .app-footer .footer-brand {
     display: none;
+  }
+}
+
+.compact-standings-hint {
+  display: none;
+}
+@media (max-width: 720px) {
+  .compact-standings-hint {
+    display: block;
+    margin: 10px 0 -6px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #535d6b;
   }
 }

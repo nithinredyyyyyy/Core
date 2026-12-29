@@ -259,7 +259,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                   ? "LIVE NOW"
                   : liveTournament.status.toUpperCase()}
               </span>
-              <span className="tournament-tier">{liveTournament.tier}</span>
+              {liveTournament.tier?.trim() && (
+                <span className="tournament-tier">{liveTournament.tier}</span>
+              )}
             </div>
             <div className="featured-tournament-heading">
               <TournamentLogo item={liveTournament} size="large" />
@@ -299,7 +301,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                   <span className="stat-label">Title</span>
                 </div>
                 <div className="hero-stat-mini">
-                  <span className="stat-value">{liveTournament.tier}</span>
+                  <span className="stat-value">
+                    {liveTournament.tier?.trim() || "Not listed"}
+                  </span>
                   <span className="stat-label">Tier</span>
                 </div>
               </div>
