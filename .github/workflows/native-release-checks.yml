@@ -150,7 +150,8 @@ jobs:
 
   ios-build:
     name: iOS unsigned device build and simulator launch
-    runs-on: macos-26
+    # Pin a standard ARM runner with Xcode 26 after repeated macos-26 queue cancellations.
+    runs-on: macos-15
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -160,13 +161,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npx cap sync ios
       - name: Verify Xcode and iOS SDK
         run: |
+          sudo xcode-select --switch /Applications/Xcode_26.3.app/Contents/Developer
           xcodebuild -version
           sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
           echo "iOS device SDK: $sdk"
           test "${sdk%%.*}" -ge 26
+      - run: npx cap sync ios
       - name: Build a real unsigned iOS device binary
         shell: bash
         run: |
