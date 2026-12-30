@@ -1,1 +1,1 @@
-export const canonicalBaseUrl = "https://core.nithinsurkanti.workers.dev";
+export const canonicalBaseUrl = "https://core-7es.pages.dev";

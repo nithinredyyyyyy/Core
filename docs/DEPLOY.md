@@ -1,29 +1,28 @@
 # Production deployment
 
-The public app is served from `https://core.nithinsurkanti.workers.dev`. Its frontend and same-origin `/api/*` proxy use `wrangler.worker.toml`. The proxy forwards API calls to the D1-backed Pages Functions on the Cloudflare Pages project `ludex`, at `https://ludex-cmn.pages.dev`, without exposing the cross-origin request to the browser.
+The canonical public CORE site is `https://core-7es.pages.dev`. Cloudflare Pages project **core** builds automatically from GitHub `main`. Its `wrangler.toml` binds the existing `core-esports` D1 database. The Workers hostname is an older, separate deployment; do not deploy or redirect it as part of an ordinary Pages release.
 
-## Deploy
+## Release
 
-Build once, then deploy the Pages API and Workers frontend:
+1. Keep changes on a branch. Run `npm ci`, `npm run ci` and `npm run test:e2e`. Resolve failures before merging into `main`.
+2. Back up D1 before any migration or bulk standings import. Never run destructive tests against production.
+3. Merge the reviewed release to `main` and confirm the Cloudflare **core** production deployment points to that exact commit. If manual deployment is necessary, build the same clean commit and use:
 
 ```sh
 npm run build
-npx wrangler pages deploy dist --project-name ludex --branch main
-npx wrangler deploy --config wrangler.worker.toml
+npx wrangler pages deploy dist --project-name core --branch main
 ```
 
-Keep the Workers static asset configuration and API proxy in `wrangler.worker.toml` and `worker/index.ts`. The Pages configuration in `wrangler.toml` must not contain a Workers `[assets]` block.
+Do not supply secrets in frontend environment variables, source control or logs. Store server credentials with the Cloudflare project configuration.
 
 ## Verify
 
-After deployment, request `/`, a tournament deep link, `/sitemap.xml`, and the exact JavaScript and CSS paths referenced by `/`. Confirm that JavaScript uses a JavaScript MIME type and CSS uses `text/css`. Missing asset paths can return the SPA HTML fallback with status 200, so status alone is insufficient.
+Build the exact release locally before using the verification script against a deployment.
 
-The local production build can be checked with:
-
-```sh
+```powershell
 npm run build
-$env:PREVIEW_URL = 'https://core.nithinsurkanti.workers.dev/'
+$env:PREVIEW_URL = 'https://core-7es.pages.dev/'
 node scripts/verify-preview.mjs
 ```
 
-The browser app uses the Pages origin for API requests. Keep both deployments current when changing frontend code or Pages Functions.
+The script checks asset MIME types, canonical sitemap URLs against the built sitemap, duplicates, robots, and representative deep links. Full browser route coverage runs in CI. Also verify current standings and stage navigation; use a controlled test environment for admin changes. If a release breaks production, assess the previous known-good Cloudflare deployment without blindly rolling back database changes.

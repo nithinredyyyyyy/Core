@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Sitemap: https://core.nithinsurkanti.workers.dev/sitemap.xml
+Sitemap: https://core-7es.pages.dev/sitemap.xml
