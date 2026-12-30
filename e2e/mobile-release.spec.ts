@@ -279,3 +279,68 @@ test("iOS enlarged page keeps mobile navigation and privacy accessible", async (
     ).toBeLessThanOrEqual(1);
   }
 });
+
+test("iOS dark tournament cards retain readable title and metadata", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/tournaments");
+  await page.evaluate(() => {
+    document.documentElement.dataset.nativePlatform = "ios";
+  });
+  await page.emulateMedia({ colorScheme: "dark" });
+  const card = page.locator(".tournament-card").first();
+  await expect(card.locator(".tournament-title")).toHaveCSS(
+    "color",
+    "rgb(232, 237, 244)",
+  );
+  await expect(card.locator(".meta-line").first()).toHaveCSS(
+    "color",
+    "rgb(170, 180, 195)",
+  );
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(card.locator(".tournament-title")).not.toHaveCSS(
+    "color",
+    "rgb(232, 237, 244)",
+  );
+});
+
+test("iOS maximum text keeps both poster previews scrollable and full size artwork untouched", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route("**/api/**", (route) => route.abort());
+  await page.goto("/tournaments/pmwc-2026");
+  await page.evaluate(() => {
+    document.documentElement.dataset.nativePlatform = "ios";
+    document.documentElement.setAttribute("data-ios-large-text", "");
+    document.documentElement.style.setProperty("--ios-text-scale", "2");
+  });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.getByRole("button", { name: "Export Story" }).click();
+  const dialog = page.getByRole("dialog", { name: "Story export" });
+  const preview = dialog.locator(".story-preview-wrap");
+  const card = dialog.locator(".story-poster");
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "4:5", exact: true }),
+  ).toHaveCSS("color", "rgb(232, 237, 244)");
+  for (const [layout, height] of [
+    ["9:16", 1920],
+    ["4:5", 1350],
+  ] as const) {
+    await dialog.getByRole("button", { name: layout, exact: true }).click();
+    await preview.scrollIntoViewIfNeeded();
+    const box = await preview.boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(260);
+    const geometry = await card.evaluate((el) => ({
+      width: (el as HTMLElement).offsetWidth,
+      height: (el as HTMLElement).offsetHeight,
+      rendered: el.getBoundingClientRect().width,
+    }));
+    expect(geometry).toMatchObject({ width: 1080, height });
+    expect(geometry.rendered).toBeGreaterThan(100);
+  }
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+});

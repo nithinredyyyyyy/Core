@@ -470,3 +470,115 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+/* Finish the dark card and export-control contrast verified on real iOS.
+   Restrict overrides to app chrome; do not recolor generated poster art. */
+@media (prefers-color-scheme: dark) {
+  :root[data-native-platform="ios"]
+    :is(.tournament-title, .tournament-card-body .prize-value) {
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    .tournament-card-body
+    :is(
+      .meta-line,
+      .tournament-title svg,
+      .prize-value small,
+      .status-label,
+      .source-link
+    ) {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    .tournament-card-body
+    .tournament-winner-line
+    b {
+    color: var(--ios-accent);
+  }
+  :root[data-native-platform="ios"] .tournament-footer {
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"] .tournament-data-copy strong {
+    color: #ffdf9e;
+  }
+  :root[data-native-platform="ios"] .tournament-data-copy span {
+    color: #dfcead;
+  }
+  :root[data-native-platform="ios"]
+    :is(.standings-freshness, .search-result-heading .result-count) {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    .story-layout-btn:not(.story-layout-active) {
+    color: var(--ink);
+  }
+}
+
+/* At accessibility text sizes the preview previously collapsed to zero while
+   fixed controls consumed the flex space. Make the body scroll and reserve
+   a real preview area; the underlying 1080px print canvas stays unchanged. */
+@media (max-width: 720px) {
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-header {
+    padding: 12px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-title {
+    font-size: clamp(18px, calc(13px * var(--ios-text-scale, 1)), 26px);
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-close {
+    flex: 0 0 44px;
+    min-height: 44px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text]
+    :is(.story-control-row, .story-layout-row, .story-theme-row) {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-control-label {
+    min-width: 0;
+    font-size: clamp(13px, calc(10px * var(--ios-text-scale, 1)), 20px);
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-control-select {
+    width: 100%;
+    max-width: none;
+    flex: 0 0 auto;
+    min-height: 44px;
+    font-size: clamp(
+      16px,
+      calc(11px * var(--ios-text-scale, 1)),
+      22px
+    ) !important;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-preview-wrap {
+    flex: 0 0 auto;
+    height: clamp(260px, 46dvh, 400px);
+    min-height: 260px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-footer {
+    padding: 10px;
+    gap: 8px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text]
+    :is(.story-layout-btn, .story-btn) {
+    font-size: clamp(14px, calc(10px * var(--ios-text-scale, 1)), 20px);
+    min-height: 44px;
+    padding-inline: 8px;
+    letter-spacing: 0;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}
