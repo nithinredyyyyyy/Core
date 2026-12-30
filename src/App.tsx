@@ -1436,6 +1436,7 @@ function TournamentStageResults({
       <div className="stage-results-controls">
         <div
           className="stage-results-tabs"
+          data-horizontal-scroll="true"
           role="tablist"
           onKeyDown={navigateTabs}
           aria-label="Tournament stages"
@@ -1462,6 +1463,7 @@ function TournamentStageResults({
         {stage.views.length > 1 && (
           <div
             className="stage-results-tabs stage-results-tabs-secondary"
+            data-horizontal-scroll="true"
             role="tablist"
             onKeyDown={navigateTabs}
             aria-label={`${stage.title} standings views`}

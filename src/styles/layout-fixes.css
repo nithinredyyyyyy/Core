@@ -821,3 +821,14 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* Tournament cards must fit the available grid column, even beside the sidebar.
+   Keep the logo and favorite control visible while long game names wrap. */
+.tournament-card .game-banner > span:not(.tournament-logo) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tournament-card .game-banner .tournament-logo-normal {
+  flex: 0 0 auto;
+}
