@@ -24,9 +24,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
-// WKWebView does not automatically resize fixed-pixel web fonts when the
-// user's Dynamic Type preference changes. pageZoom reflows the responsive app
-// layout while preserving the user's ability to pinch-zoom.
+// Respect Dynamic Type without changing WKWebView's layout viewport.
+// Native pageZoom enlarged the entire fixed navigation offscreen on iOS 17.2.
+// The web layer now enlarges text and reflows controls independently.
 final class CoreBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
@@ -52,20 +52,23 @@ final class CoreBridgeViewController: CAPBridgeViewController {
         }
     }
 
-    private var preferredPageScale: CGFloat {
+    private var preferredTextScale: CGFloat {
         let scale = UIFontMetrics(forTextStyle: .body)
             .scaledValue(for: 1, compatibleWith: traitCollection)
         return min(2.0, max(1.0, scale))
     }
 
     private var contentSizeScript: String {
-        "document.documentElement?.toggleAttribute('data-ios-large-text', \(preferredPageScale >= 1.3));"
+        """
+        document.documentElement?.style.setProperty('--ios-text-scale', '\(preferredTextScale)');
+        document.documentElement?.toggleAttribute('data-ios-large-text', \(preferredTextScale > 1.01));
+        """
     }
 
     private func applyPreferredContentSize() {
-        // At the largest accessibility sizes, retain a usable 2x page scale.
-        // User zoom is not disabled, and horizontal data tables remain scrollable.
-        webView?.pageZoom = preferredPageScale
+        // Keep the layout viewport at native scale so fixed navigation fits.
+        // User pinch zoom remains available independently.
+        webView?.pageZoom = 1
         webView?.evaluateJavaScript(contentSizeScript, completionHandler: nil)
     }
 }

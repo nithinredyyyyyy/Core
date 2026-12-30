@@ -223,12 +223,17 @@ test("iOS system appearance changes preserve readable dashboard and web colors",
     "color",
     "rgb(232, 237, 244)",
   );
+  await expect(page.locator(".mobile-brand .core-brand-dark")).toBeVisible();
+  await expect(page.locator(".mobile-brand .core-brand-light")).toBeHidden();
+  await expect(page.locator(".hero-brand .core-brand-dark")).toBeVisible();
   await expect(page.locator(".mobile-nav")).toHaveCSS(
     "background-color",
     "rgb(23, 32, 44)",
   );
   await page.emulateMedia({ colorScheme: "light" });
   await expect(body).toHaveCSS("background-color", lightBackground);
+  await expect(page.locator(".mobile-brand .core-brand-light")).toBeVisible();
+  await expect(page.locator(".mobile-brand .core-brand-dark")).toBeHidden();
 });
 
 test("iOS enlarged page keeps mobile navigation and privacy accessible", async ({
@@ -241,11 +246,26 @@ test("iOS enlarged page keeps mobile navigation and privacy accessible", async (
       const root = document.documentElement;
       root.dataset.nativePlatform = "ios";
       root.setAttribute("data-ios-large-text", "");
-      // Apple describes pageZoom as equivalent to CSS zoom.
-      root.style.zoom = "2";
+      // Match the native Dynamic Type bridge without scaling the viewport.
+      root.style.setProperty("--ios-text-scale", "2");
     });
     const nav = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(nav).toHaveCSS("display", "grid");
+    await expect(nav.getByRole("link", { name: "Home" })).toHaveCSS(
+      "font-size",
+      "22px",
+    );
+    const bounds = await nav.boundingBox();
+    expect(bounds?.x).toBeGreaterThanOrEqual(0);
+    expect((bounds?.x ?? 0) + (bounds?.width ?? 0)).toBeLessThanOrEqual(
+      width + 1,
+    );
+    expect((bounds?.y ?? 0) + (bounds?.height ?? 0)).toBeLessThanOrEqual(901);
+    const heading = page.locator(".featured-tournament-heading");
+    const headingBounds = await heading.boundingBox();
+    expect(
+      (headingBounds?.x ?? 0) + (headingBounds?.width ?? 0),
+    ).toBeLessThanOrEqual(width + 1);
     await nav.getByRole("button", { name: "More" }).click();
     await nav.getByRole("link", { name: "Privacy Policy" }).click();
     await expect(page).toHaveURL(/\/privacy$/);

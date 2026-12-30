@@ -1,6 +1,16 @@
 /* Native iOS only. The existing light website and the fixed-size editorial
    poster art are deliberately unaffected. No image inversion or global filter. */
+/* The light site and poster export retain their existing artwork. */
+.core-brand-dark {
+  display: none !important;
+}
 @media (prefers-color-scheme: dark) {
+  :root[data-native-platform="ios"] .core-brand-light {
+    display: none !important;
+  }
+  :root[data-native-platform="ios"] .core-brand-dark {
+    display: block !important;
+  }
   :root[data-native-platform="ios"] {
     color-scheme: dark;
     color: #e8edf4;
@@ -18,7 +28,7 @@
     background: #17202c;
     border-color: var(--line);
   }
-  :root[data-native-platform="ios"] :is(.brand-wordmark, .team-logo) {
+  :root[data-native-platform="ios"] .team-logo {
     background-color: #f8fafc;
     border-radius: 7px;
     padding: 2px;
@@ -147,9 +157,12 @@
     .prize-amount {
     color: #ffcf82;
   }
-  :root[data-native-platform="ios"] .hero-brand h1 img {
-    background: #f8fafc;
-    border-radius: 50%;
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .featured-tournament
+    .live-indicator:not(.unverified):not(.upcoming),
+  :root[data-native-platform="ios"] .hero-command-right.live .status-text {
+    color: #82d5b4;
   }
   :root[data-native-platform="ios"] .dashboard-page .hero-stat-label {
     color: var(--muted);
@@ -299,13 +312,12 @@
   }
 }
 
-/* At large native zoom the visual viewport is narrow; keep the fixed
-   navigation reachable and don't force several squeezed columns. */
+/* Reflow navigation and content when native text size is enlarged. */
 @media (max-width: 720px) {
   :root[data-native-platform="ios"][data-ios-large-text] .mobile-nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    height: calc(105px + var(--core-safe-bottom));
+    height: calc(116px + var(--core-safe-bottom));
     gap: 1px;
   }
   :root[data-native-platform="ios"][data-ios-large-text] .mobile-nav-link {
@@ -316,14 +328,14 @@
   }
   :root[data-native-platform="ios"][data-ios-large-text] .mobile-more-menu {
     position: absolute;
-    bottom: calc(108px + var(--core-safe-bottom));
+    bottom: calc(120px + var(--core-safe-bottom));
     right: 6px;
     max-width: calc(100% - 12px);
     max-height: 45dvh;
     overflow-y: auto;
   }
   :root[data-native-platform="ios"][data-ios-large-text] .app-footer {
-    padding-bottom: calc(120px + var(--core-safe-bottom));
+    padding-bottom: calc(130px + var(--core-safe-bottom));
   }
   :root[data-native-platform="ios"][data-ios-large-text] .hero-command-left {
     flex-direction: column;
@@ -374,4 +386,87 @@
   :root[data-native-platform="ios"][data-ios-large-text] .story-modal-body {
     overflow: auto;
   }
+}
+
+/* Native Dynamic Type must enlarge text, not the WKWebView viewport. Keep
+   fixed navigation inside the device; allow text and rows to reflow. The
+   original poster remains an editorial image, not a UI text-size target. */
+:root[data-native-platform="ios"][data-ios-large-text] .page-content {
+  -webkit-text-size-adjust: calc(100% * var(--ios-text-scale, 1));
+  text-size-adjust: calc(100% * var(--ios-text-scale, 1));
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .hero-brand h1,
+    .featured-tournament-heading h2,
+    .page-header h1,
+    .privacy-card h2
+  ) {
+  font-size: calc(19px * var(--ios-text-scale, 1)) !important;
+  line-height: 1.25;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .featured-tournament-heading p,
+    .privacy-card p,
+    .hero-stat-label,
+    .stat-label,
+    .page-header p,
+    .mobile-more-menu a
+  ) {
+  font-size: calc(12px * var(--ios-text-scale, 1));
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .hero-brand h1,
+    .hero-command-left,
+    .hero-command-right,
+    .featured-tournament-heading,
+    .featured-tournament-prize,
+    .featured-tournament-stats,
+    .hero-stat-item
+  ) {
+  min-width: 0;
+  max-width: 100%;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .hero-command-bar,
+    .featured-tournament-prize,
+    .featured-tournament-stats
+  ) {
+  flex-wrap: wrap;
+}
+:root[data-native-platform="ios"][data-ios-large-text] .mobile-nav-link {
+  font-size: calc(11px * var(--ios-text-scale, 1));
+  line-height: 1.15;
+  height: auto;
+  min-height: 47px;
+  overflow-wrap: anywhere;
+}
+:root[data-native-platform="ios"][data-ios-large-text] .mobile-more-menu a {
+  height: auto;
+  min-height: 44px;
+  padding-block: 8px;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(.page-content .button, .story-modal button, .story-modal select) {
+  white-space: normal;
+  height: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:root[data-native-platform="ios"][data-ios-large-text] .story-poster,
+:root[data-native-platform="ios"][data-ios-large-text] .story-poster * {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }

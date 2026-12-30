@@ -217,7 +217,20 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
               }}
             >
               <img
+                className="core-brand-light"
                 src="/images/core-symbol-red.png"
+                alt=""
+                width="42"
+                height="42"
+                style={{
+                  width: "clamp(34px, 4vw, 42px)",
+                  height: "clamp(34px, 4vw, 42px)",
+                  objectFit: "contain",
+                }}
+              />
+              <img
+                className="core-brand-dark"
+                src="/images/core-symbol-dark.png"
                 alt=""
                 width="42"
                 height="42"
