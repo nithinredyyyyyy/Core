@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { mapTournamentRow, mapTournamentResults, mergeCatalog } from "./api";
+import {
+  mapArticleRow,
+  mapTournamentRow,
+  mapTournamentResults,
+  mergeCatalog,
+} from "./api";
 
 describe("mergeCatalog", () => {
   it("replaces seed records with fresh API fields while preserving catalog order", () => {
@@ -142,5 +147,21 @@ describe("live stage standings", () => {
       rows: [{ rank: 1, name: "Unsigned Esports", points: 137 }],
       stages: [],
     });
+  });
+});
+
+describe("article source attribution", () => {
+  it("uses the D1 source_label and preserves legacy source_name", () => {
+    expect(
+      mapArticleRow({
+        source_label: "KRAFTON India Esports",
+        source_name: "Legacy label",
+        source_url: "https://kraftonindiaesports.com/",
+      }),
+    ).toMatchObject({
+      sourceLabel: "KRAFTON India Esports",
+      sourceUrl: "https://kraftonindiaesports.com/",
+    });
+    expect(mapArticleRow({ source_name: "Legacy" }).sourceLabel).toBe("Legacy");
   });
 });

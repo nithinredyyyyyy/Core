@@ -4443,6 +4443,22 @@ function ArticleDetail() {
     ],
   };
   const storySections = sections[article.id] ?? [];
+  let sourceUrl: URL | null = null;
+  try {
+    const parsed = new URL(article.sourceUrl);
+    if (
+      (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+      !parsed.username &&
+      !parsed.password
+    ) {
+      sourceUrl = parsed;
+    }
+  } catch {
+    // Missing or invalid source URLs should not produce clickable links.
+  }
+  const officialRegistration =
+    article.id === "core-bgis-2027-registration-guide" &&
+    sourceUrl?.origin === "https://kraftonindiaesports.com";
   const related = articles
     .filter((entry) => entry.id !== article.id)
     .slice(0, 2);
@@ -4472,24 +4488,8 @@ function ArticleDetail() {
             ))
           : (article.content ?? "")
               .split(/\n\s*\n/)
-              .flatMap((block) => {
-                const trimmed = block.trim();
-                if (!trimmed) return [];
-                if (trimmed.length <= 320) return [trimmed];
-                const sentences = trimmed.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [
-                  trimmed,
-                ];
-                const chunks: string[] = [];
-                for (let i = 0; i < sentences.length; i += 2) {
-                  chunks.push(
-                    sentences
-                      .slice(i, i + 2)
-                      .join(" ")
-                      .trim(),
-                  );
-                }
-                return chunks.filter(Boolean);
-              })
+              .map((paragraph) => paragraph.trim())
+              .filter(Boolean)
               .map((paragraph, index) => (
                 <section key={`${article.id}-report-${index}`}>
                   {index === 0 && <h2>Story Overview</h2>}
@@ -4497,6 +4497,23 @@ function ArticleDetail() {
                 </section>
               ))}
       </div>
+      {sourceUrl && (
+        <Card className="article-source-card">
+          <span className="card-overline">SOURCE</span>
+          <p>{article.sourceLabel}</p>
+          <a
+            className="text-link"
+            href={sourceUrl.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {officialRegistration
+              ? "Official BGIS 2027 registration"
+              : "Visit article source"}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </Card>
+      )}
       <Card className="article-takeaway">
         <span className="card-overline">THE TAKEAWAY</span>
         <p>{article.summary}</p>

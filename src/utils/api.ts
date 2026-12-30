@@ -276,7 +276,8 @@ export function mapArticleRow(row: Row, index = 0): Article {
     summary: text(row.summary) || content.slice(0, 180),
     content: content || undefined,
     sourceUrl: text(row.source_url),
-    sourceLabel: text(row.source_name, "CORE Esports"),
+    sourceLabel:
+      text(row.source_label) || text(row.source_name, "CORE Esports"),
   };
 }
 
