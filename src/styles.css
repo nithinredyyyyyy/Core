@@ -622,7 +622,10 @@ button {
   display: flex;
   flex-direction: column;
   border-radius: 14px;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
 }
 .tournament-card:hover {
   transform: translateY(-2px);
@@ -649,7 +652,11 @@ button {
   inset: 0;
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 86% 24%, rgba(255, 255, 255, 0.28) 0%, transparent 52%);
+    radial-gradient(
+      circle at 86% 24%,
+      rgba(255, 255, 255, 0.28) 0%,
+      transparent 52%
+    );
   pointer-events: none;
 }
 .game-banner::after {
@@ -2076,6 +2083,10 @@ tbody tr:last-child td {
   color: #4b505b;
   max-width: 720px;
   margin: 22px 0 11px;
+}
+.article-body p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 .article-source-card {
   margin: 18px 0;
