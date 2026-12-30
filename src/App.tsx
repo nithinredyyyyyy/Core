@@ -622,7 +622,7 @@ function AppShell() {
           <p>Stay close to the game.</p>
         </div>
       </aside>
-      <main className="main-area">
+      <main className="main-area" data-path={location.pathname}>
         <header className="topbar">
           <div className="mobile-brand">
             <Brand />
@@ -740,6 +740,14 @@ function AppShell() {
           {/* Admin Panel Routes */}
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route
+              path="/admin/tournaments/:id/results"
+              element={<AdminMatches />}
+            />
+            <Route
+              path="/admin/tournaments/:id/stages"
+              element={<AdminAllocation />}
+            />
             <Route path="/admin/automation" element={<AdminNewsReview />} />
             <Route
               path="/admin/tournaments"
@@ -1146,13 +1154,7 @@ function TeamLogoBadge({
         />
       ) : null}
       {!resolvedLogoUrl || failed || !loaded ? (
-        <b
-          style={{
-            visibility: resolvedLogoUrl && !failed ? "hidden" : undefined,
-          }}
-        >
-          {initials}
-        </b>
+        <b aria-hidden={Boolean(resolvedLogoUrl && !failed)}>{initials}</b>
       ) : null}
     </span>
   );
@@ -3438,7 +3440,7 @@ function TeamDetail() {
           </div>
         </div>
       </div>
-      <div className="team-tabs">
+      <div className="team-tabs" data-horizontal-scroll="true">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -3524,7 +3526,7 @@ function TeamDetail() {
                   " scored tournaments, oldest to newest."
                 : "No completed tournament scores recorded."}
             </p>
-            <div className="team-form-chart">
+            <div className="team-form-chart" data-horizontal-scroll="true">
               {recentForm.map(({ event, rank, points }) => {
                 const pct = Math.max(
                   10,
@@ -4302,48 +4304,36 @@ function NewsPage() {
 function ArticleDetail() {
   const { id = "" } = useParams();
   const staticArticle = articles.find((entry) => entry.id === id);
-  const [remoteArticle, setRemoteArticle] = useState<
-    (typeof articles)[number] | null
-  >(null);
-  const [loadingRemote, setLoadingRemote] = useState(!staticArticle);
+  const [remoteResult, setRemoteResult] = useState<{
+    id: string;
+    article: Article | null;
+  } | null>(null);
 
   useEffect(() => {
-    if (staticArticle || !id) {
-      return;
-    }
+    if (staticArticle || !id) return;
     let cancelled = false;
-    fetch(`/api/news?published=true&limit=100`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { articles?: Array<Record<string, unknown>> } | null) => {
-        if (cancelled) return;
-        const found = data?.articles?.find((a) => a.id === id);
-        if (found) {
-          setRemoteArticle({
-            id: String(found.id ?? id),
-            category: String(found.category ?? found.tag ?? "News"),
-            readTime: String(found.readTime ?? found.read_time ?? ""),
-            title: String(found.title ?? ""),
-            summary: String(found.summary ?? ""),
-            date: String(found.date ?? ""),
-            sourceLabel: String(
-              found.source_label ?? found.sourceLabel ?? "CORE",
-            ),
-            sourceUrl: String(found.source_url ?? found.sourceUrl ?? ""),
-            content:
-              typeof found.content === "string" ? found.content : undefined,
+    fetchArticles()
+      .then((result) => {
+        if (!cancelled)
+          setRemoteResult({
+            id,
+            article: result.find((entry) => entry.id === id) ?? null,
           });
-        }
       })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) setLoadingRemote(false);
+      .catch(() => {
+        if (!cancelled) setRemoteResult({ id, article: null });
       });
     return () => {
       cancelled = true;
     };
   }, [id, staticArticle]);
 
-  const article = staticArticle ?? remoteArticle;
+  // A prior story must never be shown while navigating to another story.
+  const article =
+    staticArticle ?? (remoteResult?.id === id ? remoteResult.article : null);
+  const loadingRemote = Boolean(
+    id && !staticArticle && remoteResult?.id !== id,
+  );
   if (loadingRemote) {
     return (
       <div className="page-shell">

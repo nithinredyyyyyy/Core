@@ -577,7 +577,6 @@
   }
 }
 
-
 @media (max-width: 720px) {
   html,
   body,
@@ -611,4 +610,214 @@
     max-width: 100%;
     overflow-wrap: anywhere;
   }
+}
+
+.distribution-row > span,
+.dashboard-page .hero-stat-item > div,
+.dashboard-page .home-team-card-modern .stat-mini {
+  min-width: 0;
+}
+.distribution-row > span,
+.dashboard-page .hero-stat-label,
+.dashboard-page .home-team-card-modern .stat-label-mini {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dashboard-page .hero-stat-label {
+  color: #555963;
+}
+.dashboard-page .hero-stat-item {
+  flex-wrap: wrap;
+}
+
+.comparison-title {
+  font: 800 24px/1.2 var(--serif);
+  margin: 0 0 16px;
+}
+.compare-page,
+.compare-selector-page,
+.compare-page .team-side,
+.compare-page .team-info,
+.compare-page .stat-values,
+.featured-tournament-actions {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.featured-tournament-actions {
+  grid-template-columns: minmax(0, 1fr);
+}
+.game-banner::after {
+  max-width: calc(100% - 28px);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+  .search-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare-selector .team-slots,
+  .compare-page .compare-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .compare-selector .team-slot {
+    min-width: 0;
+  }
+}
+
+/* Keep wide action tables inside their own scroll container. */
+.admin-main,
+.admin-main .admin-content {
+  min-width: 0;
+}
+.admin-main .admin-table .admin-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 36px);
+  width: max-content;
+}
+
+.featured-tournament-actions .hero-cta {
+  width: 96%;
+  justify-self: center;
+  min-width: 0;
+  white-space: normal;
+}
+
+/* CORE mobile release refinements: brand and poster art stay unchanged. */
+.dashboard-page .hero-card.featured-tournament[class*="series-"] {
+  margin-bottom: 16px;
+  color: #292d38;
+}
+/* The decorative tournament gradients sit on a pale canvas, not a dark card. */
+.dashboard-page
+  .hero-card.featured-tournament[class*="series-"]
+  .featured-tournament-heading
+  p,
+.dashboard-page
+  .hero-card.featured-tournament[class*="series-"]
+  .hero-stat-mini
+  .stat-label {
+  color: #525a68;
+}
+.dashboard-page
+  .hero-card.featured-tournament[class*="series-"]
+  .hero-stat-mini
+  .stat-value {
+  color: #1b2029;
+}
+.dashboard-page .featured-tournament .tournament-tier {
+  color: #343b49;
+  background: #fff;
+  border: 1px solid #d7dce4;
+}
+
+/* Keep the editorial ornament and player identity within the actual content
+   column, including tablet viewports with a desktop sidebar. */
+.player-profile-hero::before {
+  width: min(240px, 65%);
+  height: auto;
+  aspect-ratio: 1;
+}
+.player-profile-copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.player-profile-teamline {
+  flex-wrap: wrap;
+}
+.player-profile-teamline > span {
+  overflow-wrap: anywhere;
+}
+.player-profile-teamline > span small {
+  overflow-wrap: anywhere;
+}
+.player-profile-meta > span {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.player-profile-meta > span svg {
+  flex-shrink: 0;
+}
+.player-profile-team-link {
+  min-height: 44px;
+  margin-left: 0;
+}
+@media (max-width: 1024px) {
+  .player-profile-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .player-profile-identity {
+    align-items: flex-start;
+  }
+  .player-profile-portrait-wrap {
+    flex: 0 0 auto;
+  }
+  .player-profile-highlight {
+    min-width: 0;
+  }
+  .player-profile-teamline {
+    gap: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .compact-team-identity .team-country-flag {
+    display: none;
+  }
+  .player-profile-hero {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+.dashboard-page .hero-card.featured-tournament.series-pmgo .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #f4efff 100%);
+}
+.dashboard-page .hero-card.featured-tournament.series-bgis .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #fceff1 100%);
+}
+.dashboard-page .hero-card.featured-tournament.series-pmgc .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #fff6e2 100%);
+}
+.dashboard-page .hero-card.featured-tournament.series-pmwc .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #edf4ff 100%);
+}
+.dashboard-page .featured-tournament-prize .prize-amount {
+  color: #815014;
+}
+.dashboard-page .featured-tournament .live-indicator {
+  color: #14654c;
+}
+@media (max-width: 720px) {
+  .mobile-more-menu a {
+    min-height: 44px;
+  }
+}
+@media (hover: none) {
+  .hero-card.featured-tournament:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Stable logo fallback without measuring a hidden or broken image. */
+.team-logo {
+  position: relative;
+}
+.team-logo img {
+  position: absolute;
+  inset: 0;
+  font-size: 0;
+}
+.snapshot-unit {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

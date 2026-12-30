@@ -2,7 +2,11 @@ import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../../_utils";
 import { boundedInteger, errorResponse, jsonResponse } from "../../../_utils";
 
-export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
+export const onRequestGet: PagesFunction<Env> = async ({
+  request,
+  env,
+  params,
+}) => {
   const tournamentId = params.id as string;
   const url = new URL(request.url);
   const limit = boundedInteger(url.searchParams.get("limit"), 100, 200, 1);
@@ -16,7 +20,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
       .first();
     if (!tournament) return errorResponse("Tournament not found", 404);
 
-    const { results } = await env.DB.prepare(`
+    const { results } = await env.DB.prepare(
+      `
       WITH published_eliminations AS (
         SELECT mr.team_id, SUM(mr.eliminations) AS eliminations_total
         FROM matches m INDEXED BY idx_matches_tournament
@@ -37,7 +42,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
       WHERE os.tournament_id = ?
       ORDER BY os.rank ASC
       LIMIT ? OFFSET ?
-    `)
+    `,
+    )
       .bind(tournamentId, tournamentId, limit, offset)
       .all();
 
@@ -61,24 +67,38 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
     let stageStandings: unknown[] = [];
     if (url.searchParams.get("include_stages") === "1") {
       try {
-      const scoring = await env.DB.prepare(
-        "SELECT tie_breakers FROM tournament_scoring_rules WHERE tournament_id = ?",
-      ).bind(tournamentId).first<{ tie_breakers: string | null }>();
-      const expressions = new Map([
-        ["wins", "wwcd_count DESC"],
-        ["placementPoints", "placement_points_total DESC"],
-        ["eliminations", "eliminations_total DESC"],
-        ["lastMatchHeadToHead", "last_placement ASC"],
-      ]);
-      let configured: unknown = ["wins", "placementPoints", "eliminations"];
-      try {
-        if (scoring?.tie_breakers) configured = JSON.parse(scoring.tie_breakers);
-      } catch { /* Keep the default ordering for invalid legacy settings. */ }
-      const sortRules = Array.isArray(configured) && configured.every(key => expressions.has(key))
-        ? configured.map(key => expressions.get(key))
-        : ["wwcd_count DESC", "placement_points_total DESC", "eliminations_total DESC"];
-      const order = ["total_points DESC", ...sortRules, "team_id ASC"].join(", ");
-      const staged = await env.DB.prepare(`
+        const scoring = await env.DB.prepare(
+          "SELECT tie_breakers FROM tournament_scoring_rules WHERE tournament_id = ?",
+        )
+          .bind(tournamentId)
+          .first<{ tie_breakers: string | null }>();
+        const expressions = new Map([
+          ["wins", "wwcd_count DESC"],
+          ["placementPoints", "placement_points_total DESC"],
+          ["eliminations", "eliminations_total DESC"],
+          ["lastMatchHeadToHead", "last_placement ASC"],
+        ]);
+        let configured: unknown = ["wins", "placementPoints", "eliminations"];
+        try {
+          if (scoring?.tie_breakers)
+            configured = JSON.parse(scoring.tie_breakers);
+        } catch {
+          /* Keep the default ordering for invalid legacy settings. */
+        }
+        const sortRules =
+          Array.isArray(configured) &&
+          configured.every((key) => expressions.has(key))
+            ? configured.map((key) => expressions.get(key))
+            : [
+                "wwcd_count DESC",
+                "placement_points_total DESC",
+                "eliminations_total DESC",
+              ];
+        const order = ["total_points DESC", ...sortRules, "team_id ASC"].join(
+          ", ",
+        );
+        const staged = await env.DB.prepare(
+          `
         WITH scoped AS (
           SELECT m.stage_id, m.group_id, m.id AS match_id, mr.team_id,
                  mr.placement, mr.wwcd, mr.placement_points, mr.elimination_points,
@@ -111,14 +131,22 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
         LEFT JOIN tournament_groups g ON g.id=ranked.group_id AND g.stage_id=ranked.stage_id
         JOIN teams t ON t.id=ranked.team_id AND t.published=1
         ORDER BY s.display_order,g.group_name,ranked.rank LIMIT 2001
-      `).bind(tournamentId,tournamentId).all();
-      // A truncated response would misrepresent qualification, so never show it.
-      if (staged.results.length <= 2000) stageStandings = staged.results;
+      `,
+        )
+          .bind(tournamentId, tournamentId)
+          .all();
+        // A truncated response would misrepresent qualification, so never show it.
+        if (staged.results.length <= 2000) stageStandings = staged.results;
       } catch (stageError) {
         console.error("Get stage standings error:", stageError);
       }
     }
-    return jsonResponse({ standings, limit, offset, stage_standings: stageStandings });
+    return jsonResponse({
+      standings,
+      limit,
+      offset,
+      stage_standings: stageStandings,
+    });
   } catch (error) {
     console.error("Get public tournament standings error:", error);
     return errorResponse("Failed to fetch standings", 500);

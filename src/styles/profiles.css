@@ -1441,7 +1441,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  width: 28px;
+  width: 40px;
   background: linear-gradient(to top, #fbf1f2, #fff);
   border-radius: 6px;
   padding: 4px 2px;
@@ -1603,7 +1603,7 @@
     height: 100px;
   }
   .team-form-bar {
-    width: 24px;
+    width: 36px;
   }
 }
 
