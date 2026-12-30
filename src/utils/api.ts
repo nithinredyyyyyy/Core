@@ -309,11 +309,12 @@ export function mapArticleRow(row: Row, index = 0): Article {
     readTime: text(row.read_time ?? row.readTime, "3 min read"),
     summary: text(row.summary) || content.slice(0, 180),
     content: content || undefined,
-    sourceUrl: text(row.source_url ?? row.sourceUrl),
-    sourceLabel: text(
-      row.source_name ?? row.source_label ?? row.sourceLabel,
+    sourceUrl: text(row.source_url) || text(row.sourceUrl),
+    sourceLabel:
+      text(row.source_label) ||
+      text(row.source_name) ||
+      text(row.sourceLabel) ||
       "CORE Esports",
-    ),
   };
 }
 

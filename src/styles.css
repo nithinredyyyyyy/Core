@@ -2083,6 +2083,10 @@ tbody tr:last-child td {
   max-width: 720px;
   margin: 22px 0 11px;
 }
+.article-body p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
 .article-source-card {
   margin: 18px 0;
   padding: 16px;

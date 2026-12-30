@@ -8,6 +8,10 @@ import {
   type PosterThemeId,
 } from "./storyPosterThemes";
 import type { CSSProperties } from "react";
+import type {
+  PosterQualification,
+  QualificationMarker,
+} from "./posterQualification";
 
 export type StoryStanding = {
   rank: number;
@@ -18,6 +22,7 @@ export type StoryStanding = {
   matchesPlayed?: number;
   placementPoints?: number;
   eliminations?: number;
+  qualification?: QualificationMarker;
 };
 
 export type StoryPosterProps = {
@@ -28,6 +33,7 @@ export type StoryPosterProps = {
   logoUrl?: string;
   pageLabel?: string;
   themeId?: PosterThemeId;
+  qualification?: Pick<PosterQualification, "caption" | "legend">;
 };
 
 function TeamMark({ row }: { row: StoryStanding }) {
@@ -552,6 +558,7 @@ export const StoryPoster = forwardRef<
     stageLabel,
     logoUrl,
     pageLabel,
+    qualification,
     themeId = resolvePosterTheme(tournamentName),
     format,
   },
@@ -572,7 +579,7 @@ export const StoryPoster = forwardRef<
       ref={ref}
       data-poster-theme={themeId}
       style={palette}
-      className={`${isStory ? "story-card" : "story-card-4x5"} story-poster ${isStory ? "poster-story" : "poster-post"} ${standings.length >= 12 ? "poster-dense" : "poster-compact"}`}
+      className={`${isStory ? "story-card" : "story-card-4x5"} story-poster ${isStory ? "poster-story" : "poster-post"} ${standings.length >= 12 ? "poster-dense" : "poster-compact"} ${qualification ? "poster-with-qualification" : ""}`}
     >
       <PosterBackdrop themeId={themeId} />
       <header className="poster-masthead">
@@ -622,8 +629,20 @@ export const StoryPoster = forwardRef<
           </thead>
           <tbody>
             {standings.map((row) => (
-              <tr key={`${row.rank}-${row.name}`}>
-                <td className="poster-rank">{row.rank}</td>
+              <tr
+                key={`${row.rank}-${row.name}`}
+                data-qualification-zone={row.qualification?.tone}
+              >
+                <td
+                  className="poster-rank"
+                  aria-label={
+                    row.qualification
+                      ? `Rank ${row.rank} · ${row.qualification.label}`
+                      : undefined
+                  }
+                >
+                  {row.rank}
+                </td>
                 <td className="poster-team">
                   <div className="poster-team-content">
                     <TeamMark row={row} />
@@ -640,6 +659,22 @@ export const StoryPoster = forwardRef<
           </tbody>
         </table>
       </div>
+      {qualification && (
+        <aside
+          className="poster-qualification"
+          aria-label={qualification.caption}
+        >
+          <b>{qualification.caption}</b>
+          <div className="poster-qualification-legend">
+            {qualification.legend.map((band) => (
+              <span key={band.label} data-qualification-zone={band.tone}>
+                <i aria-hidden="true" />
+                {band.label}
+              </span>
+            ))}
+          </div>
+        </aside>
+      )}
       <footer className="poster-footer">
         <img
           src="/images/core-symbol-red.png"
