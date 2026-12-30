@@ -32,3 +32,19 @@ it("keeps the newest result when an older refresh finishes later", async () => {
   expect(result.current.data).toBe("newest");
   expect(result.current.loading).toBe(false);
 });
+
+it("records only successful requests and retains the last checked time offline", async () => {
+  const load = vi
+    .fn()
+    .mockResolvedValueOnce("fresh")
+    .mockRejectedValueOnce(new Error("Offline"));
+  const { result } = renderHook(() => useApiResource(load, "seed"));
+  await waitFor(() => expect(result.current.loading).toBe(false));
+  expect(result.current.data).toBe("fresh");
+  const checked = result.current.lastSuccessAt;
+  expect(typeof checked).toBe("number");
+  act(() => result.current.reload());
+  await waitFor(() => expect(result.current.error).toBe("Offline"));
+  expect(result.current.data).toBe("fresh");
+  expect(result.current.lastSuccessAt).toBe(checked);
+});

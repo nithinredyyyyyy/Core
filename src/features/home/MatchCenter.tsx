@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, CalendarDays } from "lucide-react";
+import { ChevronRight, CalendarDays, RefreshCw } from "lucide-react";
 import type { Tournament } from "../../data";
 import {
   indiaDateKey,
@@ -18,10 +18,14 @@ export function MatchCenter({
   events,
   verified,
   loading,
+  lastChecked,
+  onRefresh,
 }: {
   events: Tournament[];
   verified: boolean;
   loading: boolean;
+  lastChecked: number | null;
+  onRefresh: () => void;
 }) {
   const [filter, setFilter] = useState<MatchCenterFilter>("today");
   const today = indiaDateKey();
@@ -42,9 +46,21 @@ export function MatchCenter({
           <h2 id="match-center-title">Match center</h2>
           <p>Event schedules · IST</p>
         </div>
-        <Link to="/calendar" className="match-center-calendar">
-          <CalendarDays size={16} aria-hidden="true" /> All dates
-        </Link>
+        <div className="match-center-actions">
+          <button
+            type="button"
+            className="match-center-refresh"
+            aria-label="Refresh event status"
+            disabled={loading}
+            onClick={onRefresh}
+          >
+            <RefreshCw size={16} aria-hidden="true" />
+            Refresh
+          </button>
+          <Link to="/calendar" className="match-center-calendar">
+            <CalendarDays size={16} aria-hidden="true" /> All dates
+          </Link>
+        </div>
       </div>
       <div
         className="match-center-filters"
@@ -62,6 +78,19 @@ export function MatchCenter({
           </button>
         ))}
       </div>
+      <p className="match-center-note" aria-live="polite">
+        {loading
+          ? "Checking event status…"
+          : lastChecked !== null
+            ? "Last checked " +
+              new Intl.DateTimeFormat("en-IN", {
+                dateStyle: "short",
+                timeStyle: "short",
+                timeZone: "Asia/Kolkata",
+              }).format(lastChecked) +
+              " IST"
+            : "Not checked yet"}
+      </p>
       {!verified && (
         <p className="match-center-note" role="status">
           {loading

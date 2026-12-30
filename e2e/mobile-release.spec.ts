@@ -399,3 +399,37 @@ test("followed event updates appear in app without device notifications", async 
     page.getByText(/Background push alerts are not enabled/),
   ).toBeVisible();
 });
+
+test("Match center refresh shows the checked time and recovers from an outage", async ({
+  page,
+}) => {
+  let available = true;
+  let requests = 0;
+  await page.route("**/api/tournaments?**", (route) => {
+    requests++;
+    return available
+      ? route.fulfill({ json: fixture })
+      : route.fulfill({ status: 503, json: { error: "Unavailable" } });
+  });
+  await page.goto("/");
+  const center = page.getByRole("region", { name: "Match center" });
+  const refresh = center.getByRole("button", { name: "Refresh event status" });
+  await expect(center.getByText(/Last checked .* IST/)).toBeVisible({
+    timeout: 25_000,
+  });
+  const initial = requests;
+  available = false;
+  await refresh.click();
+  await expect(center.getByText(/Live status unavailable/)).toBeVisible({
+    timeout: 25_000,
+  });
+  await expect(center.getByText(/Last checked .* IST/)).toBeVisible();
+  expect(requests).toBe(initial + 1);
+  available = true;
+  await refresh.click();
+  await expect(center.getByText(/Live status unavailable/)).toHaveCount(0, {
+    timeout: 25_000,
+  });
+  await expect(center.getByText(/Last checked .* IST/)).toBeVisible();
+  expect(requests).toBe(initial + 2);
+});

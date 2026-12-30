@@ -4,6 +4,7 @@ export interface ApiResourceState<T> {
   data: T;
   loading: boolean;
   error: string | null;
+  lastSuccessAt: number | null;
   reload: () => void;
 }
 
@@ -14,6 +15,7 @@ export function useApiResource<T>(
   const [data, setData] = useState<T>(fallback);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [lastSuccessAt, setLastSuccessAt] = useState<number | null>(null);
   const fetcherRef = useRef(fetcher);
   const requestId = useRef(0);
 
@@ -28,7 +30,10 @@ export function useApiResource<T>(
     fetcherRef
       .current()
       .then((result) => {
-        if (requestId.current === id) setData(result);
+        if (requestId.current === id) {
+          setData(result);
+          setLastSuccessAt(Date.now());
+        }
       })
       .catch((cause: unknown) => {
         if (requestId.current !== id) return;
@@ -52,5 +57,5 @@ export function useApiResource<T>(
     return invalidate;
   }, [load, invalidate]);
 
-  return { data, loading, error, reload: load };
+  return { data, loading, error, lastSuccessAt, reload: load };
 }

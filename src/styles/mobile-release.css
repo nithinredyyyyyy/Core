@@ -439,7 +439,7 @@
   min-width: 0;
 }
 
-/* Match center: concise mobile-first discovery with no new network requests. */
+/* Match center: responsive, explicit refresh; filters use the loaded catalog. */
 .home-match-center {
   margin-block: 12px 16px;
   min-width: 0;
@@ -462,6 +462,29 @@
   color: var(--muted);
   font-size: 12px;
   margin: 4px 0;
+}
+.match-center-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.match-center-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.match-center-refresh:disabled {
+  opacity: 0.65;
+  cursor: default;
 }
 .match-center-calendar {
   display: inline-flex;

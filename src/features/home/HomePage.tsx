@@ -101,6 +101,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     data: tournamentList,
     loading: eventsLoading,
     error: eventsError,
+    lastSuccessAt: eventsLastChecked,
     reload: reloadEvents,
   } = useApiResource(fetchTournaments, tournaments);
   const {
@@ -108,6 +109,24 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     error: articlesError,
     reload: reloadArticles,
   } = useApiResource(fetchArticles, articles);
+
+  // Recheck once when returning to the app after a minute away. No
+  // background interval or additional requests to filter Match Center.
+  useEffect(() => {
+    let hiddenAt = document.hidden ? Date.now() : null;
+    const onVisibility = () => {
+      if (document.hidden) {
+        hiddenAt = Date.now();
+      } else {
+        const shouldRefresh =
+          hiddenAt !== null && Date.now() - hiddenAt >= 60_000;
+        hiddenAt = null;
+        if (shouldRefresh) reloadEvents();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [reloadEvents]);
 
   const [heroVisible, setHeroVisible] = useState(false);
   const [sectionsVisible, setSectionsVisible] = useState(false);
@@ -375,6 +394,8 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         events={tournamentList}
         verified={eventStatusVerified}
         loading={eventsLoading}
+        lastChecked={eventsLastChecked}
+        onRefresh={reloadEvents}
       />
 
       {/* KPI Stat Ribbon - with horizontal scroll on mobile */}
