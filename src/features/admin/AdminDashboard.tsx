@@ -22,32 +22,67 @@ interface ActivityLog {
   created_at: number;
 }
 
+const initialStats = {
+  tournaments: 0,
+  teams: 0,
+  players: 0,
+  matches: 0,
+  published_tournaments: 0,
+  live_tournaments: 0,
+  upcoming_tournaments: 0,
+  completed_tournaments: 0,
+  pending_results: 0,
+  pending_news: 0,
+};
+
+function isDashboardStats(value: unknown): value is typeof initialStats {
+  if (!value || typeof value !== "object") return false;
+  const record = value as Record<string, unknown>;
+  return Object.keys(initialStats).every(
+    (key) =>
+      typeof record[key] === "number" &&
+      Number.isFinite(record[key]) &&
+      (record[key] as number) >= 0,
+  );
+}
+
 export function AdminDashboard() {
-  const [stats, setStats] = useState({
-    tournaments: 0,
-    teams: 0,
-    players: 0,
-    matches: 0,
-    published_tournaments: 0,
-    live_tournaments: 0,
-    upcoming_tournaments: 0,
-    completed_tournaments: 0,
-    pending_results: 0,
-    pending_news: 0,
-  });
+  const [stats, setStats] = useState(initialStats);
   const [recentActivity, setRecentActivity] = useState<ActivityLog[]>([]);
   const [loading, setLoading] = useState(true);
-  const [, setError] = useState("");
+  const [error, setError] = useState("");
 
   async function fetchDashboardData() {
+    setLoading(true);
+    setError("");
     try {
       const res = await fetch("/api/admin/dashboard", {
-        credentials: "include"
+        credentials: "include",
       });
       if (!res.ok) throw new Error("Failed to fetch dashboard data");
-      const data = await res.json();
+      const data: unknown = await res.json();
+      if (
+        !data ||
+        typeof data !== "object" ||
+        !("stats" in data) ||
+        !isDashboardStats(data.stats)
+      ) {
+        throw new Error("Dashboard returned incomplete statistics");
+      }
       setStats(data.stats);
-      setRecentActivity(data.recent_activity || []);
+      const activity = "recent_activity" in data ? data.recent_activity : [];
+      setRecentActivity(
+        Array.isArray(activity)
+          ? activity.filter(
+              (row): row is ActivityLog =>
+                row != null &&
+                typeof row === "object" &&
+                typeof row.action === "string" &&
+                typeof row.entity_type === "string" &&
+                typeof row.created_at === "number",
+            )
+          : [],
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load dashboard");
     } finally {
@@ -73,6 +108,26 @@ export function AdminDashboard() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="admin-card">
+        <div className="admin-card-body">
+          <div className="admin-alert admin-alert-error" role="alert">
+            <AlertTriangle size={20} aria-hidden="true" />
+            <span>{error}. Dashboard figures are unavailable, not zero.</span>
+          </div>
+          <button
+            type="button"
+            className="admin-btn admin-btn-primary"
+            onClick={() => void fetchDashboardData()}
+          >
+            Retry dashboard
+          </button>
         </div>
       </div>
     );
@@ -121,7 +176,7 @@ export function AdminDashboard() {
     },
     {
       label: "News drafts",
-      value: stats.pending_news,
+      value: stats.pending_news ?? 0,
       icon: Newspaper,
       color: stats.pending_news > 0 ? "amber" : "green",
       subLabel: "Awaiting detailed reports",
@@ -160,17 +215,25 @@ export function AdminDashboard() {
                 <stat.icon size={24} aria-hidden="true" />
               </div>
               <div className="admin-stat-content">
-                <div className="admin-stat-value">{stat.value.toLocaleString()}</div>
+                <div className="admin-stat-value">
+                  {stat.value.toLocaleString()}
+                </div>
                 <div className="admin-stat-label">{stat.label}</div>
                 <div className="admin-stat-sublabel">{stat.subLabel}</div>
               </div>
             </div>
           );
           return stat.link ? (
-            <Link key={stat.label} to={stat.link} className="admin-stat-card-link">
+            <Link
+              key={stat.label}
+              to={stat.link}
+              className="admin-stat-card-link"
+            >
               {card}
             </Link>
-          ) : card;
+          ) : (
+            card
+          );
         })}
       </div>
 
@@ -180,14 +243,22 @@ export function AdminDashboard() {
             <h2 className="admin-card-title">Tournament Status</h2>
           </div>
           <div className="admin-card-body">
-            <div className="admin-stats-grid" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+            <div
+              className="admin-stats-grid"
+              style={{ gridTemplateColumns: "repeat(3, 1fr)" }}
+            >
               {tournamentStatusCards.map((stat) => (
                 <div key={stat.label} className="admin-stat-card status-card">
                   <div className={`admin-stat-icon ${stat.color} small`}>
                     <stat.icon size={20} aria-hidden="true" />
                   </div>
                   <div className="admin-stat-content">
-                    <div className="admin-stat-value" style={{ fontSize: "24px" }}>{stat.value}</div>
+                    <div
+                      className="admin-stat-value"
+                      style={{ fontSize: "24px" }}
+                    >
+                      {stat.value}
+                    </div>
                     <div className="admin-stat-label">{stat.label}</div>
                   </div>
                 </div>
@@ -216,8 +287,12 @@ export function AdminDashboard() {
                     </div>
                     <div className="admin-activity-content">
                       <div className="admin-activity-row">
-                        <span className="admin-activity-action">{formatAction(log.action)}</span>
-                        <span className="admin-activity-entity">{log.entity_type}: {log.entity_id}</span>
+                        <span className="admin-activity-action">
+                          {formatAction(log.action)}
+                        </span>
+                        <span className="admin-activity-entity">
+                          {log.entity_type}: {log.entity_id}
+                        </span>
                       </div>
                       <div className="admin-activity-meta">
                         <span>{log.user_name || "System"}</span>
@@ -247,18 +322,24 @@ export function AdminDashboard() {
               <span>Review News & Automation</span>
             </Link>
           </div>
-        </div>\n      </div>
+        </div>
+      </div>
     </div>
   );
 }
 
 function getActionIcon(action: string) {
   switch (action) {
-    case "create": return <CheckCircle size={16} className="green" />;
-    case "update": return <Activity size={16} className="blue" />;
-    case "delete": return <XCircle size={16} className="red" />;
-    case "publish": return <TrendingUp size={16} className="green" />;
-    default: return <Activity size={16} />;
+    case "create":
+      return <CheckCircle size={16} className="green" />;
+    case "update":
+      return <Activity size={16} className="blue" />;
+    case "delete":
+      return <XCircle size={16} className="red" />;
+    case "publish":
+      return <TrendingUp size={16} className="green" />;
+    default:
+      return <Activity size={16} />;
   }
 }
 

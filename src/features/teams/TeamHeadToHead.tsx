@@ -8,7 +8,10 @@ import {
   tournamentAwards,
 } from "../../data";
 import { SectionHeading, Card, EmptyPage } from "../../features/ui";
-import { calculateTeamEarnings, getTeamEarningsDisplay } from "../../utils/teamEarnings";
+import {
+  calculateTeamEarnings,
+  getTeamEarningsDisplay,
+} from "../../utils/teamEarnings";
 
 function TeamHeadToHead() {
   const { id: team1, opponentId: team2 } = useParams<{
@@ -144,6 +147,9 @@ function TeamHeadToHead() {
         Back to teams
       </Link>
 
+      <h1 className="comparison-title">
+        {t1.name} vs {t2.name}
+      </h1>
       <div className="compare-header">
         <div className="team-side">
           <Link to={`/teams/${t1.id}`} className="team-link">
@@ -163,7 +169,10 @@ function TeamHeadToHead() {
             <div className="team-info">
               <b>{t1.name}</b>
               <span>
-                {t1.region} · {t1.kieRanked ? `#${t1.rank} KIE · ${t1.points.toLocaleString()} pts` : "No KIE ranking"}
+                {t1.region} ·{" "}
+                {t1.kieRanked
+                  ? `#${t1.rank} KIE · ${t1.points.toLocaleString()} pts`
+                  : "No KIE ranking"}
               </span>
             </div>
           </Link>
@@ -189,7 +198,10 @@ function TeamHeadToHead() {
             <div className="team-info right">
               <b>{t2.name}</b>
               <span>
-                {t2.region} · {t2.kieRanked ? `#${t2.rank} KIE · ${t2.points.toLocaleString()} pts` : "No KIE ranking"}
+                {t2.region} ·{" "}
+                {t2.kieRanked
+                  ? `#${t2.rank} KIE · ${t2.points.toLocaleString()} pts`
+                  : "No KIE ranking"}
               </span>
             </div>
             <div className="team-avatar">

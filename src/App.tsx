@@ -92,7 +92,8 @@ import { teamLocationLabel } from "./utils/teamLocation";
 import {
   fetchArticles,
   fetchTeams,
-  fetchTournamentStandings,
+  fetchTournamentResults,
+  type TournamentResults,
   fetchTournaments,
 } from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
@@ -621,7 +622,7 @@ function AppShell() {
           <p>Stay close to the game.</p>
         </div>
       </aside>
-      <main className="main-area">
+      <main className="main-area" data-path={location.pathname}>
         <header className="topbar">
           <div className="mobile-brand">
             <Brand />
@@ -739,6 +740,14 @@ function AppShell() {
           {/* Admin Panel Routes */}
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route
+              path="/admin/tournaments/:id/results"
+              element={<AdminMatches />}
+            />
+            <Route
+              path="/admin/tournaments/:id/stages"
+              element={<AdminAllocation />}
+            />
             <Route path="/admin/automation" element={<AdminNewsReview />} />
             <Route
               path="/admin/tournaments"
@@ -1145,13 +1154,7 @@ function TeamLogoBadge({
         />
       ) : null}
       {!resolvedLogoUrl || failed || !loaded ? (
-        <b
-          style={{
-            visibility: resolvedLogoUrl && !failed ? "hidden" : undefined,
-          }}
-        >
-          {initials}
-        </b>
+        <b aria-hidden={Boolean(resolvedLogoUrl && !failed)}>{initials}</b>
       ) : null}
     </span>
   );
@@ -1433,6 +1436,7 @@ function TournamentStageResults({
       <div className="stage-results-controls">
         <div
           className="stage-results-tabs"
+          data-horizontal-scroll="true"
           role="tablist"
           onKeyDown={navigateTabs}
           aria-label="Tournament stages"
@@ -1459,6 +1463,7 @@ function TournamentStageResults({
         {stage.views.length > 1 && (
           <div
             className="stage-results-tabs stage-results-tabs-secondary"
+            data-horizontal-scroll="true"
             role="tablist"
             onKeyDown={navigateTabs}
             aria-label={`${stage.title} standings views`}
@@ -2100,28 +2105,51 @@ function TournamentDetail({
     error: tournamentsError,
   } = useApiResource(fetchTournaments, tournaments);
   const item = tournamentList.find((entry) => entry.id === id);
-  const [snapshot, setSnapshot] = useState<{
-    id: string;
-    rows: TournamentStanding[];
-  }>();
+  const [snapshot, setSnapshot] = useState<
+    { id: string } & TournamentResults
+  >();
   const liveStandings = snapshot?.id === id ? snapshot.rows : [];
+  const liveStages = snapshot?.id === id ? snapshot.stages : [];
+  const isLive = item?.status === "Live now";
   useEffect(() => {
     let active = true;
+    let pending = false;
+    let timer: number | undefined;
+    let delay = 60_000;
+    const clearTimer = () => window.clearTimeout(timer);
+    const schedule = () => {
+      clearTimer();
+      if (active && isLive && !document.hidden)
+        timer = window.setTimeout(() => void refresh(), delay);
+    };
     const refresh = async () => {
+      if (!active || pending || document.hidden) return;
+      pending = true;
       try {
-        const latest = await fetchTournamentStandings(id);
-        if (active) setSnapshot({ id, rows: latest });
+        const latest = await fetchTournamentResults(id);
+        if (active) setSnapshot({ id, ...latest });
+        delay = 60_000;
       } catch {
-        // Keep the bundled standings visible if the live standings API is unavailable.
+        // Keep bundled or previously loaded standings visible on an API failure.
+        delay = Math.min(delay * 2, 300_000);
+      } finally {
+        pending = false;
+        schedule();
       }
     };
+    const onVisibility = () => {
+      clearTimer();
+      // Refresh once after returning to a live event, not in a hidden tab.
+      if (!document.hidden && isLive) void refresh();
+    };
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 5_000);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       active = false;
-      window.clearInterval(timer);
+      clearTimer();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [id]);
+  }, [id, isLive]);
   if (!item && tournamentsLoading) return <PageLoading />;
   if (!item)
     return (
@@ -2403,6 +2431,48 @@ function TournamentDetail({
           },
         ],
       });
+    }
+  }
+  // Use only stage-scoped public match results, never tournament totals as
+  // a proxy for a stage. Preserve verified historical seed tables.
+  if (!hasOfficialFinish) {
+    for (const live of liveStages) {
+      const title = officialStage(item.id, live.stage);
+      let stage = stageResults.find((entry) => entry.title === title);
+      if (!stage) {
+        stage = {
+          title,
+          date: schedule.find(([name]) => name === title)?.[1] ?? "",
+          views: [],
+        };
+        stageResults.push(stage);
+      }
+      const label = live.group || title + " standings";
+      const view = stage.views.find(
+        (entry) =>
+          entry.label === label || (!live.group && entry.label === title),
+      );
+      const oldRows = view?.rows ?? [];
+      // Avoid replacing a more complete seed view with a partial database feed.
+      const matchCount = (rows: TournamentStanding[]) =>
+        Math.max(0, ...rows.map((row) => row.matchesPlayed ?? 0));
+      if (
+        oldRows.length &&
+        (oldRows.length > live.rows.length ||
+          matchCount(oldRows) > matchCount(live.rows))
+      )
+        continue;
+      if (view) {
+        view.rows = live.rows;
+        view.note = "";
+      } else {
+        // Remove only an empty initial placeholder, not real seeded groups.
+        stage.views = stage.views.filter(
+          (entry) =>
+            entry.rows.length > 0 || entry.label !== title + " standings",
+        );
+        stage.views.push({ label, rows: live.rows, note: "" });
+      }
     }
   }
   const overallLabel = hasOfficialFinish
@@ -2762,8 +2832,8 @@ function TournamentDetail({
                 className="button button-secondary story-export-btn"
                 onClick={() => {
                   setStoryExportOpen(true);
-                  void fetchTournamentStandings(item.id)
-                    .then((rows) => setSnapshot({ id: item.id, rows }))
+                  void fetchTournamentResults(item.id)
+                    .then((result) => setSnapshot({ id: item.id, ...result }))
                     .catch(() => undefined);
                 }}
               >
@@ -3372,7 +3442,7 @@ function TeamDetail() {
           </div>
         </div>
       </div>
-      <div className="team-tabs">
+      <div className="team-tabs" data-horizontal-scroll="true">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -3458,7 +3528,7 @@ function TeamDetail() {
                   " scored tournaments, oldest to newest."
                 : "No completed tournament scores recorded."}
             </p>
-            <div className="team-form-chart">
+            <div className="team-form-chart" data-horizontal-scroll="true">
               {recentForm.map(({ event, rank, points }) => {
                 const pct = Math.max(
                   10,
@@ -4236,48 +4306,36 @@ function NewsPage() {
 function ArticleDetail() {
   const { id = "" } = useParams();
   const staticArticle = articles.find((entry) => entry.id === id);
-  const [remoteArticle, setRemoteArticle] = useState<
-    (typeof articles)[number] | null
-  >(null);
-  const [loadingRemote, setLoadingRemote] = useState(!staticArticle);
+  const [remoteResult, setRemoteResult] = useState<{
+    id: string;
+    article: Article | null;
+  } | null>(null);
 
   useEffect(() => {
-    if (staticArticle || !id) {
-      return;
-    }
+    if (staticArticle || !id) return;
     let cancelled = false;
-    fetch(`/api/news?published=true&limit=100`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { articles?: Array<Record<string, unknown>> } | null) => {
-        if (cancelled) return;
-        const found = data?.articles?.find((a) => a.id === id);
-        if (found) {
-          setRemoteArticle({
-            id: String(found.id ?? id),
-            category: String(found.category ?? found.tag ?? "News"),
-            readTime: String(found.readTime ?? found.read_time ?? ""),
-            title: String(found.title ?? ""),
-            summary: String(found.summary ?? ""),
-            date: String(found.date ?? ""),
-            sourceLabel: String(
-              found.source_label ?? found.sourceLabel ?? "CORE",
-            ),
-            sourceUrl: String(found.source_url ?? found.sourceUrl ?? ""),
-            content:
-              typeof found.content === "string" ? found.content : undefined,
+    fetchArticles()
+      .then((result) => {
+        if (!cancelled)
+          setRemoteResult({
+            id,
+            article: result.find((entry) => entry.id === id) ?? null,
           });
-        }
       })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) setLoadingRemote(false);
+      .catch(() => {
+        if (!cancelled) setRemoteResult({ id, article: null });
       });
     return () => {
       cancelled = true;
     };
   }, [id, staticArticle]);
 
-  const article = staticArticle ?? remoteArticle;
+  // A prior story must never be shown while navigating to another story.
+  const article =
+    staticArticle ?? (remoteResult?.id === id ? remoteResult.article : null);
+  const loadingRemote = Boolean(
+    id && !staticArticle && remoteResult?.id !== id,
+  );
   if (loadingRemote) {
     return (
       <div className="page-shell">

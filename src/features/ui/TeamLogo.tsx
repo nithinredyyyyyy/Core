@@ -226,14 +226,7 @@ export function TeamLogoBadge({
         />
       ) : null}
       {!resolvedLogoUrl || failed || !loaded ? (
-        <b
-          style={{
-            visibility:
-              resolvedLogoUrl && !failed && loaded ? "hidden" : undefined,
-          }}
-        >
-          {initials}
-        </b>
+        <b aria-hidden={Boolean(resolvedLogoUrl && !failed)}>{initials}</b>
       ) : null}
     </span>
   );

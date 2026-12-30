@@ -7,12 +7,28 @@ import {
 } from "./data.ts";
 import { playerProfiles } from "./data/players.ts";
 import { canonicalBaseUrl } from "./seo-config.ts";
+import { indexPlayers } from "./utils/playerIdentity.ts";
 
 export function playerRouteSlug(value: string): string {
   return value
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+const playerIndex = indexPlayers(playerProfiles);
+
+function getPlayerPaths(): string[] {
+  return playerProfiles.flatMap((profile) => {
+    const slug = playerRouteSlug(profile.name);
+    // Keep existing human-readable URLs when the name uniquely identifies
+    // this profile. Colliding IGN/alias routes must use the stable record ID.
+    if (slug && playerIndex.route(slug) === profile)
+      return [`/players/${slug}`];
+    if (playerIndex.route(profile.id) === profile)
+      return [`/players/${encodeURIComponent(profile.id)}`];
+    return [];
+  });
 }
 
 function getMatchIds(): string[] {
@@ -60,7 +76,7 @@ export function getSitemapPaths(): string[] {
       ...teams.map((item) => `/teams/${item.id}`),
       ...getTeamVsTeamPaths(),
       ...getMatchIds().map((id) => `/matches/${id}`),
-      ...playerProfiles.map((item) => `/players/${playerRouteSlug(item.name)}`),
+      ...getPlayerPaths(),
       ...articles.map((item) => `/news/${item.id}`),
     ]),
   );
@@ -103,8 +119,14 @@ export function sitemapRouteExists(path: string): boolean {
     return teams.some((item) => item.id === id);
   }
   if (section === "news") return articles.some((item) => item.id === id);
-  if (section === "players")
-    return playerProfiles.some((item) => playerRouteSlug(item.name) === id);
+  if (section === "players") {
+    if (!id || subRoute) return false;
+    try {
+      return Boolean(playerIndex.route(decodeURIComponent(id)));
+    } catch {
+      return false;
+    }
+  }
   if (section === "matches") return getMatchIds().includes(id);
   return false;
 }

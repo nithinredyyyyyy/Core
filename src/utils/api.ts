@@ -298,13 +298,18 @@ export async function fetchTournaments(): Promise<Tournament[]> {
   return mergeCatalog(seedTournaments, liveTournaments);
 }
 
-export async function fetchTournamentStandings(
-  tournamentId: string,
-): Promise<TournamentStanding[]> {
-  const data = await request<{ standings?: Row[] }>(
-    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200`,
-  );
-  return (data.standings ?? []).map((row, index) => ({
+export type LiveStageStanding = {
+  stage: string;
+  group: string;
+  rows: TournamentStanding[];
+};
+export type TournamentResults = {
+  rows: TournamentStanding[];
+  stages: LiveStageStanding[];
+};
+
+function mapStanding(row: Row, index: number): TournamentStanding {
+  return {
     rank: number(row.rank, index + 1),
     name: text(row.team_name, "Unknown team"),
     logoUrl: text(row.logo_url) || undefined,
@@ -316,7 +321,48 @@ export async function fetchTournamentStandings(
         ? undefined
         : number(row.eliminations_total),
     matchesPlayed: number(row.matches_played),
-  }));
+  };
+}
+
+export function mapTournamentResults(data: {
+  standings?: Row[];
+  stage_standings?: Row[];
+}): TournamentResults {
+  const grouped = new Map<string, LiveStageStanding>();
+  for (const row of data.stage_standings ?? []) {
+    const stage = text(row.stage_name);
+    if (!stage) continue;
+    const group = text(row.group_name);
+    const key = JSON.stringify([
+      text(row.stage_id, stage),
+      text(row.group_id, group),
+    ]);
+    const entry = grouped.get(key) ?? { stage, group, rows: [] };
+    entry.rows.push(mapStanding(row, entry.rows.length));
+    grouped.set(key, entry);
+  }
+  return {
+    rows: (data.standings ?? []).map(mapStanding),
+    stages: [...grouped.values()],
+  };
+}
+
+export async function fetchTournamentResults(
+  tournamentId: string,
+): Promise<TournamentResults> {
+  const data = await request<{ standings?: Row[]; stage_standings?: Row[] }>(
+    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200&include_stages=1`,
+  );
+  return mapTournamentResults(data);
+}
+
+export async function fetchTournamentStandings(
+  tournamentId: string,
+): Promise<TournamentStanding[]> {
+  const data = await request<{ standings?: Row[] }>(
+    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200`,
+  );
+  return mapTournamentResults(data).rows;
 }
 
 export async function fetchArticles(): Promise<Article[]> {
