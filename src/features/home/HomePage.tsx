@@ -1,3 +1,4 @@
+import { MatchCenter } from "./MatchCenter";
 import { upcomingSchedule } from "../../utils/eventSchedule";
 import { Link } from "react-router-dom";
 import {
@@ -161,16 +162,25 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
   const recentNews = articleList.slice(0, 3);
 
   const liveTournament =
+    tournamentList.find(
+      (t) => t.status === "Live now" && t.feedStatusVerified,
+    ) ||
     tournamentList.find((t) => t.status === "Live now") ||
     tournamentList.find((t) => t.status === "Upcoming") ||
     tournamentList[0];
   // Bundled data and the last response are useful for browsing, but cannot
   // establish live status until the current request succeeds.
-  const eventStatusVerified = !eventsLoading && !eventsError;
+  const eventStatusVerified =
+    !eventsLoading &&
+    !eventsError &&
+    tournamentList.some((t) => t.feedStatusVerified);
   const isLive =
-    eventStatusVerified && tournamentList.some((t) => t.status === "Live now");
+    eventStatusVerified &&
+    tournamentList.some((t) => t.feedStatusVerified && t.status === "Live now");
   const featuredIsLive =
-    eventStatusVerified && liveTournament?.status === "Live now";
+    eventStatusVerified &&
+    liveTournament?.feedStatusVerified &&
+    liveTournament.status === "Live now";
   const homeDataError = Boolean(eventsError || teamsError || articlesError);
   const retryHomeData = () => {
     if (eventsError) reloadEvents();
@@ -184,7 +194,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
 
   const totalTeams = teamList.length;
   const liveEvents = tournamentList.filter(
-    (t) => t.status === "Live now",
+    (t) => t.feedStatusVerified && t.status === "Live now",
   ).length;
   const upcomingEvents = tournamentList.filter(
     (t) => t.status === "Upcoming",
@@ -262,7 +272,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           <span className="status-text">
             {eventsLoading
               ? "Checking live status"
-              : eventsError
+              : !eventStatusVerified
                 ? "Live status unavailable"
                 : isLive
                   ? "Live events"
@@ -304,7 +314,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                 <span
                   className={`pulse-dot ${featuredIsLive ? "" : "amber"}`}
                 />
-                {!eventStatusVerified
+                {!eventStatusVerified || !liveTournament.feedStatusVerified
                   ? "STATUS UNVERIFIED"
                   : featuredIsLive
                     ? "LIVE NOW"
@@ -360,6 +370,12 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           </div>
         </section>
       )}
+
+      <MatchCenter
+        events={tournamentList}
+        verified={eventStatusVerified}
+        loading={eventsLoading}
+      />
 
       {/* KPI Stat Ribbon - with horizontal scroll on mobile */}
       <div

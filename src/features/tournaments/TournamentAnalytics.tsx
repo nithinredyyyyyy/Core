@@ -178,11 +178,11 @@ function TournamentAnalytics() {
         <PageHeader
           eyebrow="TOURNAMENT ANALYTICS"
           title={`${tournament.name} — Analytics`}
-          description="Analytics will be available when standings are published."
+          description="Detailed analytics are not available yet. View current results on the tournament page."
         />
         <Card className="empty-state">
-          <b>No standings available yet</b>
-          <p>Check back after the tournament results have been published.</p>
+          <b>No analytics available yet</b>
+          <p>Check back when detailed analytics have been prepared.</p>
         </Card>
       </div>
     ) : (

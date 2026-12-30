@@ -41,6 +41,7 @@ test("admin navigation only links to implemented pages", async ({ page }) => {
           upcoming_tournaments: 0,
           completed_tournaments: 0,
           pending_results: 0,
+          pending_news: 0,
         },
         recent_activity: [],
       }),

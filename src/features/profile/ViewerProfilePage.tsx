@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { articles, teams, tournaments } from "../../data";
+import { fetchTeams, fetchTournaments } from "../../utils/api";
 import { TeamLogo } from "../ui/TeamLogo";
 import { getTournamentLogoUrl } from "../../utils/tournamentLogo";
 import {
@@ -35,6 +36,42 @@ import {
 const profileStorageKey = viewerStorageKeys.profile;
 const profilePrefsKey = viewerStorageKeys.preferences;
 const profileAlertSnapshotKey = viewerStorageKeys.alerts;
+type ViewerAlert = {
+  id: string;
+  category: "teams" | "tournaments";
+  text: string;
+  at: string;
+};
+type AlertSnapshot = {
+  teams: Record<string, number>;
+  tournaments: Record<string, string>;
+  history: ViewerAlert[];
+};
+function readAlertSnapshot(): AlertSnapshot {
+  try {
+    const snapshot = JSON.parse(
+      localStorage.getItem(profileAlertSnapshotKey) || "{}",
+    ) as Partial<AlertSnapshot>;
+    return {
+      teams: snapshot.teams ?? {},
+      tournaments: snapshot.tournaments ?? {},
+      history: Array.isArray(snapshot.history)
+        ? snapshot.history
+            .filter(
+              (a) =>
+                a &&
+                typeof a.id === "string" &&
+                typeof a.text === "string" &&
+                typeof a.at === "string",
+            )
+            .slice(0, 12)
+        : [],
+    };
+  } catch {
+    return { teams: {}, tournaments: {}, history: [] };
+  }
+}
+
 const games = ["BGMI", "PUBG Mobile", "Free Fire MAX", "Other"];
 const regions = [
   "India",
@@ -148,6 +185,12 @@ export function ViewerProfilePage({
       : Notification.permission,
   );
   const [teamQuery, setTeamQuery] = useState("");
+  const [alertHistory, setAlertHistory] = useState(
+    () => readAlertSnapshot().history,
+  );
+  const [alertCheck, setAlertCheck] = useState("");
+  const [alertRefresh, setAlertRefresh] = useState(0);
+  const alertEpoch = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
   const savedTournaments = tournaments.filter((item) =>
     favorites.includes(item.id),
@@ -187,103 +230,123 @@ export function ViewerProfilePage({
   }, [preferences]);
 
   useEffect(() => {
-    if (!preferences.teamAlerts && !preferences.tournamentAlerts) return;
-    const teamSnapshot = Object.fromEntries(
-      teams
-        .filter((team) => team.kieRanked && favorites.includes(team.id))
-        .map((team) => [team.id, team.points]),
-    );
-    const tournamentSnapshot = Object.fromEntries(
-      tournaments
-        .filter((event) => favorites.includes(event.id))
-        .map((event) => [event.id, event.status]),
-    );
-    const snapshot = { teams: teamSnapshot, tournaments: tournamentSnapshot };
-    try {
-      const previousRaw = localStorage.getItem(profileAlertSnapshotKey);
-      if (previousRaw && notificationPermission === "granted") {
-        const previous = JSON.parse(previousRaw) as typeof snapshot;
-        const changedTeams = preferences.teamAlerts
-          ? teams.filter(
-              (team) =>
-                team.kieRanked &&
-                favorites.includes(team.id) &&
-                previous.teams?.[team.id] !== undefined &&
-                previous.teams[team.id] !== team.points,
-            )
-          : [];
-        const changedEvents = preferences.tournamentAlerts
-          ? tournaments.filter(
-              (event) =>
-                favorites.includes(event.id) &&
-                previous.tournaments?.[event.id] !== undefined &&
-                previous.tournaments[event.id] !== event.status,
-            )
-          : [];
-        if (changedTeams.length) {
-          new Notification("Followed team update", {
-            body: `${changedTeams
-              .slice(0, 3)
-              .map((team) => team.name)
-              .join(", ")} had a KIE points update.`,
-            icon: "/favicon.png",
-          });
-        }
-        if (changedEvents.length) {
-          new Notification("Tournament update", {
-            body: `${changedEvents
-              .slice(0, 3)
-              .map((event) => event.name)
-              .join(", ")} changed status.`,
-            icon: "/favicon.png",
-          });
+    if (
+      (!preferences.teamAlerts && !preferences.tournamentAlerts) ||
+      !favorites.length
+    )
+      return;
+    let active = true;
+    const epoch = alertEpoch.current;
+    async function checkFollowedUpdates() {
+      const previous = readAlertSnapshot();
+      const next: AlertSnapshot = {
+        ...previous,
+        teams: { ...previous.teams },
+        tournaments: { ...previous.tournaments },
+      };
+      const changes: ViewerAlert[] = [];
+      const at = new Date().toISOString();
+      const [teamResult, eventResult] = await Promise.allSettled([
+        preferences.teamAlerts ? fetchTeams() : Promise.resolve([]),
+        preferences.tournamentAlerts ? fetchTournaments() : Promise.resolve([]),
+      ]);
+      if (!active || alertEpoch.current !== epoch) return;
+      if (preferences.teamAlerts && teamResult.status === "fulfilled") {
+        for (const team of teamResult.value.filter(
+          (t) => t.kieRanked && favorites.includes(t.id),
+        )) {
+          const old = previous.teams[team.id];
+          if (old !== undefined && old !== team.points)
+            changes.push({
+              id: team.id,
+              category: "teams",
+              text: `${team.name}: KIE points ${old} → ${team.points}`,
+              at,
+            });
+          next.teams[team.id] = team.points;
         }
       }
-      localStorage.setItem(profileAlertSnapshotKey, JSON.stringify(snapshot));
-    } catch {
-      // Alerts are optional; profile usage continues if browser storage is blocked.
+      if (preferences.tournamentAlerts && eventResult.status === "fulfilled") {
+        for (const event of eventResult.value.filter(
+          (t) => t.feedStatusVerified && favorites.includes(t.id),
+        )) {
+          const old = previous.tournaments[event.id];
+          if (old !== undefined && old !== event.status)
+            changes.push({
+              id: event.id,
+              category: "tournaments",
+              text: `${event.name}: ${event.status}`,
+              at,
+            });
+          next.tournaments[event.id] = event.status;
+        }
+      }
+      next.history = [...changes, ...previous.history]
+        .filter((a) => favorites.includes(a.id))
+        .slice(0, 12);
+      try {
+        localStorage.setItem(profileAlertSnapshotKey, JSON.stringify(next));
+      } catch {
+        /* in-app session remains usable */
+      }
+      setAlertHistory(next.history);
+      setAlertCheck(
+        teamResult.status === "rejected" || eventResult.status === "rejected"
+          ? "Some updates unavailable. Last checked activity is retained."
+          : changes.length
+            ? `${changes.length} new followed update(s).`
+            : "No new followed updates found.",
+      );
+      // Browser alerts are optional; native WebViews can always display the local inbox.
+      if (
+        changes.length &&
+        notificationPermission === "granted" &&
+        typeof Notification !== "undefined"
+      ) {
+        try {
+          new Notification("CORE Esports updates", {
+            body: changes
+              .slice(0, 3)
+              .map((a) => a.text)
+              .join("; "),
+            icon: "/favicon.png",
+          });
+        } catch {
+          /* local inbox works without OS notifications */
+        }
+      }
     }
+    void checkFollowedUpdates();
+    return () => {
+      active = false;
+    };
   }, [
     favorites,
     notificationPermission,
     preferences.teamAlerts,
     preferences.tournamentAlerts,
+    alertRefresh,
   ]);
 
   async function enableAlerts(
     key: "teamAlerts" | "tournamentAlerts",
     enabled: boolean,
   ) {
+    // The user can opt into foreground updates without granting OS permission.
+    setPreferences((current) => ({ ...current, [key]: enabled }));
     if (
       enabled &&
       typeof Notification !== "undefined" &&
       Notification.permission === "default"
     ) {
-      let permission: NotificationPermission;
       try {
-        permission = await Notification.requestPermission();
+        setNotificationPermission(await Notification.requestPermission());
       } catch {
-        setMessage("Browser notifications are unavailable on this device.");
-        return;
-      }
-      setNotificationPermission(permission);
-      if (permission !== "granted") {
-        setMessage("Allow browser notifications to turn on alerts.");
-        return;
+        setMessage(
+          "Device notifications unavailable; in-app updates remain enabled.",
+        );
       }
     }
-    if (
-      enabled &&
-      typeof Notification !== "undefined" &&
-      Notification.permission === "denied"
-    ) {
-      setNotificationPermission("denied");
-      setMessage(
-        "Allow browser notifications in browser settings to turn on alerts.",
-      );
-      return;
-    }
-    setPreferences((current) => ({ ...current, [key]: enabled }));
   }
 
   function update<K extends keyof ViewerProfile>(
@@ -333,6 +396,7 @@ export function ViewerProfilePage({
   }
 
   function signOutOnDevice() {
+    alertEpoch.current++;
     try {
       clearViewerLocalData();
       clearFavorites();
@@ -345,6 +409,8 @@ export function ViewerProfilePage({
       setConfirmSignOut(false);
       setTeamQuery("");
       setPreferences(defaultPreferences);
+      setAlertHistory([]);
+      setAlertCheck("");
       if (fileInput.current) fileInput.current.value = "";
     } catch {
       setMessage("Could not clear all local viewer data. Please try again.");
@@ -599,15 +665,13 @@ export function ViewerProfilePage({
             <label className="vp-preference-row">
               <span>
                 <b>Followed team alerts</b>
-                <small>Notify when a followed team’s KIE points change</small>
+                <small>
+                  Show updates to followed teams’ available KIE ranking points
+                </small>
               </span>
               <input
                 type="checkbox"
                 checked={preferences.teamAlerts}
-                disabled={
-                  notificationPermission === "unsupported" ||
-                  notificationPermission === "denied"
-                }
                 onChange={(event) =>
                   void enableAlerts("teamAlerts", event.target.checked)
                 }
@@ -616,15 +680,11 @@ export function ViewerProfilePage({
             <label className="vp-preference-row">
               <span>
                 <b>Tournament alerts</b>
-                <small>Notify when a saved event changes status</small>
+                <small>Show verified status changes for followed events</small>
               </span>
               <input
                 type="checkbox"
                 checked={preferences.tournamentAlerts}
-                disabled={
-                  notificationPermission === "unsupported" ||
-                  notificationPermission === "denied"
-                }
                 onChange={(event) =>
                   void enableAlerts("tournamentAlerts", event.target.checked)
                 }
@@ -633,15 +693,50 @@ export function ViewerProfilePage({
             {(notificationPermission === "denied" ||
               notificationPermission === "unsupported") && (
               <small className="vp-alert-note">
-                Browser notifications are unavailable or blocked. You can change
-                permission in your browser settings.
+                Device notifications are unavailable or blocked. In-app updates
+                still work.
               </small>
             )}
             {(preferences.teamAlerts || preferences.tournamentAlerts) && (
               <small className="vp-alert-note">
-                Alerts are checked when CORE ESPORTS is open. They don’t run in
-                the background.
+                Updates are checked here when you open your profile or refresh.
+                Background push alerts are not enabled.
               </small>
+            )}
+            {(preferences.teamAlerts || preferences.tournamentAlerts) && (
+              <div className="vp-local-alerts">
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={() => {
+                    setAlertCheck("Checking followed updates…");
+                    setAlertRefresh((n) => n + 1);
+                  }}
+                >
+                  Check followed updates
+                </button>
+                <small role="status">
+                  {favorites.length
+                    ? alertCheck
+                    : "Follow a team or save an event first."}
+                </small>
+                <ul aria-label="Recent followed updates">
+                  {alertHistory
+                    .filter(
+                      (a) =>
+                        favorites.includes(a.id) &&
+                        (a.category === "teams"
+                          ? preferences.teamAlerts
+                          : preferences.tournamentAlerts),
+                    )
+                    .map((a, i) => (
+                      <li key={a.id + a.at + i}>
+                        <b>{a.text}</b>
+                        <small>{new Date(a.at).toLocaleString("en-IN")}</small>
+                      </li>
+                    ))}
+                </ul>
+              </div>
             )}
           </section>
 

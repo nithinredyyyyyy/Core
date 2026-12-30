@@ -41,33 +41,53 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       );
     }
   }
-  let response: Response;
+  const controller = new AbortController();
+  const relayAbort = () => controller.abort(init?.signal?.reason);
+  if (init?.signal?.aborted) relayAbort();
+  else init?.signal?.addEventListener("abort", relayAbort, { once: true });
+  const timeout = setTimeout(
+    () =>
+      controller.abort(
+        new DOMException("Network request timed out", "TimeoutError"),
+      ),
+    15000,
+  );
   try {
-    response = await fetch(apiUrl(path), {
-      credentials: "include",
-      ...init,
-      headers: {
-        Accept: "application/json",
-        ...(init?.headers ?? {}),
-      },
-    });
-  } catch {
-    throw new ApiError("Network request failed");
-  }
-
-  if (!response.ok) {
-    throw new ApiError(`Request failed (${response.status})`);
-  }
-
-  const contentType = response.headers.get("content-type") ?? "";
-  if (!contentType.includes("application/json")) {
-    throw new ApiError("Unexpected response format");
-  }
-
-  try {
-    return (await response.json()) as T;
-  } catch {
-    throw new ApiError("Invalid JSON response");
+    let response: Response;
+    try {
+      response = await fetch(apiUrl(path), {
+        credentials: "include",
+        ...init,
+        signal: controller.signal,
+        headers: {
+          Accept: "application/json",
+          ...(init?.headers ?? {}),
+        },
+      });
+    } catch (error) {
+      if (init?.signal?.aborted) throw error;
+      throw new ApiError(
+        controller.signal.aborted
+          ? "Network request timed out"
+          : "Network request failed",
+      );
+    }
+    if (!response.ok) throw new ApiError(`Request failed (${response.status})`);
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!contentType.includes("application/json"))
+      throw new ApiError("Unexpected response format");
+    try {
+      return (await response.json()) as T;
+    } catch {
+      throw new ApiError(
+        controller.signal.aborted
+          ? "Network request timed out"
+          : "Invalid JSON response",
+      );
+    }
+  } finally {
+    clearTimeout(timeout);
+    init?.signal?.removeEventListener("abort", relayAbort);
   }
 }
 
@@ -309,17 +329,32 @@ export async function fetchTournaments(): Promise<Tournament[]> {
   const data = await request<{ tournaments?: Row[] }>(
     "/api/tournaments?limit=200",
   );
-  const liveTournaments = (data.tournaments ?? []).map((row, index) =>
-    mapTournamentRow(row, index),
-  );
+  const liveTournaments = (data.tournaments ?? []).map((row, index) => ({
+    ...mapTournamentRow(row, index),
+    feedStatusVerified: [
+      "live now",
+      "ongoing",
+      "live",
+      "upcoming",
+      "completed",
+    ].includes(text(row.status).trim().toLowerCase()),
+  }));
   return mergeCatalog(seedTournaments, liveTournaments);
 }
 
-export async function fetchPublishedMatches(id: string, signal: AbortSignal) {
+export async function fetchPublishedMatches(
+  id: string,
+  signal: AbortSignal,
+  stageId?: string,
+  groupId?: string,
+) {
   const matches: import("./publishedMatches").PublishedMatch[] = [];
+  const scope =
+    (stageId ? "&stage_id=" + encodeURIComponent(stageId) : "") +
+    (groupId ? "&group_id=" + encodeURIComponent(groupId) : "");
   for (let offset = 0; ; offset += 200) {
     const data = await request<{ matches: typeof matches }>(
-      `/api/tournaments/${encodeURIComponent(id)}/matches?status=completed&include_results=1&limit=200&offset=${offset}`,
+      `/api/tournaments/${encodeURIComponent(id)}/matches?status=completed&include_results=1&limit=200&offset=${offset}${scope}`,
       { signal },
     );
     if (!Array.isArray(data.matches)) throw new ApiError("Missing matches");
@@ -338,14 +373,22 @@ export async function fetchPublishedMatches(id: string, signal: AbortSignal) {
   }
 }
 
-export async function fetchTournamentStandingsSnapshot(
-  tournamentId: string,
-): Promise<{ rows: TournamentStanding[]; calculatedAt?: string }> {
-  const data = await request<{ standings?: Row[] }>(
-    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200`,
-  );
-  const returned = data.standings ?? [];
-  const rows = returned.map((row, index) => ({
+export type LiveStageStanding = {
+  stage: string;
+  stageId: string;
+  group: string;
+  groupId: string;
+  rows: TournamentStanding[];
+};
+export type TournamentResults = {
+  calculatedAt?: string;
+  stageFeedAvailable: boolean;
+  rows: TournamentStanding[];
+  stages: LiveStageStanding[];
+};
+
+function mapStanding(row: Row, index: number): TournamentStanding {
+  return {
     rank: number(row.rank, index + 1),
     name: text(row.team_name, "Unknown team"),
     logoUrl: text(row.logo_url) || undefined,
@@ -357,7 +400,16 @@ export async function fetchTournamentStandingsSnapshot(
         ? undefined
         : number(row.eliminations_total),
     matchesPlayed: number(row.matches_played),
-  }));
+  };
+}
+
+export function mapTournamentResults(data: {
+  standings?: Row[];
+  stage_standings?: Row[];
+  stage_feed_complete?: boolean;
+}): TournamentResults {
+  const grouped = new Map<string, LiveStageStanding>();
+  const returned = data.standings ?? [];
   const timestamps = returned
     .map((row) => row.calculated_at)
     .map((value) => {
@@ -380,13 +432,64 @@ export async function fetchTournamentStandingsSnapshot(
   const calculatedAt = timestamps.length
     ? new Date(Math.max(...timestamps)).toISOString()
     : undefined;
+
+  for (const row of data.stage_standings ?? []) {
+    const stage = text(row.stage_name);
+    if (!stage) continue;
+    const group = text(row.group_name);
+    const key = JSON.stringify([
+      text(row.stage_id, stage),
+      text(row.group_id, group),
+    ]);
+    const entry = grouped.get(key) ?? {
+      stage,
+      stageId: text(row.stage_id),
+      group,
+      groupId: text(row.group_id),
+      rows: [],
+    };
+    entry.rows.push(mapStanding(row, entry.rows.length));
+    grouped.set(key, entry);
+  }
+  return {
+    rows: returned.map(mapStanding),
+    calculatedAt,
+    stageFeedAvailable:
+      Array.isArray(data.stage_standings) && data.stage_feed_complete !== false,
+    stages: [...grouped.values()],
+  };
+}
+
+export async function fetchTournamentResults(
+  tournamentId: string,
+): Promise<TournamentResults> {
+  const data = await request<{
+    standings?: Row[];
+    stage_standings?: Row[];
+    stage_feed_complete?: boolean;
+  }>(
+    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200&include_stages=1`,
+  );
+  return mapTournamentResults(data);
+}
+
+export async function fetchTournamentStandingsSnapshot(
+  tournamentId: string,
+): Promise<{ rows: TournamentStanding[]; calculatedAt?: string }> {
+  const data = await request<{ standings?: Row[] }>(
+    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200`,
+  );
+  const { rows, calculatedAt } = mapTournamentResults(data);
   return { rows, calculatedAt };
 }
 
 export async function fetchTournamentStandings(
   tournamentId: string,
 ): Promise<TournamentStanding[]> {
-  return (await fetchTournamentStandingsSnapshot(tournamentId)).rows;
+  const data = await request<{ standings?: Row[] }>(
+    `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200`,
+  );
+  return mapTournamentResults(data).rows;
 }
 
 export async function fetchArticles(): Promise<Article[]> {

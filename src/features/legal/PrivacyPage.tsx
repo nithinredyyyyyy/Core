@@ -21,8 +21,9 @@ export function PrivacyPage() {
           you customize a fan profile, the app stores your display name, bio,
           chosen region, favorite game and optional profile picture in local
           browser or app storage. Favorites, preferences, prediction picks and
-          alert settings are also stored locally. These features do not create a
-          public profile or send the profile fields to CORE's public data API.
+          alert settings and recent followed-event updates are stored locally.
+          These features do not create a public profile or send the profile
+          fields to CORE's public data API.
         </p>
         <h2>Network requests and hosting</h2>
         <p>
@@ -36,12 +37,13 @@ export function PrivacyPage() {
         <h2>Permissions and sharing</h2>
         <p>
           The app uses internet access to retrieve coverage. Optional photos are
-          selected by you and saved locally. Optional browser alerts require
-          your permission. Creating and saving a standings graphic uses the
-          device file picker or app storage. Sharing opens the system chooser;
-          the app does not send a graphic to a recipient unless you choose to
-          share it. Other apps and third-party sites have their own privacy
-          practices.
+          selected by you and saved locally. In-app followed updates are
+          available in your profile; optional browser notifications require your
+          permission. Background push notifications are not enabled. Creating
+          and saving a standings graphic uses the device file picker or app
+          storage. Sharing opens the system chooser; the app does not send a
+          graphic to a recipient unless you choose to share it. Other apps and
+          third-party sites have their own privacy practices.
         </p>
         <h2>Deleting local information</h2>
         <p>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapTournamentRow, mergeCatalog } from "./api";
+import { mapTournamentRow, mapTournamentResults, mergeCatalog } from "./api";
 
 describe("mergeCatalog", () => {
   it("replaces seed records with fresh API fields while preserving catalog order", () => {
@@ -87,3 +87,60 @@ it.each(["Live now", " LIVE NOW ", "ongoing", "live"])(
     expect(mapTournamentRow({ status }).status).toBe("Live now");
   },
 );
+
+describe("live stage standings", () => {
+  it("keeps each actual stage and group separate from overall standings", () => {
+    const unsigned = {
+      rank: 1,
+      team_name: "Unsigned Esports",
+      total_points: 137,
+      matches_played: 16,
+    };
+    const another = {
+      rank: 1,
+      team_name: "Another Team",
+      total_points: 40,
+      matches_played: 8,
+    };
+    const result = mapTournamentResults({
+      standings: [unsigned],
+      stage_standings: [
+        { ...unsigned, stage_id: "stage1", stage_name: "The Gauntlet" },
+        {
+          ...another,
+          stage_id: "stage2",
+          stage_name: "The Vanguard",
+          group_id: "A",
+          group_name: "Group A",
+        },
+        {
+          ...unsigned,
+          stage_id: "stage2",
+          stage_name: "The Vanguard",
+          group_id: "B",
+          group_name: "Group B",
+        },
+      ],
+    });
+    expect(result.rows).toHaveLength(1);
+    expect(
+      result.stages.map((s) => [s.stage, s.group, s.rows[0].points]),
+    ).toEqual([
+      ["The Gauntlet", "", 137],
+      ["The Vanguard", "Group A", 40],
+      ["The Vanguard", "Group B", 137],
+    ]);
+  });
+  it("retains the overall result when stage data is unavailable", () => {
+    expect(
+      mapTournamentResults({
+        standings: [
+          { rank: 1, team_name: "Unsigned Esports", total_points: 137 },
+        ],
+      }),
+    ).toMatchObject({
+      rows: [{ rank: 1, name: "Unsigned Esports", points: 137 }],
+      stages: [],
+    });
+  });
+});

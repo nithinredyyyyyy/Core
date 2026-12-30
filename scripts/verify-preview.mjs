@@ -71,6 +71,21 @@ if (routes.length < 100)
   );
 if (new Set(routes).size !== routes.length)
   throw new Error("Sitemap contains duplicate routes.");
+// Compare against the local production build when it exists, not an obsolete
+// hardcoded catalogue size. A missing or extra route is a verification failure.
+if (existsSync("dist/sitemap.xml")) {
+  const expectedUrls = [
+    ...readFileSync("dist/sitemap.xml", "utf8").matchAll(
+      /<loc>([^<]+)<\/loc>/g,
+    ),
+  ]
+    .map((match) => new URL(match[1]).href)
+    .sort();
+  const actualUrls = urls.map((url) => url.href).sort();
+  if (JSON.stringify(actualUrls) !== JSON.stringify(expectedUrls)) {
+    throw new Error("Served sitemap differs from the local production build.");
+  }
+}
 const { body: robots } = await get("/robots.txt");
 if (!robots.includes(canonicalBaseUrl + "/sitemap.xml")) {
   throw new Error("robots.txt does not reference the production sitemap.");

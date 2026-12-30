@@ -69,7 +69,7 @@ test("old API payload shows an honest unavailable stage state", async ({
     page.getByText(
       "Match-wise results temporarily unavailable. Check overall standings.",
     ),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 25000 });
 });
 test("player heading and profile fit the narrow device", async ({ page }) => {
   test.setTimeout(120_000);
@@ -343,4 +343,59 @@ test("iOS maximum text keeps both poster previews scrollable and full size artwo
   }
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
   await expect(dialog).toHaveCount(0);
+});
+
+test("match center filters confirmed live events without crowding narrow screen", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const center = page.getByRole("region", { name: "Match center" });
+  await expect(center).toBeVisible();
+  const live = center.getByRole("button", { name: "Live", exact: true });
+  await live.click();
+  await expect(live).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    center.getByRole("link", { name: /Skyesports Championship 2026/ }),
+  ).toBeVisible();
+  await expect(center.getByText("Live event", { exact: true })).toBeVisible();
+  await expect(
+    center.getByRole("link", { name: /Skyesports Championship 2026/ }),
+  ).toHaveAttribute("href", /#results$/);
+  await page.setViewportSize({ width: 320, height: 720 });
+  expect(
+    await center.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await center.getByRole("button", { name: "Upcoming", exact: true }).click();
+  await expect(
+    center.getByRole("button", { name: "Upcoming", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("followed event updates appear in app without device notifications", async ({
+  page,
+}) => {
+  await page.addInitScript((eventId) => {
+    localStorage.setItem("core-favorites", JSON.stringify([eventId]));
+    localStorage.setItem(
+      "core-viewer-preferences",
+      JSON.stringify({ tournamentAlerts: true }),
+    );
+    localStorage.setItem(
+      "core-viewer-alert-snapshot",
+      JSON.stringify({
+        teams: {},
+        tournaments: { [eventId]: "Upcoming" },
+        history: [],
+      }),
+    );
+  }, id);
+  await page.goto("/profile");
+  await expect(
+    page
+      .getByRole("list", { name: "Recent followed updates" })
+      .getByText("Skyesports Championship 2026: Live now", { exact: true }),
+  ).toBeVisible({ timeout: 25000 });
+  await expect(
+    page.getByText(/Background push alerts are not enabled/),
+  ).toBeVisible();
 });

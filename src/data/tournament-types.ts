@@ -16,6 +16,8 @@ export type Tournament = {
   location: string;
   prize: string;
   status: TournamentStatus;
+  /** True only when the current public catalogue response supplies a known status. */
+  feedStatusVerified?: boolean;
   color: string;
   sourceUrl: string;
   sourceLabel: string;

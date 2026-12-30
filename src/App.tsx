@@ -97,8 +97,9 @@ import { teamLocationLabel } from "./utils/teamLocation";
 import {
   fetchArticles,
   fetchTeams,
-  fetchTournamentStandingsSnapshot,
+  fetchTournamentResults,
   fetchPublishedMatches,
+  type TournamentResults,
   fetchTournaments,
 } from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
@@ -1423,8 +1424,12 @@ function ResultSubsection({
 function TournamentStageResults({
   tournamentId,
   stages,
+  stageFeedAvailable,
+  standingsLoading,
 }: {
   tournamentId: string;
+  stageFeedAvailable: boolean;
+  standingsLoading: boolean;
   stages: Array<{
     title: string;
     date: string;
@@ -1433,6 +1438,9 @@ function TournamentStageResults({
       rows: TournamentStanding[];
       note: string;
       confirmedEntrants?: number;
+      stageId?: string;
+      groupId?: string;
+      group?: string;
     }>;
   }>;
 }) {
@@ -1534,6 +1542,8 @@ function TournamentStageResults({
         <StageMatchView
           key={stage.title + "/" + view.label}
           tournamentId={tournamentId}
+          stageFeedAvailable={stageFeedAvailable}
+          standingsLoading={standingsLoading}
           title={stage.title}
           view={view}
         />
@@ -1546,46 +1556,60 @@ function StageMatchView({
   tournamentId,
   title,
   view,
+  stageFeedAvailable,
+  standingsLoading,
 }: {
   tournamentId: string;
   title: string;
+  stageFeedAvailable: boolean;
+  standingsLoading: boolean;
   view: {
     label: string;
     rows: TournamentStanding[];
     note: string;
     confirmedEntrants?: number;
+    stageId?: string;
+    groupId?: string;
+    group?: string;
   };
 }) {
   const [matchId, setMatchId] = useState("");
+  const [requested, setRequested] = useState(false);
+  const [revision, setRevision] = useState(0);
   const [feed, setFeed] = useState<{
     matches: PublishedMatch[];
     failed: boolean;
-  }>({ matches: [], failed: false });
-  const useFeed = !view.rows.length;
+    loaded: boolean;
+  }>({ matches: [], failed: false, loaded: false });
+  // Server stage totals are authoritative. Only fetch individual games when
+  // asked, or once as a fallback for a legacy API without stage standings.
+  const legacyFallback =
+    !standingsLoading && !stageFeedAvailable && !view.rows.length;
+  const useFeed = requested || legacyFallback;
   useEffect(() => {
     if (!useFeed) return;
     const controller = new AbortController();
-    let timer: number | undefined;
-    async function refresh() {
-      try {
-        const matches = await fetchPublishedMatches(
-          tournamentId,
-          controller.signal,
-        );
-        if (!controller.signal.aborted) setFeed({ matches, failed: false });
-      } catch {
+    void fetchPublishedMatches(
+      tournamentId,
+      controller.signal,
+      view.stageId,
+      view.groupId,
+    )
+      .then((matches) => {
         if (!controller.signal.aborted)
-          setFeed((previous) => ({ ...previous, failed: true }));
-      }
-      if (!controller.signal.aborted) timer = window.setTimeout(refresh, 30000);
-    }
-    void refresh();
-    return () => {
-      controller.abort();
-      window.clearTimeout(timer);
-    };
-  }, [tournamentId, useFeed]);
-  const published = feed.matches.filter((m) => m.stage_name === title);
+          setFeed({ matches, failed: false, loaded: true });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setFeed((previous) => ({ ...previous, failed: true, loaded: true }));
+      });
+    return () => controller.abort();
+  }, [tournamentId, useFeed, view.stageId, view.groupId, revision]);
+  const published = feed.matches.filter(
+    (m) =>
+      (view.stageId ? m.stage_id === view.stageId : m.stage_name === title) &&
+      (!view.group || m.group_name === view.group),
+  );
   const recorded = (tournamentMatches[tournamentId] ?? []).filter(
     (match) =>
       match.teamResults.length > 0 &&
@@ -1618,6 +1642,24 @@ function StageMatchView({
 
   return (
     <>
+      {view.rows.length > 0 &&
+        stageFeedAvailable &&
+        !matches.length &&
+        !requested && (
+          <button
+            className="button button-secondary stage-match-load"
+            type="button"
+            onClick={() => setRequested(true)}
+          >
+            Match details
+          </button>
+        )}
+      {requested && !feed.loaded && (
+        <p role="status">Loading published matches…</p>
+      )}
+      {requested && feed.loaded && !feed.failed && !matches.length && (
+        <p role="status">No published match details available.</p>
+      )}
       {matches.length > 0 && (
         <label className="stage-match-choice">
           Results
@@ -1637,10 +1679,20 @@ function StageMatchView({
       )}
       {feed.failed && (
         <p role="status">
-          Match updates unavailable. Showing the last available information.
+          Match updates unavailable. Showing the last available information.{" "}
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={() => {
+              setFeed({ matches: feed.matches, failed: false, loaded: false });
+              setRevision((n) => n + 1);
+            }}
+          >
+            Retry matches
+          </button>
         </p>
       )}
-      {!!published.length && !selected && (
+      {!!published.length && !view.rows.length && !selected && (
         <p className="body-copy">
           Provisional stage points from published matches. Equal scores share a
           rank.
@@ -1651,7 +1703,7 @@ function StageMatchView({
           selected ? title + " / Match " + selected.matchNumber : view.label
         }
         id="stage-results-current"
-        rows={rows ?? (published.length ? stagePoints(published) : view.rows)}
+        rows={rows ?? (view.rows.length ? view.rows : stagePoints(published))}
         note={
           feed.failed && !view.rows.length && !matches.length
             ? (view.confirmedEntrants
@@ -2209,34 +2261,57 @@ function TournamentDetail({
     error: tournamentsError,
   } = useApiResource(fetchTournaments, tournaments);
   const item = tournamentList.find((entry) => entry.id === id);
-  const [snapshot, setSnapshot] = useState<{
-    id: string;
-    rows: TournamentStanding[];
-    calculatedAt?: string;
-  }>();
-  const [standingsError, setStandingsError] = useState(false);
+  const [snapshot, setSnapshot] = useState<
+    { id: string } & TournamentResults
+  >();
+  const [standingsErrorFor, setStandingsErrorFor] = useState<string>();
+  const standingsError = standingsErrorFor === id;
   const liveStandings = snapshot?.id === id ? snapshot.rows : [];
+  const liveStages = snapshot?.id === id ? snapshot.stages : [];
+  const isLive = item?.status === "Live now";
   useEffect(() => {
     let active = true;
+    let pending = false;
+    let timer: number | undefined;
+    let delay = 60_000;
+    const clearTimer = () => window.clearTimeout(timer);
+    const schedule = () => {
+      clearTimer();
+      if (active && isLive && !document.hidden)
+        timer = window.setTimeout(() => void refresh(), delay);
+    };
     const refresh = async () => {
+      if (!active || pending || document.hidden) return;
+      pending = true;
       try {
-        const latest = await fetchTournamentStandingsSnapshot(id);
+        const latest = await fetchTournamentResults(id);
         if (active) {
           setSnapshot({ id, ...latest });
-          setStandingsError(false);
+          setStandingsErrorFor(undefined);
         }
+        delay = 60_000;
       } catch {
-        if (active) setStandingsError(true);
-        // Keep the last verified snapshot if the API is temporarily unavailable.
+        if (active) setStandingsErrorFor(id);
+        // Keep bundled or previously loaded standings visible on an API failure.
+        delay = Math.min(delay * 2, 300_000);
+      } finally {
+        pending = false;
+        schedule();
       }
     };
+    const onVisibility = () => {
+      clearTimer();
+      // Refresh once after returning to a live event, not in a hidden tab.
+      if (!document.hidden && isLive) void refresh();
+    };
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 5_000);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       active = false;
-      window.clearInterval(timer);
+      clearTimer();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [id]);
+  }, [id, isLive]);
   if (!item && tournamentsLoading) return <PageLoading />;
   if (!item)
     return (
@@ -2496,6 +2571,9 @@ function TournamentDetail({
       rows: TournamentStanding[];
       note: string;
       confirmedEntrants?: number;
+      stageId?: string;
+      groupId?: string;
+      group?: string;
     }>;
   }> = buildStageResultsFromSeed(item.id);
   if (
@@ -2520,6 +2598,58 @@ function TournamentDetail({
           },
         ],
       });
+    }
+  }
+  // Use only stage-scoped public match results, never tournament totals as
+  // a proxy for a stage. Preserve verified historical seed tables.
+  if (!hasOfficialFinish) {
+    for (const live of liveStages) {
+      const title = officialStage(item.id, live.stage);
+      let stage = stageResults.find((entry) => entry.title === title);
+      if (!stage) {
+        stage = {
+          title,
+          date: schedule.find(([name]) => name === title)?.[1] ?? "",
+          views: [],
+        };
+        stageResults.push(stage);
+      }
+      const label = live.group || title + " standings";
+      const view = stage.views.find(
+        (entry) =>
+          entry.label === label || (!live.group && entry.label === title),
+      );
+      const oldRows = view?.rows ?? [];
+      // Avoid replacing a more complete seed view with a partial database feed.
+      const matchCount = (rows: TournamentStanding[]) =>
+        Math.max(0, ...rows.map((row) => row.matchesPlayed ?? 0));
+      if (
+        oldRows.length &&
+        (oldRows.length > live.rows.length ||
+          matchCount(oldRows) > matchCount(live.rows))
+      )
+        continue;
+      if (view) {
+        view.rows = live.rows;
+        view.note = "";
+        view.stageId = live.stageId;
+        view.groupId = live.groupId;
+        view.group = live.group;
+      } else {
+        // Remove only an empty initial placeholder, not real seeded groups.
+        stage.views = stage.views.filter(
+          (entry) =>
+            entry.rows.length > 0 || entry.label !== title + " standings",
+        );
+        stage.views.push({
+          label,
+          rows: live.rows,
+          note: "",
+          stageId: live.stageId,
+          groupId: live.groupId,
+          group: live.group,
+        });
+      }
     }
   }
   const overallLabel = hasOfficialFinish
@@ -2911,9 +3041,6 @@ function TournamentDetail({
                 className="button button-secondary story-export-btn"
                 onClick={() => {
                   setStoryExportOpen(true);
-                  void fetchTournamentStandingsSnapshot(item.id)
-                    .then((latest) => setSnapshot({ id: item.id, ...latest }))
-                    .catch(() => undefined);
                 }}
               >
                 <Share size={16} /> Export Story
@@ -2942,6 +3069,7 @@ function TournamentDetail({
                     : liveStandingsAreCurrent
                       ? "Published standings · calculation time unavailable"
                       : "Reference standings"}
+                {liveStandingsAreCurrent && " · CORE published results"}
               </p>
             )}
             {showOverall && (
@@ -2956,6 +3084,10 @@ function TournamentDetail({
               <TournamentStageResults
                 key={item.id}
                 tournamentId={item.id}
+                stageFeedAvailable={
+                  snapshot?.id === id && snapshot.stageFeedAvailable
+                }
+                standingsLoading={snapshot?.id !== id && !standingsError}
                 stages={stageResults}
               />
             )}

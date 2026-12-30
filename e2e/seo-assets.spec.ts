@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 test("SEO files are emitted as valid static content with all intended routes", async ({
   request,
 }) => {
+  expect(canonicalBaseUrl).toBe("https://core-7es.pages.dev");
   const robots = await request.get("/robots.txt");
   expect(robots.ok()).toBe(true);
   expect(robots.headers()["content-type"]).toContain("text/plain");
@@ -67,6 +68,10 @@ test("article metadata includes the canonical and NewsArticle JSON-LD", async ({
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
+    canonicalBaseUrl + "/news/google-play-arena-launch",
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
     canonicalBaseUrl + "/news/google-play-arena-launch",
   );
   const jsonLd = await page
