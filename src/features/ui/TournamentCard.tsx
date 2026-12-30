@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
-import { Heart, ArrowUpRight, CalendarDays, ArrowRight, Trophy } from "lucide-react";
+import {
+  Heart,
+  ArrowUpRight,
+  CalendarDays,
+  ArrowRight,
+  Trophy,
+} from "lucide-react";
 import { type Tournament } from "../../data";
 import { Card } from "./Card";
 import { TournamentLogo } from "./TournamentLogo";
@@ -13,12 +19,14 @@ interface TournamentCardProps {
   item: Tournament;
   favorite: boolean;
   onFavorite: () => void;
+  statusUnverified?: boolean;
 }
 
 export function TournamentCard({
   item,
   favorite,
   onFavorite,
+  statusUnverified = false,
 }: TournamentCardProps) {
   const archiveTitle = item.archiveSeries
     ? (archiveSeriesFullNames[item.archiveSeries] ?? item.editionLabel)
@@ -72,10 +80,10 @@ export function TournamentCard({
         )}
         <div className="tournament-footer">
           <span
-            className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${statusUnverified ? "unverified" : (item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {item.status ?? "—"}
+            {statusUnverified ? "Status unverified" : (item.status ?? "—")}
           </span>
           <span className="prize-value">
             {item.isArchiveEdition && item.winner ? item.winner : item.prize}

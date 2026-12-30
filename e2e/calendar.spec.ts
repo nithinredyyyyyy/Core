@@ -35,9 +35,13 @@ for (const width of [375, 1440]) {
       .locator(".event-list a")
       .filter({ hasText: "Final Survival" })
       .click();
-    await expect(page.locator("#stage-results-current")).toContainText(
-      "16 confirmed entrants",
+    const stage = page.locator("#stage-results-current");
+    // A failed match feed must not erase independently confirmed entrants.
+    await expect(stage).toContainText(
+      "Match-wise results temporarily unavailable.",
+      { timeout: 20_000 },
     );
+    await expect(stage).toContainText("16 confirmed entrants");
     await expect(
       page.locator(".stage-results-tabs").first().getByRole("tab"),
     ).toHaveCount(5);

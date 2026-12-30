@@ -12,12 +12,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   const user = authResult;
 
-  return jsonResponse({
-    user: {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role
-    }
-  });
+  return jsonResponse(
+    {
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+      },
+    },
+    200,
+    { "Cache-Control": "no-store" },
+  );
 };

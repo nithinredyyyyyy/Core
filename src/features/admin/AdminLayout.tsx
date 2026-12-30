@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Capacitor } from "@capacitor/core";
+import { nativePublicOrigin } from "../../utils/nativePublicApi";
 import { Link, useLocation, NavLink, Outlet } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -22,10 +24,36 @@ const adminNav = [
 ];
 
 export function AdminLayout() {
+  if (Capacitor.isNativePlatform()) {
+    return (
+      <div className="admin-login-page">
+        <div className="admin-login-card">
+          <h1>CORE Admin</h1>
+          <p>
+            Manage tournaments securely from the web admin. The mobile app is
+            for viewing public esports coverage.
+          </p>
+          <a
+            className="admin-btn admin-btn-primary"
+            href={`${nativePublicOrigin}/admin`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open web admin
+          </a>
+          <Link to="/">Return to CORE</Link>
+        </div>
+      </div>
+    );
+  }
+  return <WebAdminLayout />;
+}
+
+function WebAdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const { user, logout, loading } = useAuth();
+  const { user, logout, logoutError, loggingOut, loading } = useAuth();
 
   if (loading) {
     return (
@@ -132,11 +160,19 @@ export function AdminLayout() {
           <button
             className="admin-logout-btn"
             onClick={logout}
+            disabled={loggingOut}
             aria-label="Logout"
           >
             <LogOut size={20} aria-hidden="true" />
-            {sidebarOpen && <span>Logout</span>}
+            {sidebarOpen && (
+              <span>{loggingOut ? "Signing out…" : "Logout"}</span>
+            )}
           </button>
+          {logoutError && (
+            <p role="alert" className="admin-alert admin-alert-error">
+              {logoutError}
+            </p>
+          )}
         </div>
       </aside>
 

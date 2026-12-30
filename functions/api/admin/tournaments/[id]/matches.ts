@@ -7,7 +7,11 @@ import {
   logAudit,
   generateId,
 } from "../../../../_utils";
-import { requireStage, requireTournament } from "../../../../validation";
+import {
+  requireGroup,
+  requireStage,
+  requireTournament,
+} from "../../../../validation";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env, params } = context;
@@ -80,6 +84,15 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       if (!s.ok) return s.response;
     }
 
+    if (group_id) {
+      const group = await requireGroup(env, tournamentId, group_id);
+      if (!group.ok) return group.response;
+      if (group.group.stage_id !== stage_id)
+        return errorResponse(
+          "Group does not belong to the selected stage",
+          400,
+        );
+    }
     const id = generateId();
     const now = Math.floor(Date.now() / 1000);
 

@@ -1,0 +1,584 @@
+/* Native iOS only. The existing light website and the fixed-size editorial
+   poster art are deliberately unaffected. No image inversion or global filter. */
+/* The light site and poster export retain their existing artwork. */
+.core-brand-dark {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-native-platform="ios"] .core-brand-light {
+    display: none !important;
+  }
+  :root[data-native-platform="ios"] .core-brand-dark {
+    display: block !important;
+  }
+  :root[data-native-platform="ios"] {
+    color-scheme: dark;
+    color: #e8edf4;
+    --ink: #e8edf4;
+    --muted: #aab4c3;
+    --line: #343e4e;
+    --surface: #1b2431;
+    --canvas: #101722;
+    --green: #82d5b4;
+    --ios-raised: #253244;
+    --ios-accent: #ff8da1;
+    background: var(--canvas);
+  }
+  :root[data-native-platform="ios"] :is(.topbar, .mobile-nav, .sidebar) {
+    background: #17202c;
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"] .team-logo {
+    background-color: #f8fafc;
+    border-radius: 7px;
+    padding: 2px;
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .card,
+      .tournament-card,
+      .team-card,
+      .home-team-card-modern,
+      .news-card-full,
+      .ranking-table-card,
+      .mobile-more-menu,
+      .privacy-card,
+      .search-discovery-card,
+      .event-quick-nav,
+      .compact-standings-scroll,
+      .story-modal,
+      .hero-stat-item
+    ) {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .global-search,
+      .inline-search,
+      .search-large,
+      .filter-tabs,
+      .search-filter-chip,
+      .search-filter-wrap,
+      .stage-results-tabs,
+      .stage-match-choice select,
+      .story-control-select,
+      .story-layout-selector,
+      .story-btn-download,
+      .story-btn-copy
+    ) {
+    background-color: var(--ios-raised);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .filter-tabs button.selected,
+      .search-filter-chip.active,
+      .stage-results-tabs button[aria-selected="true"],
+      .event-quick-nav a[aria-current="location"]
+    ) {
+    background: #442b39;
+    color: #ffadbb;
+    border-color: #8e4e60;
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .mobile-nav-link,
+      .mobile-more-menu a,
+      .nav-link,
+      .filter-tabs button,
+      .page-header p,
+      .welcome-row p,
+      .hero-stat-label,
+      .stat-label,
+      .card-overline,
+      .prize-label,
+      .status-text,
+      .compact-standings-hint,
+      .story-modal-close,
+      .story-control-label,
+      .search-discovery-card small
+    ) {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .mobile-nav-link.active,
+      .nav-link.active,
+      .featured-event-overview,
+      .text-link,
+      .privacy-card a,
+      .eyebrow,
+      .story-modal-icon
+    ) {
+    color: var(--ios-accent);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .page-header h1,
+      .welcome-row h1,
+      .section-heading h2,
+      .card h2,
+      .card h3,
+      .team-card-title,
+      .hero-stat-value,
+      .featured-tournament-heading h2,
+      .stat-value,
+      .rank-number,
+      .story-modal-title,
+      .standing-team-name
+    ) {
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .hero-card.featured-tournament[class*="series-"] {
+    background: #202b3a;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"]
+    :is(.global-search, .inline-search, .search-large)
+    input::placeholder {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .featured-tournament
+    .featured-tournament-heading
+    h2 {
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .featured-tournament-prize
+    .prize-amount {
+    color: #ffcf82;
+  }
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .featured-tournament
+    .live-indicator:not(.unverified):not(.upcoming),
+  :root[data-native-platform="ios"] .hero-command-right.live .status-text {
+    color: #82d5b4;
+  }
+  :root[data-native-platform="ios"] .dashboard-page .hero-stat-label {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"] .event-identity {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"] .event-identity-copy h1,
+  :root[data-native-platform="ios"]
+    .event-identity-copy
+    .event-edition-year
+    + h1,
+  :root[data-native-platform="ios"] .event-stats-grid b {
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .event-identity-copy > p,
+      .event-stats-grid small,
+      .event-stats-grid span,
+      .back-link,
+      .tournament-source-note,
+      .match-scoring-note,
+      .event-quick-nav a,
+      .body-copy
+    ) {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    :is(.button-secondary, .match-result-card, .stage-results-tabs button) {
+    background-color: var(--ios-raised);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .stage-results-tabs button.is-active,
+      .event-quick-nav a[aria-current="location"]
+    ) {
+    background-color: #442b39;
+    color: #ffadbb;
+  }
+  :root[data-native-platform="ios"] .featured-tournament .hero-background {
+    opacity: 0.18;
+  }
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .hero-card.featured-tournament[class*="series-"]
+    :is(.featured-tournament-heading p, .hero-stat-mini .stat-label) {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .hero-card.featured-tournament[class*="series-"]
+    .hero-stat-mini
+    .stat-value {
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    .dashboard-page
+    .featured-tournament
+    .tournament-tier {
+    color: var(--ink);
+    background: var(--ios-raised);
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"] .hero-command-right.stale .status-text {
+    color: #ffcf82;
+  }
+  :root[data-native-platform="ios"] :is(.data-notice, .home-data-notice) {
+    background: #332917;
+    color: #ffdf9e;
+    border-color: #765b31;
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .compact-standings-table th,
+      .compact-standings-table td,
+      .result-table th,
+      .result-table td,
+      .ranking-table-card td,
+      .ranking-table-card th
+    ) {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .compact-standings-table thead th,
+      .result-table thead th,
+      .ranking-table-card thead th,
+      .compact-standings-table .compact-standings-points
+    ) {
+    color: var(--ink);
+    background: var(--ios-raised);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .wiki-heading,
+      .wiki-subheading,
+      .ranking-table-header p,
+      .privacy-card p,
+      .detail-facts small,
+      .detail-side-line span,
+      .team-card p,
+      .tournament-card-body p,
+      .story-modal-title
+    ) {
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .wiki-section,
+      .wiki-subsection,
+      .wiki-empty,
+      .detail-facts div,
+      .stage-match-choice,
+      .story-modal-header,
+      .story-modal-footer,
+      .story-modal-divider
+    ) {
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"]
+    :is(
+      .story-modal-body,
+      .story-modal-header,
+      .story-modal-footer,
+      .story-modal-divider
+    ) {
+    background-color: var(--surface);
+  }
+  /* The generated standings poster is a light editorial artifact, independent
+     of system appearance, including form-control color-scheme inheritance. */
+  :root[data-native-platform="ios"] .story-poster {
+    color-scheme: light;
+    --ink: #292d38;
+    --surface: #fff;
+    --muted: #6d6f76;
+    --line: #eceef1;
+  }
+  :root[data-native-platform="ios"] .story-poster .team-logo {
+    background: transparent;
+    padding: 0;
+  }
+}
+
+/* Reflow navigation and content when native text size is enlarged. */
+@media (max-width: 720px) {
+  :root[data-native-platform="ios"][data-ios-large-text] .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: calc(116px + var(--core-safe-bottom));
+    gap: 1px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .mobile-nav-link {
+    min-width: 0;
+    height: 47px;
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .mobile-more-menu {
+    position: absolute;
+    bottom: calc(120px + var(--core-safe-bottom));
+    right: 6px;
+    max-width: calc(100% - 12px);
+    max-height: 45dvh;
+    overflow-y: auto;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .app-footer {
+    padding-bottom: calc(130px + var(--core-safe-bottom));
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .hero-command-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .hero-brand {
+    width: 100%;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .page-content {
+    padding-inline: 10px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text]
+    :is(
+      .page-tournament-grid,
+      .team-grid-modern,
+      .team-grid,
+      .news-grid,
+      .search-discovery-grid,
+      .dashboard-aside,
+      .kpi-scroll-container,
+      .event-stats-grid,
+      .participant-list
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-native-platform="ios"][data-ios-large-text]
+    :is(
+      .page-header,
+      .welcome-row,
+      .filter-row,
+      .hero-command-left,
+      .hero-command-bar,
+      .story-control-row,
+      .story-layout-row
+    ) {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text]
+    :is(
+      .page-header h1,
+      .featured-tournament-heading h2,
+      .card h2,
+      .privacy-card p
+    ) {
+    overflow-wrap: anywhere;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-body {
+    overflow: auto;
+  }
+}
+
+/* Native Dynamic Type must enlarge text, not the WKWebView viewport. Keep
+   fixed navigation inside the device; allow text and rows to reflow. The
+   original poster remains an editorial image, not a UI text-size target. */
+:root[data-native-platform="ios"][data-ios-large-text] .page-content {
+  -webkit-text-size-adjust: calc(100% * var(--ios-text-scale, 1));
+  text-size-adjust: calc(100% * var(--ios-text-scale, 1));
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .hero-brand h1,
+    .featured-tournament-heading h2,
+    .page-header h1,
+    .privacy-card h2
+  ) {
+  font-size: calc(19px * var(--ios-text-scale, 1)) !important;
+  line-height: 1.25;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .featured-tournament-heading p,
+    .privacy-card p,
+    .hero-stat-label,
+    .stat-label,
+    .page-header p,
+    .mobile-more-menu a
+  ) {
+  font-size: calc(12px * var(--ios-text-scale, 1));
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .hero-brand h1,
+    .hero-command-left,
+    .hero-command-right,
+    .featured-tournament-heading,
+    .featured-tournament-prize,
+    .featured-tournament-stats,
+    .hero-stat-item
+  ) {
+  min-width: 0;
+  max-width: 100%;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(
+    .hero-command-bar,
+    .featured-tournament-prize,
+    .featured-tournament-stats
+  ) {
+  flex-wrap: wrap;
+}
+:root[data-native-platform="ios"][data-ios-large-text] .mobile-nav-link {
+  font-size: calc(11px * var(--ios-text-scale, 1));
+  line-height: 1.15;
+  height: auto;
+  min-height: 47px;
+  overflow-wrap: anywhere;
+}
+:root[data-native-platform="ios"][data-ios-large-text] .mobile-more-menu a {
+  height: auto;
+  min-height: 44px;
+  padding-block: 8px;
+}
+:root[data-native-platform="ios"][data-ios-large-text]
+  :is(.page-content .button, .story-modal button, .story-modal select) {
+  white-space: normal;
+  height: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:root[data-native-platform="ios"][data-ios-large-text] .story-poster,
+:root[data-native-platform="ios"][data-ios-large-text] .story-poster * {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Finish the dark card and export-control contrast verified on real iOS.
+   Restrict overrides to app chrome; do not recolor generated poster art. */
+@media (prefers-color-scheme: dark) {
+  :root[data-native-platform="ios"]
+    :is(.tournament-title, .tournament-card-body .prize-value) {
+    color: var(--ink);
+  }
+  :root[data-native-platform="ios"]
+    .tournament-card-body
+    :is(
+      .meta-line,
+      .tournament-title svg,
+      .prize-value small,
+      .status-label,
+      .source-link
+    ) {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    .tournament-card-body
+    .tournament-winner-line
+    b {
+    color: var(--ios-accent);
+  }
+  :root[data-native-platform="ios"] .tournament-footer {
+    border-color: var(--line);
+  }
+  :root[data-native-platform="ios"] .tournament-data-copy strong {
+    color: #ffdf9e;
+  }
+  :root[data-native-platform="ios"] .tournament-data-copy span {
+    color: #dfcead;
+  }
+  :root[data-native-platform="ios"]
+    :is(.standings-freshness, .search-result-heading .result-count) {
+    color: var(--muted);
+  }
+  :root[data-native-platform="ios"]
+    .story-layout-btn:not(.story-layout-active) {
+    color: var(--ink);
+  }
+}
+
+/* At accessibility text sizes the preview previously collapsed to zero while
+   fixed controls consumed the flex space. Make the body scroll and reserve
+   a real preview area; the underlying 1080px print canvas stays unchanged. */
+@media (max-width: 720px) {
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-header {
+    padding: 12px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-title {
+    font-size: clamp(18px, calc(13px * var(--ios-text-scale, 1)), 26px);
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-close {
+    flex: 0 0 44px;
+    min-height: 44px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text]
+    :is(.story-control-row, .story-layout-row, .story-theme-row) {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-control-label {
+    min-width: 0;
+    font-size: clamp(13px, calc(10px * var(--ios-text-scale, 1)), 20px);
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-control-select {
+    width: 100%;
+    max-width: none;
+    flex: 0 0 auto;
+    min-height: 44px;
+    font-size: clamp(
+      16px,
+      calc(11px * var(--ios-text-scale, 1)),
+      22px
+    ) !important;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-preview-wrap {
+    flex: 0 0 auto;
+    height: clamp(260px, 46dvh, 400px);
+    min-height: 260px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text] .story-modal-footer {
+    padding: 10px;
+    gap: 8px;
+  }
+  :root[data-native-platform="ios"][data-ios-large-text]
+    :is(.story-layout-btn, .story-btn) {
+    font-size: clamp(14px, calc(10px * var(--ios-text-scale, 1)), 20px);
+    min-height: 44px;
+    padding-inline: 8px;
+    letter-spacing: 0;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}

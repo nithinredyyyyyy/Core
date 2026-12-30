@@ -15,7 +15,7 @@ npx wrangler pages deploy dist --project-name core --branch main
 
 Do not supply secrets in frontend environment variables, source control or logs. Store server credentials with the Cloudflare project configuration.
 
-## Verify
+## Verify after deployment
 
 Build the exact release locally before using the verification script against a deployment.
 

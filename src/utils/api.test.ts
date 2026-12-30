@@ -163,5 +163,17 @@ describe("article source attribution", () => {
       sourceUrl: "https://kraftonindiaesports.com/",
     });
     expect(mapArticleRow({ source_name: "Legacy" }).sourceLabel).toBe("Legacy");
+    expect(
+      mapArticleRow({
+        source_label: "",
+        sourceUrl: "https://example.com/",
+        sourceLabel: "Native source",
+        readTime: "2 min read",
+      }),
+    ).toMatchObject({
+      sourceUrl: "https://example.com/",
+      sourceLabel: "Native source",
+      readTime: "2 min read",
+    });
   });
 });

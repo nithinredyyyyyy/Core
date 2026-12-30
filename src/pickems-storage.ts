@@ -1,11 +1,13 @@
+import { viewerStorageKeys } from "./utils/viewerStorage";
+
 export type PickemPicks = Record<string, Record<string, string>>;
 export type PickemStorageState = {
   picks: PickemPicks;
   submittedEvents: string[];
 };
 
-const PICKS_KEY = "core-live-pickems-v1";
-const SUBMITTED_KEY = "core-live-pickems-submitted-v1";
+const PICKS_KEY = viewerStorageKeys.picks;
+const SUBMITTED_KEY = viewerStorageKeys.submittedPicks;
 
 function readJson(key: string): unknown {
   try {

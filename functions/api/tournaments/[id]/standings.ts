@@ -26,7 +26,8 @@ export const onRequestGet: PagesFunction<Env> = async ({
         SELECT mr.team_id, SUM(mr.eliminations) AS eliminations_total
         FROM matches m INDEXED BY idx_matches_tournament
         CROSS JOIN match_results mr INDEXED BY idx_match_results_match
-        WHERE m.tournament_id = ? AND mr.match_id = m.id AND mr.status = 'published'
+        WHERE m.tournament_id = ? AND m.published = 1 AND m.status = 'completed'
+          AND mr.match_id = m.id AND mr.status = 'published'
         GROUP BY mr.team_id
       )
       SELECT os.rank, os.matches_played, os.wwcd_count,
@@ -65,6 +66,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
     // Fetch stage/group standings only for callers that request them. Scope the
     // join to this event so an active stage cannot cause scans of the archive.
     let stageStandings: unknown[] = [];
+    let stageFeedComplete = false;
     if (url.searchParams.get("include_stages") === "1") {
       try {
         const scoring = await env.DB.prepare(
@@ -136,7 +138,10 @@ export const onRequestGet: PagesFunction<Env> = async ({
           .bind(tournamentId, tournamentId)
           .all();
         // A truncated response would misrepresent qualification, so never show it.
-        if (staged.results.length <= 2000) stageStandings = staged.results;
+        if (staged.results.length <= 2000) {
+          stageStandings = staged.results;
+          stageFeedComplete = true;
+        }
       } catch (stageError) {
         console.error("Get stage standings error:", stageError);
       }
@@ -146,6 +151,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
       limit,
       offset,
       stage_standings: stageStandings,
+      stage_feed_complete: stageFeedComplete,
     });
   } catch (error) {
     console.error("Get public tournament standings error:", error);

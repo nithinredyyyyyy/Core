@@ -1,3 +1,4 @@
+import { MatchCenter } from "./MatchCenter";
 import { upcomingSchedule } from "../../utils/eventSchedule";
 import { Link } from "react-router-dom";
 import {
@@ -18,7 +19,6 @@ import {
 import { tournaments, teams, articles, type Team } from "../../data";
 import { kieRankingsSnapshot } from "../../data/rankings-summary";
 import {
-  DataNotice,
   SectionHeading,
   TournamentCard,
   EventList,
@@ -95,13 +95,38 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     data: teamList,
     loading: teamsLoading,
     error: teamsError,
+    reload: reloadTeams,
   } = useApiResource(fetchTeams, teams);
   const {
     data: tournamentList,
     loading: eventsLoading,
     error: eventsError,
+    lastSuccessAt: eventsLastChecked,
+    reload: reloadEvents,
   } = useApiResource(fetchTournaments, tournaments);
-  const { data: articleList } = useApiResource(fetchArticles, articles);
+  const {
+    data: articleList,
+    error: articlesError,
+    reload: reloadArticles,
+  } = useApiResource(fetchArticles, articles);
+
+  // Recheck once when returning to the app after a minute away. No
+  // background interval or additional requests to filter Match Center.
+  useEffect(() => {
+    let hiddenAt = document.hidden ? Date.now() : null;
+    const onVisibility = () => {
+      if (document.hidden) {
+        hiddenAt = Date.now();
+      } else {
+        const shouldRefresh =
+          hiddenAt !== null && Date.now() - hiddenAt >= 60_000;
+        hiddenAt = null;
+        if (shouldRefresh) reloadEvents();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [reloadEvents]);
 
   const [heroVisible, setHeroVisible] = useState(false);
   const [sectionsVisible, setSectionsVisible] = useState(false);
@@ -156,10 +181,31 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
   const recentNews = articleList.slice(0, 3);
 
   const liveTournament =
+    tournamentList.find(
+      (t) => t.status === "Live now" && t.feedStatusVerified,
+    ) ||
     tournamentList.find((t) => t.status === "Live now") ||
     tournamentList.find((t) => t.status === "Upcoming") ||
     tournamentList[0];
-  const isLive = tournamentList.some((t) => t.status === "Live now");
+  // Bundled data and the last response are useful for browsing, but cannot
+  // establish live status until the current request succeeds.
+  const eventStatusVerified =
+    !eventsLoading &&
+    !eventsError &&
+    tournamentList.some((t) => t.feedStatusVerified);
+  const isLive =
+    eventStatusVerified &&
+    tournamentList.some((t) => t.feedStatusVerified && t.status === "Live now");
+  const featuredIsLive =
+    eventStatusVerified &&
+    liveTournament?.feedStatusVerified &&
+    liveTournament.status === "Live now";
+  const homeDataError = Boolean(eventsError || teamsError || articlesError);
+  const retryHomeData = () => {
+    if (eventsError) reloadEvents();
+    if (teamsError) reloadTeams();
+    if (articlesError) reloadArticles();
+  };
   const nextTournament =
     tournamentList.find((t) => t.status === "Upcoming") ||
     tournamentList.find((t) => t.status === "Live now") ||
@@ -167,7 +213,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
 
   const totalTeams = teamList.length;
   const liveEvents = tournamentList.filter(
-    (t) => t.status === "Live now",
+    (t) => t.feedStatusVerified && t.status === "Live now",
   ).length;
   const upcomingEvents = tournamentList.filter(
     (t) => t.status === "Upcoming",
@@ -194,13 +240,26 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                 alignItems: "center",
                 gap: 10,
                 font: "800 clamp(24px, 4vw, 36px)/1.1 var(--serif)",
-                color: "#0a0a0a",
+                color: "var(--ink)",
                 margin: "0 0 6px",
                 letterSpacing: "-1px",
               }}
             >
               <img
+                className="core-brand-light"
                 src="/images/core-symbol-red.png"
+                alt=""
+                width="42"
+                height="42"
+                style={{
+                  width: "clamp(34px, 4vw, 42px)",
+                  height: "clamp(34px, 4vw, 42px)",
+                  objectFit: "contain",
+                }}
+              />
+              <img
+                className="core-brand-dark"
+                src="/images/core-symbol-dark.png"
                 alt=""
                 width="42"
                 height="42"
@@ -230,12 +289,114 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         >
           <span className={`pulse-dot ${isLive ? "" : "amber"}`} />
           <span className="status-text">
-            {isLive ? "Live events" : "No live events"}
+            {eventsLoading
+              ? "Checking live status"
+              : !eventStatusVerified
+                ? "Live status unavailable"
+                : isLive
+                  ? "Live events"
+                  : "No live events"}
           </span>
         </div>
       </header>
 
-      <DataNotice />
+      {homeDataError && (
+        <div className="data-notice home-data-notice" role="status">
+          <span>
+            Live data is temporarily unavailable. Showing saved information.
+          </span>
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={retryHomeData}
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* Featured Live Tournament Hero - first, before season statistics */}
+      {liveTournament && (
+        <section
+          className={`hero-card featured-tournament ${getTournamentSeriesTheme(liveTournament)} fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
+          data-watermark={getTournamentSeriesMark(liveTournament)}
+          aria-label={`Featured tournament ${liveTournament.name}`}
+        >
+          <div className="hero-background">
+            <div className="hero-gradient" />
+          </div>
+          <div className="featured-tournament-content">
+            <div className="featured-tournament-status">
+              <span
+                className={`live-indicator ${!eventStatusVerified ? "unverified" : featuredIsLive ? "" : "upcoming"}`}
+              >
+                <span
+                  className={`pulse-dot ${featuredIsLive ? "" : "amber"}`}
+                />
+                {!eventStatusVerified || !liveTournament.feedStatusVerified
+                  ? "STATUS UNVERIFIED"
+                  : featuredIsLive
+                    ? "LIVE NOW"
+                    : liveTournament.status.toUpperCase()}
+              </span>
+              {liveTournament.tier?.trim() && (
+                <span className="tournament-tier">{liveTournament.tier}</span>
+              )}
+            </div>
+            <div className="featured-tournament-heading">
+              <TournamentLogo item={liveTournament} size="large" />
+              <div>
+                <h2 id="featured-tournament-title">{liveTournament.name}</h2>
+                <p>
+                  {liveTournament.location} · {liveTournament.date}
+                </p>
+              </div>
+            </div>
+            <div className="featured-tournament-prize">
+              <span className="prize-label">Prize Pool</span>
+              <b className="prize-amount">{liveTournament.prize}</b>
+            </div>
+            <div className="featured-tournament-actions">
+              <Link
+                to={`/tournaments/${liveTournament.id}${featuredIsLive ? "#results" : ""}`}
+                className="button button-primary hero-cta"
+              >
+                <Zap size={16} />
+                {featuredIsLive ? "Live Standings" : "View Tournament"}
+                <ArrowRight size={15} />
+              </Link>
+              {featuredIsLive && (
+                <Link
+                  className="featured-event-overview"
+                  to={`/tournaments/${liveTournament.id}`}
+                >
+                  Tournament overview <ArrowRight size={14} />
+                </Link>
+              )}
+              <div className="featured-tournament-stats">
+                <div className="hero-stat-mini">
+                  <span className="stat-value">{liveTournament.game}</span>
+                  <span className="stat-label">Title</span>
+                </div>
+                <div className="hero-stat-mini">
+                  <span className="stat-value">
+                    {liveTournament.tier?.trim() || "Not listed"}
+                  </span>
+                  <span className="stat-label">Tier</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <MatchCenter
+        events={tournamentList}
+        verified={eventStatusVerified}
+        loading={eventsLoading}
+        lastChecked={eventsLastChecked}
+        onRefresh={reloadEvents}
+      />
 
       {/* KPI Stat Ribbon - with horizontal scroll on mobile */}
       <div
@@ -316,71 +477,6 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
         className={`dashboard-grid fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
       >
         <main className="dashboard-primary">
-          {/* Featured Live Tournament Hero */}
-          {liveTournament && (
-            <section
-              className={`hero-card featured-tournament ${getTournamentSeriesTheme(liveTournament)} fade-in ${sectionsVisible ? "visible" : ""} fade-in-delay-4`}
-              data-watermark={getTournamentSeriesMark(liveTournament)}
-              aria-label={`Featured tournament ${liveTournament.name}`}
-            >
-              <div className="hero-background">
-                <div className="hero-gradient" />
-              </div>
-              <div className="featured-tournament-content">
-                <div className="featured-tournament-status">
-                  <span
-                    className={`live-indicator ${liveTournament.status === "Live now" ? "" : "upcoming"}`}
-                  >
-                    <span
-                      className={`pulse-dot ${liveTournament.status !== "Live now" ? "amber" : ""}`}
-                    />
-                    {liveTournament.status === "Live now"
-                      ? "LIVE NOW"
-                      : liveTournament.status.toUpperCase()}
-                  </span>
-                  <span className="tournament-tier">{liveTournament.tier}</span>
-                </div>
-                <div className="featured-tournament-heading">
-                  <TournamentLogo item={liveTournament} size="large" />
-                  <div>
-                    <h2 id="featured-tournament-title">
-                      {liveTournament.name}
-                    </h2>
-                    <p>
-                      {liveTournament.location} · {liveTournament.date}
-                    </p>
-                  </div>
-                </div>
-                <div className="featured-tournament-prize">
-                  <span className="prize-label">Prize Pool</span>
-                  <b className="prize-amount">{liveTournament.prize}</b>
-                </div>
-                <div className="featured-tournament-actions">
-                  <Link
-                    to={`/tournaments/${liveTournament.id}`}
-                    className="button button-primary hero-cta"
-                  >
-                    <Zap size={16} />
-                    {liveTournament.status === "Live now"
-                      ? "Follow Live"
-                      : "View Tournament"}
-                    <ArrowRight size={15} />
-                  </Link>
-                  <div className="featured-tournament-stats">
-                    <div className="hero-stat-mini">
-                      <span className="stat-value">{liveTournament.game}</span>
-                      <span className="stat-label">Title</span>
-                    </div>
-                    <div className="hero-stat-mini">
-                      <span className="stat-value">{liveTournament.tier}</span>
-                      <span className="stat-label">Tier</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
-
           {/* Top Teams */}
           <SectionHeading
             title="Top KIE Teams"
@@ -449,7 +545,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
 
           {/* Live & Upcoming Tournaments */}
           <SectionHeading
-            title="Live & Upcoming"
+            title={
+              eventStatusVerified ? "Live & Upcoming" : "Saved tournaments"
+            }
             action={
               <Link className="text-link" to="/tournaments">
                 View all <ArrowRight size={14} />
@@ -461,6 +559,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
               <TournamentCard
                 key={item.id}
                 item={item}
+                statusUnverified={!eventStatusVerified}
                 favorite={favorites.includes(item.id)}
                 onFavorite={() => toggleFavorite(item.id)}
               />
@@ -469,7 +568,7 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
 
           {/* Event Calendar */}
           <SectionHeading
-            title="Event Calendar"
+            title={eventStatusVerified ? "Event Calendar" : "Saved schedule"}
             action={
               <Link className="text-link" to="/calendar">
                 Full calendar <ArrowRight size={14} />
@@ -518,9 +617,14 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
                     <Trophy size={16} />
                   </div>
                   <div>
-                    <span className="metric-label">Next Event</span>
+                    <span className="metric-label">
+                      {eventStatusVerified ? "Next Event" : "Saved Event"}
+                    </span>
                     <b className="metric-value">
-                      {nextTournament?.name ?? "No upcoming event"}
+                      {nextTournament?.name ??
+                        (eventStatusVerified
+                          ? "No upcoming event"
+                          : "No saved event")}
                     </b>
                   </div>
                 </div>

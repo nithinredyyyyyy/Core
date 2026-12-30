@@ -1,3 +1,4 @@
+import {sourceInfo,parseBoard} from "../../../../../src/utils/scoreboard";
 import type { PagesFunction } from "@cloudflare/workers-types";
 import type { Env } from "../../../../_utils";
 import { jsonResponse, errorResponse, requireAuth, generateId, getClientIP } from "../../../../_utils";
@@ -59,7 +60,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (!tournament.ok) return tournament.response;
 
   try {
-    const body = await request.json() as { match_id?: unknown; results?: unknown };
+    const body = await request.json() as { match_id?: unknown; results?: unknown; source?: {url:string; observedAt:string; size:number; stage:string|null; group:string|null} };
     const matchId = typeof body.match_id === "string" ? body.match_id.trim() : "";
     if (!matchId || !Array.isArray(body.results) || body.results.length === 0) {
       return errorResponse("match_id and a non-empty results array are required", 400);
@@ -67,9 +68,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (body.results.length > 128) return errorResponse("A match can include at most 128 teams", 400);
 
     const match = await env.DB.prepare(
-      "SELECT id, stage_id, group_id FROM matches WHERE id = ? AND tournament_id = ?",
+      "SELECT id, stage_id, group_id, status FROM matches WHERE id = ? AND tournament_id = ?",
     ).bind(matchId, tournamentId).first();
     if (!match) return errorResponse("Match not found in this tournament", 404);
+
+    if (match.status === 'cancelled') return errorResponse("Cancelled matches cannot be published", 400);
+    if (!match.stage_id && await env.DB.prepare("SELECT id FROM tournament_stages WHERE tournament_id = ? LIMIT 1").bind(tournamentId).first()) {
+      return errorResponse("Assign a stage before publishing this match", 400);
+    }
 
     const scoringRules = await env.DB.prepare(
       "SELECT elimination_points_per_finish, placement_points_by_rank, tie_breakers FROM tournament_scoring_rules WHERE tournament_id = ?",
@@ -132,6 +138,23 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     ).bind(...normalized.map((row) => row.teamId)).all();
     if (teamRows.results.length !== normalized.length) return errorResponse("One or more teams were not found", 400);
 
+    let provenance = null;
+    if (body.source !== undefined) {
+      try {
+        const source = body.source;
+        provenance = sourceInfo(source.url,source.observedAt);
+        if (source.stage !== match.stage_id || source.group !== match.group_id) return errorResponse("Match scope changed. Reload.",409);
+        const seeds = await env.DB.prepare("SELECT team_id FROM tournament_seeds WHERE tournament_id=? AND (stage_id IS NULL OR stage_id=?) AND (group_id IS NULL OR group_id=?)").bind(tournamentId,match.stage_id,match.group_id).all<{team_id:string}>();
+        const allowed = seeds.results.length ? seeds.results.map(r=>r.team_id) : [...seenTeams];
+        const parsed = parseBoard(JSON.stringify(results),new Set(allowed),source.size);
+        if(parsed.some(row=>row.total_points!==normalized.find(n=>n.teamId===row.team_id)?.totalPoints))return errorResponse("Preview totals differ. Reload scoring.",409);
+      } catch {return errorResponse("Check source, team IDs, placements and count",400);}
+      const prior = await env.DB.prepare("SELECT team_id,placement,eliminations,bonus_points,total_points,status FROM match_results WHERE match_id=?").bind(matchId).all<Record<string,unknown>>();
+      if(prior.results.length || match.status==='completed'){
+        if(match.status==='completed' && prior.results.length===normalized.length && normalized.every(n=>prior.results.some(r=>r.status==='published'&&r.team_id===n.teamId&&r.placement===n.placement&&r.eliminations===n.eliminations&&r.bonus_points===n.bonusPoints&&r.total_points===n.totalPoints)))return jsonResponse({success:true,duplicate:true,results_saved:0});
+        return errorResponse("Results already exist. Review separately.",409);
+      }
+    }
     const timestamp = Math.floor(Date.now() / 1000);
     const statements = [env.DB.prepare(
       `DELETE FROM match_results WHERE match_id = ? AND team_id NOT IN (${normalized.map(() => "?").join(",")})`,
@@ -151,13 +174,20 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     statements.push(env.DB.prepare(
       "UPDATE matches SET status = 'completed', published = 1, updated_at = ?, updated_by = ? WHERE id = ?",
     ).bind(timestamp, user.id, matchId));
+    if (provenance) {
+      // Replace legacy pruning with an atomic assertion. Invalid JSON aborts the batch on a concurrent edit.
+      statements[0] = env.DB.prepare(`SELECT json(CASE WHEN EXISTS (
+        SELECT 1 FROM matches WHERE id=? AND tournament_id=? AND stage_id IS ? AND group_id IS ? AND status=?
+        AND NOT EXISTS(SELECT 1 FROM match_results WHERE match_id=?)
+      ) THEN 'true' ELSE 'stale import' END)`).bind(matchId,tournamentId,match.stage_id,match.group_id,match.status,matchId);
+    }
     // Apply the correction, standings and audit as one D1 transaction.
     // Only fixed, allow-listed expressions enter the window ordering.
     statements.push(env.DB.prepare(`
       WITH published AS (
         SELECT mr.*, DENSE_RANK() OVER (ORDER BY m.date DESC,m.match_number DESC) AS recency
         FROM match_results mr JOIN matches m ON m.id=mr.match_id
-        WHERE m.tournament_id=? AND mr.status='published'
+        WHERE m.tournament_id=? AND m.published=1 AND m.status='completed' AND mr.status='published'
       ), totals AS (
         SELECT team_id, COUNT(*) AS matches_played, SUM(wwcd) AS wwcd_count,
           SUM(placement_points) AS placement_points_total,
@@ -183,13 +213,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         total_points=excluded.total_points, calculated_at=excluded.calculated_at
     `).bind(tournamentId,tournamentId,tournamentId,timestamp));
     statements.push(env.DB.prepare(
-      "DELETE FROM overall_standings WHERE tournament_id = ? AND team_id NOT IN (SELECT mr.team_id FROM match_results mr JOIN matches m ON m.id = mr.match_id WHERE m.tournament_id = ? AND mr.status = 'published')"
+      "DELETE FROM overall_standings WHERE tournament_id = ? AND team_id NOT IN (SELECT mr.team_id FROM match_results mr JOIN matches m ON m.id = mr.match_id WHERE m.tournament_id = ? AND m.published=1 AND m.status='completed' AND mr.status = 'published')"
     ).bind(tournamentId,tournamentId));
     statements.push(env.DB.prepare(`
       INSERT INTO audit_logs(id,entity_type,entity_id,action,new_values,user_id,ip_address,user_agent)
-      SELECT ?, 'match_results', ?, 'publish_and_recalculate', json_object('rows', ?, 'standings', COUNT(*)), ?, ?, ?
+      SELECT ?, 'match_results', ?, 'publish_and_recalculate', json_object('rows', ?, 'standings', COUNT(*), 'source',json(?)), ?, ?, ?
       FROM overall_standings WHERE tournament_id=?
-    `).bind(generateId(),matchId,normalized.length,user.id,getClientIP(request),request.headers.get("User-Agent"),tournamentId));
+    `).bind(generateId(),matchId,normalized.length,JSON.stringify(provenance),user.id,getClientIP(request),request.headers.get("User-Agent"),tournamentId));
     await env.DB.batch(statements);
     const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM overall_standings WHERE tournament_id=?").bind(tournamentId).first<{n:number}>();
     return jsonResponse({ success:true, results_saved:normalized.length, standings_updated:count?.n ?? 0, updated_at:timestamp });

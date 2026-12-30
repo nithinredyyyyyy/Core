@@ -1,0 +1,595 @@
+/* CORE mobile release refinements: brand and poster art stay unchanged. */
+.dashboard-page .hero-card.featured-tournament[class*="series-"] {
+  margin-bottom: 16px;
+  color: #292d38;
+}
+/* The decorative tournament gradients sit on a pale canvas, not a dark card. */
+.dashboard-page
+  .hero-card.featured-tournament[class*="series-"]
+  .featured-tournament-heading
+  p,
+.dashboard-page
+  .hero-card.featured-tournament[class*="series-"]
+  .hero-stat-mini
+  .stat-label {
+  color: #525a68;
+}
+.dashboard-page
+  .hero-card.featured-tournament[class*="series-"]
+  .hero-stat-mini
+  .stat-value {
+  color: #1b2029;
+}
+.dashboard-page .featured-tournament .tournament-tier {
+  color: #343b49;
+  background: #fff;
+  border: 1px solid #d7dce4;
+}
+.featured-event-overview {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #a70d28;
+  font-weight: 700;
+  font-size: 13px;
+}
+.event-quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  position: sticky;
+  top: 75px;
+  z-index: 9;
+  margin-block: 12px;
+  padding: 4px 5px;
+  background: #fff;
+  border: 1px solid #eceef1;
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+.event-quick-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #373f4b;
+}
+.event-quick-nav a:hover,
+.event-quick-nav a:focus-visible,
+.event-quick-nav a[aria-current="location"] {
+  color: #a70d28;
+  background: #fbecef;
+}
+.tournament-detail-page .wiki-section,
+.tournament-detail-page .wiki-subsection {
+  scroll-margin-top: 142px;
+}
+.stage-results-tabs button {
+  min-height: 44px;
+  font-size: 11px;
+  letter-spacing: 0.025em;
+  padding-inline: 10px;
+}
+.stage-match-choice select {
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 13px;
+}
+.compact-standings-scroll {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid #e4e7eb;
+  border-radius: 10px;
+  background: #fff;
+  scrollbar-width: thin;
+}
+.compact-standings-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  text-align: right;
+}
+.compact-standings-table th,
+.compact-standings-table td {
+  padding: 9px 8px;
+  background: #fff;
+  border-bottom: 1px solid #edf0f3;
+  white-space: nowrap;
+  text-align: center;
+}
+.compact-standings-table thead th {
+  background: #f2f4f7;
+  color: #414a59;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.compact-standings-table tbody tr {
+  display: table-row;
+}
+.compact-standings-table tbody tr:last-child th,
+.compact-standings-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.compact-standings-table .compact-standings-team {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 180px;
+  box-shadow: 1px 0 0 #e4e7eb;
+}
+.compact-team-identity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+.compact-team-identity .standing-team-name {
+  text-align: left;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.compact-team-identity .standing-rank {
+  font-size: 11px;
+}
+.compact-team-identity .team-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.compact-standings-table .compact-standings-points {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  min-width: 44px;
+  font-weight: 800;
+  color: #18222d;
+  background: #f3f8fa;
+  box-shadow: -1px 0 0 #e4e7eb;
+}
+.compact-standings-scroll:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.story-layout-btn.story-layout-active,
+.story-layout-btn.story-layout-active:hover,
+.story-layout-btn.story-layout-active:focus-visible {
+  background: #c8102e;
+  color: #fff;
+}
+.story-export-status {
+  padding: 8px 16px;
+  text-align: center;
+  color: #14674d;
+  background: #edf9f2;
+  font-weight: 700;
+  font-size: 12px;
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .dashboard-page .hero-card.featured-tournament {
+    margin-bottom: 12px;
+  }
+  .dashboard-page .featured-tournament-content {
+    gap: 12px;
+  }
+  .dashboard-page .featured-tournament-actions {
+    gap: 6px;
+  }
+  .event-quick-nav {
+    top: 60px;
+    margin-inline: -2px;
+  }
+  .tournament-detail-page .wiki-section,
+  .tournament-detail-page .wiki-subsection {
+    scroll-margin-top: 122px;
+  }
+  .compact-standings-table .compact-standings-team {
+    min-width: 140px;
+    max-width: 160px;
+    width: 140px;
+  }
+  .compact-standings-table td,
+  .compact-standings-table th {
+    padding: 7px 5px;
+  }
+  .compact-team-identity {
+    gap: 4px;
+  }
+  .compact-team-identity .standing-rank {
+    width: 18px;
+  }
+  .compact-team-identity .team-logo {
+    width: 22px;
+    height: 22px;
+  }
+  .compact-team-identity .country-flag {
+    display: none;
+  }
+  .global-search {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .global-search input {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .story-modal-footer {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.standings-freshness {
+  margin: 8px 0 12px;
+  font-size: 12px;
+  color: #505967;
+  line-height: 1.45;
+}
+
+/* Keep the editorial ornament and player identity within the actual content
+   column, including tablet viewports with a desktop sidebar. */
+.player-profile-hero::before {
+  width: min(240px, 65%);
+  height: auto;
+  aspect-ratio: 1;
+}
+.player-profile-copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.player-profile-teamline {
+  flex-wrap: wrap;
+}
+.player-profile-teamline > span {
+  overflow-wrap: anywhere;
+}
+.player-profile-teamline > span small {
+  overflow-wrap: anywhere;
+}
+.player-profile-meta > span {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.player-profile-meta > span svg {
+  flex-shrink: 0;
+}
+.player-profile-team-link {
+  min-height: 44px;
+  margin-left: 0;
+}
+@media (max-width: 1024px) {
+  .player-profile-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .player-profile-identity {
+    align-items: flex-start;
+  }
+  .player-profile-portrait-wrap {
+    flex: 0 0 auto;
+  }
+  .player-profile-highlight {
+    min-width: 0;
+  }
+  .player-profile-teamline {
+    gap: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .compact-team-identity .team-country-flag {
+    display: none;
+  }
+  .player-profile-hero {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+.dashboard-page .hero-card.featured-tournament.series-pmgo .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #f4efff 100%);
+}
+.dashboard-page .hero-card.featured-tournament.series-bgis .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #fceff1 100%);
+}
+.dashboard-page .hero-card.featured-tournament.series-pmgc .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #fff6e2 100%);
+}
+.dashboard-page .hero-card.featured-tournament.series-pmwc .hero-gradient {
+  background: linear-gradient(115deg, #fff 0%, #edf4ff 100%);
+}
+.dashboard-page .featured-tournament-prize .prize-amount {
+  color: #815014;
+}
+.dashboard-page .featured-tournament .live-indicator {
+  color: #14654c;
+}
+@media (max-width: 720px) {
+  .mobile-more-menu a {
+    min-height: 44px;
+  }
+}
+@media (hover: none) {
+  .hero-card.featured-tournament:hover {
+    transform: none;
+  }
+}
+
+/* Capacitor provides these CSS variables on Android and CSS env() supplies
+   the equivalent safe areas on iOS. Older Android WebViews consume native
+   insets before rendering web content so the values resolve to zero. */
+:root {
+  --core-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --core-safe-right: var(
+    --safe-area-inset-right,
+    env(safe-area-inset-right, 0px)
+  );
+  --core-safe-bottom: var(
+    --safe-area-inset-bottom,
+    env(safe-area-inset-bottom, 0px)
+  );
+  --core-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+:root[data-native-platform] .app-shell {
+  padding-left: var(--core-safe-left);
+  padding-right: var(--core-safe-right);
+}
+:root[data-native-platform] .sidebar {
+  left: var(--core-safe-left);
+  padding-top: calc(27px + var(--core-safe-top));
+}
+:root[data-native-platform] .topbar {
+  height: calc(75px + var(--core-safe-top));
+  padding-top: var(--core-safe-top);
+}
+:root[data-native-platform] .event-quick-nav {
+  top: calc(75px + var(--core-safe-top));
+}
+:root[data-native-platform] .tournament-detail-page .wiki-section,
+:root[data-native-platform] .tournament-detail-page .wiki-subsection {
+  scroll-margin-top: calc(142px + var(--core-safe-top));
+}
+:root[data-native-platform] .story-modal-backdrop {
+  padding: calc(12px + var(--core-safe-top)) calc(12px + var(--core-safe-right))
+    calc(12px + var(--core-safe-bottom)) calc(12px + var(--core-safe-left));
+}
+:root[data-native-platform] .story-modal {
+  height: min(
+    calc(100dvh - 24px - var(--core-safe-top) - var(--core-safe-bottom)),
+    1100px
+  );
+  max-height: calc(
+    100dvh - 24px - var(--core-safe-top) - var(--core-safe-bottom)
+  );
+}
+@media (max-width: 720px) {
+  :root[data-native-platform] .topbar {
+    height: calc(58px + var(--core-safe-top));
+  }
+  :root[data-native-platform] .event-quick-nav {
+    top: calc(58px + var(--core-safe-top));
+  }
+  :root[data-native-platform] .tournament-detail-page .wiki-section,
+  :root[data-native-platform] .tournament-detail-page .wiki-subsection {
+    scroll-margin-top: calc(122px + var(--core-safe-top));
+  }
+  :root[data-native-platform] .mobile-nav {
+    padding-left: calc(4px + var(--core-safe-left));
+    padding-right: calc(4px + var(--core-safe-right));
+  }
+  :root[data-native-platform] .app-footer {
+    padding: 10px 18px 18px;
+  }
+  :root[data-native-platform] .app-footer nav,
+  :root[data-native-platform] .app-footer .footer-brand {
+    display: none;
+  }
+}
+
+.compact-standings-hint {
+  display: none;
+}
+@media (max-width: 720px) {
+  .compact-standings-hint {
+    display: block;
+    margin: 10px 0 -6px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #535d6b;
+  }
+}
+
+/* iOS WKWebView automatically zooms text-entry fields smaller than 16 CSS px.
+   Keep the minimum on the native iOS app only, without disabling user zoom. */
+:root[data-native-platform="ios"]
+  :is(
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select
+  ) {
+  font-size: max(16px, 1rem) !important;
+  min-width: 0;
+}
+
+/* Match center: responsive, explicit refresh; filters use the loaded catalog. */
+.home-match-center {
+  margin-block: 12px 16px;
+  min-width: 0;
+  padding: 14px;
+}
+.match-center-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.match-center-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+}
+.match-center-heading p,
+.match-center-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 4px 0;
+}
+.match-center-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.match-center-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.match-center-refresh:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.match-center-calendar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 13px;
+}
+.match-center-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0;
+}
+.match-center-filters button {
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.match-center-filters button[aria-pressed="true"] {
+  color: #fff;
+  background: #a70d28;
+  border-color: #a70d28;
+}
+.match-center-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.match-center-list li + li {
+  border-top: 1px solid var(--line);
+}
+.match-center-event {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 60px;
+  padding: 10px 2px;
+}
+.match-center-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.match-center-copy b {
+  color: var(--ink);
+  font-size: 13px;
+}
+.match-center-copy span,
+.match-center-copy small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.match-center-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.match-center-live {
+  color: var(--green);
+}
+.match-center-meta svg {
+  flex-shrink: 0;
+}
+.stage-match-load {
+  min-height: 44px;
+  margin-top: 10px;
+}
+
+.vp-local-alerts {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.vp-local-alerts > button {
+  min-height: 44px;
+}
+.vp-local-alerts > small,
+.vp-local-alerts li small {
+  color: var(--muted);
+}
+.vp-local-alerts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vp-local-alerts li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}

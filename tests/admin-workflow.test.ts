@@ -1,3 +1,9 @@
+import { onRequestGet as publicMatches } from "../functions/api/tournaments/[id]/matches";
+import { onRequestPost as createMatch } from "../functions/api/admin/tournaments/[id]/matches";
+import {
+  stagePoints,
+  type PublishedMatch,
+} from "../src/utils/publishedMatches";
 import { officialStage } from "../src/data/skyesports2026";
 import { onRequestGet as publicDetail } from "../functions/api/tournaments/[id]";
 import { onRequestGet as listRules } from "../functions/api/admin/tournaments/[id]/progression";
@@ -416,4 +422,146 @@ it("keeps draft match links separate from published participants", async () => {
     teams: 2,
     matchLinkedParticipantCount: 1,
   });
+});
+
+it("creates a validated stage match and keeps an unassigned draft unchanged", async () => {
+  const body = {
+    stage_id: "semi",
+    match_number: 2,
+    date: "2026-12-28",
+    map: "Rondo",
+  };
+  expect(
+    (await createMatch(context({ ...body, stage_id: "not-in-cup" }))).status,
+  ).toBe(404);
+  expect((await createMatch(context(body))).status).toBe(200);
+  expect(
+    db
+      .prepare("SELECT stage_id,published FROM matches WHERE match_number=2")
+      .get(),
+  ).toMatchObject({ stage_id: "semi", published: 0 });
+  db.exec("UPDATE matches SET stage_id=NULL WHERE id='m1'");
+  const res = await publish(
+    context({ match_id: "m1", results: [{ team_id: "a", placement: 1 }] }),
+  );
+  expect(res.status).toBe(400);
+  expect(
+    db.prepare("SELECT stage_id,published FROM matches WHERE id='m1'").get(),
+  ).toMatchObject({ stage_id: null, published: 0 });
+});
+
+it("separates placement order from points and reads only public completed scores", async () => {
+  // Isolated test vector from secondary reporting, never tournament records.
+  const eliminations = [19, 8, 7, 5, 5, 2, 3, 2, 6, 11, 7, 3, 5, 10, 6, 1];
+  const table = [10, 6, 5, 4, 3, 2, 1, 1];
+  const points = Object.fromEntries(table.map((v, i) => [i + 1, v]));
+  db.prepare(
+    "UPDATE tournament_scoring_rules SET elimination_points_per_finish=1,placement_points_by_rank=?",
+  ).run(JSON.stringify(points));
+  db.exec("UPDATE tournaments SET published=1");
+  const rows = eliminations.map((kills, i) => {
+    const team_id = "fixture-" + (i + 1);
+    db.prepare(
+      "INSERT INTO teams(id,name,game,region,initials,accent,published) VALUES (?,?,'Game','X','X','X',1)",
+    ).run(team_id, team_id);
+    return { team_id, placement: i + 1, eliminations: kills };
+  });
+  const read = async () => {
+    const ctx = context() as { request: Request };
+    ctx.request = new Request(
+      "http://localhost/test?status=completed&include_results=1",
+    );
+    const response = await publicMatches(ctx as never);
+    expect(response.status).toBe(200);
+    return ((await response.json()) as { matches: PublishedMatch[] }).matches;
+  };
+  expect(await read()).toEqual([]);
+  expect(
+    (await publish(context({ match_id: "m1", results: rows }))).status,
+  ).toBe(200);
+  const matches = await read();
+  expect(matches).toHaveLength(1);
+  expect(matches[0].stage_name).toBe("Semi");
+  const totals = stagePoints(matches);
+  expect(totals).toHaveLength(16);
+  expect(totals.reduce((n, r) => n + r.eliminations!, 0)).toBe(100);
+  expect(totals.reduce((n, r) => n + r.placementPoints!, 0)).toBe(32);
+  expect(totals.reduce((n, r) => n + r.points!, 0)).toBe(132);
+  expect(totals.reduce((n, r) => n + r.wins!, 0)).toBe(1);
+  expect(totals.find((r) => r.name === "fixture-10")?.rank).toBeLessThan(10);
+  expect(
+    matches[0].teamResults.find((r) => r.teamId === "fixture-10")?.placement,
+  ).toBe(10);
+  db.exec(
+    "UPDATE teams SET published=0 WHERE id='fixture-3'; UPDATE match_results SET status='draft' WHERE team_id='fixture-4'",
+  );
+  expect((await read())[0].teamResults).toHaveLength(14);
+  db.exec("UPDATE matches SET published=0");
+  expect(await read()).toEqual([]);
+});
+
+import { parseBoard, providers } from "../src/utils/scoreboard";
+it("previews manual files without LPDB access and refuses ambiguous input", () => {
+  expect(providers.lpdb).toBeUndefined();
+  const ids = new Set(["a", "b"]);
+  const rows = parseBoard(
+    "team_id,placement,eliminations\nb,2,9\na,1,2",
+    ids,
+    2,
+  );
+  expect(rows[0].team_id).toBe("a");
+  expect(parseBoard(JSON.stringify(rows), ids, 2)).toEqual(rows);
+  expect(parseBoard("a\t1\t2\nb\t2\t9", ids, 2)).toEqual(rows);
+  for (const text of [
+    "",
+    "a,1,2",
+    "a,1,2\na,2,9",
+    "a,1,2\nx,2,9",
+    "a,2,2\nb,3,9",
+    "a,1,-1\nb,2,9",
+  ])
+    expect(() => parseBoard(text, ids, 2)).toThrow();
+});
+it("imports once with attribution, recalculates and protects existing scores", async () => {
+  const source = {
+    url: "https://liquipedia.net/pubgmobile/Example",
+    observedAt: "2024-01-01T00:00:00Z",
+    size: 2,
+    stage: "semi",
+    group: null,
+  };
+  const results = parseBoard("b,2,9,0,21\na,1,2,0,9", new Set(["a", "b"]), 2);
+  const body = { match_id: "m1", results, source };
+  for (const bad of [
+    { url: "" },
+    { url: "http://example.org" },
+    { size: 3 },
+    { stage: null },
+    { observedAt: "" },
+  ])
+    expect(
+      (await publish(context({ ...body, source: { ...source, ...bad } })))
+        .status,
+    ).toBeGreaterThanOrEqual(400);
+  results[0].total_points = 42;
+  expect((await publish(context(body))).status).toBe(409);
+  expect(db.prepare("SELECT * FROM match_results").all()).toHaveLength(0);
+  results[0].total_points = 9;
+  expect((await publish(context(body))).status).toBe(200);
+  expect(await (await publish(context(body))).json()).toMatchObject({
+    duplicate: true,
+  });
+  results[0].eliminations = 1;
+  results[0].total_points = 7;
+  expect((await publish(context(body))).status).toBe(409);
+  expect(
+    db
+      .prepare(
+        "SELECT total_points FROM overall_standings ORDER BY total_points DESC",
+      )
+      .all(),
+  ).toEqual([{ total_points: 21 }, { total_points: 9 }]);
+  expect(db.prepare("SELECT new_values FROM audit_logs").all()).toEqual([
+    { new_values: expect.stringContaining(source.url) },
+  ]);
 });

@@ -70,6 +70,8 @@ test("PMGC 2023 detail renders without React key warnings", async ({
 }) => {
   test.setTimeout(180_000);
   await page.route("https://**/*", (request) => request.abort());
+  test.setTimeout(180_000);
+  await page.route("https://**/*", (request) => request.abort());
   const warnings: string[] = [];
   page.on("console", (message) => {
     if (
