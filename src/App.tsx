@@ -92,7 +92,8 @@ import { teamLocationLabel } from "./utils/teamLocation";
 import {
   fetchArticles,
   fetchTeams,
-  fetchTournamentStandings,
+  fetchTournamentResults,
+  type TournamentResults,
   fetchTournaments,
 } from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
@@ -2100,28 +2101,51 @@ function TournamentDetail({
     error: tournamentsError,
   } = useApiResource(fetchTournaments, tournaments);
   const item = tournamentList.find((entry) => entry.id === id);
-  const [snapshot, setSnapshot] = useState<{
-    id: string;
-    rows: TournamentStanding[];
-  }>();
+  const [snapshot, setSnapshot] = useState<
+    { id: string } & TournamentResults
+  >();
   const liveStandings = snapshot?.id === id ? snapshot.rows : [];
+  const liveStages = snapshot?.id === id ? snapshot.stages : [];
+  const isLive = item?.status === "Live now";
   useEffect(() => {
     let active = true;
+    let pending = false;
+    let timer: number | undefined;
+    let delay = 60_000;
+    const clearTimer = () => window.clearTimeout(timer);
+    const schedule = () => {
+      clearTimer();
+      if (active && isLive && !document.hidden)
+        timer = window.setTimeout(() => void refresh(), delay);
+    };
     const refresh = async () => {
+      if (!active || pending || document.hidden) return;
+      pending = true;
       try {
-        const latest = await fetchTournamentStandings(id);
-        if (active) setSnapshot({ id, rows: latest });
+        const latest = await fetchTournamentResults(id);
+        if (active) setSnapshot({ id, ...latest });
+        delay = 60_000;
       } catch {
-        // Keep the bundled standings visible if the live standings API is unavailable.
+        // Keep bundled or previously loaded standings visible on an API failure.
+        delay = Math.min(delay * 2, 300_000);
+      } finally {
+        pending = false;
+        schedule();
       }
     };
+    const onVisibility = () => {
+      clearTimer();
+      // Refresh once after returning to a live event, not in a hidden tab.
+      if (!document.hidden && isLive) void refresh();
+    };
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 5_000);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       active = false;
-      window.clearInterval(timer);
+      clearTimer();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [id]);
+  }, [id, isLive]);
   if (!item && tournamentsLoading) return <PageLoading />;
   if (!item)
     return (
@@ -2403,6 +2427,48 @@ function TournamentDetail({
           },
         ],
       });
+    }
+  }
+  // Use only stage-scoped public match results, never tournament totals as
+  // a proxy for a stage. Preserve verified historical seed tables.
+  if (!hasOfficialFinish) {
+    for (const live of liveStages) {
+      const title = officialStage(item.id, live.stage);
+      let stage = stageResults.find((entry) => entry.title === title);
+      if (!stage) {
+        stage = {
+          title,
+          date: schedule.find(([name]) => name === title)?.[1] ?? "",
+          views: [],
+        };
+        stageResults.push(stage);
+      }
+      const label = live.group || title + " standings";
+      const view = stage.views.find(
+        (entry) =>
+          entry.label === label || (!live.group && entry.label === title),
+      );
+      const oldRows = view?.rows ?? [];
+      // Avoid replacing a more complete seed view with a partial database feed.
+      const matchCount = (rows: TournamentStanding[]) =>
+        Math.max(0, ...rows.map((row) => row.matchesPlayed ?? 0));
+      if (
+        oldRows.length &&
+        (oldRows.length > live.rows.length ||
+          matchCount(oldRows) > matchCount(live.rows))
+      )
+        continue;
+      if (view) {
+        view.rows = live.rows;
+        view.note = "";
+      } else {
+        // Remove only an empty initial placeholder, not real seeded groups.
+        stage.views = stage.views.filter(
+          (entry) =>
+            entry.rows.length > 0 || entry.label !== title + " standings",
+        );
+        stage.views.push({ label, rows: live.rows, note: "" });
+      }
     }
   }
   const overallLabel = hasOfficialFinish
@@ -2762,8 +2828,8 @@ function TournamentDetail({
                 className="button button-secondary story-export-btn"
                 onClick={() => {
                   setStoryExportOpen(true);
-                  void fetchTournamentStandings(item.id)
-                    .then((rows) => setSnapshot({ id: item.id, rows }))
+                  void fetchTournamentResults(item.id)
+                    .then((result) => setSnapshot({ id: item.id, ...result }))
                     .catch(() => undefined);
                 }}
               >
