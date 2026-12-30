@@ -3,6 +3,7 @@ import { toPng } from "html-to-image";
 import { Download, Layout, Send, X } from "lucide-react";
 import { StandingsStoryCard } from "./StandingsStoryCard";
 import { StandingsStoryCard4x5 } from "./StandingsStoryCard4x5";
+import { posterQualification } from "./posterQualification";
 import {
   posterThemes,
   resolvePosterTheme,
@@ -245,8 +246,20 @@ export function StoryExportModal({
     Math.ceil((currentStage?.standings.length ?? 0) / 16),
   );
   const activePage = Math.min(pageIndex, pageCount - 1);
+  const qualification = currentStage
+    ? posterQualification(
+        tournamentId,
+        currentStage.label,
+        currentStage.standings,
+      )
+    : undefined;
   const pageRows =
-    currentStage?.standings.slice(activePage * 16, (activePage + 1) * 16) ?? [];
+    currentStage?.standings
+      .slice(activePage * 16, (activePage + 1) * 16)
+      .map((row, index) => ({
+        ...row,
+        qualification: qualification?.markers[activePage * 16 + index],
+      })) ?? [];
   const pageLabel =
     pageCount > 1 ? `Page ${activePage + 1} of ${pageCount}` : undefined;
   const matches = new Set(
@@ -432,6 +445,7 @@ export function StoryExportModal({
                     groupTitle={currentStage.label}
                     stageLabel={stageCaption}
                     pageLabel={pageLabel}
+                    qualification={qualification}
                     themeId={activeTheme}
                     logoUrl={logoUrl}
                   />
@@ -443,6 +457,7 @@ export function StoryExportModal({
                     groupTitle={currentStage.label}
                     stageLabel={stageCaption}
                     pageLabel={pageLabel}
+                    qualification={qualification}
                     themeId={activeTheme}
                     logoUrl={logoUrl}
                   />

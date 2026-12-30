@@ -2320,3 +2320,98 @@
     font-size: 12px;
   }
 }
+
+/* Qualification stripes and an explicit legend are part of the exported
+   raster, not a screen-only overlay. Color is paired with text. */
+.story-poster [data-qualification-zone="advance"] {
+  --zone-color: #167346;
+  --zone-bg: #e6f5eb;
+}
+.story-poster [data-qualification-zone="survival"] {
+  --zone-color: #b06b13;
+  --zone-bg: #fff1d8;
+}
+.story-poster [data-qualification-zone="eliminated"] {
+  --zone-color: #a62c3b;
+  --zone-bg: #fce8ec;
+}
+.story-poster [data-qualification-zone="tie"] {
+  --zone-color: #5d6372;
+  --zone-bg: #edf0f5;
+}
+.story-poster .poster-table tr[data-qualification-zone] .poster-rank {
+  background: var(--zone-bg);
+  box-shadow: inset 8px 0 0 var(--zone-color);
+}
+.story-poster
+  .poster-table
+  tr[data-qualification-zone]
+  + tr[data-qualification-zone]:not([data-qualification-zone="tie"])
+  .poster-rank {
+  border-left: 0;
+}
+.story-poster .poster-qualification {
+  flex: 0 0 auto;
+  position: relative;
+  margin-top: 9px;
+  padding: 6px 10px;
+  background: #ffffffeb;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+  color: #172238;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.story-poster .poster-qualification > b {
+  font-size: 17px;
+  text-transform: uppercase;
+}
+.story-poster .poster-qualification-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 4px;
+}
+.story-poster .poster-qualification-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 750;
+}
+.story-poster .poster-qualification-legend i {
+  width: 18px;
+  height: 18px;
+  background: var(--zone-color);
+  border-radius: 3px;
+  flex: 0 0 18px;
+}
+.story-poster.poster-post .poster-qualification {
+  font-size: 15px;
+  padding: 5px 9px;
+  margin-top: 7px;
+}
+.story-poster.poster-post .poster-qualification > b {
+  font-size: 15px;
+}
+.story-poster.poster-post .poster-qualification-legend {
+  gap: 4px 15px;
+}
+.story-poster.poster-post .poster-qualification-legend i {
+  width: 15px;
+  height: 15px;
+  flex-basis: 15px;
+}
+
+/* On the 4:5 canvas the qualification legend shares the fixed print area.
+   Tighten vertical cell padding instead of clipping any team or the legend. */
+.story-poster.poster-post.poster-with-qualification .poster-table tbody td {
+  padding-top: 1px;
+  padding-bottom: 1px;
+  border-bottom-width: 4px;
+}
+.story-poster.poster-post.poster-with-qualification .poster-team-mark {
+  flex-basis: 35px;
+  width: 35px;
+  height: 35px;
+}
