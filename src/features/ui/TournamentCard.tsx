@@ -7,6 +7,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { type Tournament } from "../../data";
+import { tournamentStatusLabel } from "../../utils/matchCenter";
 import { Card } from "./Card";
 import { TournamentLogo } from "./TournamentLogo";
 import { archiveSeriesFullNames } from "../../data/archive-series";
@@ -28,6 +29,9 @@ export function TournamentCard({
   onFavorite,
   statusUnverified = false,
 }: TournamentCardProps) {
+  const displayStatus = statusUnverified
+    ? "Status unverified"
+    : tournamentStatusLabel(item);
   const archiveTitle = item.archiveSeries
     ? (archiveSeriesFullNames[item.archiveSeries] ?? item.editionLabel)
     : item.name;
@@ -80,10 +84,10 @@ export function TournamentCard({
         )}
         <div className="tournament-footer">
           <span
-            className={`status-label status-${statusUnverified ? "unverified" : (item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${statusUnverified ? "unverified" : displayStatus.toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {statusUnverified ? "Status unverified" : (item.status ?? "—")}
+            {displayStatus}
           </span>
           <span className="prize-value">
             {item.isArchiveEdition && item.winner ? item.winner : item.prize}

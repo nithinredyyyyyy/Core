@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 import type { Tournament } from "../../data/tournament-types";
+import { tournamentStatusLabel } from "../../utils/matchCenter";
 
 const verificationCopy = {
   verified: "Verified",
@@ -29,7 +30,7 @@ export function TournamentDataNotice({ item }: { item: Tournament }) {
       <div className="tournament-data-copy">
         <strong>{date ? `Event details verified ${date}` : status}</strong>
         <span>
-          {item.status} · {item.name}
+          {tournamentStatusLabel(item)} · {item.name}
         </span>
       </div>
     </div>

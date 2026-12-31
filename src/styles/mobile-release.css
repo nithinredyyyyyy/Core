@@ -795,3 +795,16 @@
 .standings-retry-notice .button {
   min-height: 44px;
 }
+
+/* A scheduled rest day is not a live match. Match the amber Home indicator. */
+.status-label.status-between-stages {
+  color: #946313;
+}
+.status-label.status-between-stages i {
+  background: #d18f2d;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-native-platform="ios"] .status-label.status-between-stages {
+    color: #f4ca70;
+  }
+}

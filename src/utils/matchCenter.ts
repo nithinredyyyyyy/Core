@@ -51,6 +51,20 @@ export function eventStageTiming(tournament: Tournament, today: string) {
   };
 }
 
+// Keep an active tournament discoverable without implying a game is live
+// during a scheduled break. Its stored status remains unchanged.
+export function tournamentStatusLabel(
+  tournament: Tournament,
+  today?: string,
+): string {
+  if (tournament.status === "Live now") {
+    const timing = eventStageTiming(tournament, today ?? indiaDateKey());
+    if (timing.hasPast && timing.next && !timing.active)
+      return "Between stages";
+  }
+  return tournament.status ?? "—";
+}
+
 export function isEventLiveToday(tournament: Tournament, today: string) {
   if (tournament.status !== "Live now" || !tournament.feedStatusVerified)
     return false;

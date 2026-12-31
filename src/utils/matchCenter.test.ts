@@ -5,6 +5,7 @@ import {
   indiaDateKey,
   isEventLiveToday,
   matchCenterEvents,
+  tournamentStatusLabel,
 } from "./matchCenter";
 
 const make = (
@@ -78,6 +79,14 @@ describe("scheduled stage breaks", () => {
     expect(
       matchCenterEvents([sky], "upcoming", "2026-12-31", true)[0].stage,
     ).toBe("The Vanguard");
+  });
+  it("labels scheduled breaks without mutating the stored tournament status", () => {
+    expect(tournamentStatusLabel(sky, "2026-12-31")).toBe("Between stages");
+    expect(tournamentStatusLabel(sky, "2027-01-02")).toBe("Live now");
+    expect(
+      tournamentStatusLabel({ ...sky, status: "Completed" }, "2026-12-31"),
+    ).toBe("Completed");
+    expect(sky.status).toBe("Live now");
   });
   it("keeps a verified active stage discoverable, without inferring individual match status", () => {
     expect(eventStageTiming(sky, "2027-01-02").active?.stage).toBe(

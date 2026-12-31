@@ -1,5 +1,6 @@
 import { stagePoints, type PublishedMatch } from "./utils/publishedMatches";
 import { posterStageLabel } from "./utils/posterStageLabel";
+import { tournamentStatusLabel } from "./utils/matchCenter";
 import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useRouteScroll } from "./hooks/useRouteScroll";
@@ -1059,6 +1060,7 @@ function TournamentCard({
   favorite: boolean;
   onFavorite: () => void;
 }) {
+  const displayStatus = tournamentStatusLabel(item);
   const archiveTitle = item.archiveSeries
     ? (archiveSeriesFullNames[item.archiveSeries] ?? item.editionLabel)
     : item.name;
@@ -1111,10 +1113,10 @@ function TournamentCard({
         )}
         <div className="tournament-footer">
           <span
-            className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${displayStatus.toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {item.status ?? "—"}
+            {displayStatus}
           </span>
           <span className="prize-value">
             {item.prize}
@@ -1960,7 +1962,7 @@ function TournamentsPage({
               onClick={() => setFilter(label)}
               className={filter === label ? "selected" : ""}
             >
-              {label}
+              {label === "Live now" ? "Ongoing" : label}
             </button>
           ))}
         </div>
@@ -2003,7 +2005,7 @@ function TournamentsPage({
           return (
             <section className="tournament-status-section" key={status}>
               <SectionHeading
-                title={status}
+                title={status === "Live now" ? "Ongoing" : status}
                 action={
                   <span className="tournament-section-count">
                     {statusItems.length}{" "}
@@ -2548,6 +2550,10 @@ function TournamentDetail({
   ) {
     for (const [title, date] of schedule) {
       const entrants = participants.filter((team) => team.qualifier === title);
+      // The originally announced Vanguard invites were changed after the
+      // Gauntlet. Do not present the old count as a confirmed current lobby.
+      const rosterPending =
+        item.id === championshipId && title === "The Vanguard";
       stageResults.push({
         title,
         date,
@@ -2555,11 +2561,15 @@ function TournamentDetail({
           {
             label: title + " standings",
             rows: [],
-            confirmedEntrants: entrants.length || undefined,
+            confirmedEntrants: rosterPending
+              ? undefined
+              : entrants.length || undefined,
             note:
-              (entrants.length
-                ? entrants.length + " confirmed entrants. "
-                : "") + "Standings will appear after results are published.",
+              (rosterPending
+                ? "Vanguard lineup pending verification. "
+                : entrants.length
+                  ? entrants.length + " confirmed entrants. "
+                  : "") + "Standings will appear after results are published.",
           },
         ],
       });
@@ -2706,6 +2716,7 @@ function TournamentDetail({
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
+  const displayStatus = tournamentStatusLabel(item, todayIST);
   const activeScheduledStage = scheduleDates.find(
     (stage) =>
       stage.startDate <= todayIST &&
@@ -2741,10 +2752,10 @@ function TournamentDetail({
         <TournamentLogo item={item} size="large" />
         <div className="event-identity-copy">
           <span
-            className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${displayStatus.toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {item.status ?? "—"}
+            {displayStatus}
           </span>
           {item.archiveYear && (
             <span className="event-edition-year">

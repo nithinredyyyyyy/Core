@@ -4,6 +4,7 @@ test("live score feed fills the real stage tab without filling future stages", a
   page,
 }) => {
   const id = "skyesports-championship-2026";
+  await page.clock.setFixedTime(new Date("2026-12-31T07:00:00Z"));
   await page.route("https://**/*", (route) => route.abort());
   await page.route("**/api/**", (route) => route.abort());
   await page.route("**/api/tournaments?*", (route) =>
@@ -34,7 +35,19 @@ test("live score feed fills the real stage tab without filling future stages", a
       },
     }),
   );
+  await page.goto("/tournaments", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Ongoing", exact: true }).click();
+  const card = page
+    .locator(".tournament-card")
+    .filter({ hasText: "Skyesports Championship 2026" });
+  await expect(card.getByText("Between stages", { exact: true })).toBeVisible();
   await page.goto("/tournaments/" + id, { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".event-identity .status-label")).toHaveText(
+    "Between stages",
+  );
+  await expect(page.locator(".tournament-data-notice")).toContainText(
+    "Between stages",
+  );
   const panel = page.getByRole("tabpanel", { name: "The Gauntlet" });
   await expect(
     panel.getByText("Unsigned Esports", { exact: true }),
@@ -44,6 +57,14 @@ test("live score feed fills the real stage tab without filling future stages", a
   await expect(
     page.getByRole("tabpanel").getByText(/Standings will appear/),
   ).toBeVisible();
+  await expect(
+    page
+      .getByRole("tabpanel")
+      .getByText(/Vanguard lineup pending verification/),
+  ).toBeVisible();
+  await expect(page.getByRole("tabpanel")).not.toContainText(
+    "12 confirmed entrants",
+  );
   await expect(
     page.getByRole("tabpanel").getByText("Unsigned Esports", { exact: true }),
   ).toHaveCount(0);
