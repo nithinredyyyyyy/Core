@@ -130,3 +130,118 @@ test("stage feed is authoritative and match details load on demand", async ({
   ).toBeVisible();
   expect(matchRequests).toBe(1);
 });
+
+test("story export follows the selected stage and never exports an empty future stage", async ({
+  page,
+}) => {
+  const id = "skyesports-championship-2026";
+  await page.clock.setFixedTime(new Date("2026-12-31T07:00:00Z"));
+  const gauntlet = Array.from({ length: 16 }, (_, i) => ({
+    rank: i + 1,
+    team_name: "Gauntlet Test " + (i + 1),
+    total_points: 200 - i * 5,
+    matches_played: 24,
+    stage_id: "gauntlet",
+    stage_name: "The Gauntlet",
+    scored_matches: 24,
+    latest_published_at: 1798876800,
+  }));
+  const vanguard = Array.from({ length: 16 }, (_, i) => ({
+    rank: i + 1,
+    team_name: "Vanguard Test " + (i + 1),
+    total_points: 30 - i,
+    matches_played: 1,
+    stage_id: "vanguard",
+    stage_name: "The Vanguard",
+    scored_matches: 1,
+    latest_published_at: 1798873200,
+  }));
+  await page.route("https://**/*", (route) => route.abort());
+  await page.route("**/api/**", (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith("/standings")) {
+      return route.fulfill({
+        json: {
+          standings: [...gauntlet, ...vanguard],
+          stage_standings: [...gauntlet, ...vanguard],
+          stage_feed_complete: true,
+        },
+      });
+    }
+    return route.fulfill({
+      json: {
+        tournaments: [
+          { id, name: "Skyesports Championship 2026", status: "live" },
+        ],
+      },
+    });
+  });
+  await page.goto("/tournaments/" + id);
+  await expect(
+    page
+      .getByRole("tabpanel", { name: "The Gauntlet" })
+      .getByText("Gauntlet Test 1", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Between stages · Next: The Vanguard/),
+  ).toBeVisible();
+  await expect(page.getByText(/Verified Gauntlet advancement/)).toBeVisible();
+  const gauntletTime = page.getByText(
+    /The Gauntlet · 24 scored matches · Last score published/,
+  );
+  await expect(gauntletTime).toBeVisible();
+  const gauntletText = await gauntletTime.innerText();
+  await expect(
+    page.getByText(
+      /The Vanguard: Gauntlet Test 13, Gauntlet Test 14, Gauntlet Test 15, Gauntlet Test 16/,
+    ),
+  ).toBeVisible();
+  const exportButton = page.getByRole("button", { name: "Export Story" });
+  await exportButton.click();
+  const dialog = page.getByRole("dialog", { name: "Story export" });
+  const poster = dialog.locator(".story-poster");
+  await expect(
+    dialog.getByLabel("Standings up to").locator("option:checked"),
+  ).toHaveText("The Gauntlet");
+  await expect(
+    poster.getByText("Gauntlet Test 1", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    poster.getByText("Vanguard Test 1", { exact: true }),
+  ).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await page.getByRole("tab", { name: "The Vanguard" }).click();
+  await expect(
+    page.getByRole("tabpanel").getByText("Vanguard Test 1", { exact: true }),
+  ).toBeVisible();
+  const vanguardTime = page.getByText(
+    /The Vanguard · 1 scored match · Last score published/,
+  );
+  await expect(vanguardTime).toBeVisible();
+  expect(await vanguardTime.innerText()).not.toBe(
+    gauntletText.replace(
+      "The Gauntlet · 24 scored matches",
+      "The Vanguard · 1 scored match",
+    ),
+  );
+  await exportButton.click();
+  await expect(
+    dialog.getByLabel("Standings up to").locator("option:checked"),
+  ).toHaveText("The Vanguard");
+  await expect(
+    poster.getByText("Vanguard Test 1", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    poster.getByText("Gauntlet Test 1", { exact: true }),
+  ).toHaveCount(0);
+  await expect(poster.locator(".poster-meta")).toContainText("1 match played");
+  await expect(
+    poster.getByText(/Qualification zones · provisional/),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("tab", { name: "The Conquest" }).click();
+  await expect(exportButton).toBeDisabled();
+  await expect(
+    page.getByText(/No published standings to export for The Conquest/),
+  ).toBeVisible();
+});

@@ -14,6 +14,7 @@ import {
 import {
   lazy,
   Suspense,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -1426,10 +1427,16 @@ function TournamentStageResults({
   stages,
   stageFeedAvailable,
   standingsLoading,
+  stageIndex,
+  viewIndex,
+  onSelect,
 }: {
   tournamentId: string;
   stageFeedAvailable: boolean;
   standingsLoading: boolean;
+  stageIndex: number;
+  viewIndex: number;
+  onSelect: (stage: number, view: number) => void;
   stages: Array<{
     title: string;
     date: string;
@@ -1444,21 +1451,18 @@ function TournamentStageResults({
     }>;
   }>;
 }) {
-  const [stageIndex, setStageIndex] = useState(0);
-  const [viewIndex, setViewIndex] = useState(0);
   useEffect(() => {
     const selectStageFromHash = () => {
       const match = window.location.hash.match(/^#stage-results-stage-(\d+)$/);
       const nextIndex = match ? Number(match[1]) : 0;
       if (nextIndex < stages.length) {
-        setStageIndex(nextIndex);
-        setViewIndex(0);
+        onSelect(nextIndex, 0);
       }
     };
     selectStageFromHash();
     window.addEventListener("hashchange", selectStageFromHash);
     return () => window.removeEventListener("hashchange", selectStageFromHash);
-  }, [stages.length]);
+  }, [stages.length, onSelect]);
   if (!stages.length) return null;
   const navigateTabs = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const tabs = Array.from(
@@ -1501,8 +1505,7 @@ function TournamentStageResults({
               aria-selected={stageIndex === index}
               className={stageIndex === index ? "is-active" : ""}
               onClick={() => {
-                setStageIndex(index);
-                setViewIndex(0);
+                onSelect(index, 0);
               }}
             >
               {entry.title}
@@ -1526,7 +1529,7 @@ function TournamentStageResults({
                 aria-controls="standings-panel"
                 aria-selected={viewIndex === index}
                 className={viewIndex === index ? "is-active" : ""}
-                onClick={() => setViewIndex(index)}
+                onClick={() => onSelect(stageIndex, index)}
               >
                 {entry.label}
               </button>
@@ -2255,6 +2258,13 @@ function TournamentDetail({
   const location = useLocation();
 
   const { id = "" } = useParams();
+  const [selection, setSelection] = useState({ id: "", stage: 0, view: 0 });
+  const selectStage = useCallback(
+    (stage: number, view: number) => {
+      setSelection({ id, stage, view });
+    },
+    [id],
+  );
   const {
     data: tournamentList,
     loading: tournamentsLoading,
@@ -2679,15 +2689,94 @@ function TournamentDetail({
     stageResults.findIndex(
       ({ title }) => title === name || title.startsWith(name + " \u00b7 "),
     );
+  const stageIndex =
+    selection.id === id && stageResults[selection.stage] ? selection.stage : 0;
+  const selectedStage = stageResults[stageIndex];
+  const viewIndex =
+    selection.id === id && selectedStage?.views[selection.view]
+      ? selection.view
+      : 0;
   const exportStages = [
-    ...stageResults
-      .filter((stage) => stage.views[0]?.rows.length)
-      .map((stage) => ({
-        label: stage.title,
-        standings: stage.views[0]?.rows ?? [],
-      })),
-    ...(showOverall ? [{ label: overallLabel, standings }] : []),
+    ...stageResults.flatMap((stage, si) =>
+      stage.views.flatMap((view, vi) =>
+        view.rows.length
+          ? [
+              {
+                label:
+                  !view.group &&
+                  !/^group\s/i.test(view.label) &&
+                  (stage.views.length === 1 ||
+                    view.label === stage.title + " standings")
+                    ? stage.title
+                    : stage.title + " · " + view.label,
+                standings: view.rows,
+                key: si + ":" + vi,
+              },
+            ]
+          : [],
+      ),
+    ),
+    ...(showOverall
+      ? [{ label: overallLabel, standings, key: "overall" }]
+      : []),
   ];
+  const selectedExportIndex = exportStages.findIndex(
+    (stage) => stage.key === stageIndex + ":" + viewIndex,
+  );
+  // Preserve legacy overall-only exports, but never silently export a different
+  // stage once authoritative stage results exist.
+  const hasScopedExport = exportStages.some((stage) => stage.key !== "overall");
+  const exportUnavailable =
+    !!selectedStage &&
+    selectedExportIndex < 0 &&
+    (hasScopedExport || (snapshot?.id === id && snapshot.stageFeedAvailable));
+  const selectedView = selectedStage?.views[viewIndex];
+  const selectedLiveStage = liveStages.find(
+    (stage) =>
+      (selectedView?.stageId
+        ? stage.stageId === selectedView.stageId
+        : stage.stage === selectedStage?.title) &&
+      (selectedView?.groupId
+        ? stage.groupId === selectedView.groupId
+        : stage.group === (selectedView?.group ?? "")),
+  );
+  const selectedMatchCounts = new Set(
+    selectedView?.rows.map((row) => row.matchesPlayed),
+  );
+  const completedPerTeam =
+    selectedMatchCounts.size === 1 ? [...selectedMatchCounts][0] : undefined;
+  const scheduleDates = tournamentSchedules[item.id] ?? [];
+  const todayIST = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  const activeScheduledStage = scheduleDates.find(
+    (stage) =>
+      stage.startDate <= todayIST &&
+      (stage.endDate ?? stage.startDate) >= todayIST,
+  );
+  const nextScheduledStage = scheduleDates.find(
+    (stage) => stage.startDate > todayIST,
+  );
+  const gauntletRows =
+    liveStages.find((stage) => stage.stage === "The Gauntlet" && !stage.group)
+      ?.rows ?? [];
+  const gauntletFinished =
+    item.id === championshipId &&
+    gauntletRows.length === 16 &&
+    new Set(gauntletRows.map((row) => row.name)).size === 16 &&
+    gauntletRows.every(
+      (row, i) =>
+        row.rank === i + 1 &&
+        row.matchesPlayed === 24 &&
+        Number.isFinite(row.points),
+    ) &&
+    gauntletRows[11].points !== gauntletRows[12].points &&
+    snapshot?.id === id &&
+    snapshot.stageFeedAvailable &&
+    !standingsError;
   return (
     <div className="page-content tournament-detail-page">
       <Link to="/tournaments" className="back-link">
@@ -2760,6 +2849,23 @@ function TournamentDetail({
           ))}
       </nav>
       <TournamentDataNotice item={item} />
+      {item.status === "Live now" &&
+        item.id === championshipId &&
+        (activeScheduledStage || nextScheduledStage) && (
+          <p className="standings-freshness" role="status">
+            {activeScheduledStage
+              ? "Scheduled stage today: " +
+                officialStage(item.id, activeScheduledStage.stage)
+              : "Between stages · Next: " +
+                officialStage(item.id, nextScheduledStage!.stage) +
+                " · " +
+                (nextScheduledStage!.dateLabel ??
+                  formatTournamentDateRange(
+                    nextScheduledStage!.startDate,
+                    nextScheduledStage!.endDate,
+                  ))}
+          </p>
+        )}
       <DataSyncNotice loading={tournamentsLoading} error={tournamentsError} />
       <div className="event-stats-grid">
         <Card>
@@ -2998,6 +3104,35 @@ function TournamentDetail({
           </Card>
           <Card className="detail-main wiki-section" id="participants">
             <h2 className="wiki-heading">Participants</h2>
+            {gauntletFinished && (
+              <div className="body-copy">
+                <p>
+                  <b>Verified Gauntlet advancement (24/24 matches)</b>
+                </p>
+                <p>
+                  The Conquest:{" "}
+                  {gauntletRows
+                    .slice(0, 12)
+                    .map((row) => row.name)
+                    .join(", ")}
+                  .
+                </p>
+                <p>
+                  The Vanguard:{" "}
+                  {gauntletRows
+                    .slice(12)
+                    .map((row) => row.name)
+                    .join(", ")}
+                  .
+                </p>
+              </div>
+            )}
+            {item.id === championshipId && participants.length > 0 && (
+              <p className="fine-print">
+                Originally announced invitations and rosters; the field may
+                change. Verified results supersede the original invite list.
+              </p>
+            )}
             {participants.length ? (
               <TournamentParticipantList
                 tournamentId={item.id}
@@ -3039,6 +3174,7 @@ function TournamentDetail({
             <div className="story-export-button-row">
               <button
                 className="button button-secondary story-export-btn"
+                disabled={exportUnavailable}
                 onClick={() => {
                   setStoryExportOpen(true);
                 }}
@@ -3052,6 +3188,33 @@ function TournamentDetail({
                 <BarChart2 size={16} /> Analytics
               </Link>
             </div>
+            {exportUnavailable && (
+              <p className="standings-freshness" role="status">
+                No published standings to export for {selectedStage.title}.
+              </p>
+            )}
+            {selectedView?.rows.length &&
+            selectedLiveStage?.scoredMatches !== undefined ? (
+              <p className="standings-freshness" role="status">
+                {selectedStage.title} · {selectedLiveStage.scoredMatches}{" "}
+                {selectedLiveStage.scoredMatches === 1
+                  ? "scored match"
+                  : "scored matches"}
+                {selectedLiveStage.latestPublishedAt &&
+                  " · Last score published " +
+                    new Intl.DateTimeFormat("en-IN", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                      timeZone: "Asia/Kolkata",
+                    }).format(new Date(selectedLiveStage.latestPublishedAt)) +
+                    " IST"}
+              </p>
+            ) : selectedView?.rows.length && completedPerTeam !== undefined ? (
+              <p className="standings-freshness" role="status">
+                {selectedStage.title} · {completedPerTeam}{" "}
+                {completedPerTeam === 1 ? "match" : "matches"} per team
+              </p>
+            ) : null}
             {standings.length > 0 && (
               <p className="standings-freshness" role="status">
                 {standingsError
@@ -3089,6 +3252,9 @@ function TournamentDetail({
                 }
                 standingsLoading={snapshot?.id !== id && !standingsError}
                 stages={stageResults}
+                stageIndex={stageIndex}
+                viewIndex={viewIndex}
+                onSelect={selectStage}
               />
             )}
           </Card>
@@ -3265,6 +3431,9 @@ function TournamentDetail({
                   : []
             }
             logoUrl={getTournamentLogoUrl(item)}
+            initialStageIndex={
+              selectedExportIndex >= 0 ? selectedExportIndex : 0
+            }
           />
         </Suspense>
       )}

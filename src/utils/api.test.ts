@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
+  fetchTournamentResults,
   mapArticleRow,
   mapTournamentRow,
   mapTournamentResults,
@@ -175,5 +176,48 @@ describe("article source attribution", () => {
       sourceLabel: "Native source",
       readTime: "2 min read",
     });
+  });
+});
+
+describe("tournament result request coalescing", () => {
+  it("shares simultaneous reads only for the same tournament, then refreshes normally", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(
+      async () =>
+        new Response(
+          JSON.stringify({
+            standings: [],
+            stage_standings: [],
+            stage_feed_complete: true,
+          }),
+          {
+            headers: { "Content-Type": "application/json" },
+          },
+        ),
+    );
+    const first = fetchTournamentResults("cup-a");
+    const second = fetchTournamentResults("cup-a");
+    const other = fetchTournamentResults("cup-b");
+    expect(first).toBe(second);
+    expect(other).not.toBe(first);
+    await Promise.all([first, second, other]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    await fetchTournamentResults("cup-a");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not retain a failed public result request", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ standings: [] }), {
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+    await expect(fetchTournamentResults("retry-cup")).rejects.toThrow();
+    await expect(fetchTournamentResults("retry-cup")).resolves.toMatchObject({
+      rows: [],
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

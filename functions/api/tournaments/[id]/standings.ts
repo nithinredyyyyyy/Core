@@ -104,7 +104,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
         WITH scoped AS (
           SELECT m.stage_id, m.group_id, m.id AS match_id, mr.team_id,
                  mr.placement, mr.wwcd, mr.placement_points, mr.elimination_points,
-                 mr.eliminations,mr.total_points,
+                 mr.eliminations,mr.total_points,mr.published_at,
                  DENSE_RANK() OVER (PARTITION BY m.stage_id,m.group_id ORDER BY m.date DESC,m.match_number DESC) AS recency
           FROM matches m INDEXED BY idx_matches_tournament
           CROSS JOIN match_results mr INDEXED BY idx_match_results_match
@@ -117,9 +117,13 @@ export const onRequestGet: PagesFunction<Env> = async ({
                  MAX(CASE WHEN recency=1 THEN placement END) AS latest
           FROM scoped GROUP BY stage_id,group_id,team_id
         ), recent AS (
-          SELECT stage_id,group_id,COUNT(DISTINCT match_id) AS latest_matches FROM scoped WHERE recency=1 GROUP BY stage_id,group_id
+          SELECT stage_id,group_id,
+                 COUNT(DISTINCT CASE WHEN recency=1 THEN match_id END) AS latest_matches,
+                 COUNT(DISTINCT match_id) AS scored_matches,
+                 MAX(published_at) AS latest_published_at
+          FROM scoped GROUP BY stage_id,group_id
         ), comparable AS (
-          SELECT totals.*,CASE WHEN recent.latest_matches=1
+          SELECT totals.*,recent.scored_matches,recent.latest_published_at,CASE WHEN recent.latest_matches=1
              AND COUNT(latest) OVER(PARTITION BY totals.stage_id,totals.group_id,total_points)=COUNT(*) OVER(PARTITION BY totals.stage_id,totals.group_id,total_points)
              THEN latest END AS last_placement
           FROM totals JOIN recent ON recent.stage_id=totals.stage_id AND recent.group_id IS totals.group_id
@@ -128,7 +132,8 @@ export const onRequestGet: PagesFunction<Env> = async ({
         )
         SELECT ranked.rank,ranked.stage_id,s.stage_name,ranked.group_id,g.group_name,
           ranked.matches_played,ranked.wwcd_count,ranked.placement_points_total,ranked.elimination_points_total,
-          ranked.eliminations_total,ranked.total_points,t.id AS team_id,t.name AS team_name,t.logo_url
+          ranked.eliminations_total,ranked.total_points,ranked.scored_matches,ranked.latest_published_at,
+          t.id AS team_id,t.name AS team_name,t.logo_url
         FROM ranked JOIN tournament_stages s ON s.id=ranked.stage_id AND s.tournament_id=?
         LEFT JOIN tournament_groups g ON g.id=ranked.group_id AND g.stage_id=ranked.stage_id
         JOIN teams t ON t.id=ranked.team_id AND t.published=1
