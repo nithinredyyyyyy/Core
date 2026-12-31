@@ -780,3 +780,18 @@
     padding: 7px 8px;
   }
 }
+
+/* Keep recovery accessible without changing the existing standings table. */
+.standings-retry-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #554a35;
+}
+.standings-retry-notice .button {
+  min-height: 44px;
+}

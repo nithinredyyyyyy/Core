@@ -99,12 +99,11 @@ import { teamLocationLabel } from "./utils/teamLocation";
 import {
   fetchArticles,
   fetchTeams,
-  fetchTournamentResults,
   fetchPublishedMatches,
-  type TournamentResults,
   fetchTournaments,
 } from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
+import { useTournamentStandings } from "./hooks/useTournamentStandings";
 import { viewerStorageKeys } from "./utils/viewerStorage";
 import {
   getTournamentLogoUrl,
@@ -2272,57 +2271,12 @@ function TournamentDetail({
     error: tournamentsError,
   } = useApiResource(fetchTournaments, tournaments);
   const item = tournamentList.find((entry) => entry.id === id);
-  const [snapshot, setSnapshot] = useState<
-    { id: string } & TournamentResults
-  >();
-  const [standingsErrorFor, setStandingsErrorFor] = useState<string>();
-  const standingsError = standingsErrorFor === id;
+  const { snapshot, standingsError, retryStandings } = useTournamentStandings(
+    id,
+    item?.status === "Live now",
+  );
   const liveStandings = snapshot?.id === id ? snapshot.rows : [];
   const liveStages = snapshot?.id === id ? snapshot.stages : [];
-  const isLive = item?.status === "Live now";
-  useEffect(() => {
-    let active = true;
-    let pending = false;
-    let timer: number | undefined;
-    let delay = 60_000;
-    const clearTimer = () => window.clearTimeout(timer);
-    const schedule = () => {
-      clearTimer();
-      if (active && isLive && !document.hidden)
-        timer = window.setTimeout(() => void refresh(), delay);
-    };
-    const refresh = async () => {
-      if (!active || pending || document.hidden) return;
-      pending = true;
-      try {
-        const latest = await fetchTournamentResults(id);
-        if (active) {
-          setSnapshot({ id, ...latest });
-          setStandingsErrorFor(undefined);
-        }
-        delay = 60_000;
-      } catch {
-        if (active) setStandingsErrorFor(id);
-        // Keep bundled or previously loaded standings visible on an API failure.
-        delay = Math.min(delay * 2, 300_000);
-      } finally {
-        pending = false;
-        schedule();
-      }
-    };
-    const onVisibility = () => {
-      clearTimer();
-      // Refresh once after returning to a live event, not in a hidden tab.
-      if (!document.hidden && isLive) void refresh();
-    };
-    void refresh();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      active = false;
-      clearTimer();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [id, isLive]);
   if (!item && tournamentsLoading) return <PageLoading />;
   if (!item)
     return (
@@ -3215,23 +3169,37 @@ function TournamentDetail({
                 {completedPerTeam === 1 ? "match" : "matches"} per team
               </p>
             ) : null}
-            {standings.length > 0 && (
+            {standingsError && (
+              <div className="data-notice standings-retry-notice" role="status">
+                <span>
+                  {standings.length > 0
+                    ? "Score update unavailable · showing last available standings"
+                    : "Score update unavailable · no verified standings loaded"}
+                </span>
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={retryStandings}
+                >
+                  Retry standings
+                </button>
+              </div>
+            )}
+            {standings.length > 0 && !standingsError && (
               <p className="standings-freshness" role="status">
-                {standingsError
-                  ? "Score update unavailable · showing last available standings"
-                  : liveStandingsAreCurrent &&
-                      snapshot?.id === id &&
-                      snapshot.calculatedAt
-                    ? "Standings calculated " +
-                      new Intl.DateTimeFormat("en-IN", {
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                        timeZone: "Asia/Kolkata",
-                      }).format(new Date(snapshot.calculatedAt)) +
-                      " IST"
-                    : liveStandingsAreCurrent
-                      ? "Published standings · calculation time unavailable"
-                      : "Reference standings"}
+                {liveStandingsAreCurrent &&
+                snapshot?.id === id &&
+                snapshot.calculatedAt
+                  ? "Standings calculated " +
+                    new Intl.DateTimeFormat("en-IN", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                      timeZone: "Asia/Kolkata",
+                    }).format(new Date(snapshot.calculatedAt)) +
+                    " IST"
+                  : liveStandingsAreCurrent
+                    ? "Published standings · calculation time unavailable"
+                    : "Reference standings"}
                 {liveStandingsAreCurrent && " · CORE published results"}
               </p>
             )}

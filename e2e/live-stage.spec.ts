@@ -245,3 +245,104 @@ test("story export follows the selected stage and never exports an empty future 
     page.getByText(/No published standings to export for The Conquest/),
   ).toBeVisible();
 });
+
+test("cold standby recovers on explicit standings retry even for completed events", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = "skyesports-championship-2026";
+  let available = false;
+  await page.route("https://**/*", (r) => r.abort());
+  await page.route("**/api/**", (r) => {
+    if (new URL(r.request().url()).pathname.endsWith("/standings")) {
+      if (!available) return r.abort("internetdisconnected");
+      const row = {
+        rank: 1,
+        team_name: "Verified Recovery Team",
+        matches_played: 24,
+        total_points: 206,
+        stage_id: "gauntlet",
+        stage_name: "The Gauntlet",
+      };
+      return r.fulfill({
+        json: { standings: [row], stage_standings: [row] },
+      });
+    }
+    return r.fulfill({
+      json: {
+        tournaments: [
+          { id, name: "Skyesports Championship 2026", status: "completed" },
+        ],
+      },
+    });
+  });
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/tournaments/" + id + "#results");
+  const retry = page.getByRole("button", { name: "Retry standings" });
+  await expect(retry).toBeVisible({ timeout: 25000 });
+  expect((await retry.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  available = true;
+  await retry.click();
+  await expect(
+    page
+      .getByRole("tabpanel", { name: "The Gauntlet" })
+      .getByText("Verified Recovery Team"),
+  ).toBeVisible({ timeout: 25000 });
+  await expect(retry).toHaveCount(0);
+});
+
+test("warm standings retain the previous verified snapshot and recover on reconnect", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = "skyesports-championship-2026";
+  let networkUp = true;
+  let points = 206;
+  let calls = 0;
+  await page.route("https://**/*", (r) => r.abort());
+  await page.route("**/api/**", (r) => {
+    if (new URL(r.request().url()).pathname.endsWith("/standings")) {
+      calls++;
+      if (!networkUp) return r.abort("internetdisconnected");
+      const row = {
+        rank: 1,
+        team_name: "Verified Recovery Team",
+        matches_played: 24,
+        total_points: points,
+        stage_id: "gauntlet",
+        stage_name: "The Gauntlet",
+      };
+      return r.fulfill({
+        json: { standings: [row], stage_standings: [row] },
+      });
+    }
+    return r.fulfill({
+      json: {
+        tournaments: [
+          { id, name: "Skyesports Championship 2026", status: "live" },
+        ],
+      },
+    });
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tournaments/" + id + "#results");
+  const panel = page.getByRole("tabpanel", { name: "The Gauntlet" });
+  await expect(panel.getByText("206", { exact: true })).toBeVisible();
+  networkUp = false;
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event("visibilitychange")),
+  );
+  await expect(
+    page.getByRole("button", { name: "Retry standings" }),
+  ).toBeVisible();
+  await expect(panel.getByText("206", { exact: true })).toBeVisible();
+  const previousCalls = calls;
+  networkUp = true;
+  points = 210;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await expect(panel.getByText("210", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Retry standings" }),
+  ).toHaveCount(0);
+  expect(calls).toBe(previousCalls + 1);
+});
