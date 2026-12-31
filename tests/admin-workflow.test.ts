@@ -565,3 +565,62 @@ it("imports once with attribution, recalculates and protects existing scores", a
     { new_values: expect.stringContaining(source.url) },
   ]);
 });
+
+it("separates two published stages and ignores draft and unrelated archive matches", async () => {
+  db.exec(`
+    INSERT INTO tournament_stages(id,tournament_id,stage_name,start_date,display_order)
+    VALUES ('vanguard','cup','Vanguard','2027-01-02',1);
+    UPDATE tournaments SET published=1 WHERE id='cup';
+    UPDATE teams SET published=1 WHERE id IN ('a','b');
+    UPDATE matches SET status='completed',published=1 WHERE id='m1';
+    INSERT INTO matches(id,tournament_id,stage_id,match_number,date,map,status,published)
+    VALUES ('m2','cup','vanguard',1,'2027-01-02','Map','completed',1),
+    ('draft','cup','vanguard',2,'2027-01-02','Map','completed',0);
+    INSERT INTO match_results(id,match_id,team_id,placement,wwcd,eliminations,placement_points,elimination_points,total_points,status)
+    VALUES ('r1','m1','a',1,1,5,10,5,15,'published'),
+    ('r2','m2','a',2,0,2,6,2,8,'published'),
+    ('r3','m2','b',1,1,5,10,5,15,'published'),
+    ('r4','draft','a',1,1,100,10,100,110,'published');
+    UPDATE match_results SET published_at=1798876800 WHERE id='r1';
+    UPDATE match_results SET published_at=1798873200 WHERE id IN ('r2','r3');
+    INSERT INTO tournaments(id,name,game,date,location,prize,status,color,source_url,source_label,description,mark,organizer,format,format_detail,broadcast)
+    SELECT 'archive',name,game,date,location,prize,status,color,source_url,source_label,description,mark,organizer,format,format_detail,broadcast FROM tournaments WHERE id='cup';
+    INSERT INTO tournament_stages(id,tournament_id,stage_name,start_date)
+    VALUES ('archive-stage','archive','Vanguard','2025-01-02');
+    INSERT INTO matches(id,tournament_id,stage_id,match_number,date,map,status,published)
+    VALUES ('archive-match','archive','archive-stage',1,'2025-01-02','Map','completed',1);
+    INSERT INTO match_results(id,match_id,team_id,placement,wwcd,eliminations,placement_points,elimination_points,total_points,status)
+    VALUES ('archive-result','archive-match','a',1,1,100,10,100,110,'published');
+  `);
+  const response = await publicStandings({
+    env: { DB },
+    params: { id: "cup" },
+    request: new Request("http://localhost/test?include_stages=1"),
+  } as never);
+  expect(response.status).toBe(200);
+  const data = await response.json();
+  expect(data.stage_feed_complete).toBe(true);
+  expect(
+    data.stage_standings.map((row: Record<string, unknown>) => [
+      row.stage_id,
+      row.scored_matches,
+      row.latest_published_at,
+    ]),
+  ).toEqual([
+    ["semi", 1, 1798876800],
+    ["vanguard", 1, 1798873200],
+    ["vanguard", 1, 1798873200],
+  ]);
+  expect(
+    data.stage_standings.map((row: Record<string, unknown>) => [
+      row.stage_id,
+      row.team_id,
+      row.matches_played,
+      row.total_points,
+    ]),
+  ).toEqual([
+    ["semi", "a", 1, 15],
+    ["vanguard", "b", 1, 15],
+    ["vanguard", "a", 1, 8],
+  ]);
+});

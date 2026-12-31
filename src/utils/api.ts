@@ -380,6 +380,8 @@ export type LiveStageStanding = {
   group: string;
   groupId: string;
   rows: TournamentStanding[];
+  scoredMatches?: number;
+  latestPublishedAt?: string;
 };
 export type TournamentResults = {
   calculatedAt?: string;
@@ -442,13 +444,20 @@ export function mapTournamentResults(data: {
       text(row.stage_id, stage),
       text(row.group_id, group),
     ]);
-    const entry = grouped.get(key) ?? {
+    const entry: LiveStageStanding = grouped.get(key) ?? {
       stage,
       stageId: text(row.stage_id),
       group,
       groupId: text(row.group_id),
       rows: [],
     };
+    const scored = number(row.scored_matches);
+    const epoch = number(row.latest_published_at);
+    if (Number.isSafeInteger(scored) && scored > 0)
+      entry.scoredMatches = scored;
+    if (Number.isFinite(epoch) && epoch > 0 && epoch < 8.64e12) {
+      entry.latestPublishedAt = new Date(epoch * 1000).toISOString();
+    }
     entry.rows.push(mapStanding(row, entry.rows.length));
     grouped.set(key, entry);
   }
@@ -461,17 +470,29 @@ export function mapTournamentResults(data: {
   };
 }
 
-export async function fetchTournamentResults(
+// Coalesce simultaneous public reads of the same tournament, including the
+// React StrictMode mount cycle. Never share across tournament IDs or keep a
+// failed/stale result cached; the regular visible-only polling still refreshes.
+const pendingTournamentResults = new Map<string, Promise<TournamentResults>>();
+
+export function fetchTournamentResults(
   tournamentId: string,
 ): Promise<TournamentResults> {
-  const data = await request<{
+  const pending = pendingTournamentResults.get(tournamentId);
+  if (pending) return pending;
+  const fetchResult = request<{
     standings?: Row[];
     stage_standings?: Row[];
     stage_feed_complete?: boolean;
   }>(
     `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200&include_stages=1`,
-  );
-  return mapTournamentResults(data);
+  )
+    .then(mapTournamentResults)
+    .finally(() => {
+      pendingTournamentResults.delete(tournamentId);
+    });
+  pendingTournamentResults.set(tournamentId, fetchResult);
+  return fetchResult;
 }
 
 export async function fetchTournamentStandingsSnapshot(

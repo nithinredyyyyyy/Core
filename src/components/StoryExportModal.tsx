@@ -31,6 +31,7 @@ type Props = {
   tournamentName: string;
   stages: Array<{ label: string; standings: Standing[] }>;
   logoUrl?: string;
+  initialStageIndex?: number;
 };
 
 type LayoutType = "9:16" | "4:5";
@@ -42,9 +43,13 @@ export function StoryExportModal({
   tournamentName,
   stages,
   logoUrl,
+  initialStageIndex,
 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState(() =>
-    Math.max(0, stages.length - 1),
+    Math.max(
+      0,
+      Math.min(initialStageIndex ?? stages.length - 1, stages.length - 1),
+    ),
   );
   const [layout, setLayout] = useState<LayoutType>("9:16");
   const [themeChoice, setThemeChoice] = useState<"auto" | PosterThemeId>(
