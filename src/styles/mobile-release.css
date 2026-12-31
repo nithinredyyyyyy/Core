@@ -325,9 +325,28 @@
 .dashboard-page .featured-tournament .live-indicator {
   color: #14654c;
 }
+.dashboard-page .featured-tournament .live-indicator.upcoming,
+.dashboard-page .featured-tournament .live-indicator.unverified {
+  color: #765418;
+  background: #fff4d8;
+  border-color: #efcf87;
+}
+.dashboard-page .featured-tournament .live-indicator.upcoming .pulse-dot,
+.dashboard-page .featured-tournament .live-indicator.unverified .pulse-dot {
+  animation: none;
+}
 @media (max-width: 720px) {
   .mobile-more-menu a {
     min-height: 44px;
+  }
+  .app-footer nav a,
+  .app-footer .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 4px;
   }
 }
 @media (hover: none) {
@@ -592,4 +611,172 @@
   display: grid;
   gap: 3px;
   overflow-wrap: anywhere;
+}
+
+/* Compact match-first mobile home; preserve color and the tournament artwork. */
+.featured-tournament-content.has-stage-summary {
+  grid-template-areas:
+    "status status"
+    "heading actions"
+    "stage actions"
+    "prize actions";
+  gap: 12px 28px;
+}
+.featured-stage-summary {
+  grid-area: stage;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 3px;
+  min-width: 0;
+  color: var(--muted, #525a68);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.featured-stage-summary b {
+  color: inherit;
+}
+.featured-stage-summary small {
+  font-size: inherit;
+}
+@media (max-width: 720px) {
+  .dashboard-page .hero-command-bar {
+    gap: 8px;
+    padding-block: 6px;
+    min-height: 0;
+  }
+  .dashboard-page .featured-tournament-content,
+  .dashboard-page .featured-tournament-content.has-stage-summary {
+    gap: 8px;
+    padding: 12px;
+  }
+  .dashboard-page .featured-tournament-content.has-stage-summary {
+    grid-template-areas: "status" "heading" "stage" "prize" "actions";
+  }
+  .dashboard-page .featured-tournament-heading {
+    gap: 8px;
+  }
+  .dashboard-page .featured-tournament-actions {
+    gap: 4px;
+  }
+  .dashboard-page .featured-tournament-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    padding-top: 5px;
+  }
+  .dashboard-page .featured-tournament-stats .hero-stat-mini {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .dashboard-page .featured-tournament-stats .stat-value {
+    font-size: 12px;
+  }
+  .dashboard-page .featured-tournament-stats .stat-label {
+    font-size: 10px;
+  }
+  /* Keep both actions, dates, stage tabs and table as separate accessible
+     controls, but make the first team rows reachable with less scrolling. */
+  .tournament-detail-page #results .wiki-heading {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+  }
+  .tournament-detail-page #results .story-export-button-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 6px;
+    padding: 4px 0 6px;
+  }
+  .tournament-detail-page #results .story-export-btn {
+    flex: 1 1 125px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+  }
+  .tournament-detail-page #results .standings-freshness {
+    margin: 4px 0;
+  }
+  .tournament-detail-page #results .stage-results-section {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .tournament-detail-page #results .stage-results-controls {
+    margin: 6px 0 8px;
+    padding: 6px;
+    gap: 5px;
+  }
+  .tournament-detail-page #results .stage-match-choice {
+    margin-block: 6px;
+  }
+  .tournament-detail-page #results .wiki-subheading {
+    margin: 8px 0 5px;
+  }
+  .tournament-detail-page #results .compact-standings-hint {
+    margin: 4px 0;
+  }
+  .tournament-detail-page #results .compact-standings-scroll {
+    margin-top: 6px;
+  }
+  /* Compact only dialog chrome, never the fixed-size poster canvas. */
+  .story-modal .story-modal-header {
+    padding: 8px 12px;
+  }
+  .story-modal .story-modal-title {
+    font-size: 18px;
+  }
+  .story-modal .story-modal-close {
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+  .story-modal .story-modal-body {
+    padding: 8px 12px;
+    gap: 5px;
+    overflow-y: auto;
+  }
+  .story-modal .story-control-row {
+    margin-bottom: 3px;
+    gap: 4px;
+  }
+  .story-modal .story-control-label {
+    font-size: 12px;
+  }
+  .story-modal .story-control-select {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  .story-modal .story-layout-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .story-modal .story-layout-selector {
+    padding: 2px;
+  }
+  .story-modal .story-layout-btn {
+    min-height: 44px;
+    padding: 5px 14px;
+  }
+  .story-modal .story-preview-wrap {
+    min-height: 160px;
+  }
+  .story-modal .story-modal-footer {
+    flex-shrink: 0;
+    padding: 9px 12px;
+  }
+  .story-modal .story-btn {
+    min-height: 44px;
+    padding: 7px 8px;
+  }
 }

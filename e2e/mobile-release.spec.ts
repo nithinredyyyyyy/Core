@@ -21,6 +21,7 @@ test("live results are accessible from Home; switching tabs resets scroll", asyn
   page,
 }) => {
   test.setTimeout(120_000);
+  await page.clock.setFixedTime(new Date("2026-12-30T07:00:00Z"));
   await page.goto("/");
   const live = page.getByRole("link", { name: "Live Standings", exact: true });
   await expect(live).toBeVisible({ timeout: 20_000 });
@@ -89,6 +90,7 @@ test("Home displays unverified saved status during an API outage and retries", a
   page,
 }) => {
   test.setTimeout(120_000);
+  await page.clock.setFixedTime(new Date("2026-12-30T07:00:00Z"));
   let available = false;
   await page.route("**/api/tournaments?**", (route) =>
     available
@@ -308,6 +310,7 @@ test("iOS dark tournament cards retain readable title and metadata", async ({
 test("iOS maximum text keeps both poster previews scrollable and full size artwork untouched", async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.route("**/api/**", (route) => route.abort());
   await page.goto("/tournaments/pmwc-2026");
@@ -348,6 +351,7 @@ test("iOS maximum text keeps both poster previews scrollable and full size artwo
 test("match center filters confirmed live events without crowding narrow screen", async ({
   page,
 }) => {
+  await page.clock.setFixedTime(new Date("2026-12-30T07:00:00Z"));
   await page.goto("/");
   const center = page.getByRole("region", { name: "Match center" });
   await expect(center).toBeVisible();
@@ -432,4 +436,85 @@ test("Match center refresh shows the checked time and recovers from an outage", 
   });
   await expect(center.getByText(/Last checked .* IST/)).toBeVisible();
   expect(requests).toBe(initial + 2);
+});
+
+test("home uses upcoming stage rather than misleading live badge on a rest day", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.clock.setFixedTime(new Date("2026-12-31T07:00:00Z"));
+  await page.goto("/");
+  const feature = page.getByRole("region", { name: /Featured tournament/ });
+  await expect(
+    feature.getByText("BETWEEN STAGES", { exact: true }),
+  ).toBeVisible({ timeout: 60_000 });
+  await expect(feature.locator(".live-indicator")).toHaveClass(/upcoming/);
+  await expect(feature.locator(".live-indicator")).toHaveCSS(
+    "color",
+    "rgb(118, 84, 24)",
+  );
+  await expect(
+    feature.getByText("The Vanguard", { exact: true }),
+  ).toBeVisible();
+  await expect(feature.getByText(/Next scheduled stage/)).toBeVisible();
+  for (const link of await page
+    .getByRole("navigation", { name: "Footer navigation" })
+    .getByRole("link")
+    .all()) {
+    const box = await link.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+  }
+  await expect(
+    feature.getByRole("link", { name: "View Standings", exact: true }),
+  ).toHaveAttribute("href", /#results$/);
+  await expect(feature.getByText("LIVE NOW", { exact: true })).toHaveCount(0);
+  const center = page.getByRole("region", { name: "Match center" });
+  await center.getByRole("button", { name: "Live", exact: true }).click();
+  await expect(center.getByText("No live events are listed.")).toBeVisible();
+});
+
+test("mobile results actions and export preview remain accessible at narrow widths", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.route("**/api/**", (route) => route.abort());
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/tournaments/pmwc-2026#results");
+    const results = page.locator("#results");
+    const exportButton = results.getByRole("button", { name: "Export Story" });
+    const analytics = results.getByRole("link", { name: "Analytics" });
+    await expect(exportButton).toBeVisible();
+    for (const button of [exportButton, analytics]) {
+      const box = await button.boundingBox();
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width + 1);
+    }
+    await exportButton.click();
+    const dialog = page.getByRole("dialog", { name: "Story export" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("#story-stage option").first()).toHaveText(
+      "Group Stage · Group A",
+    );
+    for (const [layout, height] of [
+      ["9:16", 1920],
+      ["4:5", 1350],
+    ] as const) {
+      await dialog.getByRole("button", { name: layout, exact: true }).click();
+      const poster = dialog.locator(".story-poster");
+      await expect
+        .poll(() => poster.evaluate((el) => el.getBoundingClientRect().width))
+        .toBeGreaterThan(160);
+      const dimensions = await poster.evaluate((el) => ({
+        width: (el as HTMLElement).offsetWidth,
+        height: (el as HTMLElement).offsetHeight,
+      }));
+      expect(dimensions).toEqual({ width: 1080, height });
+    }
+    await expect(
+      dialog.getByRole("button", { name: "Download", exact: true }),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  }
 });

@@ -1,4 +1,5 @@
 import { stagePoints, type PublishedMatch } from "./utils/publishedMatches";
+import { posterStageLabel } from "./utils/posterStageLabel";
 import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useRouteScroll } from "./hooks/useRouteScroll";
@@ -2702,13 +2703,12 @@ function TournamentDetail({
         view.rows.length
           ? [
               {
-                label:
-                  !view.group &&
-                  !/^group\s/i.test(view.label) &&
-                  (stage.views.length === 1 ||
-                    view.label === stage.title + " standings")
-                    ? stage.title
-                    : stage.title + " · " + view.label,
+                label: posterStageLabel(
+                  stage.title,
+                  view.label,
+                  stage.views.length,
+                  view.group,
+                ),
                 standings: view.rows,
                 key: si + ":" + vi,
               },

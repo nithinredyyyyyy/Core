@@ -14,6 +14,50 @@ export function indiaDateKey(now = new Date()) {
   return [part("year"), part("month"), part("day")].join("-");
 }
 
+// A tournament-level live flag can span rest days. Named stage dates are
+// the known schedule, not evidence that an individual match is underway.
+function validEventRanges(tournament: Tournament) {
+  return eventRanges(tournament)
+    .filter((r) => {
+      const start = r.startDate?.slice(0, 10);
+      const end = (r.endDate || r.startDate)?.slice(0, 10);
+      return Boolean(
+        start &&
+        end &&
+        /^\d{4}-\d{2}-\d{2}$/.test(start) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(end) &&
+        Number.isFinite(Date.parse(start)) &&
+        Number.isFinite(Date.parse(end)) &&
+        start <= end,
+      );
+    })
+    .map(({ stage, startDate, endDate }) => ({
+      tournament,
+      stage,
+      start: startDate!.slice(0, 10),
+      end: (endDate || startDate!).slice(0, 10),
+    }));
+}
+
+export function eventStageTiming(tournament: Tournament, today: string) {
+  const stages = validEventRanges(tournament)
+    .filter((range) => range.stage)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  return {
+    hasStages: stages.length > 0,
+    active: stages.find((range) => range.start <= today && today <= range.end),
+    next: stages.find((range) => range.start > today),
+    hasPast: stages.some((range) => range.end < today),
+  };
+}
+
+export function isEventLiveToday(tournament: Tournament, today: string) {
+  if (tournament.status !== "Live now" || !tournament.feedStatusVerified)
+    return false;
+  const timing = eventStageTiming(tournament, today);
+  return !timing.hasStages || Boolean(timing.active);
+}
+
 export function matchCenterEvents(
   items: Tournament[],
   filter: MatchCenterFilter,
@@ -22,29 +66,9 @@ export function matchCenterEvents(
 ) {
   if (filter === "live" && !liveVerified) return [];
   const rows = items.flatMap((tournament) => {
-    const ranges = eventRanges(tournament)
-      .filter((r) => {
-        const start = r.startDate?.slice(0, 10);
-        const end = (r.endDate || r.startDate)?.slice(0, 10);
-        return Boolean(
-          start &&
-          end &&
-          /^\d{4}-\d{2}-\d{2}$/.test(start) &&
-          /^\d{4}-\d{2}-\d{2}$/.test(end) &&
-          Number.isFinite(Date.parse(start)) &&
-          Number.isFinite(Date.parse(end)) &&
-          start <= end,
-        );
-      })
-      .map(({ stage, startDate, endDate }) => ({
-        tournament,
-        stage,
-        start: startDate!.slice(0, 10),
-        end: (endDate || startDate!).slice(0, 10),
-      }));
+    const ranges = validEventRanges(tournament);
     if (filter === "live") {
-      if (tournament.status !== "Live now" || !tournament.feedStatusVerified)
-        return [];
+      if (!isEventLiveToday(tournament, today)) return [];
       const active = ranges.filter((r) => r.start <= today && today <= r.end);
       // A live event-level status is not proof that a particular game is live.
       return active.length
