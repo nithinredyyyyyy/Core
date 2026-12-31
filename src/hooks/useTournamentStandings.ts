@@ -13,6 +13,7 @@ export function useTournamentStandings(id: string, isLive: boolean) {
   useEffect(() => {
     let active = true;
     let pending = false;
+    let reconnectQueued = false;
     let failed = false;
     let attempted = false;
     let timer: number | undefined;
@@ -42,7 +43,17 @@ export function useTournamentStandings(id: string, isLive: boolean) {
         delay = Math.min(delay * 2, 300_000);
       } finally {
         pending = false;
-        schedule();
+        // The connection may return before a native HTTP timeout settles.
+        // Consume at most one hint, and only retry a failed visible read.
+        const shouldRetry =
+          reconnectQueued && failed && active && !document.hidden;
+        reconnectQueued = false;
+        if (shouldRetry) {
+          clearTimer();
+          void refresh();
+        } else {
+          schedule();
+        }
       }
     };
     const onVisibility = () => {
@@ -53,6 +64,10 @@ export function useTournamentStandings(id: string, isLive: boolean) {
     const onOnline = () => {
       // A recovered connection should not wait for the exponential backoff.
       // Completed events are retried only after a failed read, not polled.
+      if (pending) {
+        reconnectQueued = true;
+        return;
+      }
       if (!attempted || failed) {
         clearTimer();
         void refresh();
