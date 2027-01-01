@@ -1,3 +1,4 @@
+import { requireAuth, type Env as AdminApiEnv } from "../functions/_utils";
 import { importLatestArticles, type NewsSchedulerEnv } from "./news-feed";
 import { onRequestPost as loginPost } from "../functions/api/auth/login";
 import { onRequestGet as sessionGet } from "../functions/api/auth/session";
@@ -27,6 +28,8 @@ import * as adminTournamentAllocate from "../functions/api/admin/tournaments/[id
 import * as adminTournamentReseed from "../functions/api/admin/tournaments/[id]/reseed";
 import * as adminTournamentPreview from "../functions/api/admin/tournaments/[id]/preview";
 import * as adminTournamentAdvance from "../functions/api/admin/tournaments/[id]/advance";
+import * as adminTournamentFormatSeeds from "../functions/api/admin/tournaments/[id]/format-seeds";
+import * as adminTournamentSmashPreview from "../functions/api/admin/tournaments/[id]/smash-preview";
 import * as adminTournamentProgRuns from "../functions/api/admin/tournaments/[id]/progression-runs";
 import * as adminTournamentProgRunId from "../functions/api/admin/tournaments/[id]/progression-runs/[runId]";
 import * as adminMatchResults from "../functions/api/admin/matches/[matchId]/results";
@@ -95,6 +98,31 @@ export default {
         );
       }
 
+      // Standalone Worker dispatch bypasses Pages middleware. Protect all
+      // admin reads and mutations, including unknown or proxied admin routes.
+      if (
+        url.pathname === "/api/admin" ||
+        url.pathname.startsWith("/api/admin/")
+      ) {
+        const authorization = await requireAuth(
+          request,
+          env as unknown as AdminApiEnv,
+        );
+        if (authorization instanceof Response) return authorization;
+      }
+
+      const dispatchMethod = (
+        mod: Record<string, ((ctx: never) => Promise<Response>) | undefined>,
+        params: Record<string, string>,
+      ) => {
+        const methodKey = `onRequest${request.method[0]}${request.method.slice(1).toLowerCase()}`;
+        const handler = mod[methodKey] ?? mod.onRequest;
+        if (handler) {
+          return handler({ request, env, params } as never);
+        }
+        return null;
+      };
+
       if (url.pathname === "/api/auth/login" && request.method === "POST") {
         return loginPost({ request, env } as never);
       }
@@ -119,7 +147,11 @@ export default {
         return dispatchMethod(publicNews as never, {})!;
       }
       if (url.pathname === "/api/tournaments" && request.method === "GET") {
-        return publicTournaments.onRequestGet({ request, env, params: {} } as never);
+        return publicTournaments.onRequestGet({
+          request,
+          env,
+          params: {},
+        } as never);
       }
       if (url.pathname === "/api/teams" && request.method === "GET") {
         return dispatchMethod(publicTeams as never, {})!;
@@ -133,7 +165,10 @@ export default {
       if (url.pathname === "/api/players" && request.method === "GET") {
         return dispatchMethod(publicPlayers as never, {})!;
       }
-      if (url.pathname === "/api/admin/audit-logs" && request.method === "GET") {
+      if (
+        url.pathname === "/api/admin/audit-logs" &&
+        request.method === "GET"
+      ) {
         return dispatchMethod(adminAuditLogs as never, {})!;
       }
       if (url.pathname === "/api/admin/players") {
@@ -160,18 +195,6 @@ export default {
           return adminAutomationPost({ request, env } as never);
         }
       }
-
-      const dispatchMethod = (
-        mod: Record<string, ((ctx: never) => Promise<Response>) | undefined>,
-        params: Record<string, string>,
-      ) => {
-        const methodKey = `onRequest${request.method[0]}${request.method.slice(1).toLowerCase()}`;
-        const handler = mod[methodKey] ?? mod.onRequest;
-        if (handler) {
-          return handler({ request, env, params } as never);
-        }
-        return null;
-      };
 
       const progRunMatch = url.pathname.match(
         /^\/api\/admin\/tournaments\/([^/]+)\/progression-runs\/([^/]+)$/,
@@ -202,9 +225,11 @@ export default {
           reseed: adminTournamentReseed,
           preview: adminTournamentPreview,
           advance: adminTournamentAdvance,
+          "format-seeds": adminTournamentFormatSeeds,
+          "smash-preview": adminTournamentSmashPreview,
           "progression-runs": adminTournamentProgRuns,
         };
-        const mod = !sub ? adminTournamentId : subRoutes[sub] ?? null;
+        const mod = !sub ? adminTournamentId : (subRoutes[sub] ?? null);
         if (mod) {
           const res = dispatchMethod(mod as never, { id });
           if (res) return res;
@@ -234,6 +259,18 @@ export default {
         if (res) return res;
       }
 
+      // Do not forward an administrator session to another origin for an
+      // unrecognized admin endpoint or unsupported method.
+      if (
+        url.pathname === "/api/admin" ||
+        url.pathname.startsWith("/api/admin/")
+      ) {
+        return Response.json(
+          { error: "Admin endpoint not found" },
+          { status: 404 },
+        );
+      }
+
       const upstreamUrl = new URL(
         `${url.pathname}${url.search}`,
         PAGES_API_ORIGIN,
@@ -242,7 +279,10 @@ export default {
         const upstream = await fetch(new Request(upstreamUrl, request));
         const headers = new Headers(upstream.headers);
         headers.set("Cache-Control", "no-store");
-        headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        headers.set(
+          "Strict-Transport-Security",
+          "max-age=31536000; includeSubDomains; preload",
+        );
         headers.set("X-Content-Type-Options", "nosniff");
         return new Response(upstream.body, {
           status: upstream.status,

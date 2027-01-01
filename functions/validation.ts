@@ -1,5 +1,7 @@
 import type { Env } from "./_utils";
 import { errorResponse } from "./_utils";
+import { validateRankRanges } from "../src/lib/seeding/formatProgression";
+import type { ProgressionRule } from "../src/lib/seeding/types";
 
 export interface ValidationError {
   field: string;
@@ -260,7 +262,7 @@ export function validateRuleInputs(
     if (countErr) errors.push(countErr);
 
     const condition = r.condition_type;
-    if (!['top_n', 'top_n_by_group', 'top_n_by_group_plus_wildcards', 'cross_group_wildcards', 'manual'].includes(condition as string)) {
+    if (!['top_n', 'rank_range', 'top_n_by_group', 'top_n_by_group_plus_wildcards', 'cross_group_wildcards', 'manual'].includes(condition as string)) {
       errors.push({ field: `${prefix}.condition_type`, message: 'Invalid condition type' });
     }
 
@@ -282,6 +284,7 @@ export function validateRuleInputs(
         'placement_points_total',
         'eliminations_total',
         'best_placement',
+        'last_match_placement',
         'matches_played',
         'wwcd_count',
         'total_points',
@@ -339,5 +342,6 @@ export function validateRuleInputs(
     seen.add(key);
   });
 
+  if (!errors.length) errors.push(...validateRankRanges(rules as ProgressionRule[]).map(message => ({ field: "rules", message })));
   return errors;
 }

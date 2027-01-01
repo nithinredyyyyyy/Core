@@ -27,12 +27,15 @@ export interface MatchResult {
   status: string;
   group_id: string | null;
   stage_id: string | null;
+  match_number?: number;
+  match_date?: string;
 }
 
 export type AllocationMethod = "snake" | "round_robin" | "randomized" | "fixed";
 
 export type ConditionType =
   | "top_n"
+  | "rank_range"
   | "top_n_by_group"
   | "top_n_by_group_plus_wildcards"
   | "cross_group_wildcards"
@@ -42,6 +45,7 @@ export type TieBreakerKey =
   | "placement_points_total"
   | "eliminations_total"
   | "best_placement"
+  | "last_match_placement"
   | "matches_played"
   | "wwcd_count"
   | "total_points";
@@ -64,6 +68,10 @@ export interface ProgressionRule {
   from_stage_id: string;
   to_stage_id: string;
   advance_count: number;
+  rank_start?: number | null;
+  expected_teams?: number | null;
+  destination_teams?: number | null;
+  matches_per_team?: number | null;
   condition_type: ConditionType;
   group_id: string | null;
   wildcard_count: number | null;
@@ -79,6 +87,7 @@ export interface TeamStageStat {
   placement_points_total: number;
   eliminations_total: number;
   best_placement: number;
+  last_match_placement?: number;
   wwcd_count: number;
   total_points: number;
 }
@@ -97,7 +106,13 @@ export interface AdvanceResult {
   group: string | null;
   condition_type: ConditionType;
   teams: AdvancedTeam[];
-  pool: { team_id: string; team_name: string; rank: number; points: number; advanced: boolean }[];
+  pool: {
+    team_id: string;
+    team_name: string;
+    rank: number;
+    points: number;
+    advanced: boolean;
+  }[];
 }
 
 export interface AllocationResult {

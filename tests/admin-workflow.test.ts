@@ -624,3 +624,290 @@ it("separates two published stages and ignores draft and unrelated archive match
     ["vanguard", "a", 1, 8],
   ]);
 });
+
+it("replays the five-stage Skyesports format in a disposable database with independent rank bands and accumulated seeds", async () => {
+  db.exec(readFileSync("migrations/0008_rank_range_progression.sql", "utf8"));
+  const names = [
+    "The Gauntlet",
+    "The Vanguard",
+    "The Conquest",
+    "The Final Survival",
+    "The Grand Finals",
+  ];
+  const ids = ["g", "v", "c", "s", "f"];
+  names.forEach((name, i) =>
+    db
+      .prepare(
+        "INSERT INTO tournament_stages(id,tournament_id,stage_name,start_date,display_order) VALUES (?,'cup',?,'2027-01-01',?)",
+      )
+      .run(ids[i], name, i + 1),
+  );
+  const field = Array.from({ length: 16 }, (_, i) => `fixture-g-${i + 1}`);
+  const invites = Array.from({ length: 12 }, (_, i) => `fixture-v-${i + 1}`);
+  for (const team of [...field, ...invites])
+    db.prepare(
+      "INSERT INTO teams(id,name,game,region,initials,accent) VALUES (?,?,'Game','X','F','X')",
+    ).run(team, team);
+  function seed(stage: string, teams: string[]) {
+    teams.forEach((team, i) =>
+      db
+        .prepare(
+          "INSERT INTO tournament_seeds(id,tournament_id,stage_id,team_id,seed_number) VALUES (?,'cup',?,?,?)",
+        )
+        .run(`${stage}-${team}`, stage, team, i + 1),
+    );
+  }
+  seed("g", field);
+  seed("v", invites);
+  const { formatPreset } = await import("../src/lib/seeding/formatProgression");
+  const rules = formatPreset(
+    "skyesports-championship-2026",
+    names.map((stage_name, i) => ({ id: ids[i], stage_name })),
+  )!;
+  expect(rules).toHaveLength(7);
+  expect((await saveRules(context({ rules }))).status).toBe(200);
+  const saved = await (await listRules(context())).json();
+  expect(saved.progression_rules).toHaveLength(7);
+  expect(
+    saved.progression_rules.every(
+      (x: { condition_type: string }) => x.condition_type === "rank_range",
+    ),
+  ).toBe(true);
+  expect(
+    (await advance(context({ stage_id: "g", preview: true }))).status,
+  ).toBe(409);
+  function scores(stage: string, teams: string[], count: number) {
+    for (let n = 1; n <= count; n++) {
+      const match = `${stage}-${n}`;
+      db.prepare(
+        "INSERT INTO matches(id,tournament_id,stage_id,match_number,date,map,status,published) VALUES (?,'cup',?,?,'2027-01-01','Map','completed',1)",
+      ).run(match, stage, n);
+      teams.forEach((team, i) =>
+        db
+          .prepare(
+            "INSERT INTO match_results(id,match_id,team_id,placement,wwcd,eliminations,placement_points,elimination_points,total_points,status) VALUES (?,?,?,?,?,?,?,?,?,'published')",
+          )
+          .run(
+            `${match}-${team}`,
+            match,
+            team,
+            i + 1,
+            i === 0 ? 1 : 0,
+            16 - i,
+            i === 0 ? 10 : 0,
+            16 - i,
+            100 - i,
+          ),
+      );
+    }
+  }
+  function seeded(stage: string) {
+    return (
+      db
+        .prepare(
+          "SELECT team_id FROM tournament_seeds WHERE stage_id=? ORDER BY seed_number",
+        )
+        .all(stage) as { team_id: string }[]
+    ).map((row) => row.team_id);
+  }
+  async function run(stage: string) {
+    const n = db
+      .prepare("SELECT count(*) AS n FROM tournament_advancement")
+      .get()!.n;
+    const response = await advance(context({ stage_id: stage, preview: true }));
+    expect(response.status).toBe(200);
+    const plan = await response.json();
+    expect(
+      db.prepare("SELECT count(*) AS n FROM tournament_advancement").get()!.n,
+    ).toBe(n);
+    expect(
+      (await advance(context({ stage_id: stage, expected_preview: "stale" })))
+        .status,
+    ).toBe(409);
+    const apply = await advance(
+      context({ stage_id: stage, expected_preview: plan.preview_revision }),
+    );
+    expect(apply.status).toBe(200);
+    expect(
+      (
+        await advance(
+          context({ stage_id: stage, expected_preview: plan.preview_revision }),
+        )
+      ).status,
+    ).toBe(409);
+    return (await apply.json()).advanced;
+  }
+  scores("g", field, 24);
+  const gauntlet = await run("g");
+  expect(
+    gauntlet
+      .find((run: { to_stage: string }) => run.to_stage === "v")
+      .teams.map((team: { team_id: string; rank: number }) => [
+        team.team_id,
+        team.rank,
+      ]),
+  ).toEqual(field.slice(12).map((id, i) => [id, i + 13]));
+  expect(seeded("v")).toEqual([...invites, ...field.slice(12)]);
+  expect(seeded("c")).toEqual(field.slice(0, 12));
+  scores("v", seeded("v"), 12);
+  await run("v");
+  expect(seeded("c")).toEqual([...field.slice(0, 12), ...invites.slice(0, 4)]);
+  expect(seeded("s")).toEqual([...invites.slice(4), ...field.slice(12)]);
+  scores("c", seeded("c"), 18);
+  await run("c");
+  expect(seeded("f")).toEqual(field.slice(0, 12));
+  expect(seeded("s")).toEqual([
+    ...invites.slice(4),
+    ...field.slice(12),
+    ...invites.slice(0, 4),
+  ]);
+  scores("s", seeded("s"), 6);
+  await run("s");
+  expect(seeded("f")).toEqual([...field.slice(0, 12), ...invites.slice(4, 8)]);
+  expect(new Set(seeded("f")).size).toBe(16);
+  expect(
+    db.prepare("SELECT COUNT(*) AS n FROM tournament_advancement").get()!.n,
+  ).toBe(52);
+  expect(
+    db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM match_results WHERE status='published'",
+      )
+      .get()!.n,
+  ).toBe(960);
+  expect(
+    db.prepare("SELECT COUNT(*) AS n FROM overall_standings").get()!.n,
+  ).toBe(0);
+  db.exec("UPDATE tournaments SET published=1 WHERE id='cup'");
+  const publicContext = context() as any;
+  publicContext.request = new Request("http://localhost/test?include_stages=1");
+  const live = await (await publicStandings(publicContext)).json();
+  expect(live.progression).toHaveLength(7);
+  expect(
+    live.progression.every(
+      (rule: { recordedTeams: string[]; count: number }) =>
+        rule.recordedTeams.length === rule.count,
+    ),
+  ).toBe(true);
+});
+
+it("verified initial seed setup refuses unknown identities and preserves all published results", async () => {
+  db.exec(readFileSync("migrations/0008_rank_range_progression.sql", "utf8"));
+  db.exec(
+    "INSERT INTO tournaments(id,name,game,date,location,prize,status,color,source_url,source_label,description,mark,organizer,format,format_detail,broadcast,published) SELECT 'skyesports-championship-2026',name,game,date,location,prize,status,color,source_url,source_label,description,mark,organizer,format,format_detail,broadcast,1 FROM tournaments WHERE id='cup'",
+  );
+  const tournament = "skyesports-championship-2026";
+  db.prepare(
+    "INSERT INTO tournament_stages(id,tournament_id,stage_name,start_date,display_order) VALUES ('qa-g',?,'The Gauntlet','2026-12-28',1),('qa-v',?,'The Vanguard','2027-01-02',2)",
+  ).run(tournament, tournament);
+  const names = [
+    "Team SouL",
+    "Orangutan",
+    "Genesis Esports",
+    "Team Apex Gaming",
+    "Nebula Esports",
+    "Revenant XSpark",
+    "Vasista Esports",
+    "Epigrotive Gaming",
+    "Welt Esports",
+    "Team Tamilas",
+    "Wyld Fangs",
+    "Unsigned Esports",
+    "Thunder Hawks",
+    "8Bit",
+    "K9 Esports",
+    "Santa Esports",
+  ];
+  const invites = [
+    "Naqsh Esports",
+    "Myth Official",
+    "VR1 Esports",
+    "Veltrik",
+    "Rapid Chaos Esports",
+    "Zero Ark Official",
+    "Team Aryan",
+    "Learn From Past",
+    "Team Areeb",
+    "Higgboson Esports",
+    "GG Esports",
+    "Crux Requiem",
+  ];
+  const add = (name: string, id: string) =>
+    db
+      .prepare(
+        "INSERT INTO teams(id,name,game,region,initials,accent) VALUES (?,?,'Game','X','F','X')",
+      )
+      .run(id, name);
+  names.forEach((name, i) => add(name, `seed-g-${i}`));
+  for (let n = 1; n <= 24; n++) {
+    db.prepare(
+      "INSERT INTO matches(id,tournament_id,stage_id,match_number,date,map,status,published) VALUES (?,?,'qa-g',?,'2026-12-28','Map','completed',1)",
+    ).run(`seed-match-${n}`, tournament, n);
+    names.forEach((_, i) =>
+      db
+        .prepare(
+          "INSERT INTO match_results(id,match_id,team_id,placement,eliminations,total_points,status) VALUES (?,?,?,?,0,10,'published')",
+        )
+        .run(`seed-r-${n}-${i}`, `seed-match-${n}`, `seed-g-${i}`, i + 1),
+    );
+  }
+  const { onRequestPost: setup } =
+    await import("../functions/api/admin/tournaments/[id]/format-seeds");
+  const incomplete = await (
+    await setup(context({ preview: true }, tournament))
+  ).json();
+  expect(incomplete.blockers).toHaveLength(12);
+  expect(
+    (
+      await setup(
+        context({ expected_preview: incomplete.preview_revision }, tournament),
+      )
+    ).status,
+  ).toBe(409);
+  expect(
+    db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM tournament_seeds WHERE tournament_id=?",
+      )
+      .get(tournament)!.n,
+  ).toBe(0);
+  invites.forEach((name, i) => add(name, `seed-v-${i}`));
+  const preview = await (
+    await setup(context({ preview: true }, tournament))
+  ).json();
+  expect(preview.blockers).toEqual([]);
+  expect(
+    preview.seed_plans.map((p: { seeds: unknown[] }) => p.seeds.length),
+  ).toEqual([16, 12]);
+  expect(
+    (
+      await setup(
+        context({ expected_preview: preview.preview_revision }, tournament),
+      )
+    ).status,
+  ).toBe(200);
+  expect(
+    db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM tournament_seeds WHERE tournament_id=?",
+      )
+      .get(tournament)!.n,
+  ).toBe(28);
+  expect(db.prepare("SELECT COUNT(*) AS n FROM match_results").get()!.n).toBe(
+    384,
+  );
+  expect(
+    db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM tournament_advancement WHERE tournament_id=?",
+      )
+      .get(tournament)!.n,
+  ).toBe(0);
+  const retry = await (
+    await setup(context({ preview: true }, tournament))
+  ).json();
+  expect(retry.blockers).toEqual([]);
+  expect(
+    retry.seed_plans.every((p: { seeds: unknown[] }) => p.seeds.length === 0),
+  ).toBe(true);
+});

@@ -6,6 +6,7 @@ import type {
   Team,
   TeamStageStat,
 } from "./types";
+import { validateRankRanges } from "./formatProgression";
 
 const DEFAULT_TIE_BREAKERS = [
   { key: "placement_points_total", direction: "desc" },
@@ -24,6 +25,7 @@ export function computeTeamStats({
   stageId: string;
 }): TeamStageStat[] {
   const byTeam = new Map<string, TeamStageStat>();
+  const lastMatch = new Map<string, { date: string; number: number }>();
   const nameById = new Map(teams.map((t) => [t.id, t.name]));
 
   for (const result of results) {
@@ -42,6 +44,17 @@ export function computeTeamStats({
       total_points: 0,
     };
 
+    const previous = lastMatch.get(result.team_id);
+    const date = result.match_date ?? "";
+    if (
+      result.match_number !== undefined &&
+      (!previous ||
+        date > previous.date ||
+        (date === previous.date && result.match_number > previous.number))
+    ) {
+      lastMatch.set(result.team_id, { date, number: result.match_number });
+      existing.last_match_placement = result.placement;
+    }
     existing.matches_played += 1;
     if (result.placement === 1) existing.wwcd_count += 1;
     existing.placement_points_total += result.placement_points;
@@ -59,9 +72,16 @@ export function computeTeamStats({
   }));
 }
 
-function compareStats(a: TeamStageStat, b: TeamStageStat, tieBreakers: { key: string; direction: string }[]): number {
+function compareStats(
+  a: TeamStageStat,
+  b: TeamStageStat,
+  tieBreakers: { key: string; direction: string }[],
+): number {
   // A custom total-points ordering is explicit. Otherwise break only points ties.
-  if (!tieBreakers.some((tb) => tb.key === "total_points") && a.total_points !== b.total_points) {
+  if (
+    !tieBreakers.some((tb) => tb.key === "total_points") &&
+    a.total_points !== b.total_points
+  ) {
     return b.total_points - a.total_points;
   }
   for (const tb of tieBreakers) {
@@ -79,6 +99,10 @@ function compareStats(a: TeamStageStat, b: TeamStageStat, tieBreakers: { key: st
       case "best_placement":
         av = a.best_placement;
         bv = b.best_placement;
+        break;
+      case "last_match_placement":
+        av = a.last_match_placement ?? Infinity;
+        bv = b.last_match_placement ?? Infinity;
         break;
       case "matches_played":
         av = a.matches_played;
@@ -107,7 +131,10 @@ export function rankTeams(
   stats: TeamStageStat[],
   tieBreakers: { key: string; direction: string }[] = DEFAULT_TIE_BREAKERS,
 ): TeamStageStat[] {
-  return [...stats].sort((a, b) => compareStats(a, b, tieBreakers) || a.team_id.localeCompare(b.team_id));
+  return [...stats].sort(
+    (a, b) =>
+      compareStats(a, b, tieBreakers) || a.team_id.localeCompare(b.team_id),
+  );
 }
 
 export function filterStatsByGroup(
@@ -125,10 +152,19 @@ export function computeAdvancement({
   stats: TeamStageStat[];
   rules: ProgressionRule[];
 }): AdvanceResult[] {
+  const problems = validateRankRanges(rules);
+  if (problems.length) throw Error(problems[0]);
   const results: AdvanceResult[] = [];
   const advancedTeamStage = new Set<string>(); // team_id + from_stage already advanced via another rule
 
-  for (const rule of rules) {
+  // A cross-group wildcard is selected from the remainder AFTER each direct
+  // group qualifier, regardless of database destination/ID ordering.
+  const orderedRules = [...rules].sort(
+    (a, b) =>
+      Number(a.condition_type === "cross_group_wildcards") -
+      Number(b.condition_type === "cross_group_wildcards"),
+  );
+  for (const rule of orderedRules) {
     if (rule.condition_type === "manual") {
       results.push({
         rule_id: rule.id,
@@ -142,15 +178,25 @@ export function computeAdvancement({
       continue;
     }
 
-    const tieBreakers = rule.tie_breakers?.length ? rule.tie_breakers : DEFAULT_TIE_BREAKERS;
-    const eligible = stats.filter((team) =>
-      !advancedTeamStage.has(team.team_id + "|" + rule.from_stage_id),
-    );
+    const tieBreakers = rule.tie_breakers?.length
+      ? rule.tie_breakers
+      : DEFAULT_TIE_BREAKERS;
+    const isRankRange = rule.condition_type === "rank_range";
+    // Explicit intervals always refer to the original complete source ranking.
+    // Ordering the destination rules must never change which rank qualifies.
+    const eligible = isRankRange
+      ? stats
+      : stats.filter(
+          (team) =>
+            !advancedTeamStage.has(team.team_id + "|" + rule.from_stage_id),
+        );
     const ranked = rankTeams(eligible, tieBreakers);
-    const grouped = rule.condition_type === "top_n_by_group" ||
+    const grouped =
+      rule.condition_type === "top_n_by_group" ||
       rule.condition_type === "top_n_by_group_plus_wildcards";
     const pool = grouped ? filterStatsByGroup(ranked, rule.group_id) : ranked;
-    const selected = pool.slice(0, rule.advance_count);
+    const start = isRankRange ? (rule.rank_start ?? 1) - 1 : 0;
+    const selected = pool.slice(start, start + rule.advance_count);
     const combined = rule.condition_type === "top_n_by_group_plus_wildcards";
     if (combined) {
       const directIds = new Set(selected.map((team) => team.team_id));
@@ -165,7 +211,7 @@ export function computeAdvancement({
     const teams: AdvancedTeam[] = selected.map((s, i) => ({
       team_id: s.team_id,
       team_name: s.team_name,
-      rank: i + 1,
+      rank: start + i + 1,
       points: s.total_points,
     }));
 
@@ -188,7 +234,10 @@ export function computeAdvancement({
     });
   }
 
-  return results;
+  const order = new Map(rules.map((rule, index) => [rule.id, index]));
+  return results.sort(
+    (a, b) => (order.get(a.rule_id) ?? 0) - (order.get(b.rule_id) ?? 0),
+  );
 }
 
 // Team IDs stabilize display order but cannot decide a qualification boundary.
@@ -197,14 +246,23 @@ export function hasUnresolvedCutoff(
   stats: TeamStageStat[],
   rule: ProgressionRule,
 ): boolean {
-  const byId = new Map(stats.map(team => [team.team_id, team]));
-  const order = rule.tie_breakers?.length ? rule.tie_breakers : DEFAULT_TIE_BREAKERS;
-  return run.teams.some(team => {
+  const byId = new Map(stats.map((team) => [team.team_id, team]));
+  const order = rule.tie_breakers?.length
+    ? rule.tie_breakers
+    : DEFAULT_TIE_BREAKERS;
+  return run.teams.some((team) => {
     const selected = byId.get(team.team_id);
-    return selected && run.pool.some(other => {
-      const excluded = byId.get(other.team_id);
-      return !other.advanced && excluded && compareStats(selected, excluded, order) === 0;
-    });
+    return (
+      selected &&
+      run.pool.some((other) => {
+        const excluded = byId.get(other.team_id);
+        return (
+          !other.advanced &&
+          excluded &&
+          compareStats(selected, excluded, order) === 0
+        );
+      })
+    );
   });
 }
 
@@ -232,7 +290,10 @@ export function stageParticipantsFromSources({
   teams: Team[];
 }): Record<string, { team_id: string; team_name: string; source: string }[]> {
   const byId = new Map(teams.map((t) => [t.id, t]));
-  const participants: Record<string, { team_id: string; team_name: string; source: string }[]> = {};
+  const participants: Record<
+    string,
+    { team_id: string; team_name: string; source: string }[]
+  > = {};
 
   for (const rule of rules) {
     const list: { team_id: string; team_name: string; source: string }[] = [];
@@ -243,40 +304,61 @@ export function stageParticipantsFromSources({
         const from = advancementByStage[source.from_stage_id] ?? [];
         const limit = source.advance_count ?? from.length;
         for (const entry of from.slice(0, limit)) {
-          list.push({ team_id: entry.team_id, team_name: entry.team_name, source: `advancement:${source.from_stage_id}` });
+          list.push({
+            team_id: entry.team_id,
+            team_name: entry.team_name,
+            source: `advancement:${source.from_stage_id}`,
+          });
         }
       } else if (source.type === "seeds" && source.from_stage_id) {
         const seedList = seedsByStage[source.from_stage_id] ?? [];
         const limit = source.advance_count ?? seedList.length;
         for (const entry of seedList.slice(0, limit)) {
           const team = byId.get(entry.team_id);
-          list.push({ team_id: entry.team_id, team_name: team ? team.name : entry.team_id, source: `seeds:${source.from_stage_id}` });
+          list.push({
+            team_id: entry.team_id,
+            team_name: team ? team.name : entry.team_id,
+            source: `seeds:${source.from_stage_id}`,
+          });
         }
       } else if (source.type === "group" && source.from_stage_id) {
         // Resolved by caller supplying pre-filtered advancement; treat as advancement of that stage.
         const from = advancementByStage[source.from_stage_id] ?? [];
         const limit = source.advance_count ?? from.length;
         for (const entry of from.slice(0, limit)) {
-          list.push({ team_id: entry.team_id, team_name: entry.team_name, source: `group:${source.from_stage_id}` });
+          list.push({
+            team_id: entry.team_id,
+            team_name: entry.team_name,
+            source: `group:${source.from_stage_id}`,
+          });
         }
       } else if (source.type === "explicit" && source.team_ids) {
         const limit = source.advance_count ?? source.team_ids.length;
         for (const id of source.team_ids.slice(0, limit)) {
           const team = byId.get(id);
-          list.push({ team_id: id, team_name: team ? team.name : id, source: "explicit" });
+          list.push({
+            team_id: id,
+            team_name: team ? team.name : id,
+            source: "explicit",
+          });
         }
       }
     }
 
     // Deduplicate by team_id, keeping first source occurrence.
-    const seen = new Set((participants[rule.to_stage_id] ?? []).map((team) => team.team_id));
+    const seen = new Set(
+      (participants[rule.to_stage_id] ?? []).map((team) => team.team_id),
+    );
     const deduped = list.filter((e) => {
       if (seen.has(e.team_id)) return false;
       seen.add(e.team_id);
       return true;
     });
 
-    participants[rule.to_stage_id] = [...(participants[rule.to_stage_id] ?? []), ...deduped];
+    participants[rule.to_stage_id] = [
+      ...(participants[rule.to_stage_id] ?? []),
+      ...deduped,
+    ];
   }
 
   return participants;

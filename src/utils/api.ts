@@ -383,11 +383,13 @@ export type LiveStageStanding = {
   scoredMatches?: number;
   latestPublishedAt?: string;
 };
+import type { PublicProgressionRule } from "../components/TournamentProgression";
 export type TournamentResults = {
   calculatedAt?: string;
   stageFeedAvailable: boolean;
   rows: TournamentStanding[];
   stages: LiveStageStanding[];
+  progression?: PublicProgressionRule[];
 };
 
 function mapStanding(row: Row, index: number): TournamentStanding {
@@ -410,6 +412,7 @@ export function mapTournamentResults(data: {
   standings?: Row[];
   stage_standings?: Row[];
   stage_feed_complete?: boolean;
+  progression?: PublicProgressionRule[];
 }): TournamentResults {
   const grouped = new Map<string, LiveStageStanding>();
   const returned = data.standings ?? [];
@@ -467,6 +470,7 @@ export function mapTournamentResults(data: {
     stageFeedAvailable:
       Array.isArray(data.stage_standings) && data.stage_feed_complete !== false,
     stages: [...grouped.values()],
+    progression: Array.isArray(data.progression) ? data.progression : undefined,
   };
 }
 
@@ -484,6 +488,7 @@ export function fetchTournamentResults(
     standings?: Row[];
     stage_standings?: Row[];
     stage_feed_complete?: boolean;
+    progression?: PublicProgressionRule[];
   }>(
     `/api/tournaments/${encodeURIComponent(tournamentId)}/standings?limit=200&include_stages=1`,
   )
