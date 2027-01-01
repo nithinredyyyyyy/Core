@@ -1,7 +1,7 @@
 -- Manual review only. Insert the complete schedule into an empty event.
 -- If a stage already exists, reconcile manually instead of overwriting it.
 WITH schedule(position, name, starts, ends) AS (VALUES
-  (1, 'The Gauntlet', '2026-12-27', '2026-12-30'),
+  (1, 'The Gauntlet', '2026-12-28', '2026-12-30'),
   (2, 'The Vanguard', '2027-01-02', '2027-01-03'),
   (3, 'The Conquest', '2027-01-04', '2027-01-06'),
   (4, 'The Final Survival', '2027-01-07', '2027-01-07'),

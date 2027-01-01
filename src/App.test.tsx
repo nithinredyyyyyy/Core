@@ -199,10 +199,10 @@ describe("CORE ESPORTS navigation and workflows", () => {
       screen.getByRole("heading", { name: "December 2026" }),
     ).toBeInTheDocument();
     await user.click(
-      screen.getByRole("button", { name: "December 27, scheduled events" }),
+      screen.getByRole("button", { name: "December 28, scheduled events" }),
     );
     expect(
-      screen.getByRole("heading", { name: "Events on December 27" }),
+      screen.getByRole("heading", { name: "Events on December 28" }),
     ).toBeInTheDocument();
   });
 
