@@ -392,7 +392,11 @@ export async function requireAuth(
   env: Env,
 ): Promise<AdminUser | Response> {
   const session = await getAdminSession(request, env);
-  return session instanceof Response ? session : session.user;
+  if (session instanceof Response) return session;
+  // Authentication alone does not grant access to the admin API.
+  if (session.user.role !== "admin")
+    return errorResponse("Administrator access required", 403);
+  return session.user;
 }
 
 export async function logAudit(
