@@ -1719,134 +1719,52 @@
     ],
     "rosters": {
       "R Esports": {
-        "players": [
-          "KANARY",
-          "HERO",
-          "ROKSTA",
-          "JAADU"
-        ]
+        "players": ["KANARY", "HERO", "ROKSTA", "JAADU"]
       },
       "7Sea Esports": {
-        "players": [
-          "Prince",
-          "Aladin",
-          "SPRAYGOD",
-          "Sarang",
-          "Osmium"
-        ]
+        "players": ["Prince", "Aladin", "SPRAYGOD", "Sarang", "Osmium"]
       },
       "Hyderabad Hydras": {
-        "players": [
-          "Striker",
-          "CarryOP",
-          "MantyOP",
-          "AceBlack"
-        ]
+        "players": ["Striker", "CarryOP", "MantyOP", "AceBlack"]
       },
       "OREsports": {
-        "players": [
-          "Jelly",
-          "Vexe",
-          "Aditya",
-          "EvoO"
-        ]
+        "players": ["Jelly", "Vexe", "Aditya", "EvoO"]
       },
       "Enigma Gaming": {
-        "players": [
-          "EGGY",
-          "Saggy",
-          "Avii",
-          "REXX"
-        ]
+        "players": ["EGGY", "Saggy", "Avii", "REXX"]
       },
       "OH": {
-        "players": [
-          "Ayush",
-          "SuLTaN",
-          "Crazyy",
-          "Klaus"
-        ]
+        "players": ["Ayush", "SuLTaN", "Crazyy", "Klaus"]
       },
       "Team XSpark": {
-        "players": [
-          "ScoutOP",
-          "Ultron",
-          "Mavi",
-          "GiLL"
-        ]
+        "players": ["ScoutOP", "Ultron", "Mavi", "GiLL"]
       },
       "Tactical eSports": {
-        "players": [
-          "HITMAN",
-          "KID",
-          "CLUTCH",
-          "Wild69"
-        ]
+        "players": ["HITMAN", "KID", "CLUTCH", "Wild69"]
       },
       "Reckoning Esports": {
-        "players": [
-          "Skrillz",
-          "Maxy",
-          "Abrar",
-          "MrSpray"
-        ]
+        "players": ["Skrillz", "Maxy", "Abrar", "MrSpray"]
       },
       "Revenant Esports": {
-        "players": [
-          "AustinX",
-          "Paradox",
-          "Topdawg",
-          "Encore"
-        ]
+        "players": ["AustinX", "Paradox", "Topdawg", "Encore"]
       },
       "Godlike Esports": {
-        "players": [
-          "JONATHAN",
-          "ZGOD",
-          "Neyoo",
-          "ClutchGod",
-          "Ghatak"
-        ]
+        "players": ["JONATHAN", "ZGOD", "Neyoo", "ClutchGod", "Ghatak"]
       },
       "Team XO": {
-        "players": [
-          "IMMORTAL",
-          "SENSEI",
-          "Fierce",
-          "Punkk"
-        ]
+        "players": ["IMMORTAL", "SENSEI", "Fierce", "Punkk"]
       },
       "TSM": {
-        "players": [
-          "NinjaJod",
-          "AquaNox",
-          "SHADOW",
-          "Blaze",
-          "Robin"
-        ]
+        "players": ["NinjaJod", "AquaNox", "SHADOW", "Blaze", "Robin"]
       },
       "UDOG India": {
-        "players": [
-          "Dev",
-          "DarK",
-          "Mystic",
-          "FearLess"
-        ]
+        "players": ["Dev", "DarK", "Mystic", "FearLess"]
       },
       "Skylightz Gaming": {
-        "players": [
-          "Saumraj",
-          "GamlaBoy",
-          "Pukar",
-          "Destro",
-          "Xypex"
-        ]
+        "players": ["Saumraj", "GamlaBoy", "Pukar", "Destro", "Xypex"]
       },
       "TSG": {
-        "players": [
-          "Nikhil",
-          "DeSync"
-        ]
+        "players": ["Nikhil", "DeSync"]
       }
     },
     "scoringRules": {
@@ -1865,11 +1783,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "complete",
     "matchResults": [
@@ -5663,137 +5577,52 @@
     ],
     "rosters": {
       "Medal Esports": {
-        "players": [
-          "Paradox",
-          "Topdawg",
-          "Encore",
-          "KyOya"
-        ]
+        "players": ["Paradox", "Topdawg", "Encore", "KyOya"]
       },
       "Revenant Esports": {
-        "players": [
-          "SENSEI",
-          "Mj",
-          "Apollo",
-          "Fierce"
-        ]
+        "players": ["SENSEI", "Mj", "Apollo", "Fierce"]
       },
       "Gladiators Esports": {
-        "players": [
-          "Justin",
-          "DeltaPG",
-          "Destro",
-          "SHOGUN"
-        ]
+        "players": ["Justin", "DeltaPG", "Destro", "SHOGUN"]
       },
       "GlitchXReborn": {
-        "players": [
-          "Roman",
-          "Ralph",
-          "Dexter",
-          "Duke",
-          "Kris"
-        ]
+        "players": ["Roman", "Ralph", "Dexter", "Duke", "Kris"]
       },
       "CS Esports": {
-        "players": [
-          "Sarthak",
-          "LeeoYT",
-          "ParaBTC",
-          "Ranadip"
-        ]
+        "players": ["Sarthak", "LeeoYT", "ParaBTC", "Ranadip"]
       },
       "MICI Esports": {
-        "players": [
-          "Mudit",
-          "Sanchit",
-          "Sorya",
-          "Kunal"
-        ]
+        "players": ["Mudit", "Sanchit", "Sorya", "Kunal"]
       },
       "Gods Reign": {
-        "players": [
-          "AquaNox",
-          "NinjaJod",
-          "Blaze",
-          "Robin"
-        ]
+        "players": ["AquaNox", "NinjaJod", "Blaze", "Robin"]
       },
       "Midwave Esports": {
-        "players": [
-          "Aaru",
-          "Attanki",
-          "Wixxky",
-          "Dionysus"
-        ]
+        "players": ["Aaru", "Attanki", "Wixxky", "Dionysus"]
       },
       "Growing Strong": {
-        "players": [
-          "Ace",
-          "Faith",
-          "EclipseOP",
-          "Sparkey",
-          "Godbott"
-        ]
+        "players": ["Ace", "Faith", "EclipseOP", "Sparkey", "Godbott"]
       },
       "TeamXSpark": {
-        "players": [
-          "Sarang",
-          "Pukar",
-          "Aditya",
-          "ScoutOP",
-          "DreamS"
-        ]
+        "players": ["Sarang", "Pukar", "Aditya", "ScoutOP", "DreamS"]
       },
       "OREsports": {
-        "players": [
-          "Jelly",
-          "MAX",
-          "Mac",
-          "ADMINO"
-        ]
+        "players": ["Jelly", "MAX", "Mac", "ADMINO"]
       },
       "TWM Gaming": {
-        "players": [
-          "Ninzae",
-          "Lobster",
-          "DesTinY"
-        ]
+        "players": ["Ninzae", "Lobster", "DesTinY"]
       },
       "Blind Esports": {
-        "players": [
-          "Manya",
-          "NakuL",
-          "Rony",
-          "Jokerr"
-        ]
+        "players": ["Manya", "NakuL", "Rony", "Jokerr"]
       },
       "Big Brother Esports": {
-        "players": [
-          "Sarvit",
-          "EzePzee",
-          "Uzumaki",
-          "Saif",
-          "Rishi"
-        ]
+        "players": ["Sarvit", "EzePzee", "Uzumaki", "Saif", "Rishi"]
       },
       "4 Aggressive Man": {
-        "players": [
-          "KingKO",
-          "SpiderJOD",
-          "Skillfull",
-          "KAR4N",
-          "P4SSWORD"
-        ]
+        "players": ["KingKO", "SpiderJOD", "Skillfull", "KAR4N", "P4SSWORD"]
       },
       "Night Owls": {
-        "players": [
-          "ROXY",
-          "CLEO",
-          "DRACO",
-          "KIRA",
-          "DREAM"
-        ]
+        "players": ["ROXY", "CLEO", "DRACO", "KIRA", "DREAM"]
       }
     },
     "scoringRules": {
@@ -5812,11 +5641,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "awards": [
       {
@@ -6317,81 +6142,31 @@
     ],
     "rosters": {
       "GAME PT": {
-        "players": [
-          "AaRon",
-          "JAEMIN",
-          "JAESUK",
-          "Sentinel",
-          "DIVE"
-        ]
+        "players": ["AaRon", "JAEMIN", "JAESUK", "Sentinel", "DIVE"]
       },
       "Kiwoom DRX": {
-        "players": [
-          "BINI",
-          "Hoxy",
-          "TRE",
-          "Qxzzz",
-          "Bigfafa"
-        ]
+        "players": ["BINI", "Hoxy", "TRE", "Qxzzz", "Bigfafa"]
       },
       "FOCUS": {
-        "players": [
-          "Hyde",
-          "Mahito",
-          "Mammoth",
-          "Newjeans",
-          "Rizzz"
-        ]
+        "players": ["Hyde", "Mahito", "Mammoth", "Newjeans", "Rizzz"]
       },
       "Team SouL": {
-        "players": [
-          "Goblin",
-          "NakuL",
-          "LEGIT",
-          "Thunder",
-          "Jokerr",
-          "Ayogi"
-        ],
+        "players": ["Goblin", "NakuL", "LEGIT", "Thunder", "Jokerr", "Ayogi"],
         "captain": "NakuL"
       },
       "Team Outrage": {
-        "players": [
-          "Omega",
-          "NinjaBoi",
-          "Slug",
-          "Amit",
-          "Knight"
-        ],
+        "players": ["Omega", "NinjaBoi", "Slug", "Amit", "Knight"],
         "captain": "Omega"
       },
       "8Bit": {
-        "players": [
-          "Sarang",
-          "Juicy",
-          "Shubh",
-          "skipzz",
-          "Shorty"
-        ],
+        "players": ["Sarang", "Juicy", "Shubh", "skipzz", "Shorty"],
         "captain": "Juicy"
       },
       "Blitz": {
-        "players": [
-          "EGGY",
-          "Ralphie",
-          "Lobster",
-          "Areeb",
-          "FanOP"
-        ]
+        "players": ["EGGY", "Ralphie", "Lobster", "Areeb", "FanOP"]
       },
       "Gladiators Esports": {
-        "players": [
-          "AquaNox",
-          "DeltaPG",
-          "Justin",
-          "Destro",
-          "Neyo",
-          "Robin"
-        ],
+        "players": ["AquaNox", "DeltaPG", "Justin", "Destro", "Neyo", "Robin"],
         "captain": "Neyo"
       },
       "K9 Esports": {
@@ -6406,71 +6181,25 @@
         "captain": "Saumraj"
       },
       "Dplus": {
-        "players": [
-          "chpz",
-          "Nolbu",
-          "Cyxae",
-          "Porico",
-          "Auto",
-          "FAVIAN",
-          "YD"
-        ]
+        "players": ["chpz", "Nolbu", "Cyxae", "Porico", "Auto", "FAVIAN", "YD"]
       },
       "NS RedForce": {
-        "players": [
-          "XZY",
-          "TIZ1",
-          "HYUNBIN",
-          "SOEZ",
-          "Janchi"
-        ]
+        "players": ["XZY", "TIZ1", "HYUNBIN", "SOEZ", "Janchi"]
       },
       "Valor": {
-        "players": [
-          "泰心",
-          "p1r",
-          "DokC",
-          "Missile",
-          "ちぽまる"
-        ]
+        "players": ["泰心", "p1r", "DokC", "Missile", "ちぽまる"]
       },
       "REIGNITE": {
-        "players": [
-          "Nagon",
-          "miz",
-          "YamaK",
-          "Taiki",
-          "Razzy"
-        ]
+        "players": ["Nagon", "miz", "YamaK", "Taiki", "Razzy"]
       },
       "Versus": {
-        "players": [
-          "Ace",
-          "Breaker",
-          "BBZz",
-          "Reeey",
-          "KA2U",
-          "Nack",
-          "taozi"
-        ]
+        "players": ["Ace", "Breaker", "BBZz", "Reeey", "KA2U", "Nack", "taozi"]
       },
       "MAKING THE ROAD": {
-        "players": [
-          "REX",
-          "PINE",
-          "Garnet",
-          "Aibo",
-          "CHOCO"
-        ]
+        "players": ["REX", "PINE", "Garnet", "Aibo", "CHOCO"]
       },
       "KINOTROPE gaming": {
-        "players": [
-          "Naoto",
-          "Sporta",
-          "OZISAN",
-          "TAMR4",
-          "KoreaP1ayer"
-        ]
+        "players": ["Naoto", "Sporta", "OZISAN", "TAMR4", "KoreaP1ayer"]
       }
     },
     "scoringRules": {
@@ -6485,11 +6214,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "complete",
     "matchResults": [
@@ -11751,75 +11476,30 @@
     ],
     "rosters": {
       "Team SouL": {
-        "players": [
-          "Goblin",
-          "NakuL",
-          "LEGIT",
-          "Thunder",
-          "Jokerr",
-          "Ayogi"
-        ],
+        "players": ["Goblin", "NakuL", "LEGIT", "Thunder", "Jokerr", "Ayogi"],
         "captain": "NakuL"
       },
       "Team Apex Gaming": {
-        "players": [
-          "Jelly",
-          "KioLmao",
-          "JONATHAN",
-          "Hydro",
-          "Harsh",
-          "Satyam"
-        ],
+        "players": ["Jelly", "KioLmao", "JONATHAN", "Hydro", "Harsh", "Satyam"],
         "captain": "Jelly"
       },
       "Team Outrage": {
-        "players": [
-          "Omega",
-          "NinjaBoi",
-          "Slug",
-          "Amit",
-          "Knight"
-        ]
+        "players": ["Omega", "NinjaBoi", "Slug", "Amit", "Knight"]
       },
       "Team Tamilas": {
-        "players": [
-          "Reaper",
-          "MrIGL",
-          "MantyOP",
-          "JustyOp",
-          "AIMGOD"
-        ],
+        "players": ["Reaper", "MrIGL", "MantyOP", "JustyOp", "AIMGOD"],
         "captain": "MrIGL"
       },
       "Vasista Esports": {
-        "players": [
-          "Rony",
-          "Beast",
-          "Dionysus",
-          "A1mbot",
-          "Hector"
-        ],
+        "players": ["Rony", "Beast", "Dionysus", "A1mbot", "Hector"],
         "captain": "Hector"
       },
       "Godlike Esports": {
-        "players": [
-          "Manya",
-          "ADMINO",
-          "Spower",
-          "Godz",
-          "Saumay"
-        ],
+        "players": ["Manya", "ADMINO", "Spower", "Godz", "Saumay"],
         "captain": "Manya"
       },
       "Gladiators Esports": {
-        "players": [
-          "AquaNox",
-          "DeltaPG",
-          "Justin",
-          "Destro",
-          "Robin",
-          "Neyo"
-        ],
+        "players": ["AquaNox", "DeltaPG", "Justin", "Destro", "Robin", "Neyo"],
         "captain": "Neyo"
       },
       "K9 Esports": {
@@ -11834,32 +11514,14 @@
         "captain": "Saumraj"
       },
       "4Ends Esports": {
-        "players": [
-          "BadOP",
-          "GyroGod",
-          "Joyesh",
-          "Superman",
-          "MannyJOD"
-        ]
+        "players": ["BadOP", "GyroGod", "Joyesh", "Superman", "MannyJOD"]
       },
       "4TR Official": {
-        "players": [
-          "Anonymous",
-          "Rapido",
-          "FlexJod",
-          "Arther",
-          "Viper"
-        ],
+        "players": ["Anonymous", "Rapido", "FlexJod", "Arther", "Viper"],
         "captain": "Anonymous"
       },
       "7GODS ESPORTS": {
-        "players": [
-          "Moksh",
-          "Ninjuu",
-          "NinjA",
-          "Rexboy",
-          "Noir99"
-        ],
+        "players": ["Moksh", "Ninjuu", "NinjA", "Rexboy", "Noir99"],
         "captain": "Moksh"
       },
       "Revenant Xspark": {
@@ -11875,350 +11537,134 @@
         "captain": "NinjaJod"
       },
       "Reckoning Esports": {
-        "players": [
-          "SahilOPAF",
-          "Roman",
-          "Lovish",
-          "Levi",
-          "ProBGMI",
-          "Proxy"
-        ],
+        "players": ["SahilOPAF", "Roman", "Lovish", "Levi", "ProBGMI", "Proxy"],
         "captain": "Roman"
       },
       "Genesis Esports": {
-        "players": [
-          "HunterZ",
-          "Zap",
-          "GravityJOD",
-          "FurY",
-          "VipeR"
-        ],
+        "players": ["HunterZ", "Zap", "GravityJOD", "FurY", "VipeR"],
         "captain": "GravityJOD"
       },
       "8Bit": {
-        "players": [
-          "Sarang",
-          "Juicy",
-          "Shubh",
-          "skipzz",
-          "Shorty"
-        ],
+        "players": ["Sarang", "Juicy", "Shubh", "skipzz", "Shorty"],
         "captain": "Juicy"
       },
       "Orangutan": {
-        "players": [
-          "Aaru",
-          "AKop",
-          "WizzGOD",
-          "Attanki"
-        ],
+        "players": ["Aaru", "AKop", "WizzGOD", "Attanki"],
         "captain": "Aaru"
       },
       "QUANTUM SPARKS": {
-        "players": [
-          "Yashuu",
-          "ScoutOP",
-          "MasTer",
-          "Archit",
-          "Daksh"
-        ],
+        "players": ["Yashuu", "ScoutOP", "MasTer", "Archit", "Daksh"],
         "captain": "ScoutOP"
       },
       "RAPID CHAOS ESPORTS": {
-        "players": [
-          "FLASH",
-          "PSYCHO",
-          "Fragger",
-          "Toxic",
-          "DhruvOG"
-        ],
+        "players": ["FLASH", "PSYCHO", "Fragger", "Toxic", "DhruvOG"],
         "captain": "FLASH"
       },
       "Cultrex x Zero Ark": {
-        "players": [
-          "JatinOG",
-          "Morty",
-          "ChandanOP",
-          "SarwarOG",
-          "PainIsLive"
-        ],
+        "players": ["JatinOG", "Morty", "ChandanOP", "SarwarOG", "PainIsLive"],
         "captain": "Morty"
       },
       "WINDGOD ESPORTS": {
-        "players": [
-          "Ryzen",
-          "InfinityOP",
-          "Kyzer",
-          "Probot",
-          "RIOO"
-        ],
+        "players": ["Ryzen", "InfinityOP", "Kyzer", "Probot", "RIOO"],
         "captain": "Ryzen"
       },
       "RISING ESPORTS": {
-        "players": [
-          "BeardBaba",
-          "EzoL",
-          "Foul619",
-          "YuvaOP",
-          "FoxOP"
-        ]
+        "players": ["BeardBaba", "EzoL", "Foul619", "YuvaOP", "FoxOP"]
       },
       "WHITE WALKERS": {
-        "players": [
-          "Veyron",
-          "AnujTooOP",
-          "Beast04",
-          "DreamS"
-        ],
+        "players": ["Veyron", "AnujTooOP", "Beast04", "DreamS"],
         "captain": "DreamS"
       },
       "Wyld Fangs": {
-        "players": [
-          "Kanha",
-          "SENSEI",
-          "Goten",
-          "SPRAYGOD",
-          "Sam999"
-        ],
+        "players": ["Kanha", "SENSEI", "Goten", "SPRAYGOD", "Sam999"],
         "captain": "SENSEI"
       },
       "WELT ESPORTS": {
-        "players": [
-          "DragonOP",
-          "PokoWNL",
-          "Rico",
-          "SHYAM",
-          "GokulWNL"
-        ],
+        "players": ["DragonOP", "PokoWNL", "Rico", "SHYAM", "GokulWNL"],
         "captain": "GokulWNL"
       },
       "Blitz Epigrotive Gaming": {
-        "players": [
-          "Areeb",
-          "EGGY",
-          "Lobster",
-          "Ralphie",
-          "FanOP"
-        ]
+        "players": ["Areeb", "EGGY", "Lobster", "Ralphie", "FanOP"]
       },
       "NAQSH ESPORTS": {
-        "players": [
-          "KrishOP",
-          "FraggerNUB",
-          "Kalyug",
-          "Dope",
-          "Wanted"
-        ],
+        "players": ["KrishOP", "FraggerNUB", "Kalyug", "Dope", "Wanted"],
         "captain": "Wanted"
       },
       "Team Aryan": {
-        "players": [
-          "Aryan",
-          "Devotee",
-          "Syrax",
-          "Raiden",
-          "PRO"
-        ]
+        "players": ["Aryan", "Devotee", "Syrax", "Raiden", "PRO"]
       },
       "GENXFM ESPORTS": {
-        "players": [
-          "dipop",
-          "Damuuu78",
-          "Ghost",
-          "Bunny14",
-          "MoGLiOp"
-        ]
+        "players": ["dipop", "Damuuu78", "Ghost", "Bunny14", "MoGLiOp"]
       },
       "MYSTERIOUS 4": {
-        "players": [
-          "GOKU",
-          "NAMAN",
-          "krsna",
-          "Henry",
-          "Noob"
-        ]
+        "players": ["GOKU", "NAMAN", "krsna", "Henry", "Noob"]
       },
       "Madkings Esports": {
-        "players": [
-          "Troye",
-          "SIMP",
-          "SHADOW",
-          "ClutchGod",
-          "Nobi"
-        ],
+        "players": ["Troye", "SIMP", "SHADOW", "ClutchGod", "Nobi"],
         "captain": "SHADOW"
       },
       "Nebula Esports": {
-        "players": [
-          "Aadi",
-          "Arjun",
-          "KRATOS",
-          "Phoenix",
-          "KnowMe",
-          "Truce"
-        ],
+        "players": ["Aadi", "Arjun", "KRATOS", "Phoenix", "KnowMe", "Truce"],
         "captain": "Aadi"
       },
       "META NINZA": {
-        "players": [
-          "Fierce",
-          "Apollo",
-          "Auxin",
-          "Shadow7",
-          "javin"
-        ],
+        "players": ["Fierce", "Apollo", "Auxin", "Shadow7", "javin"],
         "captain": "Shadow7"
       },
       "MYTH OFFICIAL": {
-        "players": [
-          "Lucifer",
-          "Daddy",
-          "Detrox",
-          "Harshil",
-          "Aryton"
-        ],
+        "players": ["Lucifer", "Daddy", "Detrox", "Harshil", "Aryton"],
         "captain": "Detrox"
       },
       "Learn From Past": {
-        "players": [
-          "HONEY",
-          "JDGamingYT",
-          "Yash",
-          "MAX",
-          "Ryu"
-        ],
+        "players": ["HONEY", "JDGamingYT", "Yash", "MAX", "Ryu"],
         "captain": "HONEY"
       },
       "LASTADE ESPORTS": {
-        "players": [
-          "ShaDow",
-          "Kaalan",
-          "Evil",
-          "AFU",
-          "SpyOp"
-        ]
+        "players": ["ShaDow", "Kaalan", "Evil", "AFU", "SpyOp"]
       },
       "HyperCatz": {
-        "players": [
-          "SKETCH",
-          "xHiTMAN",
-          "Spiriit",
-          "Hexe",
-          "BeasT"
-        ],
+        "players": ["SKETCH", "xHiTMAN", "Spiriit", "Hexe", "BeasT"],
         "captain": "Hexe"
       },
       "Iris Esports": {
-        "players": [
-          "TapGod",
-          "Arto",
-          "Chokeboy",
-          "YprBolte",
-          "Harshu"
-        ],
+        "players": ["TapGod", "Arto", "Chokeboy", "YprBolte", "Harshu"],
         "captain": "TapGod"
       },
       "HIGGBOSON ESPORTS": {
-        "players": [
-          "HEROO",
-          "RushBoy",
-          "Godx",
-          "WhiteTiger",
-          "Bunny"
-        ],
+        "players": ["HEROO", "RushBoy", "Godx", "WhiteTiger", "Bunny"],
         "captain": "Bunny"
       },
       "Godsent Forever": {
-        "players": [
-          "RanveerOG",
-          "Nihu",
-          "Matrix",
-          "Yamiii",
-          "Pratham"
-        ]
+        "players": ["RanveerOG", "Nihu", "Matrix", "Yamiii", "Pratham"]
       },
       "Raspator Esports": {
-        "players": [
-          "Ayden",
-          "Maxioso",
-          "Hesperos",
-          "Jazzy",
-          "VPIX"
-        ]
+        "players": ["Ayden", "Maxioso", "Hesperos", "Jazzy", "VPIX"]
       },
       "SANTA ESP": {
-        "players": [
-          "Alpha05",
-          "BanditGod",
-          "CoFFIN",
-          "PUNISHER11",
-          "ADONIS"
-        ],
+        "players": ["Alpha05", "BanditGod", "CoFFIN", "PUNISHER11", "ADONIS"],
         "captain": "Alpha05"
       },
       "SBS Esports": {
-        "players": [
-          "Aadi07",
-          "Pratik69",
-          "Prince",
-          "Shockwave"
-        ]
+        "players": ["Aadi07", "Pratik69", "Prince", "Shockwave"]
       },
       "The Knight Mobs": {
-        "players": [
-          "Armxn",
-          "Superb",
-          "Zeref",
-          "Lucifer999",
-          "Amaan"
-        ]
+        "players": ["Armxn", "Superb", "Zeref", "Lucifer999", "Amaan"]
       },
       "Elite Nova Esports": {
-        "players": [
-          "Owais",
-          "Mafia36",
-          "VeNoM",
-          "ScaryJod",
-          "Paritosh"
-        ],
+        "players": ["Owais", "Mafia36", "VeNoM", "ScaryJod", "Paritosh"],
         "captain": "Owais"
       },
       "TEAM H4K": {
-        "players": [
-          "Sujal",
-          "RageGod",
-          "Mac",
-          "Nodii",
-          "Wizard"
-        ]
+        "players": ["Sujal", "RageGod", "Mac", "Nodii", "Wizard"]
       },
       "Carpe Diem": {
-        "players": [
-          "GamlaBoy",
-          "Insidious",
-          "PHANTOM",
-          "K47",
-          "FuZzy"
-        ]
+        "players": ["GamlaBoy", "Insidious", "PHANTOM", "K47", "FuZzy"]
       },
       "Vijay Esports": {
-        "players": [
-          "SycnoOG",
-          "Litboii",
-          "Zucksyyy",
-          "JONNY",
-          "STUNN"
-        ]
+        "players": ["SycnoOG", "Litboii", "Zucksyyy", "JONNY", "STUNN"]
       },
       "Version1 x Blue Army": {
-        "players": [
-          "Punkk",
-          "Omega",
-          "Termi",
-          "Shayaan",
-          "Achuk",
-          "Kratos"
-        ]
+        "players": ["Punkk", "Omega", "Termi", "Shayaan", "Achuk", "Kratos"]
       }
     },
     "scoringRules": {
@@ -12233,11 +11679,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -34260,94 +33702,37 @@
     ],
     "rosters": {
       "Elite Nova Esports": {
-        "players": [
-          "Owais",
-          "VeNoM",
-          "ScaryJod",
-          "Mafia36",
-          "Paritosh"
-        ]
+        "players": ["Owais", "VeNoM", "ScaryJod", "Mafia36", "Paritosh"]
       },
       "Team Outrage": {
-        "players": [
-          "Omega",
-          "NinjaBoi",
-          "Slug",
-          "Amit",
-          "Knight"
-        ]
+        "players": ["Omega", "NinjaBoi", "Slug", "Amit", "Knight"]
       },
       "iQOO Team Tamilas": {
-        "players": [
-          "Reaper",
-          "MrIGL",
-          "MantyOP",
-          "AIMGOD",
-          "JustyOp"
-        ],
+        "players": ["Reaper", "MrIGL", "MantyOP", "AIMGOD", "JustyOp"],
         "captain": "MrIGL"
       },
       "IQOO Reckoning Esports": {
-        "players": [
-          "SahilOPAF",
-          "Roman",
-          "Lovish",
-          "Levi",
-          "ProBGMI",
-          "Proxy"
-        ],
+        "players": ["SahilOPAF", "Roman", "Lovish", "Levi", "ProBGMI", "Proxy"],
         "captain": "Roman"
       },
       "Nebula Esports": {
-        "players": [
-          "Aadi",
-          "KRATOS",
-          "Phoenix",
-          "KnowMe",
-          "Arjun",
-          "Truce"
-        ],
+        "players": ["Aadi", "KRATOS", "Phoenix", "KnowMe", "Arjun", "Truce"],
         "captain": "Aadi"
       },
       "iQOO 8Bit": {
-        "players": [
-          "Sarang",
-          "Juicy",
-          "Shubh",
-          "skipzz",
-          "Shorty"
-        ],
+        "players": ["Sarang", "Juicy", "Shubh", "skipzz", "Shorty"],
         "captain": "Juicy"
       },
       "Genesis Esports": {
-        "players": [
-          "GravityJOD",
-          "FurY",
-          "VipeR",
-          "HunterZ",
-          "Zap"
-        ],
+        "players": ["GravityJOD", "FurY", "VipeR", "HunterZ", "Zap"],
         "captain": "GravityJOD"
       },
       "IQOO Team SouL": {
-        "players": [
-          "Ayogi",
-          "NakuL",
-          "Goblin",
-          "LEGIT",
-          "Jokerr",
-          "Thunder"
-        ],
+        "players": ["Ayogi", "NakuL", "Goblin", "LEGIT", "Jokerr", "Thunder"],
         "captain": "NakuL"
       },
       "7GODS ESPORTS": {
-        "players": [
-          "Moksh",
-          "Ninjuu",
-          "NinjA",
-          "Rexboy",
-          "Noir99"
-        ],
+        "players": ["Moksh", "Ninjuu", "NinjA", "Rexboy", "Noir99"],
         "captain": "Moksh"
       },
       "IQOO Revenant Xspark": {
@@ -34363,42 +33748,19 @@
         "captain": "NinjaJod"
       },
       "IRIS MYTH": {
-        "players": [
-          "Lucifer",
-          "Daddy",
-          "Detrox",
-          "Harshil",
-          "Aryton"
-        ],
+        "players": ["Lucifer", "Daddy", "Detrox", "Harshil", "Aryton"],
         "captain": "Detrox"
       },
       "GOSOLO RAPID CHAOS ESPORTS": {
-        "players": [
-          "FLASH",
-          "Fragger",
-          "PSYCHO",
-          "Toxic",
-          "DhruvOG"
-        ],
+        "players": ["FLASH", "Fragger", "PSYCHO", "Toxic", "DhruvOG"],
         "captain": "FLASH"
       },
       "Epigrotive Gaming": {
-        "players": [
-          "Areeb",
-          "EGGY",
-          "Lobster",
-          "Ralphie"
-        ],
+        "players": ["Areeb", "EGGY", "Lobster", "Ralphie"],
         "captain": "Areeb"
       },
       "ZERO ARK OFFICIAL": {
-        "players": [
-          "Morty",
-          "PainIsLive",
-          "JatinOG",
-          "ChandanOP",
-          "SarwarOG"
-        ],
+        "players": ["Morty", "PainIsLive", "JatinOG", "ChandanOP", "SarwarOG"],
         "captain": "Morty"
       },
       "K9 Esports": {
@@ -34413,112 +33775,46 @@
         "captain": "Saumraj"
       },
       "Wyld Fangs": {
-        "players": [
-          "Kanha",
-          "SENSEI",
-          "Goten",
-          "SPRAYGOD",
-          "Sam999"
-        ],
+        "players": ["Kanha", "SENSEI", "Goten", "SPRAYGOD", "Sam999"],
         "captain": "SENSEI"
       },
       "GOSOLO QUANTUM SPARKS": {
-        "players": [
-          "Yashuu",
-          "ScoutOP",
-          "MasTer",
-          "Archit",
-          "Daksh"
-        ],
+        "players": ["Yashuu", "ScoutOP", "MasTer", "Archit", "Daksh"],
         "captain": "ScoutOP"
       },
       "SANTA ESP": {
-        "players": [
-          "Alpha05",
-          "ADONIS",
-          "PUNISHER11",
-          "CoFFIN",
-          "BanditGod"
-        ],
+        "players": ["Alpha05", "ADONIS", "PUNISHER11", "CoFFIN", "BanditGod"],
         "captain": "Alpha05"
       },
       "WHITE WALKERS": {
-        "players": [
-          "Veyron",
-          "AnujTooOP",
-          "Beast04",
-          "DreamS",
-          "Aryzen"
-        ],
+        "players": ["Veyron", "AnujTooOP", "Beast04", "DreamS", "Aryzen"],
         "captain": "DreamS"
       },
       "AURA X ESPORTS": {
-        "players": [
-          "Kalyug",
-          "Dope",
-          "KrishOP",
-          "Wanted",
-          "FraggerNUB"
-        ],
+        "players": ["Kalyug", "Dope", "KrishOP", "Wanted", "FraggerNUB"],
         "captain": "Wanted"
       },
       "HyperCatz": {
-        "players": [
-          "BeasT",
-          "Spiriit",
-          "xHiTMAN",
-          "SKETCH",
-          "Hexe"
-        ],
+        "players": ["BeasT", "Spiriit", "xHiTMAN", "SKETCH", "Hexe"],
         "captain": "Hexe"
       },
       "IQOO Orangutan": {
-        "players": [
-          "Aaru",
-          "AKop",
-          "WizzGOD",
-          "Attanki"
-        ],
+        "players": ["Aaru", "AKop", "WizzGOD", "Attanki"],
         "captain": "Aaru"
       },
       "Godlike Esports": {
-        "players": [
-          "Manya",
-          "ADMINO",
-          "Spower",
-          "Godz",
-          "Saumay"
-        ],
+        "players": ["Manya", "ADMINO", "Spower", "Godz", "Saumay"],
         "captain": "Manya"
       },
       "Vasista Esports": {
-        "players": [
-          "Rony",
-          "Beast",
-          "Dionysus",
-          "A1mbot",
-          "Hector"
-        ],
+        "players": ["Rony", "Beast", "Dionysus", "A1mbot", "Hector"],
         "captain": "Hector"
       },
       "Gladiators Esports": {
-        "players": [
-          "AquaNox",
-          "DeltaPG",
-          "Justin",
-          "Destro",
-          "Robin"
-        ]
+        "players": ["AquaNox", "DeltaPG", "Justin", "Destro", "Robin"]
       },
       "Team Apex Gaming": {
-        "players": [
-          "Jelly",
-          "KioLmao",
-          "JONATHAN",
-          "Hydro",
-          "Harsh",
-          "Satyam"
-        ],
+        "players": ["Jelly", "KioLmao", "JONATHAN", "Hydro", "Harsh", "Satyam"],
         "captain": "Jelly"
       }
     },
@@ -34534,11 +33830,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -61716,244 +61008,95 @@
     ],
     "rosters": {
       "GENESIS ESPORTS": {
-        "players": [
-          "GravityJOD",
-          "VipeR",
-          "HunterZ",
-          "Zap",
-          "FurY"
-        ],
+        "players": ["GravityJOD", "VipeR", "HunterZ", "Zap", "FurY"],
         "captain": "GravityJOD"
       },
       "DIVINE GAMING": {
-        "players": [
-          "Omega",
-          "Slug",
-          "NinjaBoi",
-          "Knight",
-          "Amit"
-        ],
+        "players": ["Omega", "Slug", "NinjaBoi", "Knight", "Amit"],
         "captain": "Omega"
       },
       "GODLIKE ESPORTS": {
-        "players": [
-          "Manya",
-          "Saumay",
-          "ADMINO",
-          "Spower",
-          "Godz"
-        ],
+        "players": ["Manya", "Saumay", "ADMINO", "Spower", "Godz"],
         "captain": "Manya"
       },
       "IQOO ORANGUTAN": {
-        "players": [
-          "Aaru",
-          "WizzGOD",
-          "Attanki",
-          "AKop"
-        ],
+        "players": ["Aaru", "WizzGOD", "Attanki", "AKop"],
         "captain": "Aaru"
       },
       "IQOO RECKONING ESPORTS": {
-        "players": [
-          "Roman",
-          "Levi",
-          "Lovish",
-          "PRO",
-          "SahilOPAF"
-        ],
+        "players": ["Roman", "Levi", "Lovish", "PRO", "SahilOPAF"],
         "captain": "Roman"
       },
       "IQOO 8 BIT": {
-        "players": [
-          "Juicy",
-          "Sarang",
-          "Shubh",
-          "skipzz"
-        ],
+        "players": ["Juicy", "Sarang", "Shubh", "skipzz"],
         "captain": "Juicy"
       },
       "NEBULA ESPORTS": {
-        "players": [
-          "Aadi",
-          "KRATOS",
-          "Phoenix",
-          "KnowMe"
-        ]
+        "players": ["Aadi", "KRATOS", "Phoenix", "KnowMe"]
       },
       "GODS REIGN": {
-        "players": [
-          "Neyo",
-          "Justin",
-          "DeltaPG",
-          "AquaNox",
-          "Destro"
-        ],
+        "players": ["Neyo", "Justin", "DeltaPG", "AquaNox", "Destro"],
         "captain": "Neyo"
       },
       "WYLD FANGS": {
-        "players": [
-          "SENSEI",
-          "SPRAYGOD",
-          "Goten",
-          "Kanha"
-        ],
+        "players": ["SENSEI", "SPRAYGOD", "Goten", "Kanha"],
         "captain": "SENSEI"
       },
       "VASISTA ESPORTS": {
-        "players": [
-          "Hector",
-          "Beast",
-          "Dionysus",
-          "Rony",
-          "A1mbot"
-        ],
+        "players": ["Hector", "Beast", "Dionysus", "Rony", "A1mbot"],
         "captain": "Hector"
       },
       "MADKINGS ESPORTS": {
-        "players": [
-          "ClutchGod",
-          "SHADOW",
-          "SIMP",
-          "Troye"
-        ]
+        "players": ["ClutchGod", "SHADOW", "SIMP", "Troye"]
       },
       "TRUE RIPPPERS": {
-        "players": [
-          "Punkk",
-          "Omega",
-          "Termi",
-          "Shayaan"
-        ]
+        "players": ["Punkk", "Omega", "Termi", "Shayaan"]
       },
       "TEAM AX": {
-        "players": [
-          "Aryan",
-          "Syrax",
-          "PRO",
-          "Raiden",
-          "Devotee"
-        ]
+        "players": ["Aryan", "Syrax", "PRO", "Raiden", "Devotee"]
       },
       "LEARN FROM PAST": {
-        "players": [
-          "HONEY",
-          "MAX",
-          "JDGamingYT",
-          "Ryu",
-          "Yash"
-        ]
+        "players": ["HONEY", "MAX", "JDGamingYT", "Ryu", "Yash"]
       },
       "K9 ESPORTS": {
-        "players": [
-          "Saumraj",
-          "SnowJOD",
-          "Taurus",
-          "Smoker46",
-          "Stranger"
-        ]
+        "players": ["Saumraj", "SnowJOD", "Taurus", "Smoker46", "Stranger"]
       },
       "MYTH OFFICIAL": {
-        "players": [
-          "Daddy",
-          "Detrox",
-          "Lucifer",
-          "Harshil",
-          "Aryton"
-        ]
+        "players": ["Daddy", "Detrox", "Lucifer", "Harshil", "Aryton"]
       },
       "QUANTUM SPARKS": {
-        "players": [
-          "ScoutOP",
-          "MasTer",
-          "Archit",
-          "Yashuu",
-          "Daksh"
-        ]
+        "players": ["ScoutOP", "MasTer", "Archit", "Yashuu", "Daksh"]
       },
       "TEAM APEX GAMING": {
-        "players": [
-          "Jelly",
-          "Hydro",
-          "KioLmao",
-          "Harsh",
-          "JONATHAN"
-        ],
+        "players": ["Jelly", "Hydro", "KioLmao", "Harsh", "JONATHAN"],
         "captain": "Jelly"
       },
       "IQOO SouL": {
-        "players": [
-          "NakuL",
-          "Goblin",
-          "Jokerr",
-          "Thunder",
-          "Ayogi",
-          "LEGIT"
-        ],
+        "players": ["NakuL", "Goblin", "Jokerr", "Thunder", "Ayogi", "LEGIT"],
         "captain": "NakuL"
       },
       "META NINZA": {
-        "players": [
-          "Shadow7",
-          "Fierce",
-          "Auxin",
-          "javin",
-          "Apollo"
-        ]
+        "players": ["Shadow7", "Fierce", "Auxin", "javin", "Apollo"]
       },
       "7GODS ESPORTS": {
-        "players": [
-          "Moksh",
-          "Ninjuu",
-          "NinjA",
-          "Rexboy"
-        ]
+        "players": ["Moksh", "Ninjuu", "NinjA", "Rexboy"]
       },
       "VERSATILE ESPORTS": {
-        "players": [
-          "Rexx64",
-          "Smoker46",
-          "ClixOp",
-          "Spartan9",
-          "Keshu99"
-        ]
+        "players": ["Rexx64", "Smoker46", "ClixOp", "Spartan9", "Keshu99"]
       },
       "WELT ESPORTS": {
-        "players": [
-          "GokulWNL",
-          "SHYAM",
-          "Rico",
-          "DragonOP",
-          "PokoWNL"
-        ]
+        "players": ["GokulWNL", "SHYAM", "Rico", "DragonOP", "PokoWNL"]
       },
       "IQOO REVENANT XSPARK": {
-        "players": [
-          "Tracegod",
-          "NinjaJod",
-          "ProToN",
-          "Pain"
-        ],
+        "players": ["Tracegod", "NinjaJod", "ProToN", "Pain"],
         "captain": "NinjaJod"
       },
       "LASTADE ESPORTS": {
-        "players": [
-          "ShaDow",
-          "Kaalan",
-          "SpyOp",
-          "AFU",
-          "Evil"
-        ],
+        "players": ["ShaDow", "Kaalan", "SpyOp", "AFU", "Evil"],
         "captain": "ShaDow"
       },
       "VICTOREUS SUMUS": {
-        "players": [
-          "Owais",
-          "VeNoM",
-          "ScaryJod",
-          "Mafia36",
-          "Paritosh"
-        ],
+        "players": ["Owais", "VeNoM", "ScaryJod", "Mafia36", "Paritosh"],
         "captain": "Owais"
       }
     },
@@ -61969,11 +61112,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -62590,14 +61729,7 @@
     ],
     "rosters": {
       "IQOO SOUL": {
-        "players": [
-          "Thunder",
-          "LEGIT",
-          "Goblin",
-          "NakuL",
-          "Jokerr",
-          "Ayogi"
-        ],
+        "players": ["Thunder", "LEGIT", "Goblin", "NakuL", "Jokerr", "Ayogi"],
         "captain": "NakuL"
       },
       "META NINZA": {
@@ -62612,122 +61744,50 @@
         "captain": "Shadow7"
       },
       "IQOO ORANGUTAN": {
-        "players": [
-          "Aaru",
-          "AKop",
-          "WizzGOD",
-          "Attanki",
-          "Coruja"
-        ],
+        "players": ["Aaru", "AKop", "WizzGOD", "Attanki", "Coruja"],
         "captain": "Aaru"
       },
       "IQOO TEAM TAMILAS": {
-        "players": [
-          "Reaper",
-          "MrIGL",
-          "AIMGOD",
-          "FoxOP"
-        ],
+        "players": ["Reaper", "MrIGL", "AIMGOD", "FoxOP"],
         "captain": "MrIGL"
       },
       "VASISTA ESPORTS": {
-        "players": [
-          "Beast",
-          "Hector",
-          "Saumay",
-          "Shayaan",
-          "FusionOP"
-        ],
+        "players": ["Beast", "Hector", "Saumay", "Shayaan", "FusionOP"],
         "captain": "Hector"
       },
       "GODLIKE ESPORTS": {
-        "players": [
-          "Manya",
-          "ADMINO",
-          "Spower",
-          "Godz",
-          "JONATHAN"
-        ],
+        "players": ["Manya", "ADMINO", "Spower", "Godz", "JONATHAN"],
         "captain": "Manya"
       },
       "WYLD FANGS": {
-        "players": [
-          "Kanha",
-          "SENSEI",
-          "SPRAYGOD",
-          "Sam999",
-          "Goten"
-        ],
+        "players": ["Kanha", "SENSEI", "SPRAYGOD", "Sam999", "Goten"],
         "captain": "SENSEI"
       },
       "WELT ESPORTS": {
-        "players": [
-          "DragonOP",
-          "PokoWNL",
-          "SHYAM",
-          "GokulWNL",
-          "Maxioso"
-        ],
+        "players": ["DragonOP", "PokoWNL", "SHYAM", "GokulWNL", "Maxioso"],
         "captain": "GokulWNL"
       },
       "LEARN FROM PAST": {
-        "players": [
-          "Termi",
-          "RushBoy",
-          "MAX",
-          "HONEY",
-          "SHADOWW"
-        ],
+        "players": ["Termi", "RushBoy", "MAX", "HONEY", "SHADOWW"],
         "captain": "HONEY"
       },
       "NEBULA ESPORTS": {
-        "players": [
-          "Aadi",
-          "KRATOS",
-          "Phoenix",
-          "KnowMe",
-          "Ryu",
-          "Proxy"
-        ],
+        "players": ["Aadi", "KRATOS", "Phoenix", "KnowMe", "Ryu", "Proxy"],
         "captain": "Aadi"
       },
       "K9 ESPORTS": {
-        "players": [
-          "Omega",
-          "Slug",
-          "NinjaBoi",
-          "Knight",
-          "RyzenBOTX"
-        ]
+        "players": ["Omega", "Slug", "NinjaBoi", "Knight", "RyzenBOTX"]
       },
       "VICTOREUS SUMUS": {
-        "players": [
-          "Owais",
-          "Mafia36",
-          "VeNoM",
-          "ScaryJod",
-          "Sarang"
-        ],
+        "players": ["Owais", "Mafia36", "VeNoM", "ScaryJod", "Sarang"],
         "captain": "Owais"
       },
       "IQOO RECKONING ESPORTS": {
-        "players": [
-          "SahilOPAF",
-          "Roman",
-          "Lovish",
-          "Levi",
-          "Godx"
-        ],
+        "players": ["SahilOPAF", "Roman", "Lovish", "Levi", "Godx"],
         "captain": "Roman"
       },
       "MYTH OFFICIAL": {
-        "players": [
-          "Lucifer",
-          "Daddy",
-          "Detrox",
-          "Harshil",
-          "Aryton"
-        ],
+        "players": ["Lucifer", "Daddy", "Detrox", "Harshil", "Aryton"],
         "captain": "Detrox"
       },
       "IQOO REVENANT XSPARK": {
@@ -62743,13 +61803,7 @@
         "captain": "NinjaJod"
       },
       "GENESIS ESPORTS": {
-        "players": [
-          "HunterZ",
-          "Zap",
-          "GravityJOD",
-          "FurY",
-          "VipeR"
-        ],
+        "players": ["HunterZ", "Zap", "GravityJOD", "FurY", "VipeR"],
         "captain": "GravityJOD"
       }
     },
@@ -62765,11 +61819,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -63321,138 +62371,52 @@
     ],
     "rosters": {
       "Orangutan": {
-        "players": [
-          "Aaru",
-          "AKop",
-          "WizzGOD",
-          "Attanki"
-        ]
+        "players": ["Aaru", "AKop", "WizzGOD", "Attanki"]
       },
       "K9 Esports": {
-        "players": [
-          "Omega",
-          "NinjaBoi",
-          "Slug",
-          "Beast"
-        ]
+        "players": ["Omega", "NinjaBoi", "Slug", "Beast"]
       },
       "Team SouL": {
-        "players": [
-          "NakuL",
-          "Goblin",
-          "LEGIT",
-          "Jokerr",
-          "Thunder"
-        ]
+        "players": ["NakuL", "Goblin", "LEGIT", "Jokerr", "Thunder"]
       },
       "True Rippers": {
-        "players": [
-          "Jelly",
-          "KioLmao",
-          "Harsh",
-          "Hydro"
-        ]
+        "players": ["Jelly", "KioLmao", "Harsh", "Hydro"]
       },
       "Nebula Esports": {
-        "players": [
-          "Aadi",
-          "KRATOS",
-          "Phoenix",
-          "KnowMe",
-          "Ryu"
-        ]
+        "players": ["Aadi", "KRATOS", "Phoenix", "KnowMe", "Ryu"]
       },
       "Gods Reign": {
-        "players": [
-          "Destro",
-          "Justin",
-          "DeltaPG",
-          "Neyo"
-        ]
+        "players": ["Destro", "Justin", "DeltaPG", "Neyo"]
       },
       "MYSTERIOUS 4": {
-        "players": [
-          "Omega",
-          "Bunny",
-          "HEROO",
-          "SnowJOD",
-          "NAMAN"
-        ]
+        "players": ["Omega", "Bunny", "HEROO", "SnowJOD", "NAMAN"]
       },
       "Madkings Esports": {
-        "players": [
-          "SHADOW",
-          "ClutchGod",
-          "Apollo",
-          "PRO",
-          "FRAGGER"
-        ]
+        "players": ["SHADOW", "ClutchGod", "Apollo", "PRO", "FRAGGER"]
       },
       "Dplus": {
-        "players": [
-          "chpz",
-          "OSAL",
-          "FAVIAN",
-          "Nolbu",
-          "FOREST"
-        ]
+        "players": ["chpz", "OSAL", "FAVIAN", "Nolbu", "FOREST"]
       },
       "Nongshim RedForce": {
-        "players": [
-          "DokC",
-          "BINI",
-          "XZY",
-          "TIZ1"
-        ]
+        "players": ["DokC", "BINI", "XZY", "TIZ1"]
       },
       "Jecheon Phalanx": {
-        "players": [
-          "SIxTa",
-          "Hollywood",
-          "Crazy",
-          "SPORTA"
-        ]
+        "players": ["SIxTa", "Hollywood", "Crazy", "SPORTA"]
       },
       "Kiwoom DRX": {
-        "players": [
-          "Cyxae",
-          "HYUNBIN",
-          "Qx",
-          "SOEZ"
-        ]
+        "players": ["Cyxae", "HYUNBIN", "Qx", "SOEZ"]
       },
       "REJECT": {
-        "players": [
-          "Apollo",
-          "ReijiOcO",
-          "Duelo",
-          "Devine",
-          "SaRa"
-        ]
+        "players": ["Apollo", "ReijiOcO", "Duelo", "Devine", "SaRa"]
       },
       "REIGNITE": {
-        "players": [
-          "Nagon",
-          "TTP",
-          "YamaK",
-          "miz"
-        ]
+        "players": ["Nagon", "TTP", "YamaK", "miz"]
       },
       "MAKING THE ROAD": {
-        "players": [
-          "ItsuQ",
-          "REX",
-          "Aibo",
-          "PINE"
-        ]
+        "players": ["ItsuQ", "REX", "Aibo", "PINE"]
       },
       "CAG OSAKA": {
-        "players": [
-          "Garnet",
-          "Sheep",
-          "Naoto",
-          "Mattun"
-        ]
+        "players": ["Garnet", "Sheep", "Naoto", "Mattun"]
       }
     },
     "scoringRules": {
@@ -63467,11 +62431,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -65358,427 +64318,154 @@
     ],
     "rosters": {
       "Orangutan": {
-        "players": [
-          "Aaru",
-          "AKop",
-          "WizzGOD",
-          "Attanki"
-        ],
+        "players": ["Aaru", "AKop", "WizzGOD", "Attanki"],
         "captain": "Aaru"
       },
       "K9 Esports": {
-        "players": [
-          "Slug",
-          "Omega",
-          "NinjaBoi",
-          "Beast",
-          "Arclyn"
-        ]
+        "players": ["Slug", "Omega", "NinjaBoi", "Beast", "Arclyn"]
       },
       "Team SouL": {
-        "players": [
-          "Goblin",
-          "NakuL",
-          "LEGIT",
-          "Thunder",
-          "Jokerr",
-          "Ayogi"
-        ],
+        "players": ["Goblin", "NakuL", "LEGIT", "Thunder", "Jokerr", "Ayogi"],
         "captain": "NakuL"
       },
       "Nebula Esports": {
-        "players": [
-          "Aadi",
-          "KRATOS",
-          "Phoenix",
-          "KnowMe",
-          "Truce",
-          "Ryu"
-        ],
+        "players": ["Aadi", "KRATOS", "Phoenix", "KnowMe", "Truce", "Ryu"],
         "captain": "Aadi"
       },
       "True Rippers": {
-        "players": [
-          "Jelly",
-          "KioLmao",
-          "Harsh",
-          "Satyam",
-          "Hydro",
-          "Skillfull"
-        ]
+        "players": ["Jelly", "KioLmao", "Harsh", "Satyam", "Hydro", "Skillfull"]
       },
       "Gods Reign": {
-        "players": [
-          "DeltaPG",
-          "Justin",
-          "Destro",
-          "Neyo",
-          "Robin"
-        ],
+        "players": ["DeltaPG", "Justin", "Destro", "Neyo", "Robin"],
         "captain": "Neyo"
       },
       "MYSTERIOUS 4": {
-        "players": [
-          "Omega",
-          "Bunny",
-          "HEROO",
-          "SnowJOD",
-          "NAMAN"
-        ]
+        "players": ["Omega", "Bunny", "HEROO", "SnowJOD", "NAMAN"]
       },
       "Madkings Esports": {
-        "players": [
-          "SHADOW",
-          "ClutchGod",
-          "Apollo",
-          "PRO",
-          "FRAGGER"
-        ]
+        "players": ["SHADOW", "ClutchGod", "Apollo", "PRO", "FRAGGER"]
       },
       "FS Esports": {
-        "players": [
-          "Roman",
-          "Levi",
-          "Lovish",
-          "Godx",
-          "Sarvit"
-        ]
+        "players": ["Roman", "Levi", "Lovish", "Godx", "Sarvit"]
       },
       "8Bit": {
-        "players": [
-          "Saumraj",
-          "Spower",
-          "AquaNox",
-          "Raiden",
-          "Xypex"
-        ]
+        "players": ["Saumraj", "Spower", "AquaNox", "Raiden", "Xypex"]
       },
       "TEAM AX": {
-        "players": [
-          "Aryan",
-          "Syrax",
-          "Devotee",
-          "Henry"
-        ]
+        "players": ["Aryan", "Syrax", "Devotee", "Henry"]
       },
       "VICTOREUS SUMUS": {
-        "players": [
-          "Owais",
-          "Mafia36",
-          "Shayaan",
-          "SAM",
-          "Ninzae"
-        ],
+        "players": ["Owais", "Mafia36", "Shayaan", "SAM", "Ninzae"],
         "captain": "Owais"
       },
       "Godlike Esports": {
-        "players": [
-          "Punkk",
-          "ADMINO",
-          "JONATHAN",
-          "Godz",
-          "SIMP"
-        ]
+        "players": ["Punkk", "ADMINO", "JONATHAN", "Godz", "SIMP"]
       },
       "WHITE WALKERS": {
-        "players": [
-          "FLASH",
-          "Arjun",
-          "VEGITO",
-          "PSYCHO"
-        ]
+        "players": ["FLASH", "Arjun", "VEGITO", "PSYCHO"]
       },
       "Vasista Esports": {
-        "players": [
-          "Hector",
-          "ProBGMI",
-          "ScaryJod",
-          "SahilOPAF"
-        ]
+        "players": ["Hector", "ProBGMI", "ScaryJod", "SahilOPAF"]
       },
       "Genesis Esports": {
-        "players": [
-          "HunterZ",
-          "Zap",
-          "GravityJOD",
-          "VipeR",
-          "Yash"
-        ],
+        "players": ["HunterZ", "Zap", "GravityJOD", "VipeR", "Yash"],
         "captain": "GravityJOD"
       },
       "AUTOBOTZ ESPORTS": {
-        "players": [
-          "Areeb",
-          "Lobster",
-          "RushBoy",
-          "Ralphie",
-          "Toxic"
-        ]
+        "players": ["Areeb", "Lobster", "RushBoy", "Ralphie", "Toxic"]
       },
       "META NINZA": {
-        "players": [
-          "DragonOP",
-          "PokoWNL",
-          "BeardBaba",
-          "Reaper",
-          "Rico"
-        ]
+        "players": ["DragonOP", "PokoWNL", "BeardBaba", "Reaper", "Rico"]
       },
       "First Curiosity": {
-        "players": [
-          "DreamS",
-          "GamlaBoy",
-          "AnujTooOP",
-          "Crypto",
-          "Insidious"
-        ]
+        "players": ["DreamS", "GamlaBoy", "AnujTooOP", "Crypto", "Insidious"]
       },
       "Revenant Xspark": {
-        "players": [
-          "SENSEI",
-          "Tracegod",
-          "FurY",
-          "Fierce",
-          "Goten",
-          "EXPLICIT"
-        ]
+        "players": ["SENSEI", "Tracegod", "FurY", "Fierce", "Goten", "EXPLICIT"]
       },
       "Wyld Fangs": {
-        "players": [
-          "Manya",
-          "SPRAYGOD",
-          "WhiteT1ger",
-          "Troye"
-        ]
+        "players": ["Manya", "SPRAYGOD", "WhiteT1ger", "Troye"]
       },
       "Reckoning Esports": {
-        "players": [
-          "Dionysus",
-          "javin",
-          "Flawk",
-          "Ninjuu",
-          "Shubh"
-        ]
+        "players": ["Dionysus", "javin", "Flawk", "Ninjuu", "Shubh"]
       },
       "Likitha Esports": {
-        "players": [
-          "Smoker46",
-          "XoXo45",
-          "Starboyy",
-          "INFERNO",
-          "Magic"
-        ]
+        "players": ["Smoker46", "XoXo45", "Starboyy", "INFERNO", "Magic"]
       },
       "Los Hermanos Esports": {
-        "players": [
-          "ShaDow",
-          "Kaalan",
-          "Evil",
-          "SpyOp",
-          "Zhyrx"
-        ]
+        "players": ["ShaDow", "Kaalan", "Evil", "SpyOp", "Zhyrx"]
       },
       "4TR Official": {
-        "players": [
-          "Morty",
-          "PainIsLive",
-          "ZGOD",
-          "InfGod",
-          "AKOP",
-          "Utkarsh"
-        ]
+        "players": ["Morty", "PainIsLive", "ZGOD", "InfGod", "AKOP", "Utkarsh"]
       },
       "Phoenix Esports": {
-        "players": [
-          "Veyron",
-          "Ash",
-          "PHANTOM",
-          "Shirajj"
-        ]
+        "players": ["Veyron", "Ash", "PHANTOM", "Shirajj"]
       },
       "Sinewy Esports": {
-        "players": [
-          "Moksh",
-          "Vishu",
-          "Turbo",
-          "NinjA",
-          "Rexboy"
-        ]
+        "players": ["Moksh", "Vishu", "Turbo", "NinjA", "Rexboy"]
       },
       "TROY TAMILAN ESPORTS": {
-        "players": [
-          "RanveerOG",
-          "Pekka",
-          "Auxin",
-          "AKSHU",
-          "Dazzle"
-        ]
+        "players": ["RanveerOG", "Pekka", "Auxin", "AKSHU", "Dazzle"]
       },
       "Medal Esports": {
-        "players": [
-          "VeNoM",
-          "ALTU",
-          "A1mbot",
-          "Termi",
-          "ScoutOP"
-        ]
+        "players": ["VeNoM", "ALTU", "A1mbot", "Termi", "ScoutOP"]
       },
       "Bot Army": {
-        "players": [
-          "Pratik69",
-          "Wanted",
-          "Monty",
-          "FraggerNUB"
-        ]
+        "players": ["Pratik69", "Wanted", "Monty", "FraggerNUB"]
       },
       "Marcos Gaming": {
-        "players": [
-          "StoneBGMI",
-          "BadOP",
-          "GyroGod",
-          "Nodii"
-        ]
+        "players": ["StoneBGMI", "BadOP", "GyroGod", "Nodii"]
       },
       "Gods Omen": {
-        "players": [
-          "Lucifer",
-          "Beast04",
-          "Arto",
-          "SHOGUN",
-          "MAX"
-        ]
+        "players": ["Lucifer", "Beast04", "Arto", "SHOGUN", "MAX"]
       },
       "Evox Esports": {
-        "players": [
-          "PmwiIGL",
-          "OwenOG",
-          "Archit",
-          "Aadi07",
-          "Executor"
-        ]
+        "players": ["PmwiIGL", "OwenOG", "Archit", "Aadi07", "Executor"]
       },
       "Team Tamilas": {
-        "players": [
-          "MrIGL",
-          "FoxOP",
-          "Lens77",
-          "AIMGOD"
-        ]
+        "players": ["MrIGL", "FoxOP", "Lens77", "AIMGOD"]
       },
       "Gravity Esports": {
-        "players": [
-          "Draxxy",
-          "Knight",
-          "Devil03",
-          "Sujal"
-        ]
+        "players": ["Draxxy", "Knight", "Devil03", "Sujal"]
       },
       "GENXFM ESPORTS": {
-        "players": [
-          "GOKU",
-          "HONEY",
-          "Dope",
-          "DhruvOG",
-          "Sheek"
-        ]
+        "players": ["GOKU", "HONEY", "Dope", "DhruvOG", "Sheek"]
       },
       "VERSATILE ESPORTS": {
-        "players": [
-          "Shadow7",
-          "Sarang",
-          "NinjaJod",
-          "Rony"
-        ]
+        "players": ["Shadow7", "Sarang", "NinjaJod", "Rony"]
       },
       "Rider Esports": {
-        "players": [
-          "XzisT",
-          "FAMEeeee",
-          "FRAGGER16",
-          "SyedOP"
-        ]
+        "players": ["XzisT", "FAMEeeee", "FRAGGER16", "SyedOP"]
       },
       "2OP Official": {
-        "players": [
-          "Topdawg",
-          "Botfire",
-          "Liability",
-          "Shorty"
-        ]
+        "players": ["Topdawg", "Botfire", "Liability", "Shorty"]
       },
       "GlitchxReborn": {
-        "players": [
-          "Avii",
-          "Ralph",
-          "Fanta",
-          "Utkarsh"
-        ]
+        "players": ["Avii", "Ralph", "Fanta", "Utkarsh"]
       },
       "Streamo": {
-        "players": [
-          "Vampi",
-          "GautamFL",
-          "SpiritOP",
-          "Sporta"
-        ]
+        "players": ["Vampi", "GautamFL", "SpiritOP", "Sporta"]
       },
       "Altitude": {
-        "players": [
-          "Cloudz",
-          "Lazyy",
-          "PrimeOG",
-          "BUNNY"
-        ]
+        "players": ["Cloudz", "Lazyy", "PrimeOG", "BUNNY"]
       },
       "Team iNSANE": {
-        "players": [
-          "EGGY",
-          "DREAMS03",
-          "JDGamingYT",
-          "SpiderJOD"
-        ]
+        "players": ["EGGY", "DREAMS03", "JDGamingYT", "SpiderJOD"]
       },
       "TWOB": {
-        "players": [
-          "Aditya",
-          "Pukar",
-          "Mac",
-          "JatinOG",
-          "RageGod"
-        ]
+        "players": ["Aditya", "Pukar", "Mac", "JatinOG", "RageGod"]
       },
       "Blitz": {
-        "players": [
-          "ChandanOP",
-          "SarwarOG",
-          "Soham",
-          "Nova21"
-        ]
+        "players": ["ChandanOP", "SarwarOG", "Soham", "Nova21"]
       },
       "Cincinnati Kids": {
-        "players": [
-          "Saumay",
-          "Juicy",
-          "skipzz",
-          "Zeref"
-        ]
+        "players": ["Saumay", "Juicy", "skipzz", "Zeref"]
       },
       "NoNx Esports": {
-        "players": [
-          "Kanha",
-          "Rapido",
-          "Anonymous",
-          "Kalyug",
-          "Viper"
-        ]
+        "players": ["Kanha", "Rapido", "Anonymous", "Kalyug", "Viper"]
       },
       "Alibaba Raiders": {
-        "players": [
-          "Kris",
-          "Joyesh",
-          "Scuba",
-          "Tiger"
-        ]
+        "players": ["Kris", "Joyesh", "Scuba", "Tiger"]
       }
     },
     "scoringRules": {
@@ -65793,11 +64480,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "awards": [
       {
@@ -66430,22 +65113,10 @@
     ],
     "rosters": {
       "Orangutan": {
-        "players": [
-          "AKop",
-          "WizzGOD",
-          "Attanki",
-          "Veyron",
-          "RonaK"
-        ]
+        "players": ["AKop", "WizzGOD", "Attanki", "Veyron", "RonaK"]
       },
       "Hyderabad Hydras": {
-        "players": [
-          "Moksh",
-          "Ninjuu",
-          "NinjA",
-          "Rexboy",
-          "Karthik"
-        ]
+        "players": ["Moksh", "Ninjuu", "NinjA", "Rexboy", "Karthik"]
       },
       "TWOB": {
         "players": [
@@ -66458,38 +65129,16 @@
         ]
       },
       "Learn From Past": {
-        "players": [
-          "SahilOPAF",
-          "HONEY",
-          "Dope",
-          "Armxn"
-        ]
+        "players": ["SahilOPAF", "HONEY", "Dope", "Armxn"]
       },
       "K9 Esports": {
-        "players": [
-          "Omega",
-          "NinjaBoi",
-          "Slug",
-          "Beast",
-          "Arclyn",
-          "Ravan"
-        ]
+        "players": ["Omega", "NinjaBoi", "Slug", "Beast", "Arclyn", "Ravan"]
       },
       "Wyld Fangs": {
-        "players": [
-          "Saif",
-          "Tracegod",
-          "Fierce",
-          "AnujTooOP"
-        ]
+        "players": ["Saif", "Tracegod", "Fierce", "AnujTooOP"]
       },
       "True Rippers": {
-        "players": [
-          "KioLmao",
-          "SAM",
-          "Ninzae",
-          "Rudd"
-        ]
+        "players": ["KioLmao", "SAM", "Ninzae", "Rudd"]
       },
       "8Bit": {
         "players": [
@@ -66502,67 +65151,25 @@
         ]
       },
       "Godlike Esports": {
-        "players": [
-          "JONATHAN",
-          "ADMINO",
-          "Spower",
-          "SIMP",
-          "ZGOD"
-        ]
+        "players": ["JONATHAN", "ADMINO", "Spower", "SIMP", "ZGOD"]
       },
       "4Merical Esports": {
-        "players": [
-          "DragonOP",
-          "PokoWNL",
-          "BeardBaba",
-          "Reaper",
-          "VPIX"
-        ]
+        "players": ["DragonOP", "PokoWNL", "BeardBaba", "Reaper", "VPIX"]
       },
       "NoNx Esports": {
-        "players": [
-          "Roman",
-          "RushBoy",
-          "Lovish",
-          "Levi",
-          "Godx"
-        ]
+        "players": ["Roman", "RushBoy", "Lovish", "Levi", "Godx"]
       },
       "BO7S": {
-        "players": [
-          "Ghostfxce",
-          "Dusty",
-          "Dizzy",
-          "Topzzz"
-        ]
+        "players": ["Ghostfxce", "Dusty", "Dizzy", "Topzzz"]
       },
       "Team Eggy": {
-        "players": [
-          "EGGY",
-          "Mernox",
-          "DREAMS03",
-          "JDGamingYT",
-          "ProBGMI"
-        ]
+        "players": ["EGGY", "Mernox", "DREAMS03", "JDGamingYT", "ProBGMI"]
       },
       "Jux Esports": {
-        "players": [
-          "Ribu",
-          "Amazing",
-          "Jax",
-          "Suki",
-          "Vardaan"
-        ]
+        "players": ["Ribu", "Amazing", "Jax", "Suki", "Vardaan"]
       },
       "Team iNSANE": {
-        "players": [
-          "Aadi",
-          "Lazyy",
-          "Atomm",
-          "Cloudz",
-          "Godz",
-          "Yash"
-        ]
+        "players": ["Aadi", "Lazyy", "Atomm", "Cloudz", "Godz", "Yash"]
       },
       "Inferno Squad": {
         "players": [
@@ -66595,67 +65202,25 @@
         ]
       },
       "Do Or Die": {
-        "players": [
-          "AvnishOP",
-          "ReapeR",
-          "Ryzen",
-          "Omega",
-          "PixieOP"
-        ]
+        "players": ["AvnishOP", "ReapeR", "Ryzen", "Omega", "PixieOP"]
       },
       "Gods Reign": {
-        "players": [
-          "DeltaPG",
-          "Justin",
-          "Destro",
-          "Neyo",
-          "Robin"
-        ]
+        "players": ["DeltaPG", "Justin", "Destro", "Neyo", "Robin"]
       },
       "Reckoning Esports": {
-        "players": [
-          "Dionysus",
-          "Saumay",
-          "MAX",
-          "Ahu",
-          "ViPER"
-        ]
+        "players": ["Dionysus", "Saumay", "MAX", "Ahu", "ViPER"]
       },
       "Team Aryan": {
-        "players": [
-          "Aryan",
-          "Syrax",
-          "Devotee",
-          "Hitler",
-          "Vishu",
-          "Manas4u"
-        ]
+        "players": ["Aryan", "Syrax", "Devotee", "Hitler", "Vishu", "Manas4u"]
       },
       "Team Shockwave": {
-        "players": [
-          "Extrovert",
-          "Shroud",
-          "MadmanGod",
-          "KrishOP"
-        ]
+        "players": ["Extrovert", "Shroud", "MadmanGod", "KrishOP"]
       },
       "Volcano Esports": {
-        "players": [
-          "Arjun",
-          "VEGITO",
-          "PSYCHO",
-          "REFLEXXX",
-          "GIN"
-        ]
+        "players": ["Arjun", "VEGITO", "PSYCHO", "REFLEXXX", "GIN"]
       },
       "Alibaba Raiders": {
-        "players": [
-          "Kris",
-          "Mj",
-          "AryanOG",
-          "WhiteT1ger",
-          "FraggerNUB"
-        ]
+        "players": ["Kris", "Mj", "AryanOG", "WhiteT1ger", "FraggerNUB"]
       },
       "4TR Official": {
         "players": [
@@ -66668,42 +65233,16 @@
         ]
       },
       "MYSTERIOUS 4": {
-        "players": [
-          "Fragger",
-          "SnowJOD",
-          "HEROO",
-          "JAXXX",
-          "Danav"
-        ]
+        "players": ["Fragger", "SnowJOD", "HEROO", "JAXXX", "Danav"]
       },
       "Los Hermanos Esports": {
-        "players": [
-          "ShaDow",
-          "Kaalan",
-          "SpyOp",
-          "Evil",
-          "AFU",
-          "SayiP"
-        ]
+        "players": ["ShaDow", "Kaalan", "SpyOp", "Evil", "AFU", "SayiP"]
       },
       "TROY TAMILAN ESPORTS": {
-        "players": [
-          "Hydro",
-          "INFERNO",
-          "Auxin",
-          "Mac",
-          "Ralphie"
-        ]
+        "players": ["Hydro", "INFERNO", "Auxin", "Mac", "Ralphie"]
       },
       "Genesis Esports": {
-        "players": [
-          "SHADOW",
-          "Sam",
-          "HunterZ",
-          "Zap",
-          "TOM",
-          "Apollo"
-        ]
+        "players": ["SHADOW", "Sam", "HunterZ", "Zap", "TOM", "Apollo"]
       },
       "Team SouL": {
         "players": [
@@ -66717,13 +65256,7 @@
         ]
       },
       "Team Forever": {
-        "players": [
-          "Owais",
-          "Ash",
-          "Thunder",
-          "Shayaan",
-          "Mafia36"
-        ]
+        "players": ["Owais", "Ash", "Thunder", "Shayaan", "Mafia36"]
       }
     },
     "scoringRules": {
@@ -66738,11 +65271,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -67498,283 +66027,100 @@
     ],
     "rosters": {
       "Mastermind Mavericks": {
-        "players": [
-          "FilterOP",
-          "Aadi07",
-          "RixenIGL",
-          "Maxmer",
-          "Marcoo"
-        ]
+        "players": ["FilterOP", "Aadi07", "RixenIGL", "Maxmer", "Marcoo"]
       },
       "Rivalry NRI": {
-        "players": [
-          "ChandanOP",
-          "Gojo",
-          "HITMAN",
-          "SarwarOG",
-          "Soham"
-        ]
+        "players": ["ChandanOP", "Gojo", "HITMAN", "SarwarOG", "Soham"]
       },
       "Phoenix Esports": {
-        "players": [
-          "ALTU",
-          "FurY",
-          "A1mbot",
-          "VeNoM",
-          "PHANTOM"
-        ]
+        "players": ["ALTU", "FurY", "A1mbot", "VeNoM", "PHANTOM"]
       },
       "SOA Esports": {
-        "players": [
-          "Magic",
-          "XoXo45",
-          "Starboyy",
-          "Smoker46"
-        ]
+        "players": ["Magic", "XoXo45", "Starboyy", "Smoker46"]
       },
       "Team Tamilas": {
-        "players": [
-          "Rico",
-          "FoxOP",
-          "Maxy",
-          "MrIGL",
-          "MantyOP"
-        ]
+        "players": ["Rico", "FoxOP", "Maxy", "MrIGL", "MantyOP"]
       },
       "True Rippers": {
-        "players": [
-          "Ninzae",
-          "SAM",
-          "KioLmao",
-          "Jelly"
-        ]
+        "players": ["Ninzae", "SAM", "KioLmao", "Jelly"]
       },
       "8Bit": {
-        "players": [
-          "Owais",
-          "Mafia36",
-          "Ash",
-          "Termi",
-          "Omega"
-        ]
+        "players": ["Owais", "Mafia36", "Ash", "Termi", "Omega"]
       },
       "Hyderabad Hydras": {
-        "players": [
-          "Moksh",
-          "Aj",
-          "Turbo",
-          "Ninjaa",
-          "Dazzle"
-        ]
+        "players": ["Moksh", "Aj", "Turbo", "Ninjaa", "Dazzle"]
       },
       "Genesis Esports": {
-        "players": [
-          "SHADOW",
-          "Mac",
-          "Apollo",
-          "Sam",
-          "Syrax"
-        ]
+        "players": ["SHADOW", "Mac", "Apollo", "Sam", "Syrax"]
       },
       "Team Versatile": {
-        "players": [
-          "Saumraj",
-          "Spower",
-          "Raiden",
-          "AquaNox",
-          "Troye",
-          "Sheek"
-        ]
+        "players": ["Saumraj", "Spower", "Raiden", "AquaNox", "Troye", "Sheek"]
       },
       "Revenant Xspark": {
-        "players": [
-          "Shadow7",
-          "SPRAYGOD",
-          "Sarang",
-          "Jokerr",
-          "SyedOP"
-        ]
+        "players": ["Shadow7", "SPRAYGOD", "Sarang", "Jokerr", "SyedOP"]
       },
       "4EverxRedXRoss": {
-        "players": [
-          "Phoenix",
-          "Lucifer",
-          "Arto",
-          "Beast04"
-        ]
+        "players": ["Phoenix", "Lucifer", "Arto", "Beast04"]
       },
       "GlitchxReborn": {
-        "players": [
-          "Avii",
-          "REXX",
-          "Ralph",
-          "AkshaT",
-          "Clutcher"
-        ]
+        "players": ["Avii", "REXX", "Ralph", "AkshaT", "Clutcher"]
       },
       "Medal Esports": {
-        "players": [
-          "Prince",
-          "Sarvit",
-          "LEGIT",
-          "Thunder",
-          "Amit"
-        ]
+        "players": ["Prince", "Sarvit", "LEGIT", "Thunder", "Amit"]
       },
       "Hades H4K": {
-        "players": [
-          "Knight",
-          "Sujal",
-          "Devil03",
-          "Draxxy"
-        ]
+        "players": ["Knight", "Sujal", "Devil03", "Draxxy"]
       },
       "TWOB": {
-        "players": [
-          "Kanha",
-          "Yashuu",
-          "Superman",
-          "Anonymous"
-        ]
+        "players": ["Kanha", "Yashuu", "Superman", "Anonymous"]
       },
       "Godlike Esports": {
-        "players": [
-          "JONATHAN",
-          "Punkk",
-          "ADMINO",
-          "SIMP",
-          "Zap"
-        ]
+        "players": ["JONATHAN", "Punkk", "ADMINO", "SIMP", "Zap"]
       },
       "Vasista Esports": {
-        "players": [
-          "Pukar",
-          "Fierce",
-          "GamlaBoy",
-          "RageGod",
-          "Tapatap"
-        ]
+        "players": ["Pukar", "Fierce", "GamlaBoy", "RageGod", "Tapatap"]
       },
       "Cincinnati Kids": {
-        "players": [
-          "Mighty",
-          "Flawk",
-          "Juicy",
-          "Aditya",
-          "Ninjuu"
-        ]
+        "players": ["Mighty", "Flawk", "Juicy", "Aditya", "Ninjuu"]
       },
       "Diesel Esports": {
-        "players": [
-          "SHYAM",
-          "ALBY",
-          "GokulWNL",
-          "Paari",
-          "Orlo"
-        ]
+        "players": ["SHYAM", "ALBY", "GokulWNL", "Paari", "Orlo"]
       },
       "THWxNonx Esports": {
-        "players": [
-          "Roman",
-          "Lovish",
-          "RushBoy",
-          "Levi"
-        ]
+        "players": ["Roman", "Lovish", "RushBoy", "Levi"]
       },
       "Team SouL": {
-        "players": [
-          "Manya",
-          "Rony",
-          "NakuL",
-          "Saumay",
-          "HunterZ"
-        ]
+        "players": ["Manya", "Rony", "NakuL", "Saumay", "HunterZ"]
       },
       "Reckoning Esports": {
-        "players": [
-          "GravityJOD",
-          "Dionysus",
-          "KyOya",
-          "Shubh",
-          "ViPER"
-        ]
+        "players": ["GravityJOD", "Dionysus", "KyOya", "Shubh", "ViPER"]
       },
       "Altitude": {
-        "players": [
-          "Godz",
-          "Atomm",
-          "Lazyy",
-          "Cloudz"
-        ]
+        "players": ["Godz", "Atomm", "Lazyy", "Cloudz"]
       },
       "Bot Army": {
-        "players": [
-          "ScaryJod",
-          "Hitler",
-          "Devotee",
-          "Monty"
-        ]
+        "players": ["ScaryJod", "Hitler", "Devotee", "Monty"]
       },
       "Wobble Gaming": {
-        "players": [
-          "Sporta",
-          "Ragnar",
-          "Jinzz",
-          "Vampi"
-        ]
+        "players": ["Sporta", "Ragnar", "Jinzz", "Vampi"]
       },
       "FS Esports": {
-        "players": [
-          "MAX",
-          "Secrett",
-          "Crypto",
-          "Insidious",
-          "DreamS"
-        ]
+        "players": ["MAX", "Secrett", "Crypto", "Insidious", "DreamS"]
       },
       "Rider Esports": {
-        "players": [
-          "DEVANSHOp",
-          "XzisT",
-          "FAMEeeee",
-          "FRAGGER16"
-        ]
+        "players": ["DEVANSHOp", "XzisT", "FAMEeeee", "FRAGGER16"]
       },
       "Orangutan": {
-        "players": [
-          "Aaru",
-          "Attanki",
-          "AK",
-          "WizzGOD",
-          "Veyron"
-        ]
+        "players": ["Aaru", "Attanki", "AK", "WizzGOD", "Veyron"]
       },
       "Troy Tamilans": {
-        "players": [
-          "RanveerOG",
-          "INFERNO",
-          "Hydro",
-          "Pekka",
-          "Shraudy"
-        ]
+        "players": ["RanveerOG", "INFERNO", "Hydro", "Pekka", "Shraudy"]
       },
       "Hail Inferno Squad": {
-        "players": [
-          "JatinOG",
-          "PmwiIGL",
-          "Goten",
-          "OwenOG",
-          "OmegaOG"
-        ]
+        "players": ["JatinOG", "PmwiIGL", "Goten", "OwenOG", "OmegaOG"]
       },
       "Likitha Esports": {
-        "players": [
-          "Hector",
-          "Neyo",
-          "Goblin",
-          "Zhyrx",
-          "Viper"
-        ]
+        "players": ["Hector", "Neyo", "Goblin", "Zhyrx", "Viper"]
       }
     },
     "scoringRules": {
@@ -67789,11 +66135,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -68112,35 +66454,19 @@
     ],
     "rosters": {
       "TWOB": {
-        "players": [
-          "LEGIT"
-        ]
+        "players": ["LEGIT"]
       },
       "GODLIKE ESPORTS": {
-        "players": [
-          "Punkk"
-        ]
+        "players": ["Punkk"]
       },
       "Team XSpark": {
-        "players": [
-          "SPRAYGOD",
-          "Shadow7",
-          "Sarang",
-          "Jokerr"
-        ]
+        "players": ["SPRAYGOD", "Shadow7", "Sarang", "Jokerr"]
       },
       "8Bit": {
-        "players": [
-          "Juicy"
-        ]
+        "players": ["Juicy"]
       },
       "Reckoning Esports": {
-        "players": [
-          "HunterZ",
-          "GravityJOD",
-          "VipeR",
-          "Dionysus"
-        ],
+        "players": ["HunterZ", "GravityJOD", "VipeR", "Dionysus"],
         "captain": "GravityJOD"
       }
     },
@@ -68156,11 +66482,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -68926,183 +67248,65 @@
     ],
     "rosters": {
       "Entity": {
-        "players": [
-          "Saumraj",
-          "Troye",
-          "AquaNox",
-          "Raiden",
-          "RonaK",
-          "Xypex"
-        ]
+        "players": ["Saumraj", "Troye", "AquaNox", "Raiden", "RonaK", "Xypex"]
       },
       "Gods Reign": {
-        "players": [
-          "FurY",
-          "VeNoM",
-          "PHANTOM",
-          "ALTU",
-          "Redox"
-        ]
+        "players": ["FurY", "VeNoM", "PHANTOM", "ALTU", "Redox"]
       },
       "Team Forever": {
-        "players": [
-          "Owais",
-          "Ninjuu",
-          "Mafia36",
-          "Ash",
-          "Omega"
-        ]
+        "players": ["Owais", "Ninjuu", "Mafia36", "Ash", "Omega"]
       },
       "Revenant Esports": {
-        "players": [
-          "SENSEI",
-          "Blaze",
-          "Saif",
-          "Flawk",
-          "TOM"
-        ]
+        "players": ["SENSEI", "Blaze", "Saif", "Flawk", "TOM"]
       },
       "Team Tamilas": {
-        "players": [
-          "MantyOP",
-          "Maxy",
-          "MrIGL",
-          "FoxOP",
-          "RavenSharp"
-        ]
+        "players": ["MantyOP", "Maxy", "MrIGL", "FoxOP", "RavenSharp"]
       },
       "Reckoning Esports": {
-        "players": [
-          "VipeR",
-          "HunterZ",
-          "GravityJOD",
-          "Dionysus",
-          "IMMORTAL"
-        ]
+        "players": ["VipeR", "HunterZ", "GravityJOD", "Dionysus", "IMMORTAL"]
       },
       "Raven Esports": {
-        "players": [
-          "AIMGOD",
-          "Hanzo",
-          "Reaper",
-          "YuvaOP"
-        ]
+        "players": ["AIMGOD", "Hanzo", "Reaper", "YuvaOP"]
       },
       "MOGO Esports": {
-        "players": [
-          "Destro",
-          "Justin",
-          "DeltaPG",
-          "SHOGUN",
-          "Robin"
-        ]
+        "players": ["Destro", "Justin", "DeltaPG", "SHOGUN", "Robin"]
       },
       "Team XSpark": {
-        "players": [
-          "SPRAYGOD",
-          "NinjaJod",
-          "Sarang",
-          "Shadow7",
-          "Osmium"
-        ]
+        "players": ["SPRAYGOD", "NinjaJod", "Sarang", "Shadow7", "Osmium"]
       },
       "WSB Gaming": {
-        "players": [
-          "Armxn",
-          "Zeref",
-          "Godz",
-          "Drigger",
-          "ShikariJOD"
-        ]
+        "players": ["Armxn", "Zeref", "Godz", "Drigger", "ShikariJOD"]
       },
       "Carnival Gaming": {
-        "players": [
-          "Goblin",
-          "Hector",
-          "Spower",
-          "Neyo",
-          "Omega"
-        ]
+        "players": ["Goblin", "Hector", "Spower", "Neyo", "Omega"]
       },
       "Team Limra": {
-        "players": [
-          "GokulWNL",
-          "PokoWNL",
-          "Hesperos",
-          "DragonOP"
-        ]
+        "players": ["GokulWNL", "PokoWNL", "Hesperos", "DragonOP"]
       },
       "Vasista Esports": {
-        "players": [
-          "SHADOW",
-          "Apollo",
-          "Wixxky",
-          "Secrett",
-          "Vedzz"
-        ]
+        "players": ["SHADOW", "Apollo", "Wixxky", "Secrett", "Vedzz"]
       },
       "Gujarat Tigers": {
-        "players": [
-          "ClutchGod",
-          "Harsh",
-          "skipzz",
-          "Darklord",
-          "Ravan"
-        ]
+        "players": ["ClutchGod", "Harsh", "skipzz", "Darklord", "Ravan"]
       },
       "FS Esports": {
-        "players": [
-          "Wizard",
-          "Tracegod",
-          "CLUTCH",
-          "HITMAN",
-          "RageWNL"
-        ]
+        "players": ["Wizard", "Tracegod", "CLUTCH", "HITMAN", "RageWNL"]
       },
       "8Bit": {
-        "players": [
-          "Juicy",
-          "Mac",
-          "Aditya",
-          "Mighty",
-          "MadMan"
-        ],
+        "players": ["Juicy", "Mac", "Aditya", "Mighty", "MadMan"],
         "captain": "Juicy"
       },
       "Godlike Esports": {
-        "players": [
-          "Jelly",
-          "JONATHAN",
-          "Punkk",
-          "ZGOD",
-          "ADMINO"
-        ]
+        "players": ["Jelly", "JONATHAN", "Punkk", "ZGOD", "ADMINO"]
       },
       "Team Z": {
-        "players": [
-          "ScoutOP",
-          "SyedOP",
-          "Kyllo",
-          "Daksh",
-          "Addy"
-        ]
+        "players": ["ScoutOP", "SyedOP", "Kyllo", "Daksh", "Addy"]
       },
       "Team Oneblade": {
-        "players": [
-          "Kanha",
-          "VirusGawd",
-          "Anonymous",
-          "Ksr7",
-          "Sarkar"
-        ]
+        "players": ["Kanha", "VirusGawd", "Anonymous", "Ksr7", "Sarkar"]
       },
       "Carpe Diem": {
-        "players": [
-          "GamlaBoy",
-          "Fierce",
-          "Pukar",
-          "MAX"
-        ]
+        "players": ["GamlaBoy", "Fierce", "Pukar", "MAX"]
       },
       "Team SouL": {
         "players": [
@@ -69117,22 +67321,10 @@
         "captain": "NakuL"
       },
       "Global Esports": {
-        "players": [
-          "Beast",
-          "Arclyn",
-          "Slug",
-          "NinjaBoi",
-          "Mavi"
-        ]
+        "players": ["Beast", "Arclyn", "Slug", "NinjaBoi", "Mavi"]
       },
       "Orangutan": {
-        "players": [
-          "Aaru",
-          "AKop",
-          "WizzGOD",
-          "Attanki",
-          "Veyron"
-        ],
+        "players": ["Aaru", "AKop", "WizzGOD", "Attanki", "Veyron"],
         "captain": "Aaru"
       }
     },
@@ -69148,11 +67340,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -72145,12 +70333,7 @@
     ],
     "rosters": {
       "Reckoning Esports": {
-        "players": [
-          "HunterZ",
-          "GravityJOD",
-          "IMMORTAL",
-          "VipeR"
-        ]
+        "players": ["HunterZ", "GravityJOD", "IMMORTAL", "VipeR"]
       }
     },
     "scoringRules": {
@@ -72165,11 +70348,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -72474,69 +70653,28 @@
     ],
     "rosters": {
       "Team Psyche": {
-        "players": [
-          "Striker",
-          "Vampire"
-        ]
+        "players": ["Striker", "Vampire"]
       },
       "Team SouL": {
-        "players": [
-          "AkshaT",
-          "Goblin",
-          "Omega",
-          "Hector",
-          "Neyo",
-          "Amit"
-        ],
+        "players": ["AkshaT", "Goblin", "Omega", "Hector", "Neyo", "Amit"],
         "captain": "Omega"
       },
       "Blind eSports": {
-        "players": [
-          "Spower",
-          "Manya",
-          "Rony",
-          "NakuL",
-          "Jokerr",
-          "Ayogi"
-        ],
+        "players": ["Spower", "Manya", "Rony", "NakuL", "Jokerr", "Ayogi"],
         "captain": "Manya"
       },
       "Gladiators Esports": {
-        "players": [
-          "Destro",
-          "DeltaPG",
-          "Justin",
-          "SHOGUN"
-        ]
+        "players": ["Destro", "DeltaPG", "Justin", "SHOGUN"]
       },
       "Entity": {
-        "players": [
-          "Saumraj",
-          "GamlaBoy",
-          "Troye",
-          "Xypex",
-          "Gabbar"
-        ]
+        "players": ["Saumraj", "GamlaBoy", "Troye", "Xypex", "Gabbar"]
       },
       "8Bit x CS Esports": {
-        "players": [
-          "Juicy",
-          "Mighty",
-          "Sarthak",
-          "LeeoYT",
-          "Ranadip",
-          "Ronak"
-        ],
+        "players": ["Juicy", "Mighty", "Sarthak", "LeeoYT", "Ranadip", "Ronak"],
         "captain": "Juicy"
       },
       "Numen Esports": {
-        "players": [
-          "SHADOW",
-          "ClutchGod",
-          "GiLL",
-          "Savitar",
-          "Wixxky"
-        ]
+        "players": ["SHADOW", "ClutchGod", "GiLL", "Savitar", "Wixxky"]
       },
       "Team Together Esports": {
         "players": [
@@ -72559,64 +70697,25 @@
         ]
       },
       "GlitchXReborn": {
-        "players": [
-          "Ralph",
-          "Scuba",
-          "Duke",
-          "Kris"
-        ]
+        "players": ["Ralph", "Scuba", "Duke", "Kris"]
       },
       "Hydra": {
-        "players": [
-          "Spraygod",
-          "SparshOP",
-          "Starboy",
-          "DuoraOP"
-        ]
+        "players": ["Spraygod", "SparshOP", "Starboy", "DuoraOP"]
       },
       "TEAM iNSANE": {
-        "players": [
-          "Aadi",
-          "Tsunami",
-          "Jazzy",
-          "Darklord",
-          "skipzz"
-        ]
+        "players": ["Aadi", "Tsunami", "Jazzy", "Darklord", "skipzz"]
       },
       "Growing Strong": {
-        "players": [
-          "EclipseOP",
-          "Faith",
-          "Sparkey",
-          "Godbott"
-        ]
+        "players": ["EclipseOP", "Faith", "Sparkey", "Godbott"]
       },
       "Autobotz Esports": {
-        "players": [
-          "Seervi",
-          "CarryOP",
-          "Rico",
-          "MrSpray",
-          "Skrilzz",
-          "Orlo"
-        ]
+        "players": ["Seervi", "CarryOP", "Rico", "MrSpray", "Skrilzz", "Orlo"]
       },
       "Revenant Esports": {
-        "players": [
-          "SENSEI",
-          "Mj",
-          "Apollo",
-          "Fierce",
-          "SIMP"
-        ]
+        "players": ["SENSEI", "Mj", "Apollo", "Fierce", "SIMP"]
       },
       "GENxFM Esports": {
-        "players": [
-          "Insidious",
-          "Moksh",
-          "Madwreck",
-          "Crypto"
-        ]
+        "players": ["Insidious", "Moksh", "Madwreck", "Crypto"]
       }
     },
     "scoringRules": {
@@ -72635,11 +70734,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "playerStats": [
       {
@@ -73163,136 +71258,52 @@
     ],
     "rosters": {
       "Duksan Esports": {
-        "players": [
-          "JUNI",
-          "BINI",
-          "ZIPYAN",
-          "Hoxy",
-          "Qx"
-        ]
+        "players": ["JUNI", "BINI", "ZIPYAN", "Hoxy", "Qx"]
       },
       "Dplus": {
-        "players": [
-          "OSAL",
-          "FOREST",
-          "FAVIAN",
-          "Nolbu"
-        ]
+        "players": ["OSAL", "FOREST", "FAVIAN", "Nolbu"]
       },
       "ZZ": {
-        "players": [
-          "Cyxae",
-          "Kay",
-          "Y2NMON",
-          "Chicken"
-        ]
+        "players": ["Cyxae", "Kay", "Y2NMON", "Chicken"]
       },
       "Eagle Owls": {
-        "players": [
-          "NOVA",
-          "Danxy",
-          "Junior",
-          "SAEWOO"
-        ]
+        "players": ["NOVA", "Danxy", "Junior", "SAEWOO"]
       },
       "EmTek StormX": {
-        "players": [
-          "AMEN",
-          "Yeon",
-          "Shun",
-          "Clutch"
-        ]
+        "players": ["AMEN", "Yeon", "Shun", "Clutch"]
       },
       "Nongshim Redforce": {
-        "players": [
-          "TIZ1",
-          "Sporta",
-          "WingS",
-          "XZY"
-        ]
+        "players": ["TIZ1", "Sporta", "WingS", "XZY"]
       },
       "Maru Gaming": {
-        "players": [
-          "Sine",
-          "WH0RU",
-          "DDaHo",
-          "TheShy"
-        ]
+        "players": ["Sine", "WH0RU", "DDaHo", "TheShy"]
       },
       "Gladiators Esports": {
-        "players": [
-          "DeltaPG",
-          "Justin",
-          "Destro",
-          "SHOGUN"
-        ]
+        "players": ["DeltaPG", "Justin", "Destro", "SHOGUN"]
       },
       "Big Brother Esports": {
-        "players": [
-          "Sarvit",
-          "Saif",
-          "EzePzee",
-          "Uzumaki",
-          "Rishi"
-        ]
+        "players": ["Sarvit", "Saif", "EzePzee", "Uzumaki", "Rishi"]
       },
       "TeamXSpark": {
-        "players": [
-          "Sarang",
-          "Pukar",
-          "Aditya",
-          "DreamS",
-          "ScoutOP"
-        ]
+        "players": ["Sarang", "Pukar", "Aditya", "DreamS", "ScoutOP"]
       },
       "Blind Esports": {
-        "players": [
-          "Manya",
-          "NakuL",
-          "Rony",
-          "Jokerr",
-          "Spower"
-        ]
+        "players": ["Manya", "NakuL", "Rony", "Jokerr", "Spower"]
       },
       "Gods Reign": {
-        "players": [
-          "AquaNox",
-          "NinjaJod",
-          "Blaze",
-          "Robin",
-          "Owais"
-        ]
+        "players": ["AquaNox", "NinjaJod", "Blaze", "Robin", "Owais"]
       },
       "Medal Esports": {
-        "players": [
-          "Paradox",
-          "Topdawg",
-          "Encore",
-          "KyOya"
-        ]
+        "players": ["Paradox", "Topdawg", "Encore", "KyOya"]
       },
       "Revenant Esports": {
-        "players": [
-          "SENSEI",
-          "Fierce",
-          "Apollo",
-          "Mj"
-        ]
+        "players": ["SENSEI", "Fierce", "Apollo", "Mj"]
       },
       "TWM Gaming": {
-        "players": [
-          "Ninzae",
-          "Lobster",
-          "DesTinY"
-        ]
+        "players": ["Ninzae", "Lobster", "DesTinY"]
       },
       "ROX": {
-        "players": [
-          "Auto",
-          "iDtt",
-          "Timon",
-          "Pumbaa"
-        ]
+        "players": ["Auto", "iDtt", "Timon", "Pumbaa"]
       }
     },
     "scoringRules": {
@@ -73311,11 +71322,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "awards": [
       {
@@ -73571,83 +71578,31 @@
     ],
     "rosters": {
       "Team Soul": {
-        "players": [
-          "Omega",
-          "Hector",
-          "Goblin",
-          "Amit",
-          "Aman",
-          "AkshaT"
-        ]
+        "players": ["Omega", "Hector", "Goblin", "Amit", "Aman", "AkshaT"]
       },
       "Orangutan": {
-        "players": [
-          "WizzGOD",
-          "Ash",
-          "AKop",
-          "Believe",
-          "Drigger"
-        ]
+        "players": ["WizzGOD", "Ash", "AKop", "Believe", "Drigger"]
       },
       "Team XO": {
-        "players": [
-          "SENSEI",
-          "IMMORTAL",
-          "Fierce",
-          "Punkk"
-        ]
+        "players": ["SENSEI", "IMMORTAL", "Fierce", "Punkk"]
       },
       "Hyderabad Hydras": {
-        "players": [
-          "CarryOP",
-          "MantyOP",
-          "Striker",
-          "AceBlack",
-          "Maxy"
-        ]
+        "players": ["CarryOP", "MantyOP", "Striker", "AceBlack", "Maxy"]
       },
       "7Sea Esports": {
-        "players": [
-          "Sarang",
-          "SPRAYGOD",
-          "Aladin",
-          "Prince",
-          "MadMan"
-        ]
+        "players": ["Sarang", "SPRAYGOD", "Aladin", "Prince", "MadMan"]
       },
       "TSM": {
-        "players": [
-          "NinjaJod",
-          "AquaNox",
-          "Blaze",
-          "Owais"
-        ]
+        "players": ["NinjaJod", "AquaNox", "Blaze", "Owais"]
       },
       "Skylightz Gaming": {
-        "players": [
-          "Saumraj",
-          "Vexe",
-          "GamlaBoy",
-          "Pukar"
-        ]
+        "players": ["Saumraj", "Vexe", "GamlaBoy", "Pukar"]
       },
       "GodLike Esports": {
-        "players": [
-          "JONATHAN",
-          "ZGOD",
-          "Neyoo",
-          "SHADOW",
-          "Ghatak"
-        ]
+        "players": ["JONATHAN", "ZGOD", "Neyoo", "SHADOW", "Ghatak"]
       },
       "Global Esports": {
-        "players": [
-          "Manya",
-          "NakuL",
-          "Rony",
-          "Jokerr",
-          "Aj"
-        ]
+        "players": ["Manya", "NakuL", "Rony", "Jokerr", "Aj"]
       }
     },
     "scoringRules": {
@@ -73666,11 +71621,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "awards": [
       {
@@ -74818,198 +72769,73 @@
     ],
     "rosters": {
       "eArena": {
-        "players": [
-          "MORMAN",
-          "Jowker",
-          "TernyK",
-          "SchwepXz"
-        ]
+        "players": ["MORMAN", "Jowker", "TernyK", "SchwepXz"]
       },
       "FURIA Esports": {
-        "players": [
-          "Higor",
-          "Silenceee",
-          "Ayala",
-          "Chieff"
-        ]
+        "players": ["Higor", "Silenceee", "Ayala", "Chieff"]
       },
       "AlUla Club Esports": {
-        "players": [
-          "Quick",
-          "KLAWSINHO",
-          "Y4SR",
-          "R3B",
-          "Khattab"
-        ]
+        "players": ["Quick", "KLAWSINHO", "Y4SR", "R3B", "Khattab"]
       },
       "Aurora Gaming": {
-        "players": [
-          "DOK",
-          "REFUS",
-          "TOP",
-          "Zyol",
-          "EAST"
-        ]
+        "players": ["DOK", "REFUS", "TOP", "Zyol", "EAST"]
       },
       "Nongshim Redforce": {
-        "players": [
-          "SOEZ",
-          "XZY",
-          "TIZ1",
-          "HYUNBIN",
-          "DokC"
-        ]
+        "players": ["SOEZ", "XZY", "TIZ1", "HYUNBIN", "DokC"]
       },
       "Yangon Galacticos": {
-        "players": [
-          "Smile",
-          "Marnett",
-          "Romeo",
-          "SAYCLOUD"
-        ]
+        "players": ["Smile", "Marnett", "Romeo", "SAYCLOUD"]
       },
       "4thrives Esports": {
-        "players": [
-          "FALAK",
-          "Huzaifa",
-          "Nocki",
-          "T24 OP"
-        ]
+        "players": ["FALAK", "Huzaifa", "Nocki", "T24 OP"]
       },
       "Godlike Esports": {
-        "players": [
-          "ADMINO",
-          "Manya",
-          "Spower",
-          "Godz",
-          "Saumay"
-        ]
+        "players": ["ADMINO", "Manya", "Spower", "Godz", "Saumay"]
       },
       "Orangutan": {
-        "players": [
-          "AKop",
-          "WizzGOD",
-          "Aaru",
-          "Attanki"
-        ]
+        "players": ["AKop", "WizzGOD", "Aaru", "Attanki"]
       },
       "S2G Esports": {
-        "players": [
-          "Solkay",
-          "HamsiG",
-          "Kamikaze",
-          "Lost"
-        ]
+        "players": ["Solkay", "HamsiG", "Kamikaze", "Lost"]
       },
       "Wolves Esports": {
-        "players": [
-          "SLONIK",
-          "Baton",
-          "Lmntrixxx",
-          "NCSSRY"
-        ]
+        "players": ["SLONIK", "Baton", "Lmntrixxx", "NCSSRY"]
       },
       "RRQ RYU": {
-        "players": [
-          "Nerpehko",
-          "GenFos",
-          "Lapar",
-          "Firen"
-        ]
+        "players": ["Nerpehko", "GenFos", "Lapar", "Firen"]
       },
       "ThunderTalk Gaming": {
-        "players": [
-          "Ajay",
-          "Xing",
-          "SiTing",
-          "北陌",
-          "清醒",
-          "Jimmy"
-        ]
+        "players": ["Ajay", "Xing", "SiTing", "北陌", "清醒", "Jimmy"]
       },
       "Tianba": {
-        "players": [
-          "Qzz",
-          "Eagle",
-          "Aching",
-          "MiLu",
-          "浅唱"
-        ]
+        "players": ["Qzz", "Eagle", "Aching", "MiLu", "浅唱"]
       },
       "ULF Esports": {
-        "players": [
-          "Kecth",
-          "Scarface",
-          "Eren7",
-          "Soulless",
-          "Calse"
-        ]
+        "players": ["Kecth", "Scarface", "Eren7", "Soulless", "Calse"]
       },
       "AG.AL International": {
-        "players": [
-          "Lyu",
-          "仙崽",
-          "FlowerH",
-          "子枫",
-          "司马光"
-        ]
+        "players": ["Lyu", "仙崽", "FlowerH", "子枫", "司马光"]
       },
       "GOAT Team": {
-        "players": [
-          "AYATO",
-          "FORCE",
-          "Focus",
-          "MOXXXYY",
-          "SAYREX"
-        ]
+        "players": ["AYATO", "FORCE", "Focus", "MOXXXYY", "SAYREX"]
       },
       "TT Project": {
-        "players": [
-          "NEOZ",
-          "EFFYIS",
-          "EFFECT",
-          "ZERYCH"
-        ]
+        "players": ["NEOZ", "EFFYIS", "EFFECT", "ZERYCH"]
       },
       "Team Flash": {
-        "players": [
-          "Bowz",
-          "Zhius",
-          "Topz",
-          "Win"
-        ]
+        "players": ["Bowz", "Zhius", "Topz", "Win"]
       },
       "Nigma Galaxy": {
-        "players": [
-          "4YDO",
-          "LORD",
-          "RAOUF",
-          "SaTaN"
-        ]
+        "players": ["4YDO", "LORD", "RAOUF", "SaTaN"]
       },
       "IDA Esports": {
-        "players": [
-          "Rita",
-          "Darkin",
-          "Emre7",
-          "Swajn"
-        ]
+        "players": ["Rita", "Darkin", "Emre7", "Swajn"]
       },
       "Horaa Esports": {
-        "players": [
-          "JiGGL3",
-          "SkY",
-          "NoFear",
-          "SleepY"
-        ]
+        "players": ["JiGGL3", "SkY", "NoFear", "SleepY"]
       },
       "Hustler Crew": {
-        "players": [
-          "AaZzMmm",
-          "Loco",
-          "KAL3Y",
-          "JMSON"
-        ]
+        "players": ["AaZzMmm", "Loco", "KAL3Y", "JMSON"]
       },
       "Geekay Esports": {
         "players": [
@@ -75021,76 +72847,28 @@
         ]
       },
       "Gaming Stars Esports": {
-        "players": [
-          "Lation",
-          "Mani4c",
-          "Rolex20",
-          "Yuseph",
-          "Swash"
-        ]
+        "players": ["Lation", "Mani4c", "Rolex20", "Yuseph", "Swash"]
       },
       "ETSH Esports": {
-        "players": [
-          "Apkrino",
-          "NASSER",
-          "FAHiTA",
-          "Speedoo"
-        ]
+        "players": ["Apkrino", "NASSER", "FAHiTA", "Speedoo"]
       },
       "Team Vitality": {
-        "players": [
-          "Reizy",
-          "FEDERALES",
-          "Reyzak",
-          "Axel",
-          "V3xxy",
-          "Ryzen"
-        ]
+        "players": ["Reizy", "FEDERALES", "Reyzak", "Axel", "V3xxy", "Ryzen"]
       },
       "XForce Rejects": {
-        "players": [
-          "Reverb",
-          "Shiva",
-          "Devil",
-          "Kuza",
-          "Baby"
-        ]
+        "players": ["Reverb", "Shiva", "Devil", "Kuza", "Baby"]
       },
       "721 Esports": {
-        "players": [
-          "ALEKO",
-          "MALIK",
-          "Masko",
-          "Rehan",
-          "ZORO"
-        ]
+        "players": ["ALEKO", "MALIK", "Masko", "Rehan", "ZORO"]
       },
       "DOPENESS": {
-        "players": [
-          "KenG",
-          "Lufa",
-          "MIT1KA",
-          "SpiCa"
-        ]
+        "players": ["KenG", "Lufa", "MIT1KA", "SpiCa"]
       },
       "Kiwoom DRX": {
-        "players": [
-          "Qxzzz",
-          "BINI",
-          "Hoxy",
-          "TRE",
-          "Bigfafa"
-        ]
+        "players": ["Qxzzz", "BINI", "Hoxy", "TRE", "Bigfafa"]
       },
       "Alpha7 Esports": {
-        "players": [
-          "Carrilho",
-          "Guizão",
-          "Revo",
-          "Obscure",
-          "Nouthz",
-          "Nice"
-        ]
+        "players": ["Carrilho", "Guizão", "Revo", "Obscure", "Nouthz", "Nice"]
       }
     },
     "scoringRules": {
@@ -75105,11 +72883,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -83718,118 +81492,43 @@
         ]
       },
       "Aurora Gaming": {
-        "players": [
-          "TOP",
-          "DOK",
-          "EAST",
-          "REFUS",
-          "Zyol"
-        ]
+        "players": ["TOP", "DOK", "EAST", "REFUS", "Zyol"]
       },
       "Dplus": {
-        "players": [
-          "Nolbu",
-          "FAVIAN",
-          "chpz",
-          "Cyxae"
-        ]
+        "players": ["Nolbu", "FAVIAN", "chpz", "Cyxae"]
       },
       "Nongshim Redforce": {
-        "players": [
-          "HYUNBIN",
-          "TIZ1",
-          "DokC",
-          "XZY",
-          "SOEZ"
-        ]
+        "players": ["HYUNBIN", "TIZ1", "DokC", "XZY", "SOEZ"]
       },
       "KRX": {
-        "players": [
-          "Qx",
-          "TRE",
-          "Hoxy",
-          "BINI"
-        ]
+        "players": ["Qx", "TRE", "Hoxy", "BINI"]
       },
       "All Gamers": {
-        "players": [
-          "司马光",
-          "仙崽",
-          "子枫",
-          "shan",
-          "FlowerH"
-        ]
+        "players": ["司马光", "仙崽", "子枫", "shan", "FlowerH"]
       },
       "eArena": {
-        "players": [
-          "TernyK",
-          "SchwepXz",
-          "Jowker",
-          "MORMAN"
-        ]
+        "players": ["TernyK", "SchwepXz", "Jowker", "MORMAN"]
       },
       "ULF Esports": {
-        "players": [
-          "Kecth",
-          "Eren7",
-          "Scarface",
-          "Soulless",
-          "Calse"
-        ]
+        "players": ["Kecth", "Eren7", "Scarface", "Soulless", "Calse"]
       },
       "RRQ RYU": {
-        "players": [
-          "Nerpehko",
-          "GenFos",
-          "Lapar",
-          "Firen"
-        ]
+        "players": ["Nerpehko", "GenFos", "Lapar", "Firen"]
       },
       "Bigetron by Vitality": {
-        "players": [
-          "Ryzen",
-          "Reizy",
-          "V3xxy",
-          "FEDERALES",
-          "Reyzak",
-          "Axel"
-        ]
+        "players": ["Ryzen", "Reizy", "V3xxy", "FEDERALES", "Reyzak", "Axel"]
       },
       "FURIA Esports": {
-        "players": [
-          "Ayala",
-          "Chieff",
-          "Higor",
-          "Silenceee"
-        ]
+        "players": ["Ayala", "Chieff", "Higor", "Silenceee"]
       },
       "Nigma Galaxy": {
-        "players": [
-          "LORD",
-          "4YDO",
-          "RAOUF",
-          "SaTaN"
-        ]
+        "players": ["LORD", "4YDO", "RAOUF", "SaTaN"]
       },
       "AlUla Club Esports": {
-        "players": [
-          "Quick",
-          "R3B",
-          "Y4SR",
-          "KLAWSINHO",
-          "Khattab"
-        ]
+        "players": ["Quick", "R3B", "Y4SR", "KLAWSINHO", "Khattab"]
       },
       "ThunderTalk Gaming": {
-        "players": [
-          "Ajay",
-          "Xing",
-          "SiTing",
-          "Jimmy",
-          "北陌",
-          "清醒",
-          "秋水"
-        ]
+        "players": ["Ajay", "Xing", "SiTing", "Jimmy", "北陌", "清醒", "秋水"]
       },
       "LGD Gaming": {
         "players": [
@@ -83844,14 +81543,7 @@
         ]
       },
       "Weibo Gaming": {
-        "players": [
-          "Suk",
-          "SuKi",
-          "欣楠",
-          "Huai",
-          "33G",
-          "BaY"
-        ]
+        "players": ["Suk", "SuKi", "欣楠", "Huai", "33G", "BaY"]
       },
       "Tianba": {
         "players": [
@@ -83865,21 +81557,10 @@
         ]
       },
       "KuaiShou Gaming": {
-        "players": [
-          "枪神",
-          "bamboo",
-          "TianYu",
-          "北鸢",
-          "吒宝"
-        ]
+        "players": ["枪神", "bamboo", "TianYu", "北鸢", "吒宝"]
       },
       "S2G Esports": {
-        "players": [
-          "HamsiG",
-          "Solkay",
-          "Kamikaze",
-          "Lost"
-        ]
+        "players": ["HamsiG", "Solkay", "Kamikaze", "Lost"]
       },
       "KONE ESPORT": {
         "players": [
@@ -83893,46 +81574,19 @@
         ]
       },
       "Yangon Galacticos": {
-        "players": [
-          "Smile",
-          "Marnett",
-          "SAYCLOUD",
-          "Romeo"
-        ]
+        "players": ["Smile", "Marnett", "SAYCLOUD", "Romeo"]
       },
       "INFLUENCE RAGE": {
-        "players": [
-          "LiLBOY",
-          "Lorranzin",
-          "Federal",
-          "Pedrinho"
-        ]
+        "players": ["LiLBOY", "Lorranzin", "Federal", "Pedrinho"]
       },
       "Regnum Carya Esports": {
-        "players": [
-          "Wild",
-          "Loxy",
-          "Sylas",
-          "Marso"
-        ]
+        "players": ["Wild", "Loxy", "Sylas", "Marso"]
       },
       "Wolves Esports": {
-        "players": [
-          "SLONIK",
-          "Baton",
-          "Lmntrixxx",
-          "NCSSRY",
-          "Sai1"
-        ]
+        "players": ["SLONIK", "Baton", "Lmntrixxx", "NCSSRY", "Sai1"]
       },
       "GOAT Team": {
-        "players": [
-          "AYATO",
-          "FORCE",
-          "Focus",
-          "MOXXXYY",
-          "SAYREX"
-        ]
+        "players": ["AYATO", "FORCE", "Focus", "MOXXXYY", "SAYREX"]
       }
     },
     "scoringRules": {
@@ -83947,11 +81601,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "awards": [
       {
@@ -84488,40 +82138,16 @@
     ],
     "rosters": {
       "Tianba": {
-        "players": [
-          "Qzz",
-          "MiLu",
-          "Aching",
-          "Eagle",
-          "浅唱"
-        ]
+        "players": ["Qzz", "MiLu", "Aching", "Eagle", "浅唱"]
       },
       "ThunderTalk Gaming": {
-        "players": [
-          "Jimmy",
-          "Ajay",
-          "Xing",
-          "SiTing",
-          "清醒",
-          "北陌 (Mo)"
-        ]
+        "players": ["Jimmy", "Ajay", "Xing", "SiTing", "清醒", "北陌 (Mo)"]
       },
       "All Gamers": {
-        "players": [
-          "司马光",
-          "仙崽",
-          "子枫",
-          "FlowerH"
-        ]
+        "players": ["司马光", "仙崽", "子枫", "FlowerH"]
       },
       "Weibo Gaming": {
-        "players": [
-          "Suk",
-          "BaY",
-          "SuKi",
-          "欣楠",
-          "33z"
-        ]
+        "players": ["Suk", "BaY", "SuKi", "欣楠", "33z"]
       },
       "LGD Gaming": {
         "players": [
@@ -84547,11 +82173,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -88561,347 +86183,124 @@
     ],
     "rosters": {
       "Alliance My": {
-        "players": [
-          "KLUQ",
-          "Oliyo",
-          "JimmyOP",
-          "Iftar",
-          "Xynboy",
-          "LeonDZ"
-        ]
+        "players": ["KLUQ", "Oliyo", "JimmyOP", "Iftar", "Xynboy", "LeonDZ"]
       },
       "REJECT": {
-        "players": [
-          "Apollo",
-          "ReijiOcO",
-          "Devine",
-          "SaRa",
-          "Duelo"
-        ]
+        "players": ["Apollo", "ReijiOcO", "Devine", "SaRa", "Duelo"]
       },
       "Burmese Ghouls": {
-        "players": [
-          "ICHI",
-          "Yatkha",
-          "Godspeed"
-        ]
+        "players": ["ICHI", "Yatkha", "Godspeed"]
       },
       "ETSH Esports": {
-        "players": [
-          "NASSER",
-          "Reverb",
-          "Shiva",
-          "Kuza",
-          "Sneax",
-          "Baby"
-        ]
+        "players": ["NASSER", "Reverb", "Shiva", "Kuza", "Sneax", "Baby"]
       },
       "Inner Circle Esports": {
-        "players": [
-          "FALAK",
-          "Nocki",
-          "IQ",
-          "T24 OP",
-          "CAIRO",
-          "Shaheen"
-        ]
+        "players": ["FALAK", "Nocki", "IQ", "T24 OP", "CAIRO", "Shaheen"]
       },
       "Regnum Carya Esports": {
-        "players": [
-          "Wild",
-          "Loxy",
-          "Sylas",
-          "Marso"
-        ]
+        "players": ["Wild", "Loxy", "Sylas", "Marso"]
       },
       "INFLUENCE RAGE": {
-        "players": [
-          "LiLBOY",
-          "Lorranzin",
-          "Federal",
-          "Pedrinho"
-        ]
+        "players": ["LiLBOY", "Lorranzin", "Federal", "Pedrinho"]
       },
       "Dplus": {
-        "players": [
-          "chpz",
-          "OSAL",
-          "Nolbu",
-          "FAVIAN",
-          "FOREST"
-        ]
+        "players": ["chpz", "OSAL", "Nolbu", "FAVIAN", "FOREST"]
       },
       "Weibo Gaming": {
-        "players": [
-          "Suk",
-          "Order",
-          "33z",
-          "HeRo",
-          "HECC",
-          "Huai"
-        ]
+        "players": ["Suk", "Order", "33z", "HeRo", "HECC", "Huai"]
       },
       "MadBulls": {
-        "players": [
-          "TULIKA",
-          "LEMON",
-          "FLIP",
-          "PUSHER"
-        ]
+        "players": ["TULIKA", "LEMON", "FLIP", "PUSHER"]
       },
       "Arcred": {
-        "players": [
-          "EZ4BADBOY",
-          "HARDBOY",
-          "RAMZES",
-          "GLORY"
-        ]
+        "players": ["EZ4BADBOY", "HARDBOY", "RAMZES", "GLORY"]
       },
       "Papara Supermassive": {
-        "players": [
-          "Kamikaze",
-          "Lost",
-          "Nyko",
-          "Tron"
-        ]
+        "players": ["Kamikaze", "Lost", "Nyko", "Tron"]
       },
       "Nuclear Zone": {
-        "players": [
-          "FAHiTA",
-          "ARTHUR",
-          "Apkrino",
-          "CRONA9",
-          "ABUDY"
-        ]
+        "players": ["FAHiTA", "ARTHUR", "Apkrino", "CRONA9", "ABUDY"]
       },
       "Team Falcons": {
-        "players": [
-          "Narvalow",
-          "REDOX",
-          "Coa77",
-          "RAOUF",
-          "MAKSA"
-        ]
+        "players": ["Narvalow", "REDOX", "Coa77", "RAOUF", "MAKSA"]
       },
       "Tianba": {
-        "players": [
-          "Qzz",
-          "GGbond",
-          "Aching",
-          "MiLu",
-          "YuYang"
-        ]
+        "players": ["Qzz", "GGbond", "Aching", "MiLu", "YuYang"]
       },
       "Boars Gaming": {
-        "players": [
-          "Snowix",
-          "Cáus",
-          "Havlik",
-          "EXO",
-          "KviQQ"
-        ]
+        "players": ["Snowix", "Cáus", "Havlik", "EXO", "KviQQ"]
       },
       "ULF Esports": {
-        "players": [
-          "Kecth",
-          "Scarface",
-          "Soulless",
-          "Eren7"
-        ]
+        "players": ["Kecth", "Scarface", "Soulless", "Eren7"]
       },
       "Vampire Esports": {
-        "players": [
-          "TonyK",
-          "2ed3ull",
-          "Gewwy",
-          "nOOzy",
-          "lazarus"
-        ]
+        "players": ["TonyK", "2ed3ull", "Gewwy", "nOOzy", "lazarus"]
       },
       "Wolves Esports": {
-        "players": [
-          "Baton",
-          "Koops",
-          "DORIN23",
-          "Higor",
-          "Juancho"
-        ]
+        "players": ["Baton", "Koops", "DORIN23", "Higor", "Juancho"]
       },
       "Virtus.Pro": {
-        "players": [
-          "Voston",
-          "MilkyWay",
-          "ERAGON",
-          "FURIA"
-        ]
+        "players": ["Voston", "MilkyWay", "ERAGON", "FURIA"]
       },
       "Alpha7 Esports": {
-        "players": [
-          "Revo",
-          "Carrilho",
-          "Guizão",
-          "Obscure",
-          "Mafioso"
-        ]
+        "players": ["Revo", "Carrilho", "Guizão", "Obscure", "Mafioso"]
       },
       "Orangutan": {
-        "players": [
-          "Aaru",
-          "AKop",
-          "WizzGOD",
-          "Attanki"
-        ]
+        "players": ["Aaru", "AKop", "WizzGOD", "Attanki"]
       },
       "Team Flash": {
-        "players": [
-          "Bowz",
-          "Zhius",
-          "Topz",
-          "Win",
-          "HaDe"
-        ]
+        "players": ["Bowz", "Zhius", "Topz", "Win", "HaDe"]
       },
       "D'Xavier": {
-        "players": [
-          "Lamborghini",
-          "LeVis",
-          "NadeTii",
-          "ParaJin",
-          "WoonT"
-        ]
+        "players": ["Lamborghini", "LeVis", "NadeTii", "ParaJin", "WoonT"]
       },
       "GOAT Team": {
-        "players": [
-          "TW1X",
-          "KillerJoe",
-          "v1c",
-          "KRAKKEN",
-          "VARENIK"
-        ]
+        "players": ["TW1X", "KillerJoe", "v1c", "KRAKKEN", "VARENIK"]
       },
       "True Rippers": {
-        "players": [
-          "Jelly",
-          "KioLmao",
-          "Hydro",
-          "Harsh"
-        ]
+        "players": ["Jelly", "KioLmao", "Hydro", "Harsh"]
       },
       "DRX": {
-        "players": [
-          "Cyxae",
-          "HYUNBIN",
-          "Qxzzz",
-          "SOEZ"
-        ]
+        "players": ["Cyxae", "HYUNBIN", "Qxzzz", "SOEZ"]
       },
       "Geekay Esports": {
-        "players": [
-          "RAGNARoK",
-          "SAFG",
-          "KEVIN",
-          "NIRZED"
-        ]
+        "players": ["RAGNARoK", "SAFG", "KEVIN", "NIRZED"]
       },
       "Kara Esports": {
-        "players": [
-          "CEOLATER",
-          "Marso",
-          "Poser",
-          "Lewis"
-        ]
+        "players": ["CEOLATER", "Marso", "Poser", "Lewis"]
       },
       "9z": {
-        "players": [
-          "Colega",
-          "Milos",
-          "Remix",
-          "Reyes"
-        ]
+        "players": ["Colega", "Milos", "Remix", "Reyes"]
       },
       "Gen.G MENA": {
-        "players": [
-          "KLAWSINHO",
-          "Quick",
-          "SaTaN",
-          "Damii"
-        ]
+        "players": ["KLAWSINHO", "Quick", "SaTaN", "Damii"]
       },
       "Twisted Minds": {
-        "players": [
-          "4YDO",
-          "FREAK",
-          "LORD",
-          "Wa7sh"
-        ]
+        "players": ["4YDO", "FREAK", "LORD", "Wa7sh"]
       },
       "Gs Team": {
-        "players": [
-          "J3far",
-          "D3S",
-          "ICON77",
-          "AMIR",
-          "Esport"
-        ]
+        "players": ["J3far", "D3S", "ICON77", "AMIR", "Esport"]
       },
       "R8 Esports": {
-        "players": [
-          "PrEStlGe",
-          "SKTON",
-          "Marth",
-          "AMOORI"
-        ]
+        "players": ["PrEStlGe", "SKTON", "Marth", "AMOORI"]
       },
       "eArena": {
-        "players": [
-          "Jowker",
-          "MORMAN",
-          "TernyK"
-        ]
+        "players": ["Jowker", "MORMAN", "TernyK"]
       },
       "Alter Ego Ares": {
-        "players": [
-          "Rosemary",
-          "Alva",
-          "Krypton",
-          "Snape",
-          "Moana"
-        ]
+        "players": ["Rosemary", "Alva", "Krypton", "Snape", "Moana"]
       },
       "Alpha Gaming": {
-        "players": [
-          "TOP",
-          "DOK",
-          "Zyol",
-          "REFUS",
-          "EAST"
-        ]
+        "players": ["TOP", "DOK", "Zyol", "REFUS", "EAST"]
       },
       "ThunderTalk Gaming": {
-        "players": [
-          "Ajay",
-          "Xing",
-          "SiTing",
-          "TianYu"
-        ]
+        "players": ["Ajay", "Xing", "SiTing", "TianYu"]
       },
       "Loops Esports": {
-        "players": [
-          "Nielzada",
-          "Ninho",
-          "Rafinha",
-          "Ratoboy",
-          "Vitinn"
-        ]
+        "players": ["Nielzada", "Ninho", "Rafinha", "Ratoboy", "Vitinn"]
       },
       "Team Secret": {
-        "players": [
-          "Franky",
-          "Jikey",
-          "Jukay",
-          "Doki",
-          "Zerus"
-        ]
+        "players": ["Franky", "Jikey", "Jukay", "Doki", "Zerus"]
       }
     },
     "scoringRules": {
@@ -88916,11 +86315,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "awards": [
       {
@@ -89516,56 +86911,22 @@
     ],
     "rosters": {
       "Alpha Gaming": {
-        "players": [
-          "DOK",
-          "REFUS",
-          "TOP",
-          "Zyol",
-          "B4RON"
-        ]
+        "players": ["DOK", "REFUS", "TOP", "Zyol", "B4RON"]
       },
       "Nongshim RedForce": {
-        "players": [
-          "BINI",
-          "DokC",
-          "XZY",
-          "TIZ1"
-        ]
+        "players": ["BINI", "DokC", "XZY", "TIZ1"]
       },
       "Yangon Galacticos": {
-        "players": [
-          "Marnett",
-          "Romeo",
-          "SAYCLOUD",
-          "Smile"
-        ]
+        "players": ["Marnett", "Romeo", "SAYCLOUD", "Smile"]
       },
       "Regnum Carya Esports": {
-        "players": [
-          "Wild",
-          "Loxy",
-          "Sylas",
-          "Tospik",
-          "Apocalyp"
-        ]
+        "players": ["Wild", "Loxy", "Sylas", "Tospik", "Apocalyp"]
       },
       "Weibo Gaming": {
-        "players": [
-          "Suk",
-          "Huai",
-          "33G",
-          "HECC",
-          "HeRo"
-        ]
+        "players": ["Suk", "Huai", "33G", "HECC", "HeRo"]
       },
       "DRX": {
-        "players": [
-          "Cyxae",
-          "HYUNBIN",
-          "Qxzzz",
-          "SOEZ",
-          "Bigfafa"
-        ]
+        "players": ["Cyxae", "HYUNBIN", "Qxzzz", "SOEZ", "Bigfafa"]
       },
       "4thrives Esports": {
         "players": [
@@ -89579,13 +86940,7 @@
         ]
       },
       "Alter Ego Ares": {
-        "players": [
-          "Rosemary",
-          "Alva",
-          "Krypton",
-          "Moana",
-          "DayboT"
-        ]
+        "players": ["Rosemary", "Alva", "Krypton", "Moana", "DayboT"]
       },
       "Horaa Esports": {
         "players": [
@@ -89598,77 +86953,28 @@
         ]
       },
       "Team Falcons": {
-        "players": [
-          "Narvalow",
-          "REDOX",
-          "Coa77",
-          "RAOUF",
-          "Snowix"
-        ]
+        "players": ["Narvalow", "REDOX", "Coa77", "RAOUF", "Snowix"]
       },
       "eArena": {
-        "players": [
-          "Jowker",
-          "MORMAN",
-          "TernyK",
-          "sakura",
-          "Nc2"
-        ]
+        "players": ["Jowker", "MORMAN", "TernyK", "sakura", "Nc2"]
       },
       "INFLUENCE RAGE": {
-        "players": [
-          "LiLBOY",
-          "Lorranzin",
-          "Diego",
-          "law",
-          "Felipinho"
-        ]
+        "players": ["LiLBOY", "Lorranzin", "Diego", "law", "Felipinho"]
       },
       "ThunderTalk Gaming": {
-        "players": [
-          "Ajay",
-          "Xing",
-          "SiTing",
-          "King",
-          "TianYu"
-        ]
+        "players": ["Ajay", "Xing", "SiTing", "King", "TianYu"]
       },
       "Aryan x TMG Gaming": {
-        "players": [
-          "Aryan",
-          "Syrax",
-          "Devotee",
-          "Vishu",
-          "Henry"
-        ]
+        "players": ["Aryan", "Syrax", "Devotee", "Vishu", "Henry"]
       },
       "Alpha7 Esports": {
-        "players": [
-          "Revo",
-          "Carrilho",
-          "Squash",
-          "Mafioso",
-          "SenaTexa"
-        ]
+        "players": ["Revo", "Carrilho", "Squash", "Mafioso", "SenaTexa"]
       },
       "KINOTROPE gaming": {
-        "players": [
-          "FINALE",
-          "OZISAN",
-          "TAMR4",
-          "p1r",
-          "Mark"
-        ]
+        "players": ["FINALE", "OZISAN", "TAMR4", "p1r", "Mark"]
       },
       "R8 Esports": {
-        "players": [
-          "PrEStlGe",
-          "SKTON",
-          "Marth",
-          "iD7",
-          "Damar",
-          "Starzh"
-        ]
+        "players": ["PrEStlGe", "SKTON", "Marth", "iD7", "Damar", "Starzh"]
       }
     },
     "scoringRules": {
@@ -89683,11 +86989,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -93667,191 +90969,68 @@
     ],
     "rosters": {
       "AS i8 Esports": {
-        "players": [
-          "UZM",
-          "FALAK",
-          "IQ",
-          "Nocki",
-          "Trynda"
-        ],
+        "players": ["UZM", "FALAK", "IQ", "Nocki", "Trynda"],
         "captain": "UZM"
       },
       "Dplus": {
-        "players": [
-          "chpz",
-          "Nolbu",
-          "OSAL",
-          "FAVIAN"
-        ]
+        "players": ["chpz", "Nolbu", "OSAL", "FAVIAN"]
       },
       "Alter Ego Ares": {
-        "players": [
-          "Rosemary",
-          "Hans4you",
-          "Boycil",
-          "Okta",
-          "Alva",
-          "Badru"
-        ]
+        "players": ["Rosemary", "Hans4you", "Boycil", "Okta", "Alva", "Badru"]
       },
       "Regnum Carya Esports": {
-        "players": [
-          "Wild",
-          "Sylas",
-          "Loxy",
-          "RayZ",
-          "SaRa",
-          "Apocalyp"
-        ]
+        "players": ["Wild", "Sylas", "Loxy", "RayZ", "SaRa", "Apocalyp"]
       },
       "Nigma Galaxy": {
-        "players": [
-          "RAOUF",
-          "Narvalow",
-          "REDOX",
-          "Snowix",
-          "BERLIN"
-        ]
+        "players": ["RAOUF", "Narvalow", "REDOX", "Snowix", "BERLIN"]
       },
       "INFLUENCE RAGE": {
-        "players": [
-          "law",
-          "Diego",
-          "LiLBOY",
-          "Lorranzin",
-          "ViTU2K"
-        ]
+        "players": ["law", "Diego", "LiLBOY", "Lorranzin", "ViTU2K"]
       },
       "VOIN DONKEY ID": {
-        "players": [
-          "Potato",
-          "V3xxy",
-          "Zeta",
-          "Reyzak",
-          "Defiand"
-        ]
+        "players": ["Potato", "V3xxy", "Zeta", "Reyzak", "Defiand"]
       },
       "Kiwoom DRX": {
-        "players": [
-          "Cyxae",
-          "HYUNBIN",
-          "SOEZ",
-          "Qxzzz",
-          "Bigfafa"
-        ]
+        "players": ["Cyxae", "HYUNBIN", "SOEZ", "Qxzzz", "Bigfafa"]
       },
       "4Merical Vibes": {
-        "players": [
-          "DOK",
-          "APEX",
-          "B4RON",
-          "REFUS",
-          "Archer"
-        ]
+        "players": ["DOK", "APEX", "B4RON", "REFUS", "Archer"]
       },
       "Team Spirit": {
-        "players": [
-          "EFFECT",
-          "KITSUNÉ",
-          "KnowMe",
-          "Matic"
-        ]
+        "players": ["EFFECT", "KITSUNÉ", "KnowMe", "Matic"]
       },
       "Insilio": {
-        "players": [
-          "3TN",
-          "Westron",
-          "REDLIK"
-        ]
+        "players": ["3TN", "Westron", "REDLIK"]
       },
       "Tong Jia Bao Esports": {
-        "players": [
-          "Loongz(龙崽)",
-          "FlowerH",
-          "676",
-          "SSS",
-          "SISI"
-        ]
+        "players": ["Loongz(龙崽)", "FlowerH", "676", "SSS", "SISI"]
       },
       "Alpha7 Esports": {
-        "players": [
-          "Carrilho",
-          "Mafioso",
-          "Magrelin",
-          "Revo",
-          "Coruja"
-        ]
+        "players": ["Carrilho", "Mafioso", "Magrelin", "Revo", "Coruja"]
       },
       "The Vicious": {
-        "players": [
-          "Fran",
-          "Reyes",
-          "Bruno",
-          "David",
-          "Dimenor"
-        ]
+        "players": ["Fran", "Reyes", "Bruno", "David", "Dimenor"]
       },
       "ThunderTalk Gaming": {
-        "players": [
-          "Ajay",
-          "King",
-          "Xing",
-          "Huai"
-        ]
+        "players": ["Ajay", "King", "Xing", "Huai"]
       },
       "Falcons Force": {
-        "players": [
-          "TOP",
-          "Action",
-          "ICY",
-          "EAST",
-          "NIRZED",
-          "Senator"
-        ]
+        "players": ["TOP", "Action", "ICY", "EAST", "NIRZED", "Senator"]
       },
       "Natus Vincere": {
-        "players": [
-          "AXZCER",
-          "PSIX",
-          "LEMON",
-          "FLIP",
-          "PUNCHER"
-        ]
+        "players": ["AXZCER", "PSIX", "LEMON", "FLIP", "PUNCHER"]
       },
       "Guild Esports": {
-        "players": [
-          "Azer",
-          "EXO",
-          "Gegenotgg",
-          "Jakey",
-          "WAGNERZADA",
-          "Wondu"
-        ]
+        "players": ["Azer", "EXO", "Gegenotgg", "Jakey", "WAGNERZADA", "Wondu"]
       },
       "Brute Force": {
-        "players": [
-          "4YDO",
-          "FR1Z3R",
-          "NEOZ",
-          "FURIA",
-          "PREPOD"
-        ]
+        "players": ["4YDO", "FR1Z3R", "NEOZ", "FURIA", "PREPOD"]
       },
       "Dagestan77": {
-        "players": [
-          "Limbo",
-          "Shifu",
-          "ZAD1RA",
-          "Magnum"
-        ]
+        "players": ["Limbo", "Shifu", "ZAD1RA", "Magnum"]
       },
       "Loops Esports": {
-        "players": [
-          "Vitinn",
-          "Nielzada",
-          "Ninho",
-          "Rafinha"
-        ]
+        "players": ["Vitinn", "Nielzada", "Ninho", "Rafinha"]
       },
       "Bigetron Knights": {
         "players": [
@@ -93865,71 +91044,28 @@
         ]
       },
       "Stalwart Esports": {
-        "players": [
-          "SANCHIR",
-          "JIROv2",
-          "Ogtorgui",
-          "Crita"
-        ]
+        "players": ["SANCHIR", "JIROv2", "Ogtorgui", "Crita"]
       },
       "D'Xavier": {
-        "players": [
-          "Lamborghini",
-          "CHUA",
-          "LeVis",
-          "ParaJin",
-          "NadeTii",
-          "GE"
-        ]
+        "players": ["Lamborghini", "CHUA", "LeVis", "ParaJin", "NadeTii", "GE"]
       },
       "Iw Nrx": {
-        "players": [
-          "FrozeNNX",
-          "Zwolf",
-          "Swain",
-          "Kein",
-          "Bluffist"
-        ]
+        "players": ["FrozeNNX", "Zwolf", "Swain", "Kein", "Bluffist"]
       },
       "Major Pride": {
-        "players": [
-          "Lmntrixxx",
-          "BEKA",
-          "Pellucci"
-        ]
+        "players": ["Lmntrixxx", "BEKA", "Pellucci"]
       },
       "Team Liquid": {
-        "players": [
-          "Ayala",
-          "Cardozin",
-          "Chieff",
-          "Mythic"
-        ]
+        "players": ["Ayala", "Cardozin", "Chieff", "Mythic"]
       },
       "FaZe": {
-        "players": [
-          "Vintorez",
-          "MORMAN",
-          "Onzenxs",
-          "MELA",
-          "9Noizz"
-        ]
+        "players": ["Vintorez", "MORMAN", "Onzenxs", "MELA", "9Noizz"]
       },
       "Tianba": {
-        "players": [
-          "Qzz",
-          "shan",
-          "GGbond",
-          "Aching"
-        ]
+        "players": ["Qzz", "shan", "GGbond", "Aching"]
       },
       "Team Queso": {
-        "players": [
-          "Potro",
-          "Colega",
-          "Milovan",
-          "Milos"
-        ]
+        "players": ["Potro", "Colega", "Milovan", "Milos"]
       },
       "Inco Gaming": {
         "players": [
@@ -93963,134 +91099,49 @@
         ]
       },
       "Getso Roy Esports": {
-        "players": [
-          "Jukay",
-          "Porsche",
-          "XuNoaz",
-          "kha"
-        ]
+        "players": ["Jukay", "Porsche", "XuNoaz", "kha"]
       },
       "Zeus Esports": {
-        "players": [
-          "Darkin",
-          "Eren7",
-          "Mani4c",
-          "Rita",
-          "Mitraleius"
-        ]
+        "players": ["Darkin", "Eren7", "Mani4c", "Rita", "Mitraleius"]
       },
       "Horaa Esports": {
-        "players": [
-          "MafiaNinja",
-          "NoFear",
-          "SkY",
-          "MrBORO"
-        ]
+        "players": ["MafiaNinja", "NoFear", "SkY", "MrBORO"]
       },
       "Ihc Esports": {
-        "players": [
-          "Godless",
-          "Zyol",
-          "DEMO",
-          "ROGUE",
-          "Abely"
-        ]
+        "players": ["Godless", "Zyol", "DEMO", "ROGUE", "Abely"]
       },
       "RRQ RYU": {
-        "players": [
-          "Asaa",
-          "Fanatic",
-          "Nerpehko",
-          "noMrcy",
-          "Snape",
-          "Nougat"
-        ]
+        "players": ["Asaa", "Fanatic", "Nerpehko", "noMrcy", "Snape", "Nougat"]
       },
       "DRS GAMING": {
-        "players": [
-          "Gyantey",
-          "KillerYT",
-          "SAND3SH",
-          "SleepY",
-          "DeltaX"
-        ]
+        "players": ["Gyantey", "KillerYT", "SAND3SH", "SleepY", "DeltaX"]
       },
       "Vengeance": {
-        "players": [
-          "Lily",
-          "Noyz",
-          "TTPzzz",
-          "YamaK",
-          "Razzy"
-        ]
+        "players": ["Lily", "Noyz", "TTPzzz", "YamaK", "Razzy"]
       },
       "CelcomDigi Alliance": {
-        "players": [
-          "AdikLuq",
-          "Oliyo",
-          "JimmyOP",
-          "FlaxOP",
-          "LeonDZ"
-        ]
+        "players": ["AdikLuq", "Oliyo", "JimmyOP", "FlaxOP", "LeonDZ"]
       },
       "Team Harame Bro": {
-        "players": [
-          "RANGE",
-          "Jappy",
-          "FEDERALES",
-          "Rigg",
-          "Dev1ce"
-        ]
+        "players": ["RANGE", "Jappy", "FEDERALES", "Rigg", "Dev1ce"]
       },
       "CAG OSAKA": {
-        "players": [
-          "Apollo",
-          "Garnet",
-          "Mattun",
-          "Naoto"
-        ]
+        "players": ["Apollo", "Garnet", "Mattun", "Naoto"]
       },
       "FURIA Esports": {
-        "players": [
-          "Arturzin",
-          "Caiowski",
-          "Gustazyx",
-          "Silenceee"
-        ]
+        "players": ["Arturzin", "Caiowski", "Gustazyx", "Silenceee"]
       },
       "Regans Gaming": {
-        "players": [
-          "Lightning",
-          "BaY",
-          "Dd",
-          "RanChen"
-        ]
+        "players": ["Lightning", "BaY", "Dd", "RanChen"]
       },
       "De Muerte": {
-        "players": [
-          "EUGENE",
-          "PUSHER",
-          "FOOPSMAN",
-          "TRESLY",
-          "22HELIÓSS"
-        ]
+        "players": ["EUGENE", "PUSHER", "FOOPSMAN", "TRESLY", "22HELIÓSS"]
       },
       "Team Secret": {
-        "players": [
-          "MaxLV",
-          "BreaK",
-          "Soaz",
-          "Jikey"
-        ]
+        "players": ["MaxLV", "BreaK", "Soaz", "Jikey"]
       },
       "Virtus.Pro": {
-        "players": [
-          "BISKE",
-          "Tixzy",
-          "Icy",
-          "MALOYYY",
-          "Coa77"
-        ]
+        "players": ["BISKE", "Tixzy", "Icy", "MALOYYY", "Coa77"]
       },
       "Miraen Sejong": {
         "players": [
@@ -94116,11 +91167,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -102456,66 +99503,25 @@
     ],
     "rosters": {
       "Nigma Galaxy": {
-        "players": [
-          "RAOUF",
-          "LORD",
-          "Koops",
-          "FREAK",
-          "Hamody",
-          "BISKE"
-        ]
+        "players": ["RAOUF", "LORD", "Koops", "FREAK", "Hamody", "BISKE"]
       },
       "REJECT": {
-        "players": [
-          "SaRa",
-          "Duelo",
-          "ReijiOcO",
-          "Lufa",
-          "MimoriN"
-        ]
+        "players": ["SaRa", "Duelo", "ReijiOcO", "Lufa", "MimoriN"]
       },
       "Loops Esports": {
-        "players": [
-          "Cardozin",
-          "Chieff",
-          "Ayala",
-          "Mythic",
-          "Trap"
-        ]
+        "players": ["Cardozin", "Chieff", "Ayala", "Mythic", "Trap"]
       },
       "Beenostorm": {
-        "players": [
-          "Devine",
-          "Nagon",
-          "Nanokuni",
-          "Razzy"
-        ]
+        "players": ["Devine", "Nagon", "Nanokuni", "Razzy"]
       },
       "Next Rüya": {
-        "players": [
-          "FrozeNNX",
-          "YEKTA",
-          "Dokunma",
-          "Zwolf",
-          "ASG"
-        ]
+        "players": ["FrozeNNX", "YEKTA", "Dokunma", "Zwolf", "ASG"]
       },
       "Konina Power": {
-        "players": [
-          "Aghori",
-          "Pellucci",
-          "BEKA",
-          "OFHAZE",
-          "DGR"
-        ]
+        "players": ["Aghori", "Pellucci", "BEKA", "OFHAZE", "DGR"]
       },
       "MadBulls": {
-        "players": [
-          "ZERYCH",
-          "FLYQE",
-          "frozen",
-          "TULIKA"
-        ]
+        "players": ["ZERYCH", "FLYQE", "frozen", "TULIKA"]
       },
       "Alter Ego Ares": {
         "players": [
@@ -102529,191 +99535,67 @@
         ]
       },
       "Bigetron RV": {
-        "players": [
-          "Satarles",
-          "GenFos",
-          "uHigh",
-          "Lapar",
-          "Boycil"
-        ]
+        "players": ["Satarles", "GenFos", "uHigh", "Lapar", "Boycil"]
       },
       "S2G Esports": {
-        "players": [
-          "Sylas",
-          "Calse",
-          "RayZ",
-          "For1st",
-          "HamsiG",
-          "Bluffist"
-        ]
+        "players": ["Sylas", "Calse", "RayZ", "For1st", "HamsiG", "Bluffist"]
       },
       "Titan Esports Club": {
-        "players": [
-          "bamboo",
-          "SuKi",
-          "97",
-          "shadow",
-          "Justin"
-        ]
+        "players": ["bamboo", "SuKi", "97", "shadow", "Justin"]
       },
       "FaZe": {
-        "players": [
-          "MELA",
-          "MORMAN",
-          "MR5",
-          "Vintorez",
-          "Onzenxs"
-        ]
+        "players": ["MELA", "MORMAN", "MR5", "Vintorez", "Onzenxs"]
       },
       "Seventh Element": {
-        "players": [
-          "ALIYAN",
-          "T24 OP",
-          "DIVIN333",
-          "Ashad"
-        ]
+        "players": ["ALIYAN", "T24 OP", "DIVIN333", "Ashad"]
       },
       "Quest Esports": {
-        "players": [
-          "ALHAJE",
-          "KANTE",
-          "D7h",
-          "Easy",
-          "MON"
-        ]
+        "players": ["ALHAJE", "KANTE", "D7h", "Easy", "MON"]
       },
       "Nasr Esports": {
-        "players": [
-          "Spec",
-          "Zenox",
-          "J7",
-          "StarLighT",
-          "Clever",
-          "Coruja"
-        ]
+        "players": ["Spec", "Zenox", "J7", "StarLighT", "Clever", "Coruja"]
       },
       "Hail Esports": {
-        "players": [
-          "TIGERx",
-          "Nuttinz",
-          "cSkyOnly",
-          "GETSLOW",
-          "Flash"
-        ]
+        "players": ["TIGERx", "Nuttinz", "cSkyOnly", "GETSLOW", "Flash"]
       },
       "Morph Gpx": {
-        "players": [
-          "Boboho",
-          "Cleon",
-          "Yoru",
-          "Rocky",
-          "Pepenk",
-          "Adhim"
-        ]
+        "players": ["Boboho", "Cleon", "Yoru", "Rocky", "Pepenk", "Adhim"]
       },
       "Bra Esports": {
-        "players": [
-          "Korcerrah",
-          "Tospik",
-          "Kein",
-          "Kircali"
-        ]
+        "players": ["Korcerrah", "Tospik", "Kein", "Kircali"]
       },
       "DRS GAMING": {
-        "players": [
-          "DeltaX",
-          "KillerYT",
-          "RuLzSR",
-          "Gyantey",
-          "Sang"
-        ]
+        "players": ["DeltaX", "KillerYT", "RuLzSR", "Gyantey", "Sang"]
       },
       "Xerxia Esports": {
-        "players": [
-          "MEGAMIND",
-          "RNJ",
-          "SHOPPER",
-          "DIEHARD",
-          "EarthZ"
-        ]
+        "players": ["MEGAMIND", "RNJ", "SHOPPER", "DIEHARD", "EarthZ"]
       },
       "Duksan Esports": {
-        "players": [
-          "Hoxy",
-          "Gray11",
-          "JUNI",
-          "Qxzzz",
-          "ZIPYAN",
-          "BINI"
-        ]
+        "players": ["Hoxy", "Gray11", "JUNI", "Qxzzz", "ZIPYAN", "BINI"]
       },
       "De Muerte": {
-        "players": [
-          "MilkyWay",
-          "MALOYYY",
-          "Korka",
-          "FURIA"
-        ]
+        "players": ["MilkyWay", "MALOYYY", "Korka", "FURIA"]
       },
       "Gaimin Gladiators": {
-        "players": [
-          "KITSUNÉ",
-          "Matic",
-          "Mequ",
-          "Tixzy"
-        ]
+        "players": ["KITSUNÉ", "Matic", "Mequ", "Tixzy"]
       },
       "Ihc Esports": {
-        "players": [
-          "Alex",
-          "Godless",
-          "Zyol",
-          "DEMO"
-        ]
+        "players": ["Alex", "Godless", "Zyol", "DEMO"]
       },
       "Weibo Gaming": {
-        "players": [
-          "Suk",
-          "YMao",
-          "MingSkr",
-          "Gap",
-          "Huan"
-        ]
+        "players": ["Suk", "YMao", "MingSkr", "Gap", "Huan"]
       },
       "Stalwart Esports": {
-        "players": [
-          "TOP",
-          "Action",
-          "NIRZED",
-          "ICY"
-        ]
+        "players": ["TOP", "Action", "NIRZED", "ICY"]
       },
       "INTENSE GAME": {
-        "players": [
-          "AdriaN",
-          "Bieeeo",
-          "Ciello",
-          "Diego",
-          "Magrelin"
-        ]
+        "players": ["AdriaN", "Bieeeo", "Ciello", "Diego", "Magrelin"]
       },
       "Tianba": {
-        "players": [
-          "TianYu",
-          "Ydd",
-          "Qzz",
-          "Ly",
-          "Ren"
-        ]
+        "players": ["TianYu", "Ydd", "Qzz", "Ly", "Ren"]
       },
       "Team Queso": {
-        "players": [
-          "Reyes",
-          "Potro",
-          "Milovan",
-          "Arturzin",
-          "Karlinho"
-        ]
+        "players": ["Reyes", "Potro", "Milovan", "Arturzin", "Karlinho"]
       },
       "Alpha7 Esports": {
         "players": [
@@ -102726,30 +99608,13 @@
         ]
       },
       "Melise Esports": {
-        "players": [
-          "Lewis",
-          "Poser",
-          "KissYou",
-          "CEOLATER"
-        ]
+        "players": ["Lewis", "Poser", "KissYou", "CEOLATER"]
       },
       "Six Two Eight": {
-        "players": [
-          "33z",
-          "SuNan",
-          "Xing",
-          "YuYang",
-          "HeRo7"
-        ]
+        "players": ["33z", "SuNan", "Xing", "YuYang", "HeRo7"]
       },
       "4Merical Vibes": {
-        "players": [
-          "DOK",
-          "EAST",
-          "APEX",
-          "B4RON",
-          "Archer"
-        ]
+        "players": ["DOK", "EAST", "APEX", "B4RON", "Archer"]
       },
       "Persija Evos": {
         "players": [
@@ -102763,31 +99628,13 @@
         ]
       },
       "Genesis Esports": {
-        "players": [
-          "Marnett",
-          "Smile",
-          "ICHI",
-          "Westcarry",
-          "SlimZai"
-        ]
+        "players": ["Marnett", "Smile", "ICHI", "Westcarry", "SlimZai"]
       },
       "N Hyper Esports": {
-        "players": [
-          "GK1st",
-          "Kindness",
-          "Rinnn",
-          "Xifan",
-          "FS",
-          "Koi"
-        ]
+        "players": ["GK1st", "Kindness", "Rinnn", "Xifan", "FS", "Koi"]
       },
       "Rukh Esports": {
-        "players": [
-          "EUGENE",
-          "PUSHER",
-          "Rami05",
-          "DEFOLT"
-        ]
+        "players": ["EUGENE", "PUSHER", "Rami05", "DEFOLT"]
       },
       "Vampire Esports": {
         "players": [
@@ -102801,110 +99648,41 @@
         ]
       },
       "Falcons White": {
-        "players": [
-          "AXZCER",
-          "PSIX",
-          "PUNCHER",
-          "TEAQ"
-        ]
+        "players": ["AXZCER", "PSIX", "PUNCHER", "TEAQ"]
       },
       "Nongshim RedForce": {
-        "players": [
-          "Sporta",
-          "WingS",
-          "TIZ1",
-          "XZY",
-          "Janchi"
-        ]
+        "players": ["Sporta", "WingS", "TIZ1", "XZY", "Janchi"]
       },
       "Brute Force": {
-        "players": [
-          "NEOZ",
-          "PREPOD",
-          "4YDO",
-          "M1ND",
-          "MIR"
-        ]
+        "players": ["NEOZ", "PREPOD", "4YDO", "M1ND", "MIR"]
       },
       "Yoodo Alliance": {
-        "players": [
-          "Repoboy",
-          "FlaxOP",
-          "AdikLuq",
-          "Oliyo",
-          "Iftar"
-        ]
+        "players": ["Repoboy", "FlaxOP", "AdikLuq", "Oliyo", "Iftar"]
       },
       "Major Pride": {
-        "players": [
-          "KnowMe",
-          "DINO",
-          "EFFECT",
-          "BLVCKwhite",
-          "NAOMI"
-        ]
+        "players": ["KnowMe", "DINO", "EFFECT", "BLVCKwhite", "NAOMI"]
       },
       "Sem9": {
-        "players": [
-          "ManParang",
-          "Tamm",
-          "MikyaL",
-          "RiLL"
-        ]
+        "players": ["ManParang", "Tamm", "MikyaL", "RiLL"]
       },
       "D'Xavier": {
-        "players": [
-          "Lamborghini",
-          "LeVis",
-          "Franky",
-          "ParaJin",
-          "CHUA"
-        ]
+        "players": ["Lamborghini", "LeVis", "Franky", "ParaJin", "CHUA"]
       },
       "Inco Gaming": {
-        "players": [
-          "Becker",
-          "Rafa",
-          "Vitali",
-          "Nenebete",
-          "Squash"
-        ]
+        "players": ["Becker", "Rafa", "Vitali", "Nenebete", "Squash"]
       },
       "INFLUENCE RAGE": {
-        "players": [
-          "LiLBOY",
-          "law",
-          "Caiowski",
-          "Federal",
-          "Lorranzin"
-        ]
+        "players": ["LiLBOY", "law", "Caiowski", "Federal", "Lorranzin"]
       },
       "Nb Esports": {
-        "players": [
-          "FISTBoy",
-          "Mondo",
-          "SEKk",
-          "AkazaaE",
-          "FURIOUS"
-        ]
+        "players": ["FISTBoy", "Mondo", "SEKk", "AkazaaE", "FURIOUS"]
       },
       "AS i8 Esports": {
-        "players": [
-          "UZM",
-          "BLADE",
-          "FALAK",
-          "GHOOST",
-          "IQ"
-        ],
+        "players": ["UZM", "BLADE", "FALAK", "GHOOST", "IQ"],
         "captain": "UZM"
       },
       "Dplus": {
-        "players": [
-          "FAVIAN",
-          "Nolbu",
-          "OSAL",
-          "FOREST"
-        ]
+        "players": ["FAVIAN", "Nolbu", "OSAL", "FOREST"]
       }
     },
     "scoringRules": {
@@ -102919,11 +99697,7 @@
         "7": 1,
         "8": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -120685,356 +117459,125 @@
     ],
     "rosters": {
       "DRS GAMING": {
-        "players": [
-          "RuLzSR",
-          "DeltaX",
-          "KillerYT",
-          "Gyantey"
-        ]
+        "players": ["RuLzSR", "DeltaX", "KillerYT", "Gyantey"]
       },
       "Alpha7 Esports": {
-        "players": [
-          "Revo",
-          "Carrilho",
-          "Mythic",
-          "Mafioso",
-          "Coruja"
-        ]
+        "players": ["Revo", "Carrilho", "Mythic", "Mafioso", "Coruja"]
       },
       "Godlike x Stalwart": {
-        "players": [
-          "Action",
-          "TOP",
-          "Skryyy",
-          "pikA"
-        ]
+        "players": ["Action", "TOP", "Skryyy", "pikA"]
       },
       "S2G Esports": {
-        "players": [
-          "Sylas",
-          "HamsiG",
-          "Calse",
-          "RayZ",
-          "For1st"
-        ]
+        "players": ["Sylas", "HamsiG", "Calse", "RayZ", "For1st"]
       },
       "Ihc Esports": {
-        "players": [
-          "Zyol",
-          "ICY",
-          "Godless",
-          "Alex",
-          "DEMO"
-        ]
+        "players": ["Zyol", "ICY", "Godless", "Alex", "DEMO"]
       },
       "Vampire Esports": {
-        "players": [
-          "Rvenclaw",
-          "Fluketh",
-          "SchwepXz",
-          "Stoned",
-          "SIRTANNY"
-        ]
+        "players": ["Rvenclaw", "Fluketh", "SchwepXz", "Stoned", "SIRTANNY"]
       },
       "Buriram United Esports": {
-        "players": [
-          "cSkyOnly",
-          "TIGERx",
-          "KENGZO",
-          "Myn4meP"
-        ]
+        "players": ["cSkyOnly", "TIGERx", "KENGZO", "Myn4meP"]
       },
       "Inco Gaming": {
-        "players": [
-          "Becker",
-          "Vitali",
-          "Squash",
-          "Nenebete"
-        ]
+        "players": ["Becker", "Vitali", "Squash", "Nenebete"]
       },
       "Trained to Kill": {
-        "players": [
-          "Jane",
-          "Rigg",
-          "SAND3SH",
-          "Suyog",
-          "Legend"
-        ]
+        "players": ["Jane", "Rigg", "SAND3SH", "Suyog", "Legend"]
       },
       "Alter Ego LIMAX": {
-        "players": [
-          "Potato",
-          "Renalre",
-          "Ponbit",
-          "Fanatic",
-          "Defiand"
-        ]
+        "players": ["Potato", "Renalre", "Ponbit", "Fanatic", "Defiand"]
       },
       "Fire Flux Esports": {
-        "players": [
-          "Solkay",
-          "Kecth",
-          "Soulless",
-          "Lutz",
-          "Tyler",
-          "Cansehmus"
-        ]
+        "players": ["Solkay", "Kecth", "Soulless", "Lutz", "Tyler", "Cansehmus"]
       },
       "Influence Chemin Esports": {
-        "players": [
-          "LiLBOY",
-          "law",
-          "Caiowski",
-          "Federal",
-          "Gxlden"
-        ]
+        "players": ["LiLBOY", "law", "Caiowski", "Federal", "Gxlden"]
       },
       "Hvvp": {
-        "players": [
-          "KITSUNÉ",
-          "Matic",
-          "Mequ",
-          "Tixzy"
-        ]
+        "players": ["KITSUNÉ", "Matic", "Mequ", "Tixzy"]
       },
       "Titan Gaming": {
-        "players": [
-          "AXZCER",
-          "TEAQ",
-          "PSIX",
-          "PUNCHER"
-        ]
+        "players": ["AXZCER", "TEAQ", "PSIX", "PUNCHER"]
       },
       "Game-Lord": {
-        "players": [
-          "robbzOP",
-          "Cale",
-          "Narvalow",
-          "akashi",
-          "victor"
-        ]
+        "players": ["robbzOP", "Cale", "Narvalow", "akashi", "victor"]
       },
       "REJECT": {
-        "players": [
-          "ReijiOcO",
-          "Duelo",
-          "Devine",
-          "Kazemaru",
-          "JUSTES"
-        ]
+        "players": ["ReijiOcO", "Duelo", "Devine", "Kazemaru", "JUSTES"]
       },
       "AS i8 Esports": {
-        "players": [
-          "UZM",
-          "BLADE",
-          "GHOOST",
-          "IQ",
-          "Trynda"
-        ],
+        "players": ["UZM", "BLADE", "GHOOST", "IQ", "Trynda"],
         "captain": "UZM"
       },
       "Bigetron RA": {
-        "players": [
-          "Zuxxy",
-          "Luxxy",
-          "Misery",
-          "GenFos",
-          "La Flame"
-        ]
+        "players": ["Zuxxy", "Luxxy", "Misery", "GenFos", "La Flame"]
       },
       "Nigma Galaxy": {
-        "players": [
-          "RAOUF",
-          "FREAK",
-          "LORD",
-          "Hamody"
-        ]
+        "players": ["RAOUF", "FREAK", "LORD", "Hamody"]
       },
       "POWR eSports": {
-        "players": [
-          "AZIZ",
-          "D7h",
-          "ALHAJE",
-          "KANTE"
-        ]
+        "players": ["AZIZ", "D7h", "ALHAJE", "KANTE"]
       },
       "Keyd Stars": {
-        "players": [
-          "AdriaN",
-          "biel",
-          "Ciello",
-          "Diego",
-          "Magrelin"
-        ]
+        "players": ["AdriaN", "biel", "Ciello", "Diego", "Magrelin"]
       },
       "FaZe": {
-        "players": [
-          "Vintorez",
-          "MR5",
-          "TonyK",
-          "Beer11"
-        ]
+        "players": ["Vintorez", "MR5", "TonyK", "Beer11"]
       },
       "Nongshim RedForce": {
-        "players": [
-          "Sayden",
-          "IGL",
-          "Sporta",
-          "Qxzzz",
-          "XZY"
-        ]
+        "players": ["Sayden", "IGL", "Sporta", "Qxzzz", "XZY"]
       },
       "Geekay Esports": {
-        "players": [
-          "SaTaN",
-          "Ghaith",
-          "Hope",
-          "RAGNAR"
-        ]
+        "players": ["SaTaN", "Ghaith", "Hope", "RAGNAR"]
       },
       "D'Xavier": {
-        "players": [
-          "Lamborghini",
-          "Franky",
-          "Rabiz",
-          "TDuc",
-          "LeVis"
-        ]
+        "players": ["Lamborghini", "Franky", "Rabiz", "TDuc", "LeVis"]
       },
       "Four Angry Men": {
-        "players": [
-          "33Svan",
-          "GoodXiao",
-          "Wwx",
-          "QingChen",
-          "Hasaki",
-          "Boreas"
-        ]
+        "players": ["33Svan", "GoodXiao", "Wwx", "QingChen", "Hasaki", "Boreas"]
       },
       "Geek Fam": {
-        "players": [
-          "uHigh",
-          "DamRUDE",
-          "Snipes",
-          "Mica",
-          "SONIX7Days"
-        ]
+        "players": ["uHigh", "DamRUDE", "Snipes", "Mica", "SONIX7Days"]
       },
       "Beşiktaş Esports": {
-        "players": [
-          "SonHP",
-          "Enjoyy7",
-          "Zessy",
-          "Peace"
-        ]
+        "players": ["SonHP", "Enjoyy7", "Zessy", "Peace"]
       },
       "Bacon Time": {
-        "players": [
-          "Ices",
-          "MalonZ",
-          "AumStyle",
-          "9Noizz",
-          "ShirtyS"
-        ]
+        "players": ["Ices", "MalonZ", "AumStyle", "9Noizz", "ShirtyS"]
       },
       "Box Gaming": {
-        "players": [
-          "Bensu",
-          "Soaz",
-          "BreaK",
-          "Skryy",
-          "Triisme"
-        ]
+        "players": ["Bensu", "Soaz", "BreaK", "Skryy", "Triisme"]
       },
       "Skylightz Gaming": {
-        "players": [
-          "MafiaNinja",
-          "AJ",
-          "Nima",
-          "MrBORO",
-          "Xypex"
-        ]
+        "players": ["MafiaNinja", "AJ", "Nima", "MrBORO", "Xypex"]
       },
       "Tem Entertainment": {
-        "players": [
-          "Essozip",
-          "Onzenxs",
-          "FLUK666",
-          "MORMAN",
-          "Bevi"
-        ]
+        "players": ["Essozip", "Onzenxs", "FLUK666", "MORMAN", "Bevi"]
       },
       "4Rivals": {
-        "players": [
-          "Appy",
-          "PEMBURU",
-          "Eypul",
-          "Jumper",
-          "Vokey",
-          "Pasha"
-        ]
+        "players": ["Appy", "PEMBURU", "Eypul", "Jumper", "Vokey", "Pasha"]
       },
       "Genesis Dogma Gids": {
-        "players": [
-          "Star",
-          "niciL",
-          "DayboT",
-          "Booms",
-          "Bangpen"
-        ]
+        "players": ["Star", "niciL", "DayboT", "Booms", "Bangpen"]
       },
       "One Million Esports": {
-        "players": [
-          "ELCHAPO",
-          "MARSHALL",
-          "LAZY",
-          "Senku"
-        ]
+        "players": ["ELCHAPO", "MARSHALL", "LAZY", "Senku"]
       },
       "The Infinity": {
-        "players": [
-          "NEaR",
-          "Logan",
-          "GodTunny",
-          "MELA",
-          "nOOzy"
-        ]
+        "players": ["NEaR", "Logan", "GodTunny", "MELA", "nOOzy"]
       },
       "EVOS Reborn": {
-        "players": [
-          "Microboy",
-          "KF",
-          "RedFace",
-          "Lapar",
-          "Lyzerg",
-          "S1nyo"
-        ]
+        "players": ["Microboy", "KF", "RedFace", "Lapar", "Lyzerg", "S1nyo"]
       },
       "MadBulls": {
-        "players": [
-          "EFFECT",
-          "MONKY",
-          "SKILLZES",
-          "ZERYCH"
-        ]
+        "players": ["EFFECT", "MONKY", "SKILLZES", "ZERYCH"]
       },
       "Team Falcons": {
-        "players": [
-          "Damar",
-          "LAST",
-          "nvrAlone",
-          "YOUSSEF",
-          "Joyboy"
-        ]
+        "players": ["Damar", "LAST", "nvrAlone", "YOUSSEF", "Joyboy"]
       },
       "Team Queso": {
-        "players": [
-          "Ayala",
-          "Mystic",
-          "Reyes",
-          "ScreaaM",
-          "Potro"
-        ]
+        "players": ["Ayala", "Mystic", "Reyes", "ScreaaM", "Potro"]
       },
       "Donuts USG": {
         "players": [
@@ -121047,83 +117590,31 @@
         ]
       },
       "Yoodo Alliance": {
-        "players": [
-          "Repoboy",
-          "AdikLuq",
-          "Helton",
-          "Oliyo",
-          "Syamil"
-        ]
+        "players": ["Repoboy", "AdikLuq", "Helton", "Oliyo", "Syamil"]
       },
       "R8 Esports": {
-        "players": [
-          "PrEStlGe",
-          "SKTON",
-          "BANDAR",
-          "iD7"
-        ]
+        "players": ["PrEStlGe", "SKTON", "BANDAR", "iD7"]
       },
       "EmTek StormX": {
-        "players": [
-          "TIZ1",
-          "Cyxae",
-          "Chicken",
-          "AMEN",
-          "MTS"
-        ]
+        "players": ["TIZ1", "Cyxae", "Chicken", "AMEN", "MTS"]
       },
       "Furious Gaming": {
-        "players": [
-          "Milos",
-          "Trigga",
-          "Milovan",
-          "ElianKidd",
-          "Fernan"
-        ]
+        "players": ["Milos", "Trigga", "Milovan", "ElianKidd", "Fernan"]
       },
       "Wolves Esports": {
-        "players": [
-          "Beautiful",
-          "pickfeet",
-          "Memory",
-          "Remember"
-        ]
+        "players": ["Beautiful", "pickfeet", "Memory", "Remember"]
       },
       "DAMWON Gaming": {
-        "players": [
-          "FAVIAN",
-          "FOREST",
-          "OSAL",
-          "JUNI",
-          "Ssung"
-        ]
+        "players": ["FAVIAN", "FOREST", "OSAL", "JUNI", "Ssung"]
       },
       "Nova Esports": {
-        "players": [
-          "Paraboy",
-          "Jimmy",
-          "Order",
-          "King",
-          "Frozen",
-          "qc"
-        ]
+        "players": ["Paraboy", "Jimmy", "Order", "King", "Frozen", "qc"]
       },
       "LGD Gaming": {
-        "players": [
-          "猫猫 (MvM)",
-          "SuKi",
-          "Light",
-          "YZZ",
-          "cc"
-        ]
+        "players": ["猫猫 (MvM)", "SuKi", "Light", "YZZ", "cc"]
       },
       "Knights": {
-        "players": [
-          "Koops",
-          "Zenox",
-          "Tensa",
-          "Spec"
-        ]
+        "players": ["Koops", "Zenox", "Tensa", "Spec"]
       }
     },
     "scoringRules": {
@@ -121142,11 +117633,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "partial",
     "matchResults": [
@@ -128532,76 +125019,28 @@
     ],
     "rosters": {
       "Nova Esports": {
-        "players": [
-          "Jimmy",
-          "Paraboy",
-          "Order",
-          "King",
-          "qc"
-        ]
+        "players": ["Jimmy", "Paraboy", "Order", "King", "qc"]
       },
       "Natus Vincere": {
-        "players": [
-          "KITSUNÉ",
-          "Matic",
-          "Mequ",
-          "Tixzy"
-        ]
+        "players": ["KITSUNÉ", "Matic", "Mequ", "Tixzy"]
       },
       "Nigma Galaxy": {
-        "players": [
-          "RAOUF",
-          "HixYE",
-          "FREAK",
-          "LORD",
-          "Hamody"
-        ]
+        "players": ["RAOUF", "HixYE", "FREAK", "LORD", "Hamody"]
       },
       "S2G Esports": {
-        "players": [
-          "RipSevinnn",
-          "Sylas",
-          "Calse",
-          "Tyler",
-          "Tımber"
-        ]
+        "players": ["RipSevinnn", "Sylas", "Calse", "Tyler", "Tımber"]
       },
       "D'Xavier": {
-        "players": [
-          "Rabiz",
-          "Lamborghini",
-          "Franky",
-          "TDuc",
-          "Ferrari",
-          "GE"
-        ]
+        "players": ["Rabiz", "Lamborghini", "Franky", "TDuc", "Ferrari", "GE"]
       },
       "Kaos Next Rüya": {
-        "players": [
-          "KUDUR",
-          "NIHAT",
-          "YEKTA",
-          "FrozeNNX"
-        ]
+        "players": ["KUDUR", "NIHAT", "YEKTA", "FrozeNNX"]
       },
       "Stalwart Esports": {
-        "players": [
-          "TOP",
-          "Action",
-          "pikA",
-          "Skryyy",
-          "APEX",
-          "Senator"
-        ]
+        "players": ["TOP", "Action", "pikA", "Skryyy", "APEX", "Senator"]
       },
       "Six Two Eight": {
-        "players": [
-          "33z",
-          "SuNan",
-          "YuYang",
-          "DaoShi",
-          "FlowerGe"
-        ]
+        "players": ["33z", "SuNan", "YuYang", "DaoShi", "FlowerGe"]
       },
       "Alpha7 Esports": {
         "players": [
@@ -128614,30 +125053,13 @@
         ]
       },
       "The Infinity": {
-        "players": [
-          "NEaR",
-          "Logan",
-          "MELA",
-          "nOOzy",
-          "GodTunny"
-        ]
+        "players": ["NEaR", "Logan", "MELA", "nOOzy", "GodTunny"]
       },
       "DAMWON Gaming": {
-        "players": [
-          "Ssung",
-          "FOREST",
-          "FAVIAN",
-          "JUNI"
-        ]
+        "players": ["Ssung", "FOREST", "FAVIAN", "JUNI"]
       },
       "Team Secret": {
-        "players": [
-          "iShotz",
-          "Fredo",
-          "MADTOI",
-          "Jumper",
-          "Y2K"
-        ]
+        "players": ["iShotz", "Fredo", "MADTOI", "Jumper", "Y2K"]
       },
       "Godlike Esports": {
         "players": [
@@ -128650,211 +125072,73 @@
         ]
       },
       "4Rivals": {
-        "players": [
-          "PEMBURU",
-          "Appy",
-          "Rith",
-          "Eypul",
-          "Stoned",
-          "Pasha"
-        ]
+        "players": ["PEMBURU", "Appy", "Rith", "Eypul", "Stoned", "Pasha"]
       },
       "Fenerbahçe Esports": {
-        "players": [
-          "Rebelion",
-          "Dokunma",
-          "Knox",
-          "Falky"
-        ]
+        "players": ["Rebelion", "Dokunma", "Knox", "Falky"]
       },
       "Furious Gaming": {
-        "players": [
-          "Trigga",
-          "ScreaaM",
-          "Potro",
-          "TiggerZin",
-          "Milovan"
-        ]
+        "players": ["Trigga", "ScreaaM", "Potro", "TiggerZin", "Milovan"]
       },
       "Beşiktaş Esports": {
-        "players": [
-          "Enjoyy7",
-          "Recent",
-          "Zessy",
-          "SonHP"
-        ]
+        "players": ["Enjoyy7", "Recent", "Zessy", "SonHP"]
       },
       "Eastern Stars": {
-        "players": [
-          "KAPAHALA",
-          "ATHIS",
-          "OCTAVIAN",
-          "BAZZI",
-          "FURY",
-          "NUROZEU"
-        ]
+        "players": ["KAPAHALA", "ATHIS", "OCTAVIAN", "BAZZI", "FURY", "NUROZEU"]
       },
       "Knights": {
-        "players": [
-          "Koops",
-          "Chico",
-          "Alucard",
-          "Zenox"
-        ]
+        "players": ["Koops", "Chico", "Alucard", "Zenox"]
       },
       "Ghost Gaming": {
-        "players": [
-          "Spec",
-          "HH24",
-          "Tensa",
-          "Beowulf",
-          "Jagger"
-        ]
+        "players": ["Spec", "HH24", "Tensa", "Beowulf", "Jagger"]
       },
       "Rico Infinity Team": {
-        "players": [
-          "SKTON",
-          "Fhidan",
-          "PrEStlGe",
-          "D7h",
-          "Ywza3"
-        ]
+        "players": ["SKTON", "Fhidan", "PrEStlGe", "D7h", "Ywza3"]
       },
       "Aton Esports": {
-        "players": [
-          "Milos",
-          "Asta",
-          "Cardi",
-          "Choco"
-        ]
+        "players": ["Milos", "Asta", "Cardi", "Choco"]
       },
       "Ms Chonburi": {
-        "players": [
-          "PopZ",
-          "PONDz",
-          "TG13",
-          "Jazperr",
-          "Nc2"
-        ]
+        "players": ["PopZ", "PONDz", "TG13", "Jazperr", "Nc2"]
       },
       "REJECT": {
-        "players": [
-          "SaRa",
-          "Duelo",
-          "lapis",
-          "Devine",
-          "ReijiOcO"
-        ]
+        "players": ["SaRa", "Duelo", "lapis", "Devine", "ReijiOcO"]
       },
       "Rise Esports": {
-        "players": [
-          "Mythic",
-          "Garryx",
-          "LiLBOY",
-          "Federal",
-          "Mufasa",
-          "Nunes"
-        ]
+        "players": ["Mythic", "Garryx", "LiLBOY", "Federal", "Mufasa", "Nunes"]
       },
       "DRS GAMING": {
-        "players": [
-          "MafiaNinja",
-          "Nima",
-          "AJ",
-          "Gyalzen",
-          "Sang",
-          "MrBORO"
-        ]
+        "players": ["MafiaNinja", "Nima", "AJ", "Gyalzen", "Sang", "MrBORO"]
       },
       "FUT Esports": {
-        "players": [
-          "Solkay",
-          "Lovazin",
-          "Raum",
-          "Lutz"
-        ]
+        "players": ["Solkay", "Lovazin", "Raum", "Lutz"]
       },
       "Cryptics": {
-        "players": [
-          "MARSHALL",
-          "ELCHAPO",
-          "LAZY",
-          "Senku",
-          "Mourvd"
-        ]
+        "players": ["MARSHALL", "ELCHAPO", "LAZY", "Senku", "Mourvd"]
       },
       "Unicorns Of Love": {
-        "players": [
-          "FRESH",
-          "LLIN",
-          "GK1st",
-          "rolkis",
-          "WUDSON"
-        ]
+        "players": ["FRESH", "LLIN", "GK1st", "rolkis", "WUDSON"]
       },
       "Buluc Chabtan": {
-        "players": [
-          "Reyes",
-          "Madeon",
-          "Fernan",
-          "ElianKidd"
-        ]
+        "players": ["Reyes", "Madeon", "Fernan", "ElianKidd"]
       },
       "Genesis Dogma Gids": {
-        "players": [
-          "niciL",
-          "Star",
-          "Booms",
-          "DayboT",
-          "Blessing",
-          "La Flame"
-        ]
+        "players": ["niciL", "Star", "Booms", "DayboT", "Blessing", "La Flame"]
       },
       "Bigetron RA": {
-        "players": [
-          "Luxxy",
-          "Zuxxy",
-          "Ryzen",
-          "LiQuiD",
-          "uHigh",
-          "KinGzz"
-        ]
+        "players": ["Luxxy", "Zuxxy", "Ryzen", "LiQuiD", "uHigh", "KinGzz"]
       },
       "MadBulls": {
-        "players": [
-          "MONKY",
-          "Aghori",
-          "YinYang",
-          "EFFECT",
-          "SLEEPYBOY"
-        ]
+        "players": ["MONKY", "Aghori", "YinYang", "EFFECT", "SLEEPYBOY"]
       },
       "FaZe": {
-        "players": [
-          "BulShark",
-          "Vintorez",
-          "MR5",
-          "TonyK",
-          "Korpaii",
-          "Beer11"
-        ]
+        "players": ["BulShark", "Vintorez", "MR5", "TonyK", "Korpaii", "Beer11"]
       },
       "Papara Supermassive": {
-        "players": [
-          "Kecth",
-          "Korcerrah",
-          "Savien",
-          "Tron"
-        ]
+        "players": ["Kecth", "Korcerrah", "Savien", "Tron"]
       },
       "Black Dragons E-Sports": {
-        "players": [
-          "Romulozin",
-          "Gcgod",
-          "Gxlden",
-          "foquisin",
-          "Dex"
-        ]
+        "players": ["Romulozin", "Gcgod", "Gxlden", "foquisin", "Dex"]
       },
       "Deadeyes Guys": {
         "players": [
@@ -128867,22 +125151,10 @@
         ]
       },
       "Tong Jia Bao Esports": {
-        "players": [
-          "AttackeR",
-          "Hsir",
-          "bamboo",
-          "ManHAN",
-          "Loongz(龙崽)"
-        ]
+        "players": ["AttackeR", "Hsir", "bamboo", "ManHAN", "Loongz(龙崽)"]
       },
       "Xset": {
-        "players": [
-          "Jayy",
-          "Enigma",
-          "J7",
-          "KillSwitch",
-          "POLO"
-        ]
+        "players": ["Jayy", "Enigma", "J7", "KillSwitch", "POLO"]
       },
       "Bc Swell": {
         "players": [
@@ -128895,13 +125167,7 @@
         ]
       },
       "Team Queso": {
-        "players": [
-          "Axeel",
-          "MarcoPoppi",
-          "Ayala",
-          "NitsuMEB",
-          "Rema"
-        ]
+        "players": ["Axeel", "MarcoPoppi", "Ayala", "NitsuMEB", "Rema"]
       }
     },
     "scoringRules": {
@@ -128920,11 +125186,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "complete",
     "matchResults": [
@@ -132004,98 +128266,37 @@
         ]
       },
       "Nova Esports": {
-        "players": [
-          "Paraboy",
-          "Order",
-          "Coolboy",
-          "Jimmy",
-          "King"
-        ]
+        "players": ["Paraboy", "Order", "Coolboy", "Jimmy", "King"]
       },
       "Four Angry Men": {
-        "players": [
-          "Suk",
-          "33Svan",
-          "Hasaki",
-          "Xinhe",
-          "QingChen"
-        ]
+        "players": ["Suk", "33Svan", "Hasaki", "Xinhe", "QingChen"]
       },
       "Zeus Esports": {
-        "players": [
-          "Zyol",
-          "ICY",
-          "Undaak",
-          "Ronin",
-          "Abely"
-        ]
+        "players": ["Zyol", "ICY", "Undaak", "Ronin", "Abely"]
       },
       "Natus Vincere": {
-        "players": [
-          "OldBoy",
-          "Tixzy",
-          "Matic",
-          "Mequ"
-        ]
+        "players": ["OldBoy", "Tixzy", "Matic", "Mequ"]
       },
       "Konina Power": {
-        "players": [
-          "Gonzo",
-          "AXZCER",
-          "RobdiNNi",
-          "BLVCKwhite",
-          "DGR"
-        ]
+        "players": ["Gonzo", "AXZCER", "RobdiNNi", "BLVCKwhite", "DGR"]
       },
       "Team Secret": {
-        "players": [
-          "iShotz",
-          "MADTOI",
-          "uHigh",
-          "Rex"
-        ]
+        "players": ["iShotz", "MADTOI", "uHigh", "Rex"]
       },
       "Klas Digital Athletics": {
-        "players": [
-          "SeLim",
-          "RayZ",
-          "Soulless",
-          "Sylas"
-        ]
+        "players": ["SeLim", "RayZ", "Soulless", "Sylas"]
       },
       "Alpha7 Esports": {
-        "players": [
-          "law",
-          "Mafioso",
-          "Senab",
-          "Swaguin",
-          "ViTU2K"
-        ]
+        "players": ["law", "Mafioso", "Senab", "Swaguin", "ViTU2K"]
       },
       "Secret Jin": {
-        "players": [
-          "GZ",
-          "KENGZO",
-          "TWOKAY",
-          "COSMOS"
-        ]
+        "players": ["GZ", "KENGZO", "TWOKAY", "COSMOS"]
       },
       "RRQ Athena": {
-        "players": [
-          "G9",
-          "D2E",
-          "Senior",
-          "Earnny",
-          "Beer11"
-        ]
+        "players": ["G9", "D2E", "Senior", "Earnny", "Beer11"]
       },
       "Futbolist": {
-        "players": [
-          "Solkay",
-          "Lovazin",
-          "Raum",
-          "Lutz"
-        ]
+        "players": ["Solkay", "Lovazin", "Raum", "Lutz"]
       },
       "Aerowolf LIMAX": {
         "players": [
@@ -132108,57 +128309,22 @@
         ]
       },
       "Power888 Kps": {
-        "players": [
-          "Korpaii",
-          "Ices",
-          "TT",
-          "Gewwy",
-          "2Stopz"
-        ]
+        "players": ["Korpaii", "Ices", "TT", "Gewwy", "2Stopz"]
       },
       "A1 eSports": {
-        "players": [
-          "SiNiSTER",
-          "Shoikot",
-          "DANTE",
-          "6NiN3",
-          "RxJax"
-        ]
+        "players": ["SiNiSTER", "Shoikot", "DANTE", "6NiN3", "RxJax"]
       },
       "Abrupt Slayers": {
-        "players": [
-          "HeavenXD",
-          "Charii",
-          "Joker",
-          "NovaX"
-        ]
+        "players": ["HeavenXD", "Charii", "Joker", "NovaX"]
       },
       "Blue Bees": {
-        "players": [
-          "ReijiOcO",
-          "aitochan",
-          "Devine",
-          "sQxuOcO",
-          "Lufa"
-        ]
+        "players": ["ReijiOcO", "aitochan", "Devine", "sQxuOcO", "Lufa"]
       },
       "Archer Gaming": {
-        "players": [
-          "EunSu",
-          "Ssung",
-          "FAVIAN",
-          "InonixOvO"
-        ]
+        "players": ["EunSu", "Ssung", "FAVIAN", "InonixOvO"]
       },
       "Godsent": {
-        "players": [
-          "marley",
-          "rolkis",
-          "reeves",
-          "zuku",
-          "navy",
-          "victor"
-        ]
+        "players": ["marley", "rolkis", "reeves", "zuku", "navy", "victor"]
       },
       "Execute Esports": {
         "players": [
@@ -132171,43 +128337,16 @@
         ]
       },
       "DRS GAMING": {
-        "players": [
-          "MafiaNinja",
-          "Nima",
-          "AJ",
-          "Gyalzen",
-          "Blend",
-          "Agent"
-        ]
+        "players": ["MafiaNinja", "Nima", "AJ", "Gyalzen", "Blend", "Agent"]
       },
       "The Unnamed": {
-        "players": [
-          "Bucky",
-          "PiuPiu",
-          "Ran",
-          "Q",
-          "Ravenn",
-          "KingG"
-        ]
+        "players": ["Bucky", "PiuPiu", "Ran", "Q", "Ravenn", "KingG"]
       },
       "Elites United Team": {
-        "players": [
-          "VeryGood",
-          "VeryYummy",
-          "VeryNice",
-          "47",
-          "BERNA",
-          "Krey"
-        ]
+        "players": ["VeryGood", "VeryYummy", "VeryNice", "47", "BERNA", "Krey"]
       },
       "Loops Esports": {
-        "players": [
-          "Dadin",
-          "Caiowski",
-          "Gxlden",
-          "Carrilho",
-          "Federal"
-        ]
+        "players": ["Dadin", "Caiowski", "Gxlden", "Carrilho", "Federal"]
       }
     },
     "scoringRules": {
@@ -132226,11 +128365,7 @@
         "11": 1,
         "12": 1
       },
-      "tieBreakers": [
-        "wins",
-        "placementPoints",
-        "eliminations"
-      ]
+      "tieBreakers": ["wins", "placementPoints", "eliminations"]
     },
     "matchCoverage": "complete",
     "matchResults": [
