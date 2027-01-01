@@ -24,7 +24,7 @@ for (const width of [375, 1440]) {
     );
     await page.goto("/calendar");
     await page
-      .getByRole("button", { name: "December 27, scheduled events" })
+      .getByRole("button", { name: "December 28, scheduled events" })
       .click();
     await expect(page.locator(".event-list")).toContainText("The Gauntlet");
     await page.getByRole("button", { name: "Next month" }).click();
@@ -56,7 +56,7 @@ for (const width of [375, 1440]) {
 test("kickoff keeps stage navigation, search and predictions in sync", async ({
   page,
 }) => {
-  await page.clock.setFixedTime(new Date(2026, 11, 27, 12));
+  await page.clock.setFixedTime(new Date(2026, 11, 28, 12));
   await page.route("https://**/*", (r) => r.abort());
   await page.route("**/api/**", (r) => r.abort());
   const id = "skyesports-championship-2026";
@@ -93,21 +93,34 @@ test("kickoff keeps stage navigation, search and predictions in sync", async ({
   await expect(
     page.getByRole("link", { name: "KICK /skyesports" }),
   ).toHaveAttribute("href", "https://kick.com/skyesports");
-  for (const tag of ["AX", "IQOORNTX", "GOSOLOEG", "GOSOLO HB"])
+  const gauntlet = page.locator(".tournament-participant-group").filter({
+    has: page.getByRole("heading", { name: /The Gauntlet/ }),
+  });
+  const vanguard = page.locator(".tournament-participant-group").filter({
+    has: page.getByRole("heading", { name: /The Vanguard/ }),
+  });
+  await expect(gauntlet.locator(".participant-roster")).toHaveCount(16);
+  await expect(vanguard.locator(".participant-roster")).toHaveCount(16);
+  for (const tag of ["IQOORNTX", "GOSOLOEG"])
     await expect(
-      page
+      gauntlet
+        .locator(".participant-roster summary")
+        .getByText(tag, { exact: true }),
+    ).toBeVisible();
+  for (const tag of ["AX", "GOSOLOHB", "IQOO8BIT", "REALME TAG"])
+    await expect(
+      vanguard
         .locator(".participant-roster summary")
         .getByText(tag, { exact: true }),
     ).toBeVisible();
   for (const team of [
-    "Godlike Esports",
     "Team Apex Gaming",
     "Orangutan",
     "Team Tamilas",
     "Revenant XSpark",
   ]) {
     await expect(
-      page
+      gauntlet
         .locator(".participant-roster")
         .getByAltText(team + " logo", { exact: true }),
     ).toBeVisible();
