@@ -67,6 +67,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
     // join to this event so an active stage cannot cause scans of the archive.
     let stageStandings: unknown[] = [];
     let stageFeedComplete = false;
+    let progression: {source:string;destination:string;start:number;count:number;field:number;matches:number;recordedTeams:string[]}[] = [];
     if (url.searchParams.get("include_stages") === "1") {
       try {
         const scoring = await env.DB.prepare(
@@ -151,12 +152,24 @@ export const onRequestGet: PagesFunction<Env> = async ({
         console.error("Get stage standings error:", stageError);
       }
     }
+    if (url.searchParams.get("include_stages") === "1") {
+      try {
+        // SELECT r.* also works on pre-0008 databases; omit private record fields.
+        const saved = await env.DB.prepare("SELECT r.*,fs.stage_name AS source,ts.stage_name AS destination FROM tournament_progression_rules r JOIN tournament_stages fs ON fs.id=r.from_stage_id AND fs.tournament_id=r.tournament_id JOIN tournament_stages ts ON ts.id=r.to_stage_id AND ts.tournament_id=r.tournament_id WHERE r.tournament_id=? ORDER BY fs.display_order,ts.display_order LIMIT 201").bind(tournamentId).all<{source:string;destination:string;from_stage_id:string;to_stage_id:string;rank_start?:number;advance_count:number;expected_teams?:number;matches_per_team?:number}>();
+        const configured = saved.results.filter(rule => Number.isInteger(rule.rank_start) && Number.isInteger(rule.expected_teams) && Number.isInteger(rule.matches_per_team) && rule.rank_start! > 0 && rule.advance_count > 0 && rule.rank_start! + rule.advance_count - 1 <= rule.expected_teams! && rule.matches_per_team! > 0);
+        if (saved.results.length <= 200 && configured.length) {
+          const recorded = await env.DB.prepare("SELECT a.from_stage_id,a.to_stage_id,t.name FROM tournament_advancement a JOIN teams t ON t.id=a.team_id AND t.published=1 WHERE a.tournament_id=? ORDER BY t.name LIMIT 4001").bind(tournamentId).all<{from_stage_id:string;to_stage_id:string;name:string}>();
+          if (recorded.results.length <= 4000) progression = configured.map(rule => ({ source:rule.source,destination:rule.destination,start:rule.rank_start!,count:rule.advance_count,field:rule.expected_teams!,matches:rule.matches_per_team!,recordedTeams:recorded.results.filter(a=>a.from_stage_id===rule.from_stage_id && a.to_stage_id===rule.to_stage_id).map(a=>a.name) })).sort((a,b)=>a.source===b.source?a.start-b.start:0);
+        }
+      } catch (error) { console.error("Get public progression error:",error); }
+    }
     return jsonResponse({
       standings,
       limit,
       offset,
       stage_standings: stageStandings,
       stage_feed_complete: stageFeedComplete,
+      progression,
     });
   } catch (error) {
     console.error("Get public tournament standings error:", error);

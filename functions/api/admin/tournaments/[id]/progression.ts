@@ -9,6 +9,8 @@ import {
 } from "../../../../_utils";
 import { requireTournament, validateRuleInputs } from "../../../../validation";
 
+import { formatPreset, sameFormatRules } from "../../../../../src/lib/seeding/formatProgression";
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env, params } = context;
   const tournamentId = params.id as string;
@@ -26,7 +28,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     return jsonResponse({
       progression_rules: rules.results.map((r: any) => ({
         ...r,
-        condition_type: r.wildcard_mode ?? r.condition_type,
+        condition_type: r.rank_start != null ? "rank_range" : (r.wildcard_mode ?? r.condition_type),
         tie_breakers: r.tie_breakers ? JSON.parse(r.tie_breakers) : [],
         sources: [],
       })),
@@ -53,9 +55,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (Array.isArray(body.rules)) {
       const db = env.DB;
       const stages = await db
-        .prepare("SELECT id FROM tournament_stages WHERE tournament_id=?")
+        .prepare("SELECT id, stage_name, display_order FROM tournament_stages WHERE tournament_id=?")
         .bind(tournamentId)
-        .all<{ id: string }>();
+        .all<{ id: string; stage_name: string; display_order: number }>();
       const groups = await db
         .prepare(
           "SELECT id, stage_id FROM tournament_groups WHERE tournament_id=?",
@@ -68,6 +70,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         new Set(groups.results.map((g) => g.id)),
       );
       if (problems.length) return errorResponse(problems[0].message, 400);
+      if(tournamentId==="skyesports-championship-2026" && body.rules.length){const preset=formatPreset(tournamentId,stages.results);if(!preset||!sameFormatRules(body.rules,preset))return errorResponse("Use the full verified Skyesports stage format. Review organizer changes before adjusting it.",409);}
+      const order = new Map(stages.results.map(stage=>[stage.id,stage.display_order]));
+      if (body.rules.some((rule:any)=>rule.condition_type === "rank_range" && !(order.get(rule.to_stage_id)! > order.get(rule.from_stage_id)!))) return errorResponse("Rank range destination must follow its source in the tournament format",400);
       const current = await db
         .prepare(
           "SELECT * FROM tournament_progression_rules WHERE tournament_id=?",
@@ -79,7 +84,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           row.id,
           {
             ...row,
-            condition_type: row.wildcard_mode ?? row.condition_type,
+            condition_type: row.rank_start != null ? "rank_range" : (row.wildcard_mode ?? row.condition_type),
           } as Record<string, unknown>,
         ]),
       );
@@ -97,6 +102,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           .all();
         if (!columns.results.some((column) => column.name === "wildcard_mode"))
           return errorResponse("Wildcard rules require migration 0007", 409);
+      }
+      if (body.rules.some((rule: any) => rule.condition_type === "rank_range")) {
+        const columns = await db.prepare("PRAGMA table_info(tournament_progression_rules)").all();
+        if (!["rank_start", "expected_teams", "matches_per_team", "destination_teams"].every(name => columns.results.some(column => column.name === name))) return errorResponse("Rank-range rules require migration 0008", 409);
       }
       const removed = new Set<string>(body.removed_rule_ids ?? []);
       const retained = new Set(
@@ -137,6 +146,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       }
       for (const rule of body.rules) {
         const wildcard = advancedModes.includes(rule.condition_type);
+        const rankRange = rule.condition_type === "rank_range";
         if (rule.condition_type === "cross_group_wildcards" && rule.group_id)
           return errorResponse(
             "Cross-group rules must not specify a group",
@@ -157,6 +167,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             ].some((key) => saved[key] !== rule[key])
           )
             return errorResponse("Reload changed rules before saving", 409);
+          if (rankRange && (["rank_start", "expected_teams", "matches_per_team", "destination_teams"].some(key => saved[key] !== rule[key]) || JSON.stringify(saved.tie_breakers ? JSON.parse(String(saved.tie_breakers)) : []) !== JSON.stringify(rule.tie_breakers ?? []))) return errorResponse("Remove and re-add an unused rank-range rule to change its verified format.", 409);
           if (
             wildcard &&
             (saved.advance_count !== rule.advance_count ||
@@ -210,7 +221,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
               rule.from_stage_id,
               rule.to_stage_id,
               rule.advance_count,
-              wildcard ? "manual" : rule.condition_type,
+              wildcard || rankRange ? "manual" : rule.condition_type,
               rule.group_id ?? null,
               now,
               now,
@@ -219,6 +230,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
               rule.tie_breakers ? JSON.stringify(rule.tie_breakers) : null,
             ),
         );
+        if (rankRange) statements.push(db.prepare("UPDATE tournament_progression_rules SET rank_start=?,expected_teams=?,matches_per_team=?,destination_teams=? WHERE id=? AND tournament_id=?").bind(rule.rank_start,rule.expected_teams,rule.matches_per_team,rule.destination_teams,ruleId,tournamentId));
         if (wildcard)
           statements.push(
             db
@@ -262,6 +274,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       );
     }
 
+    if (tournamentId === "skyesports-championship-2026") return errorResponse("Use the verified Skyesports rules editor",409);
+    if (condition_type === "rank_range") return errorResponse("Save rank ranges through the verified rules editor", 400);
     if (
       ["top_n_by_group_plus_wildcards", "cross_group_wildcards"].includes(
         condition_type,

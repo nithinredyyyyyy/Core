@@ -206,8 +206,10 @@
   background: linear-gradient(120deg, #fff 0%, #f7f3ea 100%);
   border: 1px solid #e4ded1;
   border-radius: 4px 14px 4px 14px;
-  box-shadow: 0 6px 18px rgba(26, 20, 12, .06);
-  transition: border-color .18s, transform .18s;
+  box-shadow: 0 6px 18px rgba(26, 20, 12, 0.06);
+  transition:
+    border-color 0.18s,
+    transform 0.18s;
 }
 .tournament-award-row:hover {
   border-color: #c8102e;
@@ -224,13 +226,64 @@
   border-radius: 50%;
   color: #f1c76b;
 }
-.award-section-heading { display:flex; align-items:end; gap:10px; margin-bottom:12px; }
-.award-section-kicker { color:#c8102e; font-size:10px; font-weight:900; letter-spacing:.16em; }
-.award-count { margin-left:auto; color:#777; font-size:10px; font-weight:800; letter-spacing:.12em; }
-.tournament-award-row .award-medal { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:#161616; color:#f2ca70; font-size:10px; font-weight:900; }
-.tournament-award-row .award-medal img { width:100%; height:100%; display:block; border-radius:inherit; object-fit:cover; }
-.tournament-award-row .award-medal .player-portrait { position:relative; display:block; width:100%; height:100%; min-width:0; min-height:0; border:0; border-radius:inherit; overflow:hidden; }
-.tournament-award-row .award-medal .player-portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.award-section-heading {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.award-section-kicker {
+  color: #c8102e;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+.award-count {
+  margin-left: auto;
+  color: #777;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.tournament-award-row .award-medal {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #161616;
+  color: #f2ca70;
+  font-size: 10px;
+  font-weight: 900;
+}
+.tournament-award-row .award-medal img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.tournament-award-row .award-medal .player-portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.tournament-award-row .award-medal .player-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
 .tournament-award-row .award-content {
   flex: 1;
   min-width: 0;
@@ -330,18 +383,32 @@
   letter-spacing: 0.5px;
   border-bottom: 1px solid #eff0f2;
 }
-.result-table th.rank-col { width: 44px; }
-.result-table th.team-col { min-width: 180px; }
-.result-table th.num-col { width: 64px; text-align: center; }
-.result-table th.total-col { width: 72px; text-align: center; }
+.result-table th.rank-col {
+  width: 44px;
+}
+.result-table th.team-col {
+  min-width: 180px;
+}
+.result-table th.num-col {
+  width: 64px;
+  text-align: center;
+}
+.result-table th.total-col {
+  width: 72px;
+  text-align: center;
+}
 .result-table td {
   padding: 10px 12px;
   border-bottom: 1px solid #f0f1f3;
   vertical-align: middle;
   color: #383d47;
 }
-.result-table tbody tr:last-child td { border-bottom: none; }
-.result-table tbody tr:hover td { background: #fafbfc; }
+.result-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.result-table tbody tr:hover td {
+  background: #fafbfc;
+}
 .result-table .rank-cell {
   font-weight: 700;
   color: #1a1a1a;
@@ -357,8 +424,13 @@
   font-weight: 600;
   color: #1a1a1a;
 }
-.result-table .team-cell a { text-decoration: none; color: inherit; }
-.result-table .team-cell a:hover b { color: var(--red); }
+.result-table .team-cell a {
+  text-decoration: none;
+  color: inherit;
+}
+.result-table .team-cell a:hover b {
+  color: var(--red);
+}
 .result-table .num-cell {
   text-align: center;
   font-weight: 600;
@@ -477,13 +549,15 @@
 .broadcast-subtitle {
   font-size: 16px;
 }
-.broadcast-table th, .broadcast-table td {
+.broadcast-table th,
+.broadcast-table td {
   padding: 10px 8px;
 }
 .broadcast-table td.team-cell .team-name {
   font-size: 12px;
 }
-.broadcast-table td.num-cell, .broadcast-table td.total-cell {
+.broadcast-table td.num-cell,
+.broadcast-table td.total-cell {
   font-size: 12px;
 }
 
@@ -515,7 +589,8 @@
     min-width: 560px;
     font-size: 11px;
   }
-  .result-table th, .result-table td {
+  .result-table th,
+  .result-table td {
     padding: 8px 10px;
   }
   .stat-player-row {
@@ -2243,4 +2318,20 @@
   .stat-row {
     padding: 12px;
   }
+}
+
+/* Qualification uses the existing format card and theme, not a new layout. */
+.tournament-progression {
+  margin-top: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tournament-progression ul {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 20px;
+  margin-block: 8px 12px;
+}
+.tournament-progression li {
+  min-width: 0;
 }

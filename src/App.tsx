@@ -1,4 +1,5 @@
 import { stagePoints, type PublishedMatch } from "./utils/publishedMatches";
+import { TournamentProgression } from "./components/TournamentProgression";
 import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useRouteScroll } from "./hooks/useRouteScroll";
@@ -3022,6 +3023,19 @@ function TournamentDetail({
                 </b>
               </span>
             </div>
+            <TournamentProgression
+              tournamentId={item.id}
+              configured={
+                snapshot?.id === id && !standingsError
+                  ? (snapshot.progression ?? [])
+                  : []
+              }
+              feedAvailable={
+                snapshot?.id === id &&
+                snapshot.stageFeedAvailable &&
+                !standingsError
+              }
+            />
           </Card>
           <Card className="detail-main wiki-section" id="schedule">
             <h2 className="wiki-heading">Tournament schedule</h2>
