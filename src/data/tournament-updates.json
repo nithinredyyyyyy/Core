@@ -139048,46 +139048,53 @@
       "id": "skyesports-championship-2026",
       "name": "Skyesports Championship 2026",
       "game": "BGMI",
-      "date": "Dec 27, 2026 – Jan 14, 2027",
-      "startDate": "2026-12-27",
+      "date": "Dec 28, 2026 - Jan 14, 2027",
+      "startDate": "2026-12-28",
       "endDate": "2027-01-14",
       "location": "India",
       "prize": "₹30,00,000",
-      "status": "Upcoming",
+      "status": "Live now",
       "color": "rose",
       "mark": "SKY",
-      "sourceUrl": "https://skyesports.in/",
+      "sourceUrl": "https://x.com/skyesportsintl/status/2138623397764771919",
       "sourceLabel": "Skyesports",
-      "lastVerifiedAt": "2026-12-25T00:00:00.000Z",
+      "lastVerifiedAt": "2027-01-01T05:50:00Z",
       "dataStatus": "partially_verified",
-      "dataNotes": "Format and 28-team field revealed by Skyesports (Dec 25, 2026). Six matches per day. The Gauntlet (Dec 27-30): 16 invited teams, top 12 to The Conquest and bottom 4 to The Vanguard. The Vanguard (Jan 2-3) adds 12 invited teams, top 4 to The Conquest and the rest to The Final Survival. The Conquest (Jan 4-6): top 12 to Grand Finals, bottom 4 to The Final Survival (Jan 7) for the last four spots. Grand Finals (Jan 11-14): 16 teams under the Smash Rule.",
+      "dataNotes": "Original 28-team invitation announcement was revised: GodLike Esports and Team Outrage did not play The Gauntlet; K9 Esports and Santa Esports Titans joined it. The completed Gauntlet ran Dec 28–30 (eight matches per day, 24 total). Skyesports announced the updated 16-team Vanguard field on Dec 31, including 12 direct entrants and four Gauntlet transfers. Future match results remain pending.",
       "organizer": "Skyesports",
-      "format": "28 BGMI teams · six matches/day · five stages · Smash Rule Grand Finals",
-      "formatDetail": "Skyesports Championship 2026 features five competitive stages. The 28 invited teams are divided into two initial entry groups, with 16 teams competing in The Gauntlet and 12 additional teams entering The Vanguard. 1. The Gauntlet (December 27–30, 2026): 16 invited teams over four matchdays; 6 matches per day; 24 total matches. Top 12 advance to The Conquest; bottom four move to The Vanguard. 2. The Vanguard (January 2–3, 2027): 16 teams (12 additional invited plus the bottom four from The Gauntlet); 2 matchdays; 6 matches per day; 12 total matches. Top four advance to The Conquest; remaining 12 move to The Final Survival. 3. The Conquest (January 4–6, 2027): 16 teams (top 12 from The Gauntlet and top four from The Vanguard); 3 matchdays; 6 matches per day; 18 total matches. Top 12 qualify directly for the Grand Finale; bottom four move to The Final Survival. 4. The Final Survival (January 7, 2027): 16 teams (12 from The Vanguard and bottom four from The Conquest); 1 matchday; 6 matches per day; 6 total matches. Top four qualify for the Grand Finale; remaining 12 are eliminated. 5. The Grand Finale (January 11–14, 2027): 16 teams; 4 matchdays; 6 matches per day; 24 total matches; Smash Rule. Qualification distribution: 12 teams from The Conquest and four from The Final Survival. The Grand Finale uses the Smash Rule, under which teams must meet the tournament's designated match-point threshold and subsequently secure a WWCD to become eligible for the championship victory.",
-      "broadcast": "To be announced",
-      "description": "Skyesports Championship 2026, also known as Skyesports Championship 7.0, is the seventh edition of Skyesports' flagship esports tournament. The BGMI competition is scheduled to take place from December 27, 2026, to January 14, 2027, featuring 28 invited teams competing across five stages. The tournament will follow a multi-stage qualification format, beginning with The Gauntlet and The Vanguard before progressing to The Conquest and The Final Survival. The competition will conclude with a 16-team Grand Finale, where teams will compete for the championship title under the Smash Rule format. With a total prize pool of ₹30,00,000 (₹30 Lakhs), the tournament brings together established BGMI organisations and emerging competitive teams for the 2026–27 competitive season.",
+      "format": "28 BGMI teams · 84 scheduled matches · five stages · Smash Rule Grand Finals",
+      "formatDetail": "The Gauntlet (Dec 28–30, 2026): 16 teams, eight matches per day for three days, 24 total; top 12 advance to The Conquest, bottom four to The Vanguard. The Vanguard (Jan 2–3, 2027): 12 direct entrants plus four Gauntlet transfers, six matches per day, 12 total; top four to The Conquest, other 12 to The Final Survival. The Conquest (Jan 4–6): 16 teams, 18 matches; top 12 qualify for the Grand Finals, bottom four to The Final Survival. The Final Survival (Jan 7): 16 teams, six matches; top four qualify for Grand Finals. The Grand Finals (Jan 11–14): 16 teams, up to 24 matches under the Smash Rule.",
+      "broadcast": "KICK /skyesports",
+      "description": "Skyesports Championship 2026 (7.0) is a 28-team BGMI invitational from Dec 28, 2026 to Jan 14, 2027, with a ₹30 lakh prize pool. The Gauntlet concluded after 24 matches on Dec 30. The organizer confirmed the 16-team Vanguard lineup for Jan 2–3; its top four advance to The Conquest. Sixteen teams ultimately reach the Grand Finals under the Smash Rule.",
       "logoUrl": "/images/Skyesports Championship 2026.png",
       "editionLabel": "7th Edition",
       "teams": 28,
       "matches": 84,
       "competitionMode": "BGMI Squads",
       "eventType": "Invitational Tournament",
-      "stages": 5
+      "stages": 5,
+      "asOf": "2027-01-01",
+      "referenceUrls": [
+        "https://x.com/skyesportsintl/status/2138623397764771919",
+        "https://bgmi.ighub.in/events/skyesports-championship-2026/details",
+        "https://www.talkesport.com/mobile-gaming/bgmi/skyesports-championship-2026-bgmi-points-table/"
+      ],
+      "confirmedTeams": 28
     },
     "schedule": [
       {
         "stage": "The Gauntlet",
-        "startDate": "2026-12-27",
+        "startDate": "2026-12-28",
         "endDate": "2026-12-30",
-        "dateLabel": "Dec 27–30, 2026",
-        "detail": "16 invited teams (including iQOO SouL, GodLike, iQOO Orangutan, iQOO 8Bit, Genesis and Team Apex Gaming). Six matches per day. Top 12 advance to The Conquest; the bottom four drop to The Vanguard."
+        "dateLabel": "Dec 28–30, 2026",
+        "detail": "16 teams played eight matches daily (24 total): Rondo ×2, Erangel ×3, Miramar ×3. Top 12 advanced to The Conquest; Orangutan, 8Bit, Santa Esports Titans and Team Apex Gaming moved to The Vanguard."
       },
       {
         "stage": "The Vanguard",
         "startDate": "2027-01-02",
         "endDate": "2027-01-03",
         "dateLabel": "Jan 2–3, 2027",
-        "detail": "Adds 12 invited teams (including K9, Myth, Blitz and GG). Six matches per day. The top four move to The Conquest; the other 12 go to The Final Survival."
+        "detail": "16 confirmed teams: 12 direct entrants and the four Gauntlet transfers. Six matches per day (12 total); top four advance to The Conquest, other 12 move to The Final Survival."
       },
       {
         "stage": "The Conquest",
@@ -139118,17 +139125,7 @@
         "qualifier": "The Gauntlet"
       },
       {
-        "name": "GODL",
-        "region": "India",
-        "qualifier": "The Gauntlet"
-      },
-      {
         "name": "iQOO OG",
-        "region": "India",
-        "qualifier": "The Gauntlet"
-      },
-      {
-        "name": "OR",
         "region": "India",
         "qualifier": "The Gauntlet"
       },
@@ -139180,7 +139177,8 @@
       {
         "name": "USG",
         "region": "India",
-        "qualifier": "The Gauntlet"
+        "qualifier": "The Gauntlet",
+        "logoUrl": "/images/team-logos/Unsigned Esports.png"
       },
       {
         "name": "TH",
@@ -139190,67 +139188,109 @@
       {
         "name": "8BIT",
         "region": "India",
+        "qualifier": "The Gauntlet",
+        "logoUrl": "/images/team-logos/8bit.webp"
+      },
+      {
+        "name": "K9",
+        "region": "India",
         "qualifier": "The Gauntlet"
+      },
+      {
+        "name": "SNT",
+        "region": "India",
+        "qualifier": "The Gauntlet",
+        "logoUrl": "/images/team-logos/santa-esports.png"
       },
       {
         "name": "NAQSH",
         "region": "India",
-        "qualifier": "The Vanguard"
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/Naqsh esports.webp"
       },
       {
         "name": "MYTH",
         "region": "India",
-        "qualifier": "The Vanguard"
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/Myth Official.webp"
       },
       {
-        "name": "4TR",
+        "name": "VR1",
         "region": "India",
         "qualifier": "The Vanguard"
       },
       {
-        "name": "ASTRIX",
+        "name": "VLTK",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "GOSOLORC",
         "region": "India",
         "qualifier": "The Vanguard"
       },
       {
         "name": "ZA",
         "region": "India",
-        "qualifier": "The Vanguard"
-      },
-      {
-        "name": "SNT",
-        "region": "India",
-        "qualifier": "The Vanguard"
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/Zero Ark Esports.png"
       },
       {
         "name": "AX",
         "region": "India",
-        "qualifier": "The Vanguard"
-      },
-      {
-        "name": "K9",
-        "region": "India",
-        "qualifier": "The Vanguard"
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/Team AX.webp"
       },
       {
         "name": "LEFP",
         "region": "India",
-        "qualifier": "The Vanguard"
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/learn-from-past.png"
       },
       {
-        "name": "BLITZ",
+        "name": "TA",
         "region": "India",
         "qualifier": "The Vanguard"
       },
       {
-        "name": "GOSOLO HB",
+        "name": "GOSOLOHB",
         "region": "India",
-        "qualifier": "The Vanguard"
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/higg-boson.png"
       },
       {
         "name": "GG",
         "region": "India",
         "qualifier": "The Vanguard"
+      },
+      {
+        "name": "CRQ",
+        "region": "India",
+        "qualifier": "The Vanguard"
+      },
+      {
+        "name": "IQOO OG",
+        "region": "India",
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/orangutan.png"
+      },
+      {
+        "name": "IQOO8BIT",
+        "region": "India",
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/8bit.webp"
+      },
+      {
+        "name": "REALME TAG",
+        "region": "India",
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/Team Apex Gaming.png"
+      },
+      {
+        "name": "SNT",
+        "region": "India",
+        "qualifier": "The Vanguard",
+        "logoUrl": "/images/team-logos/santa-esports.png"
       }
     ],
     "prizes": [

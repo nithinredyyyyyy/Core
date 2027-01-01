@@ -17,6 +17,21 @@ const skyesportsEntrants: Record<string, string> = {
   WF: "Wyld Fangs",
   TH: "Thunder Hawks",
   "GOSOLO HB": "Higg Boson",
+  NAQSH: "Naqsh Esports",
+  MYTH: "Myth Official",
+  VR1: "VR1 Esports",
+  VLTK: "Veltrik",
+  ZA: "Zero Ark Official",
+  AX: "Team Aryan",
+  LEFP: "Learn From Past",
+  TA: "Team Areeb",
+  GOSOLOHB: "Higgboson Esports",
+  "IQOO OG": "Orangutan",
+  IQOO8BIT: "8Bit",
+  "REALME TAG": "Team Apex Gaming",
+  SNT: "Santa Esports",
+  K9: "K9 Esports",
+  USG: "Unsigned Esports",
 };
 
 const printed: Record<string, string> = {

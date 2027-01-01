@@ -95,19 +95,47 @@ describe("tournament inventory integrity", () => {
     }
   });
 
-  it("lists the supplied Skyesports Championship 2026 stage dates", () => {
+  it("lists the verified Skyesports Championship 2026 stage dates", () => {
     const tournament = tournaments.find(
       ({ id }) => id === "skyesports-championship-2026",
     );
 
     expect(tournament).toBeDefined();
     if (!tournament) return;
-    expect(tournament?.startDate).toBe("2026-12-27");
+    expect(tournament?.startDate).toBe("2026-12-28");
     expect(tournament?.endDate).toBe("2027-01-14");
+    const roster = tournamentParticipants[tournament.id];
+    expect(
+      roster.filter((team) => team.qualifier === "The Gauntlet"),
+    ).toHaveLength(16);
+    expect(
+      roster
+        .filter((team) => team.qualifier === "The Vanguard")
+        .map((team) => team.name),
+    ).toEqual([
+      "NAQSH",
+      "MYTH",
+      "VR1",
+      "VLTK",
+      "GOSOLORC",
+      "ZA",
+      "AX",
+      "LEFP",
+      "TA",
+      "GOSOLOHB",
+      "GG",
+      "CRQ",
+      "IQOO OG",
+      "IQOO8BIT",
+      "REALME TAG",
+      "SNT",
+    ]);
+    expect(tournament.teams).toBe(28);
+    expect(tournament.matches).toBe(84);
     expect(tournamentSchedules[tournament.id]).toEqual([
       expect.objectContaining({
         stage: "The Gauntlet",
-        startDate: "2026-12-27",
+        startDate: "2026-12-28",
         endDate: "2026-12-30",
       }),
       expect.objectContaining({
