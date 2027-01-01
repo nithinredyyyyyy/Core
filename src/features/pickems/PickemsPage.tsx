@@ -1,4 +1,8 @@
-import { entrantLabel, entrantTeam } from "../../data/skyesports2026";
+import {
+  championshipId,
+  entrantLabel,
+  entrantTeam,
+} from "../../data/skyesports2026";
 import { useApiResource } from "../../hooks/useApiResource";
 import { fetchTournaments } from "../../utils/api";
 import { dateKey } from "../../utils/eventSchedule";
@@ -52,6 +56,21 @@ export function PickemsPage() {
     availableTournaments.find((item) => item.id === eventId) ??
     availableTournaments[0];
   const participants = event ? (tournamentParticipants[event.id] ?? []) : [];
+  // Transferred Skyesports teams appear in more than one stage, but a
+  // tournament-wide prediction must offer each team only once. Keep the
+  // first tag so previously saved picks remain valid.
+  const seenTeams = new Set<string>();
+  const tournamentOptions =
+    event?.id === championshipId
+      ? participants.filter((participant) => {
+          const key = normalizedName(
+            entrantTeam(championshipId, participant.name),
+          );
+          if (seenTeams.has(key)) return false;
+          seenTeams.add(key);
+          return true;
+        })
+      : participants;
   const groupLabels = [
     ...new Set(
       participants
@@ -62,19 +81,19 @@ export function PickemsPage() {
     ),
   ];
   const questions = [
-    ...(participants.length > 1
+    ...(tournamentOptions.length > 1
       ? [
           {
             id: "champion",
             title: `Who will win ${event?.name ?? "this tournament"}?`,
             group: "All participants",
-            options: participants,
+            options: tournamentOptions,
           },
           {
             id: "runner-up",
             title: "Who will finish as runner-up?",
             group: "All participants",
-            options: participants,
+            options: tournamentOptions,
           },
         ]
       : []),

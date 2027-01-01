@@ -75,6 +75,12 @@ test("kickoff keeps stage navigation, search and predictions in sync", async ({
     "Skyesports",
   );
   await expect(page.locator(".pickems-page")).not.toContainText("live now");
+  const predictionLists = page.locator(".pickem-answer-list");
+  await expect(predictionLists).toHaveCount(2);
+  for (const list of await predictionLists.all()) {
+    await expect(list.getByRole("button")).toHaveCount(28);
+    await expect(list.getByText("SNT", { exact: true })).toHaveCount(1);
+  }
   status = "Live now";
   await page.goto("/pickems");
   await expect(page.locator(".pickems-page .status-label")).toHaveText(
