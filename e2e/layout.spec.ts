@@ -153,18 +153,20 @@ test("search page uses its main search field without the header duplicate", asyn
   ).toBe(true);
 });
 
-test("core mobile pages stay within narrow viewports", async ({ page }) => {
-  await page.route("https://**/*", (request) => request.abort());
-  for (const width of [320, 390]) {
-    await page.setViewportSize({ width, height: 844 });
-    for (const route of [
-      "/",
-      "/search",
-      "/teams",
-      "/rankings",
-      "/points",
-      "/calendar",
-    ]) {
+for (const width of [320, 390]) {
+  for (const route of [
+    "/",
+    "/search",
+    "/teams",
+    "/rankings",
+    "/points",
+    "/calendar",
+  ]) {
+    test(`core mobile pages stay within narrow viewports: ${route} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.route("https://**/*", (request) => request.abort());
+      await page.setViewportSize({ width, height: 844 });
       await page.goto(route, { waitUntil: "domcontentloaded" });
       await expect(page.locator("h1").first()).toBeVisible();
       if (route === "/") {
@@ -244,6 +246,6 @@ test("core mobile pages stay within narrow viewports", async ({ page }) => {
           })),
       );
       expect(overflowing, `${route} overflows at ${width}px`).toEqual([]);
-    }
+    });
   }
-});
+}
