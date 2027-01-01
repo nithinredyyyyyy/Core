@@ -1,5 +1,10 @@
 import { MatchCenter } from "./MatchCenter";
 import { upcomingSchedule } from "../../utils/eventSchedule";
+import {
+  eventStageTiming,
+  indiaDateKey,
+  isEventLiveToday,
+} from "../../utils/matchCenter";
 import { Link } from "react-router-dom";
 import {
   getTournamentSeriesMark,
@@ -180,7 +185,9 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     .slice(0, 4);
   const recentNews = articleList.slice(0, 3);
 
+  const today = indiaDateKey();
   const liveTournament =
+    tournamentList.find((t) => isEventLiveToday(t, today)) ||
     tournamentList.find(
       (t) => t.status === "Live now" && t.feedStatusVerified,
     ) ||
@@ -195,11 +202,45 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     tournamentList.some((t) => t.feedStatusVerified);
   const isLive =
     eventStatusVerified &&
-    tournamentList.some((t) => t.feedStatusVerified && t.status === "Live now");
-  const featuredIsLive =
+    tournamentList.some((t) => isEventLiveToday(t, today));
+  const featuredInProgress =
     eventStatusVerified &&
     liveTournament?.feedStatusVerified &&
     liveTournament.status === "Live now";
+  const featuredIsLive =
+    eventStatusVerified &&
+    Boolean(liveTournament && isEventLiveToday(liveTournament, today));
+  const stageTiming = liveTournament
+    ? eventStageTiming(liveTournament, today)
+    : undefined;
+  const activeStage = stageTiming?.active;
+  const nextStage = stageTiming?.next;
+  const featuredStageLabel =
+    liveTournament?.status !== "Completed" && (activeStage || nextStage);
+  const featuredStatus =
+    !eventStatusVerified || !liveTournament?.feedStatusVerified
+      ? "STATUS UNVERIFIED"
+      : featuredIsLive
+        ? activeStage
+          ? "SCHEDULED TODAY"
+          : "LIVE EVENT"
+        : featuredInProgress && stageTiming?.hasStages
+          ? nextStage
+            ? stageTiming.hasPast
+              ? "BETWEEN STAGES"
+              : "UPCOMING STAGE"
+            : "SCHEDULE ENDED"
+          : liveTournament?.status.toUpperCase();
+  const formatStageDate = (value: string) =>
+    new Intl.DateTimeFormat("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "Asia/Kolkata",
+    }).format(new Date(value + "T12:00:00+05:30"));
+  const stageDate = (range: NonNullable<typeof activeStage>) =>
+    formatStageDate(range.start) +
+    (range.start === range.end ? "" : " – " + formatStageDate(range.end));
   const homeDataError = Boolean(eventsError || teamsError || articlesError);
   const retryHomeData = () => {
     if (eventsError) reloadEvents();
@@ -212,8 +253,8 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
     tournamentList[0];
 
   const totalTeams = teamList.length;
-  const liveEvents = tournamentList.filter(
-    (t) => t.feedStatusVerified && t.status === "Live now",
+  const liveEvents = tournamentList.filter((t) =>
+    isEventLiveToday(t, today),
   ).length;
   const upcomingEvents = tournamentList.filter(
     (t) => t.status === "Upcoming",
@@ -325,19 +366,17 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
           <div className="hero-background">
             <div className="hero-gradient" />
           </div>
-          <div className="featured-tournament-content">
+          <div
+            className={`featured-tournament-content${featuredStageLabel ? " has-stage-summary" : ""}`}
+          >
             <div className="featured-tournament-status">
               <span
-                className={`live-indicator ${!eventStatusVerified ? "unverified" : featuredIsLive ? "" : "upcoming"}`}
+                className={`live-indicator ${featuredStatus === "STATUS UNVERIFIED" ? "unverified" : featuredIsLive ? "" : "upcoming"}`}
               >
                 <span
                   className={`pulse-dot ${featuredIsLive ? "" : "amber"}`}
                 />
-                {!eventStatusVerified || !liveTournament.feedStatusVerified
-                  ? "STATUS UNVERIFIED"
-                  : featuredIsLive
-                    ? "LIVE NOW"
-                    : liveTournament.status.toUpperCase()}
+                {featuredStatus}
               </span>
               {liveTournament.tier?.trim() && (
                 <span className="tournament-tier">{liveTournament.tier}</span>
@@ -348,24 +387,39 @@ export function HomePage({ favorites, toggleFavorite }: HomePageProps) {
               <div>
                 <h2 id="featured-tournament-title">{liveTournament.name}</h2>
                 <p>
-                  {liveTournament.location} · {liveTournament.date}
+                  {[liveTournament.location, liveTournament.date]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </div>
             </div>
+            {featuredStageLabel && (
+              <div className="featured-stage-summary">
+                <span>
+                  {activeStage ? "Scheduled stage" : "Next scheduled stage"}
+                </span>
+                <b>{featuredStageLabel.stage}</b>
+                <small>{stageDate(featuredStageLabel)}</small>
+              </div>
+            )}
             <div className="featured-tournament-prize">
               <span className="prize-label">Prize Pool</span>
               <b className="prize-amount">{liveTournament.prize}</b>
             </div>
             <div className="featured-tournament-actions">
               <Link
-                to={`/tournaments/${liveTournament.id}${featuredIsLive ? "#results" : ""}`}
+                to={`/tournaments/${liveTournament.id}${featuredInProgress ? "#results" : ""}`}
                 className="button button-primary hero-cta"
               >
                 <Zap size={16} />
-                {featuredIsLive ? "Live Standings" : "View Tournament"}
+                {featuredIsLive
+                  ? "Live Standings"
+                  : featuredInProgress
+                    ? "View Standings"
+                    : "View Tournament"}
                 <ArrowRight size={15} />
               </Link>
-              {featuredIsLive && (
+              {featuredInProgress && (
                 <Link
                   className="featured-event-overview"
                   to={`/tournaments/${liveTournament.id}`}

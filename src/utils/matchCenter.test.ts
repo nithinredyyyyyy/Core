@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Tournament } from "../data";
-import { indiaDateKey, matchCenterEvents } from "./matchCenter";
+import {
+  eventStageTiming,
+  indiaDateKey,
+  isEventLiveToday,
+  matchCenterEvents,
+  tournamentStatusLabel,
+} from "./matchCenter";
 
 const make = (
   id: string,
@@ -49,5 +55,46 @@ describe("match center discovery", () => {
         (r) => r.tournament.id,
       ),
     ).toEqual(["future"]);
+  });
+});
+
+describe("scheduled stage breaks", () => {
+  const sky = make(
+    "skyesports-championship-2026",
+    "Live now",
+    "2026-12-27",
+    "2027-01-14",
+  );
+  it("does not present a rest day as live and retains the next verified schedule", () => {
+    const timing = eventStageTiming(sky, "2026-12-31");
+    expect(timing.active).toBeUndefined();
+    expect(timing.hasPast).toBe(true);
+    expect(timing.next).toMatchObject({
+      stage: "The Vanguard",
+      start: "2027-01-02",
+      end: "2027-01-03",
+    });
+    expect(isEventLiveToday(sky, "2026-12-31")).toBe(false);
+    expect(matchCenterEvents([sky], "live", "2026-12-31", true)).toEqual([]);
+    expect(
+      matchCenterEvents([sky], "upcoming", "2026-12-31", true)[0].stage,
+    ).toBe("The Vanguard");
+  });
+  it("labels scheduled breaks without mutating the stored tournament status", () => {
+    expect(tournamentStatusLabel(sky, "2026-12-31")).toBe("Between stages");
+    expect(tournamentStatusLabel(sky, "2027-01-02")).toBe("Live now");
+    expect(
+      tournamentStatusLabel({ ...sky, status: "Completed" }, "2026-12-31"),
+    ).toBe("Completed");
+    expect(sky.status).toBe("Live now");
+  });
+  it("keeps a verified active stage discoverable, without inferring individual match status", () => {
+    expect(eventStageTiming(sky, "2027-01-02").active?.stage).toBe(
+      "The Vanguard",
+    );
+    expect(isEventLiveToday(sky, "2027-01-02")).toBe(true);
+    expect(
+      isEventLiveToday({ ...sky, feedStatusVerified: false }, "2027-01-02"),
+    ).toBe(false);
   });
 });

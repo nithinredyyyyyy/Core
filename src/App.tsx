@@ -1,4 +1,6 @@
 import { stagePoints, type PublishedMatch } from "./utils/publishedMatches";
+import { posterStageLabel } from "./utils/posterStageLabel";
+import { tournamentStatusLabel } from "./utils/matchCenter";
 import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useRouteScroll } from "./hooks/useRouteScroll";
@@ -98,12 +100,11 @@ import { teamLocationLabel } from "./utils/teamLocation";
 import {
   fetchArticles,
   fetchTeams,
-  fetchTournamentResults,
   fetchPublishedMatches,
-  type TournamentResults,
   fetchTournaments,
 } from "./utils/api";
 import { useApiResource } from "./hooks/useApiResource";
+import { useTournamentStandings } from "./hooks/useTournamentStandings";
 import { viewerStorageKeys } from "./utils/viewerStorage";
 import {
   getTournamentLogoUrl,
@@ -1059,6 +1060,7 @@ function TournamentCard({
   favorite: boolean;
   onFavorite: () => void;
 }) {
+  const displayStatus = tournamentStatusLabel(item);
   const archiveTitle = item.archiveSeries
     ? (archiveSeriesFullNames[item.archiveSeries] ?? item.editionLabel)
     : item.name;
@@ -1111,10 +1113,10 @@ function TournamentCard({
         )}
         <div className="tournament-footer">
           <span
-            className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${displayStatus.toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {item.status ?? "—"}
+            {displayStatus}
           </span>
           <span className="prize-value">
             {item.prize}
@@ -1960,7 +1962,7 @@ function TournamentsPage({
               onClick={() => setFilter(label)}
               className={filter === label ? "selected" : ""}
             >
-              {label}
+              {label === "Live now" ? "Ongoing" : label}
             </button>
           ))}
         </div>
@@ -2003,7 +2005,7 @@ function TournamentsPage({
           return (
             <section className="tournament-status-section" key={status}>
               <SectionHeading
-                title={status}
+                title={status === "Live now" ? "Ongoing" : status}
                 action={
                   <span className="tournament-section-count">
                     {statusItems.length}{" "}
@@ -2271,57 +2273,12 @@ function TournamentDetail({
     error: tournamentsError,
   } = useApiResource(fetchTournaments, tournaments);
   const item = tournamentList.find((entry) => entry.id === id);
-  const [snapshot, setSnapshot] = useState<
-    { id: string } & TournamentResults
-  >();
-  const [standingsErrorFor, setStandingsErrorFor] = useState<string>();
-  const standingsError = standingsErrorFor === id;
+  const { snapshot, standingsError, retryStandings } = useTournamentStandings(
+    id,
+    item?.status === "Live now",
+  );
   const liveStandings = snapshot?.id === id ? snapshot.rows : [];
   const liveStages = snapshot?.id === id ? snapshot.stages : [];
-  const isLive = item?.status === "Live now";
-  useEffect(() => {
-    let active = true;
-    let pending = false;
-    let timer: number | undefined;
-    let delay = 60_000;
-    const clearTimer = () => window.clearTimeout(timer);
-    const schedule = () => {
-      clearTimer();
-      if (active && isLive && !document.hidden)
-        timer = window.setTimeout(() => void refresh(), delay);
-    };
-    const refresh = async () => {
-      if (!active || pending || document.hidden) return;
-      pending = true;
-      try {
-        const latest = await fetchTournamentResults(id);
-        if (active) {
-          setSnapshot({ id, ...latest });
-          setStandingsErrorFor(undefined);
-        }
-        delay = 60_000;
-      } catch {
-        if (active) setStandingsErrorFor(id);
-        // Keep bundled or previously loaded standings visible on an API failure.
-        delay = Math.min(delay * 2, 300_000);
-      } finally {
-        pending = false;
-        schedule();
-      }
-    };
-    const onVisibility = () => {
-      clearTimer();
-      // Refresh once after returning to a live event, not in a hidden tab.
-      if (!document.hidden && isLive) void refresh();
-    };
-    void refresh();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      active = false;
-      clearTimer();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [id, isLive]);
   if (!item && tournamentsLoading) return <PageLoading />;
   if (!item)
     return (
@@ -2593,6 +2550,10 @@ function TournamentDetail({
   ) {
     for (const [title, date] of schedule) {
       const entrants = participants.filter((team) => team.qualifier === title);
+      // The originally announced Vanguard invites were changed after the
+      // Gauntlet. Do not present the old count as a confirmed current lobby.
+      const rosterPending =
+        item.id === championshipId && title === "The Vanguard";
       stageResults.push({
         title,
         date,
@@ -2600,11 +2561,15 @@ function TournamentDetail({
           {
             label: title + " standings",
             rows: [],
-            confirmedEntrants: entrants.length || undefined,
+            confirmedEntrants: rosterPending
+              ? undefined
+              : entrants.length || undefined,
             note:
-              (entrants.length
-                ? entrants.length + " confirmed entrants. "
-                : "") + "Standings will appear after results are published.",
+              (rosterPending
+                ? "Vanguard lineup pending verification. "
+                : entrants.length
+                  ? entrants.length + " confirmed entrants. "
+                  : "") + "Standings will appear after results are published.",
           },
         ],
       });
@@ -2702,13 +2667,12 @@ function TournamentDetail({
         view.rows.length
           ? [
               {
-                label:
-                  !view.group &&
-                  !/^group\s/i.test(view.label) &&
-                  (stage.views.length === 1 ||
-                    view.label === stage.title + " standings")
-                    ? stage.title
-                    : stage.title + " · " + view.label,
+                label: posterStageLabel(
+                  stage.title,
+                  view.label,
+                  stage.views.length,
+                  view.group,
+                ),
                 standings: view.rows,
                 key: si + ":" + vi,
               },
@@ -2752,6 +2716,7 @@ function TournamentDetail({
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
+  const displayStatus = tournamentStatusLabel(item, todayIST);
   const activeScheduledStage = scheduleDates.find(
     (stage) =>
       stage.startDate <= todayIST &&
@@ -2787,10 +2752,10 @@ function TournamentDetail({
         <TournamentLogo item={item} size="large" />
         <div className="event-identity-copy">
           <span
-            className={`status-label status-${(item.status ?? "").toLowerCase().replaceAll(" ", "-")}`}
+            className={`status-label status-${displayStatus.toLowerCase().replaceAll(" ", "-")}`}
           >
             <i />
-            {item.status ?? "—"}
+            {displayStatus}
           </span>
           {item.archiveYear && (
             <span className="event-edition-year">
@@ -3215,23 +3180,37 @@ function TournamentDetail({
                 {completedPerTeam === 1 ? "match" : "matches"} per team
               </p>
             ) : null}
-            {standings.length > 0 && (
+            {standingsError && (
+              <div className="data-notice standings-retry-notice" role="status">
+                <span>
+                  {standings.length > 0
+                    ? "Score update unavailable · showing last available standings"
+                    : "Score update unavailable · no verified standings loaded"}
+                </span>
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={retryStandings}
+                >
+                  Retry standings
+                </button>
+              </div>
+            )}
+            {standings.length > 0 && !standingsError && (
               <p className="standings-freshness" role="status">
-                {standingsError
-                  ? "Score update unavailable · showing last available standings"
-                  : liveStandingsAreCurrent &&
-                      snapshot?.id === id &&
-                      snapshot.calculatedAt
-                    ? "Standings calculated " +
-                      new Intl.DateTimeFormat("en-IN", {
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                        timeZone: "Asia/Kolkata",
-                      }).format(new Date(snapshot.calculatedAt)) +
-                      " IST"
-                    : liveStandingsAreCurrent
-                      ? "Published standings · calculation time unavailable"
-                      : "Reference standings"}
+                {liveStandingsAreCurrent &&
+                snapshot?.id === id &&
+                snapshot.calculatedAt
+                  ? "Standings calculated " +
+                    new Intl.DateTimeFormat("en-IN", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                      timeZone: "Asia/Kolkata",
+                    }).format(new Date(snapshot.calculatedAt)) +
+                    " IST"
+                  : liveStandingsAreCurrent
+                    ? "Published standings · calculation time unavailable"
+                    : "Reference standings"}
                 {liveStandingsAreCurrent && " · CORE published results"}
               </p>
             )}

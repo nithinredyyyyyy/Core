@@ -90,7 +90,11 @@ describe("CORE ESPORTS navigation and workflows", () => {
     expect(countCards()).toBe(tournaments.length);
 
     for (const status of ["Live now", "Upcoming", "Completed"] as const) {
-      await user.click(screen.getByRole("button", { name: status }));
+      await user.click(
+        screen.getByRole("button", {
+          name: status === "Live now" ? "Ongoing" : status,
+        }),
+      );
       expect(countCards()).toBe(
         tournaments.filter((item) => item.status === status).length,
       );
